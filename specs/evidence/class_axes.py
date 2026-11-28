@@ -116,6 +116,16 @@ def _witness_problems(where: str, w, spec: str, root: pathlib.Path, table_rows: 
     return out
 
 
+def _strict_pairs(pairs):
+    """A duplicate-refusing JSON object hook: a repeated key in the mutation table is an error, never last-wins."""
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"duplicate key {k!r} in a JSON object")
+        out[k] = v
+    return out
+
+
 def problems(matrix: dict, root: pathlib.Path = ROOT, src: pathlib.Path | None = None) -> list:
     """Every way `matrix` fails the agreed format; [] when it holds."""
     out = []
@@ -129,7 +139,8 @@ def problems(matrix: dict, root: pathlib.Path = ROOT, src: pathlib.Path | None =
         out.append(f"routes are not the derived set: missing {sorted(set(derived) - set(matrix.get('routes') or []))}, "
                    f"extra {sorted(set(matrix.get('routes') or []) - set(derived))}")
     tp = root / "specs" / "evidence" / str(spec) / "implementation" / "mutation-table.json"
-    rows = {r["id"]: r for r in json.loads(tp.read_text(encoding="utf-8"))["rows"]} if tp.is_file() else {}
+    rows = ({r["id"]: r for r in json.loads(tp.read_text(encoding="utf-8"), object_pairs_hook=_strict_pairs)["rows"]}
+            if tp.is_file() else {})
     if not tp.is_file():
         out.append(f"no implementation mutation table at {tp.relative_to(root)}")
     seen = {}

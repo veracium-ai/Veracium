@@ -1453,6 +1453,9 @@ def test_no_plain_json_load_at_evidence_boundaries():
                  "read is the instrument's own output (q.json, a census file) or a probe reading the product's committed "
                  "specs/generated artifact, never an input a verdict rests on")
     RUNGS_OWN = "reads what this tooling itself just printed or committed, never a reviewer-supplied or external file"
+    REVIEWER_FILE = ("an external reviewer's obligations file, byte-identical to its results archive's member and run "
+                     "unmodified; its reads are its own fixtures and the tree under review, never an input a verdict "
+                     "of ours rests on")
     allow = {
         # file -> (EXACT plain-call count, why). No headroom exists:
         # a count above OR below the pin trips (0026-I11-1).
@@ -1508,6 +1511,11 @@ def test_no_plain_json_load_at_evidence_boundaries():
         "0051/holdout-h5/score_h5.py": (3, HOLDOUT_0051),
         "0051/holdout-h5/diagnose_h5.py": (1, HOLDOUT_0051),
         "0051/holdout-h5/extract_final.py": (1, HOLDOUT_0051),
+        # 2026-11-28, strategy 10 of the 0055 rounds 1-6 review: the external reviewer's own obligations files, kept
+        # byte for byte (each checked against its member of the results archive) and run unmodified by
+        # tests/test_0055_reviewer_obligations.py; hardening a read would make them no longer the reviewer's file.
+        "0055/reviewer-obligations/round4/test_review_obligations.py": (4, REVIEWER_FILE),
+        "0055/reviewer-obligations/round5/test_round5_obligations.py": (3, REVIEWER_FILE),
         "0051/holdout-h5/merge_h5.py": (1, HOLDOUT_0051),
     }
     bad = []
