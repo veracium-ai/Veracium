@@ -1,5 +1,5 @@
 {
- "body_sha256": "d5894b2b9760d05e8777671d43ce2a58f57859580a64c7a6375dd1c31f2f0372",
+ "body_sha256": "d42e41533052cb25d2e4ebc0bb5f28578fc5e2d7060ea2cc332014804571380c",
  "controls": [
   {
    "anchor_counts": [
@@ -46,7 +46,7 @@
     "passed": 3
    }
   },
-  "commit": "9281070e2263602b83cab9f3583982f9f1e051bd",
+  "commit": "ca6eaadd8d1cf6abafd27ba02e75fee3fc4af4c3",
   "control_definitions": {
    "NOOP-SA-R3-04-attestation_writer": "a74b001695132d815610c332b022781c003d09d0a518b4ef2749e2eb3d59d99b"
   },
@@ -113,7 +113,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.80s",
+   "pytest": "2 failed in 0.79s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded fresh write: no future or malformed record refuses, and v19's order is never applied"

@@ -141,6 +141,16 @@ INVENTORY = [
                             "382d784d (research's stage 2, S2-E: it builds a MintError and a StoreVersionError, so it "
                             "imports release_migration and schema_version)",
      "job:runs"),
+    ("tests/test_0055_carrier_sweep.py", "importorskip", "mcp",
+     "optional-dependency", "the optional MCP SDK — the exception carrier sweep (research's probe, strategy 3 of the "
+                            "0055 rounds 1-6 review) loads the served server's modules among its named set, so both "
+                            "cells skip without the SDK (the pydantic-floor lane). Author line: both PASS with mcp "
+                            "installed"),
+    ("tests/test_0055_reviewer_obligations.py", "importorskip", "mcp",
+     "optional-dependency", "the optional MCP SDK — every 0055 reviewer obligations file (rounds 4-6, run unmodified, "
+                            "strategy 10 of the 0055 rounds 1-6 review) builds the served server, so the three "
+                            "run cells skip without the SDK (the pydantic-floor lane); the digest cell runs without "
+                            "it. Author line: all PASS with mcp installed"),
     ("tests/test_0055_r4_closure.py", "importorskip", "mcp",
      "optional-dependency", "the optional MCP SDK — specs/0055 round 4's served-surface closures (R4-02's fresh cache "
                             "through MCP and the adapter binding, R4-03's sweep of every served tool) build or reach the "

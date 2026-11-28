@@ -1,5 +1,5 @@
 {
- "body_sha256": "1592e516852e232e0813ea15b93bf9e78882b20da9dba4e28ecc509b75f5e994",
+ "body_sha256": "914b572e7d30118f68e3261ab15d1388321fc7bc3fd0c6f08d3c9875e865d49a",
  "controls": [
   {
    "anchor_counts": [
@@ -49,7 +49,7 @@
     "passed": 4
    }
   },
-  "commit": "9281070e2263602b83cab9f3583982f9f1e051bd",
+  "commit": "ca6eaadd8d1cf6abafd27ba02e75fee3fc4af4c3",
   "control_definitions": {
    "NOOP-SA-R1-01-sa10_gate": "1b9fb2a9312b98ab05be5a93cccce6f03bee3b1a50b39cb625578e651aaacb20"
   },
@@ -111,7 +111,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.24s",
+   "pytest": "2 failed in 1.18s",
    "reason": null,
    "reason_seen": null,
    "what": "N1: class (b) decided by the site: every schema write at a declared site is admitted"
@@ -144,7 +144,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.96s",
+   "pytest": "1 failed in 0.90s",
    "reason": null,
    "reason_seen": null,
    "what": "N2: (b1) matched by its prefix, not byte-equality to a head constructor"
@@ -177,7 +177,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.95s",
+   "pytest": "1 failed in 0.94s",
    "reason": null,
    "reason_seen": null,
    "what": "N3: (b2) widened from the rebuildable indexes to every index"
@@ -210,7 +210,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.99s",
+   "pytest": "1 failed in 0.92s",
    "reason": null,
    "reason_seen": null,
    "what": "N2: a row-count postcondition in place of the list: a schema write outside the text classes is admitted when every table the outside writes name keeps, over the path, the row count it had before"
@@ -225,6 +225,6 @@
   "good": 4,
   "killed": 4,
   "rows": 4,
-  "seconds": 21
+  "seconds": 19
  }
 }

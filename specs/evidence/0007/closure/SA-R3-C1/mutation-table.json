@@ -1,5 +1,5 @@
 {
- "body_sha256": "0bf2ab62e5590ceb4d62429839e3cf72b808777ab806a1629e8f618ba67a32d1",
+ "body_sha256": "329c10c95fbf5e9bc453741838e1fd0ca525ca40b32c3d8dae725b2a9a07e6b5",
  "controls": [
   {
    "anchor_counts": [
@@ -43,7 +43,7 @@
     "passed": 2
    }
   },
-  "commit": "9281070e2263602b83cab9f3583982f9f1e051bd",
+  "commit": "ca6eaadd8d1cf6abafd27ba02e75fee3fc4af4c3",
   "control_definitions": {
    "NOOP-SA-R3-C1-test_0007_attestation_jobs": "0d9656f659c5488608cc6f0498cb5726c20a9219a9d21505996c6b7396972d2f"
   },
@@ -106,7 +106,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 3.59s",
+   "pytest": "1 failed in 3.76s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded fixture: a synthetic job case takes the host's euid, so on the reviewer's root host it is wrong-job-state instead of the behaviour it tests"
@@ -121,6 +121,6 @@
   "good": 1,
   "killed": 1,
   "rows": 1,
-  "seconds": 27
+  "seconds": 28
  }
 }

@@ -1,5 +1,5 @@
 {
- "body_sha256": "483b425338e0e551bc4ef9a94bd6cc5be00279a99e49616d9cca3c88e07cb557",
+ "body_sha256": "6f291f64d593948aa472318a23ba1dc80315ce5c2ac5a312ed62f7c1f02737b4",
  "controls": [
   {
    "anchor_counts": [
@@ -43,7 +43,7 @@
     "passed": 1
    }
   },
-  "commit": "9281070e2263602b83cab9f3583982f9f1e051bd",
+  "commit": "ca6eaadd8d1cf6abafd27ba02e75fee3fc4af4c3",
   "control_definitions": {
    "NOOP-SA-R1-C1-0013-store-migrations": "24a60c8ca7335d44d1f42c823b92255558f67cead2a3c93934945bed8c5b126b"
   },

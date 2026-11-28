@@ -1,5 +1,5 @@
 {
- "body_sha256": "142706f5ac55b9aa86ab2da440a4d13876a66a4dbd75ad8993f19966f3311457",
+ "body_sha256": "5b6b6fc08735b490ac747cad9f7bd869eb53b0629f4f46f1625ecb9a1fe765f5",
  "controls": [
   {
    "anchor_counts": [
@@ -46,7 +46,7 @@
     "passed": 2
    }
   },
-  "commit": "9281070e2263602b83cab9f3583982f9f1e051bd",
+  "commit": "ca6eaadd8d1cf6abafd27ba02e75fee3fc4af4c3",
   "control_definitions": {
    "NOOP-SA-R1-03-schema_version": "3e7fca9a3afa1043a3a8f5fee65dd4bfddb8497ac889e7643f17a9e5f87bdf5d"
   },
@@ -101,7 +101,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.66s",
+   "pytest": "1 failed in 0.60s",
    "reason": null,
    "reason_seen": null,
    "what": "machine dropped from the key"
@@ -132,7 +132,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.62s",
+   "pytest": "1 failed in 0.60s",
    "reason": null,
    "reason_seen": null,
    "what": "the running build's machine is not canonicalised (a record's is)"

@@ -1,0 +1,33 @@
+{
+ "about": "0055's external reviewer obligations files, byte for byte from each round's results archive (coordination inbox/archive/); run unmodified by tests/test_0055_reviewer_obligations.py (strategy 10 of the rounds 1-6 review, 2026-11-28). 'cases' is the count each passes at ca6eaadd, from a git-less export with REVIEW_PIN set.",
+ "files": {
+  "round4": {
+   "cases": 22,
+   "file": "test_review_obligations.py",
+   "members": {
+    "round4/review_test_journal.py": "cab3356dbba3b3c9154d081d3f9fe6c6f0847a4b0b8033fb444f9bfe1520bfaa",
+    "round4/test_review_obligations.py": "d4a336eb586f478e48a2dcb1f483ca5343959d1e4694ac1152626f2331813990"
+   },
+   "results_archive": "0055-round4-build-review-results.tar.gz",
+   "results_archive_sha256": "224dbedf3b44de00d2de4b65f7df331d3aaa7c987897943f7b88d3d7bc6723f7"
+  },
+  "round5": {
+   "cases": 23,
+   "file": "test_round5_obligations.py",
+   "members": {
+    "round5/test_round5_obligations.py": "0b3bc8fc70f9e4891e9f2abdc776bd20a2665677b95a53ac27b2e084f4308b2c"
+   },
+   "results_archive": "0055-round5-review-results.tar.gz",
+   "results_archive_sha256": "e84024d647cd27fcdae94ea2469bfb7bae103a2e275867c49a8481855dc5a0db"
+  },
+  "round6": {
+   "cases": 34,
+   "file": "test_round6_obligations.py",
+   "members": {
+    "round6/test_round6_obligations.py": "7e58d273ab12c14acc6395fb51a2da403404848d41c31ff1f0923a654fd09b0b"
+   },
+   "results_archive": "0055-round6-review-results.tar.gz",
+   "results_archive_sha256": "f175fe10febcfef44676b9dab8ef1c67d374969b6007eec9578e6a4b322a1aee"
+  }
+ }
+}

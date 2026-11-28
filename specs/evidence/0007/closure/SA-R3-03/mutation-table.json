@@ -1,5 +1,5 @@
 {
- "body_sha256": "76a659cfb6351212cb75a80159feba875fdc8b154ac1ae11d799004b69e9ef62",
+ "body_sha256": "fb0e5991ef647e2d358b5fb91e4d98f8cdb1e16cab30593cf88925bdd3f5d817",
  "controls": [
   {
    "anchor_counts": [
@@ -46,7 +46,7 @@
     "passed": 3
    }
   },
-  "commit": "9281070e2263602b83cab9f3583982f9f1e051bd",
+  "commit": "ca6eaadd8d1cf6abafd27ba02e75fee3fc4af4c3",
   "control_definitions": {
    "NOOP-SA-R3-03-attestation_job": "27bc90854719db9fb5d69d3f5ab57c252be7f1f89e379c97499a92a68b263f24"
   },
@@ -111,7 +111,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 9.86s",
+   "pytest": "2 failed in 9.26s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded decide: run_suite's return discarded, so a pytest that exited 1 after an all-pass JUnit is evidence"
@@ -126,6 +126,6 @@
   "good": 1,
   "killed": 1,
   "rows": 1,
-  "seconds": 44
+  "seconds": 42
  }
 }

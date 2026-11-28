@@ -1,5 +1,5 @@
 {
- "body_sha256": "9dd33ad5b2b5147ade1664bdd45ca8bc1f3d17f82079316fd63aefc453452d24",
+ "body_sha256": "446aa008e34beca4b5b2d1c9bd88eee646c2507752c9e39d0df3304f529fb662",
  "controls": [
   {
    "anchor_counts": [
@@ -55,7 +55,7 @@
     "passed": 6
    }
   },
-  "commit": "9281070e2263602b83cab9f3583982f9f1e051bd",
+  "commit": "ca6eaadd8d1cf6abafd27ba02e75fee3fc4af4c3",
   "control_definitions": {
    "NOOP-SA-R4-02-attestation_writer": "11d0e4776792c7d2d2f4a7413d1c97b7f740116e776c9d46390690f6fdcde9ff"
   },
@@ -134,7 +134,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.08s",
+   "pytest": "5 failed in 1.02s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded fresh write: a same-key current record the production validator rejects is replaced, never refused"
@@ -167,7 +167,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.67s",
+   "pytest": "1 failed in 0.61s",
    "reason": null,
    "reason_seen": null,
    "what": "per-record validation without the artifact-level check: a conflicting duplicate passes"
@@ -182,6 +182,6 @@
   "good": 2,
   "killed": 2,
   "rows": 2,
-  "seconds": 11
+  "seconds": 10
  }
 }
