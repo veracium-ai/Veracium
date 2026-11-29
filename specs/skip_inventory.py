@@ -159,8 +159,9 @@ INVENTORY = [
     ("tests/test_0055_r7_closure.py", "importorskip", "mcp",
      "optional-dependency", "the optional MCP SDK — specs/0055 round 7's live stdio cases (the SDK's log lines, its "
                             "unknown-tool, -prompt and -resource answers, the capability line) start the real server, "
-                            "and the MCP entry's configuration-refusal and start-failure cases (both routes) reach "
-                            "their check only after the SDK import, so those four test functions (eight cases) skip "
+                            "and the MCP entry's configuration-refusal and start-failure cases (both routes) and its "
+                            "text-exit case reach their check only after the SDK import, so those five test functions "
+                            "(nine cases) skip "
                             "without the SDK (the pydantic-floor lane); the file's other cells "
                             "run without it. Author line: all PASS with mcp installed. In 0007's attestation suite (it "
                             "drives the store refusals and the migration's write failure, so it imports "

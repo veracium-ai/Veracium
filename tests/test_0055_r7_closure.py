@@ -711,6 +711,8 @@ mcp_server.main([])
 
 
 def test_the_mcp_entry_withholds_a_text_exit(tmp_path):
+    # the entry reaches build_memory only with the SDK installed (without it, it stops at the closed mcp:needs-sdk exit)
+    pytest.importorskip("mcp")
     run = _run(tmp_path, _MCP_BOUNDARY_PROGRAM, S)
     assert run.returncode == 1 and "its message is withheld" in run.stderr, run.stderr
     assert S not in run.stderr + run.stdout
