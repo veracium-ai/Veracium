@@ -48,18 +48,13 @@ def _status(cfg) -> None:
                       "last_sent": cfg.last_sent}, indent=2))
 
 
-def _provider_help(verb: str, alternative: str) -> str:
-    return (f"veracium {verb} needs an LLM provider:\n"
-            "  pip install 'veracium-memory[anthropic]'   # the reference provider\n"
-            "  export ANTHROPIC_API_KEY=sk-...     # its credentials\n"
-            f"or {alternative} — see https://docs.veracium.ai/api/")
+# specs/0055 §4g E1, round 7's R7-02: a line that ends the process is a `ProductExit`, chosen here by its closed id in
+# `credentials.PRODUCT_EXITS` (the provider help for each verb that needs a model), so an entry boundary passes it by
+# its type and id and never by its text.
+_PROVIDER_HELP = "cli:provider-help:selfcheck"
 
 
-_PROVIDER_HELP = _provider_help(
-    "selfcheck", "run Memory.self_check() with your own Complete callable")
-
-
-def _build_llm(help_text: str = _PROVIDER_HELP):
+def _build_llm(help_id: str = _PROVIDER_HELP):
     """The reference provider for CLI-driven checks, preflighted so a missing
     SDK or key exits with one clear line instead of a traceback — or worse,
     a garbage FAIL scorecard that looks like the guarantees failing (the
@@ -71,9 +66,9 @@ def _build_llm(help_text: str = _PROVIDER_HELP):
     except SystemExit:
         raise
     except Exception:
-        raise SystemExit(help_text)
+        raise _cred.ProductExit(help_id) from None
     if not os.environ.get("ANTHROPIC_API_KEY"):
-        raise SystemExit(help_text)
+        raise _cred.ProductExit(help_id)
     return llm
 
 
@@ -82,8 +77,7 @@ def _no_llm(prompt, *, system=None, role="compile", json_schema=None):
     serves the deterministic stale-cache notice instead of recompiling when the cache is
     identity-stale (specs/0012 I10l) — this stub can then never fire; raising loudly
     beats silently degrading if a future path regresses that."""
-    raise SystemExit("internal: this veracium verb should never invoke the LLM "
-                     "— please report this at github.com/veracium-ai/Veracium/issues")
+    raise _cred.ProductExit("cli:no-llm")
 
 
 _no_llm._veracium_no_llm = True
@@ -212,8 +206,7 @@ def _memory_verbs(args) -> int:
             print("nothing to remember (empty input)")
             return 1
         from .schema import EvidenceAuthor
-        llm = _build_llm(_provider_help(
-            "remember", "use Memory.remember() with your own Complete callable"))
+        llm = _build_llm("cli:provider-help:remember")
         if args.dry_run:
             from . import dryrun as _dr
             dr = _dr.run(args.db, llm, args.user, text, author=EvidenceAuthor(args.author),
@@ -312,7 +305,10 @@ def _why(args) -> int:
             return 0 if hits else 1
         bio = _w.gather(store, args.user, args.edge)
         if args.json:
-            print(json.dumps(_w.to_json(bio), indent=2, default=str))
+            doc = _w.to_json(bio)
+            if not bio.found:                        # specs/0055 §4g E1 (round 7): a miss keeps its keys, not the
+                doc["edge_id"] = doc["user_id"] = None   # id and user the operator passed
+            print(json.dumps(doc, indent=2, default=str))
         else:
             print(_w.render(bio), end="")
         return 0 if bio.found else 1
@@ -415,9 +411,9 @@ def _migrate(args) -> int:
               "this operation made)", file=sys.stderr)
         return 2
     if not rm.backup_token_ok(args.backup):
-        print(f"invalid --backup token {args.backup!r}: must match "
-              f"[A-Za-z0-9][A-Za-z0-9._+:/-]{{0,127}} "
-              f"(1-128 ASCII, no whitespace)", file=sys.stderr)
+        # specs/0055 §4g E1 (round 7's R7-01): the rule, never the reference the caller passed
+        print("invalid --backup token: must match [A-Za-z0-9][A-Za-z0-9._+:/-]{0,127} (1-128 ASCII, no whitespace); "
+              "the value is withheld from this stream (specs/0055 §4g E1)", file=sys.stderr)
         return 2
     attestation = rm.MigrationAttestation(quiesced=True, backup_ref=args.backup)
     return _migrate_walk(args.db, attestation)
@@ -476,7 +472,8 @@ def _migrate_walk(path, attestation) -> int:
                                                                 f.resulting_version), to)
             if d.counted:
                 committed.append(op)
-            print(f"MigrationAuditWriteError: {e}", file=sys.stderr)
+            # specs/0055 §4g E1 (round 7's R7-01): the closed rendering, the store path withheld
+            print(f"MigrationAuditWriteError: {e.outward_message()}", file=sys.stderr)
             print(f"rung v{frm} -> v{to} (operation {op}): its {_E1_PUBLICATION[e.audit_committed][4:]}", file=sys.stderr)
             print(f"operation_id: {op}", file=sys.stderr)
             print(f"resulting_state: {e.resulting_state} (recorded)", file=sys.stderr)
@@ -488,7 +485,7 @@ def _migrate_walk(path, attestation) -> int:
         except rm.MigrationAuditReadError as e:
             op, frm, to = e.rung_context
             d = rm.classify_recovery("read-error")
-            print(f"MigrationAuditReadError: {e}", file=sys.stderr)
+            print(f"MigrationAuditReadError: {e.outward_message()}", file=sys.stderr)
             print(f"rung v{frm} -> v{to} (operation {op}): not counted, and the store may be at v{to} regardless", file=sys.stderr)
             print(f"operation_id: {op}", file=sys.stderr)
             print(f"resulting_state: {e.derived_resulting_state} (derived-from-outcome)", file=sys.stderr)
@@ -504,7 +501,7 @@ def _migrate_walk(path, attestation) -> int:
         r = rep.result
         if rep.kind == "preflight":
             d = rm.classify_recovery("preflight", r.outcome, _facts_of(r))
-            _migrate_report(r)
+            _migrate_report(r, (path, attestation.backup_ref))
             _migrate_last_lines(committed, d, _version_of(r.resulting_state, r.resulting_version))
             return 0 if d.row == "P0" else 1
         d = rm.classify_recovery("delegated", r.outcome, _facts_of(r), rep.to_version)
@@ -514,7 +511,7 @@ def _migrate_walk(path, attestation) -> int:
             print(f"rung v{rep.from_version} -> v{rep.to_version}: {r.outcome} (operation {rep.operation_id})")
             expect = rep.to_version
             continue
-        _migrate_report(r)
+        _migrate_report(r, (path, attestation.backup_ref))
         if "query-id-first" in d.actions:            # external R4-01: the inquiry N2 prescribes needs the id it names
             print(f"operation_id: {rep.operation_id}")
         version = _version_of(r.resulting_state, r.resulting_version)
@@ -526,13 +523,16 @@ def _migrate_walk(path, attestation) -> int:
         return 1
 
 
-def _migrate_report(r) -> None:
-    """The stopping result's structured fields: facts are never inferred from the label (0013 r8-f3)."""
+def _migrate_report(r, caller_values=()) -> None:
+    """The stopping result's structured fields: facts are never inferred from the label (0013 r8-f3). The free-text
+    diagnostic is 0018's (it can name the store's path, quote a store refusal or a defect's repr): specs/0055 §4g E1
+    (round 7) prints it with every value the caller passed (`--db`, as given and resolved, and `--backup`) replaced by
+    a fixed label, and the rest masked like any store read (`credentials.without_values`)."""
     print(f"outcome: {r.outcome}")
     print(f"store_changed: {r.store_changed}  transaction_committed: {r.transaction_committed}")
     print(f"resulting_state: {r.resulting_state}  resulting_version: {r.resulting_version}")
     if r.diagnostic:
-        print(r.diagnostic)
+        print(_cred.without_values(r.diagnostic, caller_values))
 
 
 def _migrate_package_escape(e, committed) -> int:
@@ -542,7 +542,7 @@ def _migrate_package_escape(e, committed) -> int:
     from .store import release_migration as rm
     context = e.rung_context
     route = getattr(e, "readback_route", "pre-mint")
-    print(f"PackageConsistencyError: {e}", file=sys.stderr)
+    print(_cred.closed_failure_text(e), file=sys.stderr)     # specs/0055 §4g E1 (round 7): its message may name the store
     if context is None:
         print("resulting_state: unavailable (pre-mint: no operation minted)", file=sys.stderr)
         _migrate_last_lines(committed, rm.classify_recovery("package-pre-mint"), "unavailable (pre-mint: no operation minted)", err=True)
@@ -565,7 +565,58 @@ def _migrate_package_escape(e, committed) -> int:
     return 3
 
 
+#: specs/0055 §4g E1 (round 7's R7-01, research's stage-1 addition 1): argparse's own refusals, by the message
+#: template each starts with, mapped to a CLOSED label. The label is chosen from this table and the message itself is
+#: never printed (argparse's messages quote the token: an unknown command, an unrecognized argument, a bad value).
+_PARSER_REFUSALS = (
+    ("argument ", "invalid choice", "invalid choice"),
+    ("unrecognized arguments", None, "unrecognized arguments"),
+    ("the following arguments are required", None, "a required argument is missing"),
+    ("one of the arguments", None, "a required argument is missing"),
+    ("ambiguous option", None, "ambiguous option"),
+    ("argument ", "expected", "an option is missing its value"),
+    ("argument ", "not allowed with argument", "two arguments that exclude each other"),
+    ("argument ", "invalid", "invalid value"),
+)
+
+
+def _parser_refusal_label(message) -> str:
+    if type(message) is str:
+        for start, contains, label in _PARSER_REFUSALS:
+            if message.startswith(start) and (contains is None or contains in message):
+                return label
+    return "invalid arguments"
+
+
+class _ClosedParser(argparse.ArgumentParser):
+    """The CLI's parser (round 7's R7-01): every refusal argparse makes prints the program's usage and a CLOSED label,
+    never argparse's message, which quotes the caller's token. `add_subparsers` builds each subparser as
+    `type(self)` (argparse's default `parser_class`), so every parser the CLI builds is one of these."""
+
+    def error(self, message):
+        import sys
+        self.print_usage(sys.stderr)
+        sys.stderr.write(f"{self.prog}: error: {_parser_refusal_label(message)} (the arguments are withheld from this "
+                         f"stream: they may carry the input; specs/0055 §4g E1; see --help)\n")
+        raise SystemExit(2)
+
+    def exit(self, status=0, message=None):
+        import sys
+        if message:
+            sys.stderr.write(f"{self.prog}: exiting (its message is withheld from this stream; specs/0055 §4g E1)\n")
+        raise SystemExit(status if type(status) is int else 2)
+
+
 def main(argv=None) -> int:
+    """The `veracium` entry point (and `veracium mcp`). specs/0055 §4g E1 (round 7's R7-01 and R7-02): ONE boundary
+    around everything the command does, the parse and `veracium mcp` included. A refusal of the caller's input prints
+    one content-free line (exit 1); a `SystemExit` passes only with no code, an int code or as a `ProductExit`; anything
+    else leaves as `credentials.withheld_defect` rebuilds it, `from None` (`credentials.entry_exit`). The process's
+    display hooks are the closed ones (`credentials.install_outward_hooks`)."""
+    return _cred.run_entry(_main, argv)
+
+
+def _main(argv) -> int:
     import sys
     argv = sys.argv[1:] if argv is None else list(argv)
     if argv[:1] == ["mcp"]:
@@ -576,7 +627,7 @@ def main(argv=None) -> int:
         from .mcp_server import main as mcp_main
         mcp_main(argv[1:])
         return 0
-    p = argparse.ArgumentParser(prog="veracium")
+    p = _ClosedParser(prog="veracium")
     sub = p.add_subparsers(dest="cmd")
     sub.add_parser("mcp", add_help=False,
                    help="run the MCP stdio server, the same as veracium-mcp (configured by environment variables; "
@@ -724,16 +775,11 @@ def main(argv=None) -> int:
             # a refusal of the caller's input or environment: one content-free line, exit 1
             print(f"veracium {args.cmd}: {_cred.outward_text(exc)}", file=sys.stderr)
             return 1
-        except (Exception, KeyboardInterrupt, BaseExceptionGroup) as exc:
-            # (round 6's R6-01: a BaseExceptionGroup, which holds a KeyboardInterrupt, is not an Exception and used to
-            # escape with its children's messages; a KeyboardInterrupt keeps its type. SystemExit is not caught: its
-            # argument is the exit status.)
-            # anything else is a defect, and still fails loudly AS ITSELF (its type, attributes and traceback), so a
-            # crash never reads as a clean refusal; only its message, which may quote the input, is withheld, and the
-            # chain it was raised during is suppressed for the same reason
-            # (round 4's R4-05: rewriting `args` does not reach an exception with its own formatter, so
-            # `_cred.withheld_defect` decides whether the original can be raised as itself)
-            raise _cred.withheld_defect(exc) from None
+        # anything else is a defect, and still fails loudly AS ITSELF (its type, attributes and traceback), so a crash
+        # never reads as a clean refusal; only its message, which may quote the input, is withheld, and the chain it was
+        # raised during is suppressed for the same reason: `main`'s boundary (`_cred.entry_exit`), for every kind
+        # (round 4's R4-05, round 6's R6-01; round 7's R7-02: a SystemExit's text code, GeneratorExit, a direct
+        # BaseException and any user subclass are withheld too, by an allow-list, not a list of kinds)
     if args.cmd != "telemetry":
         p.print_help()
         return 0

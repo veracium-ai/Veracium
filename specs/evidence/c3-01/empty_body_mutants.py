@@ -124,8 +124,10 @@ MUTANTS = [
      SERVERINFO, [HELP], None,
      "serverInfo.version left to the SDK, which reports its own package version (0031 v22.1's V-SERVERINFO RED)"),
     ("N4-the-key-hint-restored", "product", M,
-     [('raise SystemExit(f"veracium-mcp: failed to start: {e}\\n(see veracium-mcp --help)") from e',
-       'raise SystemExit(f"veracium-mcp: failed to start: {e}\\n(Is ANTHROPIC_API_KEY set? Run veracium-mcp --help.)") from e')],
+     # re-anchored at 0055 round 7 (R7-01): the start failure is now printed to stderr in its closed rendering,
+     # then SystemExit(1); the defect is the same hint appended to that line
+     [('print(f"veracium-mcp: failed to start: {_cred.closed_failure_text(e)}\\n(see veracium-mcp --help)",',
+       'print(f"veracium-mcp: failed to start: {_cred.closed_failure_text(e)}\\n(Is ANTHROPIC_API_KEY set? Run veracium-mcp --help.)",')],
      [START_FAILURE], [HELP], None,
      "the key hint appended to every start failure, the schema refusal included (0031 v22.1's V-START-FAILURE RED)"),
 ]

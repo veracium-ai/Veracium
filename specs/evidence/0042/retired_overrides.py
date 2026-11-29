@@ -28,6 +28,36 @@ RETIRED_OVERRIDES = {
         "replaced_by": ("memory.edges-since.no-journal", "memory.edges-since.no-journal-event"),
         "reason": "specs/0049: the learned-time filter now refuses instead of guessing; both refusals are declared sites",
     },
+    # specs/0055 round 7: mcp_server.main's four start refusals (an unknown argument, the missing SDK, the start failure,
+    # the invalid configuration), each `raise SystemExit(<text>)`
+    ("mcp_server.py", 548): {
+        "class": "cli-usage",
+        "group": ("mcp_server.py", "main", "RAISE"),
+        "statement": 'raise SystemExit(f"veracium-mcp: unknown argument {args[0]!r} (see --help). "',
+        "replaced_by": "none",
+        "reason": "specs/0055 round 7 (R7-01, R7-02): mcp_server.main hands its whole body to the one entry boundary (credentials.run_entry) and keeps no raise; the start's refusals moved into mcp_server._main as closed exits (a ProductExit by id, or a closed line and SystemExit(1)), cli-usage there by the module default",
+    },
+    ("mcp_server.py", 554): {
+        "class": "cli-usage",
+        "group": ("mcp_server.py", "main", "RAISE"),
+        "statement": 'raise SystemExit("The MCP server needs the SDK: pip install veracium-memory[mcp]") from e',
+        "replaced_by": "none",
+        "reason": "specs/0055 round 7 (R7-01, R7-02): mcp_server.main hands its whole body to the one entry boundary (credentials.run_entry) and keeps no raise; the start's refusals moved into mcp_server._main as closed exits (a ProductExit by id, or a closed line and SystemExit(1)), cli-usage there by the module default",
+    },
+    ("mcp_server.py", 558): {
+        "class": "cli-usage",
+        "group": ("mcp_server.py", "main", "RAISE"),
+        "statement": 'raise SystemExit(f"veracium-mcp: failed to start: {e}\\n(see veracium-mcp --help)") from e',
+        "replaced_by": "none",
+        "reason": "specs/0055 round 7 (R7-01, R7-02): mcp_server.main hands its whole body to the one entry boundary (credentials.run_entry) and keeps no raise; the start's refusals moved into mcp_server._main as closed exits (a ProductExit by id, or a closed line and SystemExit(1)), cli-usage there by the module default",
+    },
+    ("mcp_server.py", 570): {
+        "class": "cli-usage",
+        "group": ("mcp_server.py", "main", "RAISE"),
+        "statement": 'raise SystemExit(',
+        "replaced_by": "none",
+        "reason": "specs/0055 round 7 (R7-01, R7-02): mcp_server.main hands its whole body to the one entry boundary (credentials.run_entry) and keeps no raise; the start's refusals moved into mcp_server._main as closed exits (a ProductExit by id, or a closed line and SystemExit(1)), cli-usage there by the module default",
+    },
 }
 
 
@@ -61,9 +91,13 @@ def check(retired: dict, plan_override: dict, plan_inventory: list, target_inven
         # text; every LATER generation records nothing for the group (it is gone, and the stale check above refuses
         # the moment any candidate reappears in it), so a retirement cannot slide onto a different statement
         recorded = [r["statement"] for r in by_key.get(":".join(entry["group"]), [])]
-        if recorded not in ([entry["statement"]], []):
+        # a group that held SEVERAL statements (specs/0055 round 7: mcp_server.main's four start refusals) is retired
+        # by one entry per statement: the group's recorded statements must be exactly the quotes of its entries, so
+        # none is dropped unretired and none slides onto another's text
+        quotes = sorted(e["statement"] for e in retired.values() if tuple(e["group"]) == tuple(entry["group"]))
+        if recorded and sorted(recorded) != quotes:
             raise RetirementRefused(f"{name}: the previous generation recorded {recorded!r} for the group, "
-                                    f"not the quoted statement {entry['statement']!r}")
+                                    f"not the quoted statement(s) {quotes!r}")
         repl = entry["replaced_by"]
         if repl == "none":
             if not entry.get("reason"):

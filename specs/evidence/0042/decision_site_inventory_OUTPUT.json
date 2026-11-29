@@ -1082,56 +1082,63 @@
   {
    "bare": true,
    "kind": "RAISE",
-   "line": 72,
+   "line": 67,
    "module": "cli.py",
    "qualname": "_build_llm"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 74,
+   "line": 69,
    "module": "cli.py",
    "qualname": "_build_llm"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 76,
+   "line": 71,
    "module": "cli.py",
    "qualname": "_build_llm"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 85,
+   "line": 80,
    "module": "cli.py",
    "qualname": "_no_llm"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 362,
+   "line": 358,
    "module": "cli.py",
    "qualname": "_credentials._no_model"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 736,
+   "line": 601,
    "module": "cli.py",
-   "qualname": "main"
+   "qualname": "_ClosedParser.error"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 762,
+   "line": 607,
+   "module": "cli.py",
+   "qualname": "_ClosedParser.exit"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 808,
    "module": "cli.py",
    "qualname": "_verb_dispatch"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 797,
+   "line": 843,
    "module": "cli.py",
    "qualname": "<module>"
   },
@@ -1602,69 +1609,106 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 852,
+   "line": 864,
    "module": "credentials.py",
    "qualname": "_withheld"
   },
   {
    "kind": "RETURN_FALSE",
-   "line": 919,
+   "line": 935,
    "module": "credentials.py",
    "qualname": "_formats_as"
   },
   {
    "kind": "RETURN_FALSE",
-   "line": 921,
+   "line": 937,
    "module": "credentials.py",
    "qualname": "_formats_as"
   },
   {
    "kind": "RETURN_FALSE",
-   "line": 927,
+   "line": 943,
    "module": "credentials.py",
    "qualname": "_formats_as"
   },
   {
    "kind": "RETURN_FALSE",
-   "line": 938,
+   "line": 954,
    "module": "credentials.py",
    "qualname": "_display_safe"
   },
   {
    "kind": "RETURN_FALSE",
-   "line": 942,
+   "line": 958,
    "module": "credentials.py",
    "qualname": "_display_safe"
   },
   {
    "kind": "RETURN_FALSE",
-   "line": 945,
+   "line": 961,
    "module": "credentials.py",
    "qualname": "_display_safe"
   },
   {
    "kind": "RETURN_FALSE",
-   "line": 950,
+   "line": 966,
    "module": "credentials.py",
    "qualname": "_display_safe"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 953,
-   "module": "credentials.py",
-   "qualname": "_display_safe"
-  },
-  {
-   "kind": "BOOL_RETURN",
-   "line": 957,
+   "line": 969,
    "module": "credentials.py",
    "qualname": "_display_safe"
   },
   {
    "kind": "RETURN_FALSE",
-   "line": 960,
+   "line": 974,
    "module": "credentials.py",
    "qualname": "_display_safe"
+  },
+  {
+   "kind": "BOOL_RETURN",
+   "line": 975,
+   "module": "credentials.py",
+   "qualname": "_display_safe"
+  },
+  {
+   "kind": "RETURN_FALSE",
+   "line": 978,
+   "module": "credentials.py",
+   "qualname": "_display_safe"
+  },
+  {
+   "kind": "RETURN_FALSE",
+   "line": 1107,
+   "module": "credentials.py",
+   "qualname": "_product_exit_ok"
+  },
+  {
+   "kind": "BOOL_RETURN",
+   "line": 1109,
+   "module": "credentials.py",
+   "qualname": "_product_exit_ok"
+  },
+  {
+   "kind": "RETURN_FALSE",
+   "line": 1111,
+   "module": "credentials.py",
+   "qualname": "_product_exit_ok"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 1145,
+   "module": "credentials.py",
+   "qualname": "run_entry"
+  },
+  {
+   "kind": "BOOL_RETURN",
+   "line": 1157,
+   "module": "credentials.py",
+   "qualname": "_exit_display_safe"
   },
   {
    "kind": "RETURN_NONE",
@@ -2271,30 +2315,44 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1160,
+   "line": 896,
    "module": "mcp_server.py",
-   "qualname": "main"
+   "qualname": "_close_sdk_unknown_tool.call_tool"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1166,
+   "line": 922,
    "module": "mcp_server.py",
-   "qualname": "main"
+   "qualname": "_close_sdk_request_errors.closed.wrapped"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1172,
+   "line": 1231,
    "module": "mcp_server.py",
-   "qualname": "main"
+   "qualname": "_main"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1192,
+   "line": 1235,
    "module": "mcp_server.py",
-   "qualname": "main"
+   "qualname": "_main"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 1244,
+   "module": "mcp_server.py",
+   "qualname": "_main"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 1261,
+   "module": "mcp_server.py",
+   "qualname": "_main"
   },
   {
    "bare": false,
@@ -5100,56 +5158,35 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 355,
+   "line": 361,
    "module": "store/release_migration.py",
    "qualname": "MigrationAuditReadError.__init__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 357,
+   "line": 363,
    "module": "store/release_migration.py",
    "qualname": "MigrationAuditReadError.__init__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 360,
+   "line": 366,
    "module": "store/release_migration.py",
    "qualname": "MigrationAuditReadError.__init__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 418,
+   "line": 428,
    "module": "store/release_migration.py",
    "qualname": "ReadbackResult.__new__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 421,
-   "module": "store/release_migration.py",
-   "qualname": "ReadbackResult.__new__"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 424,
-   "module": "store/release_migration.py",
-   "qualname": "ReadbackResult.__new__"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 427,
-   "module": "store/release_migration.py",
-   "qualname": "ReadbackResult.__new__"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 430,
+   "line": 431,
    "module": "store/release_migration.py",
    "qualname": "ReadbackResult.__new__"
   },
@@ -5163,14 +5200,14 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 438,
+   "line": 437,
    "module": "store/release_migration.py",
    "qualname": "ReadbackResult.__new__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 441,
+   "line": 440,
    "module": "store/release_migration.py",
    "qualname": "ReadbackResult.__new__"
   },
@@ -5184,49 +5221,63 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 447,
+   "line": 448,
    "module": "store/release_migration.py",
    "qualname": "ReadbackResult.__new__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 449,
+   "line": 451,
+   "module": "store/release_migration.py",
+   "qualname": "ReadbackResult.__new__"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 454,
+   "module": "store/release_migration.py",
+   "qualname": "ReadbackResult.__new__"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 457,
+   "module": "store/release_migration.py",
+   "qualname": "ReadbackResult.__new__"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 459,
    "module": "store/release_migration.py",
    "qualname": "ReadbackResult.__new__"
   },
   {
    "kind": "RETURN_FALSE",
-   "line": 477,
-   "module": "store/release_migration.py",
-   "qualname": "_absent"
-  },
-  {
-   "kind": "RETURN_FALSE",
-   "line": 478,
-   "module": "store/release_migration.py",
-   "qualname": "_absent"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
    "line": 487,
+   "module": "store/release_migration.py",
+   "qualname": "_absent"
+  },
+  {
+   "kind": "RETURN_FALSE",
+   "line": 488,
+   "module": "store/release_migration.py",
+   "qualname": "_absent"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 497,
    "module": "store/release_migration.py",
    "qualname": "_load_audit"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 520,
+   "line": 530,
    "module": "store/release_migration.py",
    "qualname": "_publish_audit"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 533,
-   "module": "store/release_migration.py",
-   "qualname": "_write_attempted"
   },
   {
    "bare": false,
@@ -5238,23 +5289,9 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 561,
+   "line": 553,
    "module": "store/release_migration.py",
-   "qualname": "_write_terminal"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 564,
-   "module": "store/release_migration.py",
-   "qualname": "_write_terminal"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 567,
-   "module": "store/release_migration.py",
-   "qualname": "_write_terminal"
+   "qualname": "_write_attempted"
   },
   {
    "bare": false,
@@ -5266,51 +5303,58 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 579,
+   "line": 574,
    "module": "store/release_migration.py",
    "qualname": "_write_terminal"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 662,
+   "line": 577,
+   "module": "store/release_migration.py",
+   "qualname": "_write_terminal"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 581,
+   "module": "store/release_migration.py",
+   "qualname": "_write_terminal"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 589,
+   "module": "store/release_migration.py",
+   "qualname": "_write_terminal"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 672,
    "module": "store/release_migration.py",
    "qualname": "MigrationAttestation.__new__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 753,
+   "line": 763,
    "module": "store/release_migration.py",
    "qualname": "PreflightResolution.__new__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 827,
+   "line": 837,
    "module": "store/release_migration.py",
    "qualname": "MigrationResult.__new__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 867,
+   "line": 877,
    "module": "store/release_migration.py",
    "qualname": "MintError.__init__"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 884,
-   "module": "store/release_migration.py",
-   "qualname": "_observe"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 890,
-   "module": "store/release_migration.py",
-   "qualname": "_observe"
   },
   {
    "bare": false,
@@ -5322,36 +5366,29 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 901,
+   "line": 900,
+   "module": "store/release_migration.py",
+   "qualname": "_observe"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 904,
+   "module": "store/release_migration.py",
+   "qualname": "_observe"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 911,
    "module": "store/release_migration.py",
    "qualname": "_observe"
   },
   {
    "kind": "RETURN_NONE",
-   "line": 937,
+   "line": 947,
    "module": "store/release_migration.py",
    "qualname": "_mintable_base"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 949,
-   "module": "store/release_migration.py",
-   "qualname": "mint_release_authority"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 951,
-   "module": "store/release_migration.py",
-   "qualname": "mint_release_authority"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 957,
-   "module": "store/release_migration.py",
-   "qualname": "mint_release_authority"
   },
   {
    "bare": false,
@@ -5363,7 +5400,14 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 962,
+   "line": 961,
+   "module": "store/release_migration.py",
+   "qualname": "mint_release_authority"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 967,
    "module": "store/release_migration.py",
    "qualname": "mint_release_authority"
   },
@@ -5377,237 +5421,251 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 991,
+   "line": 972,
    "module": "store/release_migration.py",
    "qualname": "mint_release_authority"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 996,
+   "line": 979,
+   "module": "store/release_migration.py",
+   "qualname": "mint_release_authority"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 1001,
+   "module": "store/release_migration.py",
+   "qualname": "mint_release_authority"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 1006,
    "module": "store/release_migration.py",
    "qualname": "mint_release_authority"
   },
   {
    "kind": "RETURN_FALSE",
-   "line": 1130,
+   "line": 1140,
    "module": "store/release_migration.py",
    "qualname": "_attempted_proven_absent"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 1132,
+   "line": 1142,
    "module": "store/release_migration.py",
    "qualname": "_attempted_proven_absent"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1141,
+   "line": 1151,
    "module": "store/release_migration.py",
    "qualname": "_make_sink.sink"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1144,
+   "line": 1154,
    "module": "store/release_migration.py",
    "qualname": "_make_sink.sink"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1146,
+   "line": 1156,
    "module": "store/release_migration.py",
    "qualname": "_make_sink.sink"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1148,
+   "line": 1158,
    "module": "store/release_migration.py",
    "qualname": "_make_sink.sink"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1186,
+   "line": 1196,
    "module": "store/release_migration.py",
    "qualname": "_open_rung"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1189,
+   "line": 1199,
    "module": "store/release_migration.py",
    "qualname": "_open_rung"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1204,
+   "line": 1214,
    "module": "store/release_migration.py",
    "qualname": "_run_rung.older"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1211,
+   "line": 1221,
    "module": "store/release_migration.py",
    "qualname": "_run_rung.new"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1221,
+   "line": 1231,
    "module": "store/release_migration.py",
    "qualname": "_run_rung"
   },
   {
    "bare": true,
    "kind": "RAISE",
-   "line": 1282,
+   "line": 1292,
    "module": "store/release_migration.py",
    "qualname": "_kernel_call"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1354,
+   "line": 1364,
    "module": "store/release_migration.py",
    "qualname": "_route_delegated"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1357,
+   "line": 1367,
    "module": "store/release_migration.py",
    "qualname": "_route_delegated"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1368,
+   "line": 1378,
    "module": "store/release_migration.py",
    "qualname": "_route_delegated"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1375,
+   "line": 1385,
    "module": "store/release_migration.py",
    "qualname": "_route_delegated"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1376,
+   "line": 1386,
    "module": "store/release_migration.py",
    "qualname": "_route_delegated"
   },
   {
    "bare": true,
    "kind": "RAISE",
-   "line": 1389,
+   "line": 1399,
    "module": "store/release_migration.py",
    "qualname": "_delegate"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1397,
+   "line": 1407,
    "module": "store/release_migration.py",
    "qualname": "_delegate"
   },
   {
    "bare": true,
    "kind": "RAISE",
-   "line": 1402,
+   "line": 1412,
    "module": "store/release_migration.py",
    "qualname": "_delegate"
   },
   {
    "kind": "RETURN_FALSE",
-   "line": 1413,
+   "line": 1423,
    "module": "store/release_migration.py",
    "qualname": "_terminal_published"
   },
   {
    "kind": "RETURN_NONE",
-   "line": 1417,
+   "line": 1427,
    "module": "store/release_migration.py",
    "qualname": "_terminal_published"
   },
   {
    "kind": "RETURN_NONE",
-   "line": 1419,
+   "line": 1429,
    "module": "store/release_migration.py",
    "qualname": "_terminal_published"
   },
   {
    "kind": "RETURN_FALSE",
-   "line": 1424,
+   "line": 1434,
    "module": "store/release_migration.py",
    "qualname": "_terminal_published"
   },
   {
    "kind": "RETURN_NONE",
-   "line": 1425,
+   "line": 1435,
    "module": "store/release_migration.py",
    "qualname": "_terminal_published"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1527,
+   "line": 1537,
    "module": "store/release_migration.py",
    "qualname": "RungReport.__new__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1572,
+   "line": 1582,
    "module": "store/release_migration.py",
    "qualname": "_record_row"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 1579,
+   "line": 1589,
    "module": "store/release_migration.py",
    "qualname": "_readback_is_bound"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1622,
+   "line": 1632,
    "module": "store/release_migration.py",
    "qualname": "classify_recovery"
   },
   {
    "bare": true,
    "kind": "RAISE",
-   "line": 1673,
+   "line": 1683,
    "module": "store/release_migration.py",
    "qualname": "run_release_rung"
   },
   {
    "bare": true,
    "kind": "RAISE",
-   "line": 1675,
+   "line": 1685,
    "module": "store/release_migration.py",
    "qualname": "run_release_rung"
   },
   {
    "bare": true,
    "kind": "RAISE",
-   "line": 1704,
+   "line": 1714,
    "module": "store/release_migration.py",
    "qualname": "run_release_rung"
   },
   {
    "bare": true,
    "kind": "RAISE",
-   "line": 1712,
+   "line": 1722,
    "module": "store/release_migration.py",
    "qualname": "run_release_rung"
   },
@@ -6199,57 +6257,36 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1824,
+   "line": 1830,
    "module": "store/schema_version.py",
    "qualname": "_event"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1905,
+   "line": 1911,
    "module": "store/schema_version.py",
    "qualname": "_validated_current"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1912,
+   "line": 1918,
    "module": "store/schema_version.py",
    "qualname": "_validated_current"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1920,
+   "line": 1926,
    "module": "store/schema_version.py",
    "qualname": "_validated_current"
   },
   {
    "kind": "RETURN_FALSE",
-   "line": 1924,
+   "line": 1930,
    "module": "store/schema_version.py",
    "qualname": "_validated_current"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 1987,
-   "module": "store/schema_version.py",
-   "qualname": "open_versioned"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 1989,
-   "module": "store/schema_version.py",
-   "qualname": "open_versioned"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 1991,
-   "module": "store/schema_version.py",
-   "qualname": "open_versioned"
   },
   {
    "bare": false,
@@ -6261,98 +6298,119 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 2000,
+   "line": 1995,
    "module": "store/schema_version.py",
    "qualname": "open_versioned"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 2007,
+   "line": 1997,
    "module": "store/schema_version.py",
    "qualname": "open_versioned"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 2020,
+   "line": 1999,
    "module": "store/schema_version.py",
    "qualname": "open_versioned"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 2033,
+   "line": 2006,
    "module": "store/schema_version.py",
    "qualname": "open_versioned"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 2037,
+   "line": 2013,
    "module": "store/schema_version.py",
    "qualname": "open_versioned"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 2064,
+   "line": 2026,
    "module": "store/schema_version.py",
    "qualname": "open_versioned"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 2085,
+   "line": 2039,
    "module": "store/schema_version.py",
    "qualname": "open_versioned"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 2093,
+   "line": 2043,
    "module": "store/schema_version.py",
    "qualname": "open_versioned"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 2110,
+   "line": 2079,
    "module": "store/schema_version.py",
    "qualname": "open_versioned"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 2120,
+   "line": 2094,
    "module": "store/schema_version.py",
    "qualname": "open_versioned"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 2136,
+   "line": 2102,
    "module": "store/schema_version.py",
    "qualname": "open_versioned"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 2146,
+   "line": 2119,
+   "module": "store/schema_version.py",
+   "qualname": "open_versioned"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 2129,
+   "module": "store/schema_version.py",
+   "qualname": "open_versioned"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 2145,
+   "module": "store/schema_version.py",
+   "qualname": "open_versioned"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 2155,
    "module": "store/schema_version.py",
    "qualname": "open_versioned"
   },
   {
    "bare": true,
    "kind": "RAISE",
-   "line": 2179,
+   "line": 2188,
    "module": "store/schema_version.py",
    "qualname": "open_versioned"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 2188,
+   "line": 2197,
    "module": "store/schema_version.py",
    "qualname": "open_versioned"
   },
@@ -8113,10 +8171,10 @@
  ],
  "summary": {
   "by_kind": {
-   "BOOL_RETURN": 122,
+   "BOOL_RETURN": 124,
    "FILTER_RETURN": 71,
-   "RAISE": 772,
-   "RETURN_FALSE": 132,
+   "RAISE": 776,
+   "RETURN_FALSE": 135,
    "RETURN_NONE": 126
   },
   "kinds": [
@@ -8251,7 +8309,7 @@
    "cli.py": {
     "BOOL_RETURN": 0,
     "FILTER_RETURN": 0,
-    "RAISE": 8,
+    "RAISE": 9,
     "RETURN_FALSE": 0,
     "RETURN_NONE": 0
    },
@@ -8291,10 +8349,10 @@
     "RETURN_NONE": 0
    },
    "credentials.py": {
-    "BOOL_RETURN": 5,
+    "BOOL_RETURN": 7,
     "FILTER_RETURN": 0,
-    "RAISE": 2,
-    "RETURN_FALSE": 14,
+    "RAISE": 3,
+    "RETURN_FALSE": 17,
     "RETURN_NONE": 2
    },
    "diagnostics.py": {
@@ -8377,7 +8435,7 @@
    "mcp_server.py": {
     "BOOL_RETURN": 8,
     "FILTER_RETURN": 1,
-    "RAISE": 9,
+    "RAISE": 11,
     "RETURN_FALSE": 0,
     "RETURN_NONE": 4
    },
@@ -8564,7 +8622,7 @@
     "RETURN_NONE": 0
    }
   },
-  "total": 1223,
+  "total": 1232,
   "unit": "one AST node of a listed decision kind; identity (module, qualname, line)"
  }
 }

@@ -1,5 +1,5 @@
 {
- "body_sha256": "127ddd58422f9d2c77449e79add3e0c1a310ea30fd23196d58ee1f911b7117dc",
+ "body_sha256": "74c64c93025d31cffd95378a31cbbc799e24f30fd5c13a91e192548e91f831cb",
  "controls": [
   {
    "anchor_counts": [
@@ -57,6 +57,8 @@
     "tests/test_0055_r6_closure.py::test_outward_text_prints_each_declared_reason_and_allowed_list[trust]",
     "tests/test_0055_r6_closure.py::test_outward_text_prints_each_declared_reason_and_allowed_list[undo]",
     "tests/test_0055_r6_closure.py::test_the_cli_defect_path_withholds_every_carrier[builtin:obj]",
+    "tests/test_0055_r6_closure.py::test_the_cli_defect_path_withholds_every_carrier[cli:bare-keyboardinterrupt]",
+    "tests/test_0055_r6_closure.py::test_the_cli_defect_path_withholds_every_carrier[group:base-with-interrupt]",
     "tests/test_0055_r6_closure.py::test_the_cli_refusal_prints_its_reason_and_allowed_list",
     "tests/test_0055_r6_closure.py::test_the_cli_refusal_prints_the_exact_str_of_a_reason_or_field[argument-field-claims]",
     "tests/test_0055_r6_closure.py::test_the_cli_refusal_prints_the_exact_str_of_a_reason_or_field[argument-field-formats]",
@@ -97,6 +99,31 @@
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_every_carrier[outward_text:reason-mcp]",
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_every_carrier[pydantic.error:type-binding]",
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_every_carrier[pydantic.error:type-mcp]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[baseexception]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[code-property]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[forged-product-exit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[generatorexit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[systemexit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[user-subclass]",
+    "tests/test_0055_r7_closure.py::test_a_withheld_systemexit_is_safe_where_the_interpreter_reads_it",
+    "tests/test_0055_r7_closure.py::test_an_input_bearing_prefix_is_withheld[group-child]",
+    "tests/test_0055_r7_closure.py::test_an_input_bearing_prefix_is_withheld[leaf]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[generatorexit-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[user-subclass-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_every_veracium_log_template_withholds_its_arguments",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[asyncio]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[log]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[thread]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[unraisable]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[warning]",
+    "tests/test_0055_r7_closure.py::test_the_final_check_reads_a_systemexit_code",
+    "tests/test_0055_r7_closure.py::test_the_interpreter_prints_no_text_code",
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_withholds_a_text_exit",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C16]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C5]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C6]",
@@ -129,7 +156,7 @@
     "tests/test_0055_recogniser.py::test_the_fallback_is_reached_and_withholds_the_whole_value",
     "tests/test_0055_recogniser.py::test_the_product_equals_the_reference_on_a_seeded_fuzz"
    ],
-   "definition_sha256": "e4abf0842fe28dc93fdbae7f82a17dab8705c421af5e05a9f1faad60f4e79ccd",
+   "definition_sha256": "22d0a6ed6af2feab0dc850f4db0d2f4e1ea9ed2519803f8bca999e61ac616be3",
    "expected": "SURVIVED",
    "file": "src/veracium/credentials.py",
    "good": true,
@@ -185,6 +212,8 @@
     "tests/test_0055_r6_closure.py::test_outward_text_prints_each_declared_reason_and_allowed_list[trust]",
     "tests/test_0055_r6_closure.py::test_outward_text_prints_each_declared_reason_and_allowed_list[undo]",
     "tests/test_0055_r6_closure.py::test_the_cli_defect_path_withholds_every_carrier[builtin:obj]",
+    "tests/test_0055_r6_closure.py::test_the_cli_defect_path_withholds_every_carrier[cli:bare-keyboardinterrupt]",
+    "tests/test_0055_r6_closure.py::test_the_cli_defect_path_withholds_every_carrier[group:base-with-interrupt]",
     "tests/test_0055_r6_closure.py::test_the_cli_refusal_prints_its_reason_and_allowed_list",
     "tests/test_0055_r6_closure.py::test_the_cli_refusal_prints_the_exact_str_of_a_reason_or_field[argument-field-claims]",
     "tests/test_0055_r6_closure.py::test_the_cli_refusal_prints_the_exact_str_of_a_reason_or_field[argument-field-formats]",
@@ -225,6 +254,31 @@
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_every_carrier[outward_text:reason-mcp]",
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_every_carrier[pydantic.error:type-binding]",
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_every_carrier[pydantic.error:type-mcp]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[baseexception]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[code-property]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[forged-product-exit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[generatorexit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[systemexit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[user-subclass]",
+    "tests/test_0055_r7_closure.py::test_a_withheld_systemexit_is_safe_where_the_interpreter_reads_it",
+    "tests/test_0055_r7_closure.py::test_an_input_bearing_prefix_is_withheld[group-child]",
+    "tests/test_0055_r7_closure.py::test_an_input_bearing_prefix_is_withheld[leaf]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[generatorexit-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[user-subclass-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_every_veracium_log_template_withholds_its_arguments",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[asyncio]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[log]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[thread]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[unraisable]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[warning]",
+    "tests/test_0055_r7_closure.py::test_the_final_check_reads_a_systemexit_code",
+    "tests/test_0055_r7_closure.py::test_the_interpreter_prints_no_text_code",
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_withholds_a_text_exit",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C16]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C5]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C6]",
@@ -644,9 +698,17 @@
     "tests/test_0055_r5_closure.py::test_r5_03_the_minted_preview_token_is_kept",
     "tests/test_0055_r6_closure.py::test_a_served_locator_label_never_names_a_shaped_key",
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_a_group_that_is_not_an_exception[interrupt-beside-shaped-mcp]",
-    "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_a_group_that_is_not_an_exception[shaped-interrupt-mcp]"
+    "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_a_group_that_is_not_an_exception[shaped-interrupt-mcp]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_CAPABILITY]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_ERASURE]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_CAPABILITY]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_ERASURE]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_refuses_an_argument_without_it",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input"
    ],
-   "definition_sha256": "2664217a7012a25a3451cf0dbfe739d9833f0ee757080a46fd3fe4679a391344",
+   "definition_sha256": "6bb26038268ab35b3c264395a03e0fc4c4b734e5690488f47d72e88305234920",
    "expected": "SURVIVED",
    "file": "src/veracium/mcp_server.py",
    "good": true,
@@ -677,7 +739,15 @@
     "tests/test_0055_r5_closure.py::test_r5_03_the_minted_preview_token_is_kept",
     "tests/test_0055_r6_closure.py::test_a_served_locator_label_never_names_a_shaped_key",
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_a_group_that_is_not_an_exception[interrupt-beside-shaped-mcp]",
-    "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_a_group_that_is_not_an_exception[shaped-interrupt-mcp]"
+    "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_a_group_that_is_not_an_exception[shaped-interrupt-mcp]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_CAPABILITY]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_ERASURE]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_CAPABILITY]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_ERASURE]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_refuses_an_argument_without_it",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input"
    ],
    "outcome": "SURVIVED",
    "what": "a comment edit in src/veracium/mcp_server.py: its mutants' cells must all pass"
@@ -716,10 +786,21 @@
     "tests/test_0055_invariants.py::test_i18_redact_removes_what_0041_can_and_reports_the_residual",
     "tests/test_0055_r5_closure.py::test_a_host_record_method_reaches_no_outward_surface_but_through_a_screened_caller",
     "tests/test_0055_r5_closure.py::test_the_cli_recall_verb_prints_no_planted_shape[id]",
-    "tests/test_0055_r6_closure.py::test_the_cli_defect_path_withholds_every_carrier[cli:bare-keyboardinterrupt]",
-    "tests/test_0055_r6_closure.py::test_the_cli_defect_path_withholds_every_carrier[group:base-with-interrupt]"
+    "tests/test_0055_r7_closure.py::test_a_migration_diagnostic_withholds_the_callers_values",
+    "tests/test_0055_r7_closure.py::test_a_migration_package_escape_prints_no_path",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[13]",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[15]",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[1]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[command]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[diagnostics-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[extra]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[option]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[sub-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[telemetry-choice]",
+    "tests/test_0055_r7_closure.py::test_the_backup_refusal_names_the_rule_not_the_reference",
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout"
    ],
-   "definition_sha256": "3f24cb72eb5bbb903a31b3d495523776e6dbc980dc455c1b042185a0d42933f0",
+   "definition_sha256": "ede7c6d509685a2db1de200bd7460ad9f62eb4df4d8c58b43e40aa92caa8b0e2",
    "expected": "SURVIVED",
    "file": "src/veracium/cli.py",
    "good": true,
@@ -730,8 +811,19 @@
     "tests/test_0055_invariants.py::test_i18_redact_removes_what_0041_can_and_reports_the_residual",
     "tests/test_0055_r5_closure.py::test_a_host_record_method_reaches_no_outward_surface_but_through_a_screened_caller",
     "tests/test_0055_r5_closure.py::test_the_cli_recall_verb_prints_no_planted_shape[id]",
-    "tests/test_0055_r6_closure.py::test_the_cli_defect_path_withholds_every_carrier[cli:bare-keyboardinterrupt]",
-    "tests/test_0055_r6_closure.py::test_the_cli_defect_path_withholds_every_carrier[group:base-with-interrupt]"
+    "tests/test_0055_r7_closure.py::test_a_migration_diagnostic_withholds_the_callers_values",
+    "tests/test_0055_r7_closure.py::test_a_migration_package_escape_prints_no_path",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[13]",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[15]",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[1]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[command]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[diagnostics-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[extra]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[option]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[sub-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[telemetry-choice]",
+    "tests/test_0055_r7_closure.py::test_the_backup_refusal_names_the_rule_not_the_reference",
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout"
    ],
    "outcome": "SURVIVED",
    "what": "a comment edit in src/veracium/cli.py: its mutants' cells must all pass"
@@ -937,9 +1029,10 @@
    "cells_errored": [],
    "cells_failed": [],
    "cells_passed": [
-    "tests/test_0055_r4_closure.py::test_r5_why_prints_no_legacy_dict_key_and_no_unmasked_find_field[find-json]"
+    "tests/test_0055_r4_closure.py::test_r5_why_prints_no_legacy_dict_key_and_no_unmasked_find_field[find-json]",
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout"
    ],
-   "definition_sha256": "c54a0656e324ca7744697a1dde67a376155e6797a45b4915ff7917d1e90f5df7",
+   "definition_sha256": "3687f437aa3efada7ea756651bc3830b11eadf5ac6ec92228e3f1eb9df0a507e",
    "expected": "SURVIVED",
    "file": "src/veracium/why.py",
    "good": true,
@@ -947,7 +1040,8 @@
    "import": "ok",
    "kill_kind": null,
    "named_cells": [
-    "tests/test_0055_r4_closure.py::test_r5_why_prints_no_legacy_dict_key_and_no_unmasked_find_field[find-json]"
+    "tests/test_0055_r4_closure.py::test_r5_why_prints_no_legacy_dict_key_and_no_unmasked_find_field[find-json]",
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout"
    ],
    "outcome": "SURVIVED",
    "what": "a comment edit in src/veracium/why.py: its mutants' cells must all pass"
@@ -1318,6 +1412,49 @@
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_every_carrier[outward_text:reason-mcp]",
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_every_carrier[pydantic.error:type-binding]",
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_every_carrier[pydantic.error:type-mcp]",
+    "tests/test_0055_r7_closure.py::test_a_migration_diagnostic_withholds_the_callers_values",
+    "tests/test_0055_r7_closure.py::test_a_migration_package_escape_prints_no_path",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[13]",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[15]",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[1]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[baseexception]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[code-property]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[forged-product-exit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[generatorexit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[systemexit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[user-subclass]",
+    "tests/test_0055_r7_closure.py::test_a_withheld_systemexit_is_safe_where_the_interpreter_reads_it",
+    "tests/test_0055_r7_closure.py::test_an_input_bearing_prefix_is_withheld[group-child]",
+    "tests/test_0055_r7_closure.py::test_an_input_bearing_prefix_is_withheld[leaf]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[command]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[diagnostics-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[extra]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[option]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[sub-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[telemetry-choice]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[generatorexit-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[user-subclass-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_every_veracium_log_template_withholds_its_arguments",
+    "tests/test_0055_r7_closure.py::test_the_backup_refusal_names_the_rule_not_the_reference",
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[asyncio]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[log]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[thread]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[unraisable]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[warning]",
+    "tests/test_0055_r7_closure.py::test_the_final_check_reads_a_systemexit_code",
+    "tests/test_0055_r7_closure.py::test_the_interpreter_prints_no_text_code",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_CAPABILITY]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_ERASURE]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_CAPABILITY]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_ERASURE]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_refuses_an_argument_without_it",
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_withholds_a_text_exit",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C16]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C5]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C6]",
@@ -1353,36 +1490,36 @@
   },
   "clean": {
    "first": {
-    "of": 316,
+    "of": 359,
     "ok": true,
-    "passed": 316
+    "passed": 359
    },
    "last": {
-    "of": 316,
+    "of": 359,
     "ok": true,
-    "passed": 316
+    "passed": 359
    }
   },
-  "commit": "ecf65a1ac3921fd44ed04602c279887948f794c5",
+  "commit": "f0287eff07687e0e9ac19969a20a38b38fb57e05",
   "control_definitions": {
    "CTRL-unrelated-TypeError": "4bc52fe175fdb83190ec0e33c03fc45e592cba38e3c4e5be1692e62954ccfc48",
    "NOOP-__init__": "46cc0bb2bc19b49c5e71950eeb109512aaf7dafcb3918a3f20112c42628ed1e1",
    "NOOP-_surface": "3326f106585a115b3ef6689210c5dea0775667a7cd2dfc190068e5f961f2e0ec",
-   "NOOP-cli": "3f24cb72eb5bbb903a31b3d495523776e6dbc980dc455c1b042185a0d42933f0",
+   "NOOP-cli": "ede7c6d509685a2db1de200bd7460ad9f62eb4df4d8c58b43e40aa92caa8b0e2",
    "NOOP-compile": "1ebb730fb06489350d915b5b503f4da91e95a43bc00e33d059361ee3df03d291",
    "NOOP-credential_finder": "bea7ced18273b53eb3af17b790a4f479802c5081753f58b56332c80a481e6c4e",
-   "NOOP-credentials": "e4abf0842fe28dc93fdbae7f82a17dab8705c421af5e05a9f1faad60f4e79ccd",
+   "NOOP-credentials": "22d0a6ed6af2feab0dc850f4db0d2f4e1ea9ed2519803f8bca999e61ac616be3",
    "NOOP-diagnostics": "5484c6d4eea7dba73c993c9df2ee59faeb121196816f8e43ceece7d3994c4144",
    "NOOP-graph": "0f3002a0b260502227c8005b03b76095f2b15ceedbc5e5fc37a3b73969edf3f4",
    "NOOP-ingest": "440c7d201a358abc155c29dd97c49642ceaba458b924f07244db74dbcc7d16de",
    "NOOP-introspect": "d689c0441de3c1733208db1d666619404a29d5a10a67bcbbb8c029aac71cf383",
-   "NOOP-mcp_server": "2664217a7012a25a3451cf0dbfe739d9833f0ee757080a46fd3fe4679a391344",
+   "NOOP-mcp_server": "6bb26038268ab35b3c264395a03e0fc4c4b734e5690488f47d72e88305234920",
    "NOOP-portability": "959dabbf4dd425a993e265bd85c72164d5f2df97f8ec568c696a21eaeae3c4fd",
    "NOOP-proactive": "5b360372b561ea0dced96d7d22258c79fb63c053dfe6e2e256573bc9901c7eb0",
    "NOOP-semantic": "37f606ac9feda6c09de11c617eaf2829764701dc237a2d21e9ddeca517a0abce",
    "NOOP-sqlite": "a69e6481be154bf5d0dde6d56ecb748f15ec826282ac6adea527313c9f55e719",
    "NOOP-trust_tools": "be12cd561afe27965a4c83a6eacee75fd3042fc80a1c9cc446aa83e26c0884c0",
-   "NOOP-why": "c54a0656e324ca7744697a1dde67a376155e6797a45b4915ff7917d1e90f5df7"
+   "NOOP-why": "3687f437aa3efada7ea756651bc3830b11eadf5ac6ec92228e3f1eb9df0a507e"
   },
   "definitions": {
    "A1-pool-key-undeclared": "24e740977043f9b4e5d911e17698df330322ae0a3573f1663b620fabb9c3fa51",
@@ -1450,7 +1587,7 @@
    "R5-recall-episode-date-unmasked": "3169972f5a0f8db753a2351de9da6ca4d49e8884512bfcdbb95ffd8ea9a6dcf3",
    "R5-why-find-two-fields": "dce33dc8f41ba4bec9419d529a4e01e82e6edc5042fe37945fa024695f68fc6a",
    "R6-01-children-unwithheld": "6f876f11309d09969710a0c65fa60726999380f76ef8358a52c7b5592e67275b",
-   "R6-01-cli-catches-exception-only": "d2d097fa38fbe48abda8d49232552b062d88a4337f1d918cafc540974672ae6b",
+   "R6-01-cli-catches-exception-only": "97695f87ef7e0aae4dec5607d69bc1470bc5f70bc6a76931acaf157b2c1ff35f",
    "R6-01-error-type-kept": "84994d31fffb585634ad70b7a8e05f81b31d445fcd98452a84f1057c75862e0c",
    "R6-01-field-verbatim": "4523900b27e5df9904ea2a838b192c94ed4dbf1871c6fafee9acb84f8a57ee55",
    "R6-01-final-check-removed": "9eec2f67a8549faea2553ea76d160c8e63e4a82eacd08cf65061707c437756e4",
@@ -1468,13 +1605,43 @@
    "R6-S2C-final-check-subclass-ok": "0b079a192d2b29453be6036d4d63acd162e2d47cd41460b881705f5351028f4f",
    "R6-S2D-start-earlier-4k": "e800180f0f6fb018214d580328f3da7574a0150525a5814ad7fa7ee365632b7b",
    "R6-S2D-window-doubled": "9fc58e44f9f441e181a79b411816824cd997d076d329c5f4bc8eb71edc9b2134",
-   "R6-S2E-cli-keyboardinterrupt-uncaught": "0a7571eb3af7561cc64eb93564b5708490ad9bcc441cdd67f5b72f7b1321bf49",
+   "R6-S2E-cli-keyboardinterrupt-uncaught": "68d57224ce8d6a07c72a9d414678b4e301fac95127252f88f462cf054c534156",
    "R6-S2E-group-depth-1": "ed0a1d63248ac5eac530898199821646fbe3574d72c69f6bed4d0e577f66313e",
    "R6-S2E-outward-allowed-dropped": "2c5ca246583fbbeecb6248a7aedc9042ae1fa0900b61074b868f5c15e98abdf7",
    "R6-S2E-outward-reason-dropped": "0a674804d2acc6514a0183901d8c5a2127deeb15dc7be79f5a0481943a879869",
    "R6-served-binding-catches-exception-only": "6523648d0c1cfb7bede44bbaf4b7fe182b27c72e2ed08a92b64d5d8e6b2e612e",
    "R6-served-label-original-key": "10d399b426d68e97caeff6fea6a199478d9d77dd60b8b9de0234b71f38288092",
    "R6-served-mcp-catches-exception-only": "af685481685cf4fb070042d1d88a33112ae17da1f96ee914ebb02f41b3133f4e",
+   "R7-01-backup-echo": "ee80b827569517c4a86def252574be2488e0c9f43dfcd7368fa3cf93983fbff2",
+   "R7-01-hook-lastresort-off": "e5e84f82e76641f97915854a59d70fa8d6ebf3bbc377274a4e678da9bfd1053c",
+   "R7-01-hook-showwarning-off": "0ba4838b99d0cc1e0f987beaa6c4aad7dc354c02ecd6ed383cb493f452e6e99c",
+   "R7-01-hook-thread-off": "05f813d210db7081ed4660f3f9f1730111ff3db153dfdea91d74d4a68f78800f",
+   "R7-01-hook-unraisable-off": "aedef0af761c53e9b5ffd2179c2e5d760c2091eb5a873ca703915962602e7dda",
+   "R7-01-log-arg-any": "154844e048bf3256ca58af4f6fca5aa55be5f7ec224b5b008104fd509e9627a7",
+   "R7-01-log-line-raw": "e0edc4cb8cd5ffaf704d74cd1e75e98a8521b3636cfeffd95cc58584aacc89af",
+   "R7-01-log-not-installed": "a52cf60d9eec5d6ed4b9358fe5c33307b28143922ab846e4c12600c5bdc8643f",
+   "R7-01-mcp-config-echo": "4768d655bad7b6acfca7e2625ee6c9e87ac2240af6f4de2a3a14886e40f10dc7",
+   "R7-01-mcp-start-raw": "0af8a86b13e1f236d4219bf7a25e277c5dcd55b37715daa042c56f4cdf048212",
+   "R7-01-mcp-unknown-arg-echo": "b22b22df73f265f060b54d3bd8d8dbf6a7d7ccf692462f2cd0b6632aa04ee6b6",
+   "R7-01-migrate-diagnostic-raw": "2098ebc8b1d85797ba6564d6be194ffda383e0c05fd4780fda669764768eb77c",
+   "R7-01-package-escape-raw": "a72e3055a71aef0453eb7307a35c7dad218987cd7fcb14e94b13feb0325e1271",
+   "R7-01-parser-echo": "1d3d214658d644d8ba43e5fe71658e0127af192a7812648227d3b48562c79884",
+   "R7-01-parser-root-plain": "ad5aa8e0a7b78c8d8484f8b09b6a66b1d966e6de9f9ccf2f82ab510646e5a3fc",
+   "R7-01-request-errors-sdk": "8bae746c798c444f0610e621428289ee807f807ac78e56a4a619206a56a05544",
+   "R7-01-store-diff-any": "a5fe0dc8917cb3dfdedc190edd4dfaf0e6c554b9c27f1c5d7a1130a39a5d4916",
+   "R7-01-subparsers-plain": "28433f322b1b921ce4534c9734b7d05745baf7f34e2fdf2719120e87fd165ae9",
+   "R7-01-unknown-tool-sdk": "a8eca504fe4dfcf7742b1fd307af50a804a3cbac51ec230d69aa4c04266cd72e",
+   "R7-01-why-find-miss-echo": "144dfa8082f71e141feb5d26483959d91b2662cae2a9f421feff77144360d0b6",
+   "R7-01-why-json-miss-echo": "9305abc82bf1dcd759eae4b4d2590a29f366b9e1a114130ea37ea0a3312b56f5",
+   "R7-01-why-miss-echo": "3cbca92347a4565ff252f6ebc6eb337d55360a63a4567a06f8d263ee346b40a4",
+   "R7-01-write-error-raw": "7f208b4afc722886cc3d15fd26c895ecabb8f0642f363bb627d9d507ca4606d0",
+   "R7-02-entry-kind-list": "77107e7b017e64e16d10b26efca8b6d56e4dd74fd13bb3b3ab02b617fadd8e44",
+   "R7-02-entry-text-code": "33179c2303c94b60a266d1dc21f97182686601a697cdbbe259761c2623ee81f5",
+   "R7-02-exit-display-unchecked": "d51d003268be2e243fe3a667b6748204ff97979ec7d72016ff9ea838b84a3580",
+   "R7-02-fallback-runtimeerror": "77efc6c3f51dea390b972a156f67a80a0a359ff60657421a6cd1e4d14db5462d",
+   "R7-02-product-exit-code-unchecked": "617b461d10fbffc2ee994b407e458197e337587db0b7539a218dce6f476e2572",
+   "R7-02-withheld-systemexit-args": "587f27b4f42d2e607afa1fed8a3e7777d95c6026ccbce170491c33d626eac854",
+   "R7-03-formats-as-prefix-any": "5b2252bb511278fe21dabde94e300e6c629c412c42a0f124d374d7fc01bcab57",
    "S1-named-side-tables-only": "22c889af6bcfc198ff900e65b195ebc8481c08833edfd55b46b5ea45f19cae36",
    "S1-unparsed-record-skipped": "c51dc629085b299ba5e62c09cb9de7e8479c09425e954d030eca201ef4da631f",
    "S2-1-chunk-edge-fixed-overlap": "18d49c90e47602b4edde936e19a2f85d54751ca1d119b7bace60da18010d22f9",
@@ -1487,33 +1654,34 @@
   },
   "digests": {
    "specs/evidence/0055/digests.json": "5980405e476b1c1a2711c82e819f41b1d192dad452058901ddef03b6734dd06f",
-   "specs/evidence/0055/implementation_mutants.py": "1ed3c740e1668faa197c7bc1b1436b0f50a8f30810d24adffca271b273dd8ebb",
+   "specs/evidence/0055/implementation_mutants.py": "f0f5700f6cfa4d2ce46efe65643c399eb5ce88d44ddccdc09f6f3900cb00fdb4",
    "specs/evidence/0055/vectors.py": "a773cb2cc8f5f9a0ef01c8a8b872e3097b77cf49efe247ee749ec084b4af41d7",
    "specs/evidence/mutation_kinds.py": "46d4802f8ef82e797fa285dab7afde3581db230761c5377c826ce6cdc275c8ad",
    "specs/evidence/mutation_protocol.py": "20af47bfe846aa44b81ee0b52b2c899dc7648664c6a5c0ea8e60ecf2c184f5f4",
    "src/veracium/__init__.py": "34b2f74dd1b25c472aadec09234fea462fded60d03213c066746e74716fb37a3",
    "src/veracium/adapters/_surface.py": "9d6b637f3ef58b4248bd23d9dcd4aa49d7b1f75cb85ab6cacef1b3ceecdad097",
-   "src/veracium/cli.py": "69be6d8c4e5948c0fc36d5fed6f28bc397bdb268ffaf24c331d50857377bd799",
+   "src/veracium/cli.py": "fa39ae608ad58a9ffb16300c36488d053497098d1dbc644989d11a6ed97ad5ac",
    "src/veracium/compile.py": "5167e3cdf499c50486db803827870a7420a528c9273a31bf9ead708f34dae465",
    "src/veracium/credential_finder.py": "bcb5ed255e30f65edfa4ad532c306ac98723bf8f994aba009cb27b18323f311c",
-   "src/veracium/credentials.py": "af9175334eae79ecbd568f262d13a90901cef939f1d55d0665381924ffdeb07b",
+   "src/veracium/credentials.py": "5d8b1420a9183ecb711642584aacb401cea807fdd59498d4ba10599f494386e6",
    "src/veracium/diagnostics.py": "be0efc33f41eb91498bb0c805b6161a4995c6aa198a214da3daf62c689aa7bbc",
    "src/veracium/graph.py": "fa037af8742677f09a29516d90b467ba82c2865f04a14d806821bc7eb5811f9d",
    "src/veracium/ingest.py": "48ab98e9b6c08313f2196f0cfa45936ecfb6e36bb81b7a6edd19137612b34d2a",
    "src/veracium/introspect.py": "a7307fbd1992ebae5fc0ea74554ff3b613b822c9b43156058de83a1455ce71fd",
-   "src/veracium/mcp_server.py": "aa8b375c3cfe5a975c50df2fba671a5b6409167b3a5791fce5d5a67542d338ed",
+   "src/veracium/mcp_server.py": "4a388b2adef727f20935ea5e6b330ac4128b34be34155f3fbb3cbcddf082f96f",
    "src/veracium/portability.py": "90f8fa23dd2366361a0b6938b677bf6beca18fa5090fdc3c0efb359028e93eec",
    "src/veracium/proactive.py": "c0acf48b4db357664b33165dd2e368b83bd3aeec660c2f1badbf0117d5fd40e2",
    "src/veracium/semantic.py": "8dec10f2ce279e035d5d52bd2cf290267917a6799056133cc8bca8de5cc33da4",
    "src/veracium/store/sqlite.py": "1f2cffdd03784f527368a1e71ead089d8790d9bf5d44ca78c63d76cad786210f",
    "src/veracium/trust_tools.py": "0d1ce3d5742fb4d7def4f6d41c0a0496074d7c830cf97f46bcdf19150321ec37",
-   "src/veracium/why.py": "4697b9bfc0503e2f0ff1ea40d08cf23b09f1e138e52f933015a29227b4365164",
+   "src/veracium/why.py": "e457299714cbf61c78c5accbca69ad63165c7030ed3e76c9dde75962a9e04743",
    "tests/support_0055_i19.py": "985e072bebd678f49c996310fa5a137c267e43160490f45eaabe1453ea325e3e",
    "tests/test_0055_i19_digest_sweep.py": "9e253b4b893b13fe14196d634c7cbb71c2932f868b2670125ec88f5053a413cc",
    "tests/test_0055_invariants.py": "ac5e497266b2781a2a7194d4923efd4a81f45df54185fd03e97166316d8e3632",
    "tests/test_0055_r4_closure.py": "d8e77310919fee872d88f9c79b82329904e004249617c62954c4ec11a1dd2f65",
    "tests/test_0055_r5_closure.py": "0182986c6c3a75da24c36f1a5f5478249351b95cc277f289a3927e0c4377e6ee",
-   "tests/test_0055_r6_closure.py": "96f2822e45cb161b63546e59a5a9a109f6139f5d005fa1a409458912f9aa7dff",
+   "tests/test_0055_r6_closure.py": "56c574336fa2799def94ed58c87ed4c8073de00f5772d0a7d8b0ddccdf5ee61a",
+   "tests/test_0055_r7_closure.py": "587f12268e92e4666deccaf6ce97e2a131dbb75a4627593bf97f53fa7c042109",
    "tests/test_0055_recogniser.py": "cccb1403bb061956e769bbca9734c633c81faae21f4585f2f738fae170a4bc06"
   },
   "finding": "implementation",
@@ -1527,7 +1695,84 @@
   "python": "3.14.7",
   "spec": "0055",
   "sqlite": "3.45.1",
-  "tracked_changes": []
+  "tracked_changes": [
+   ".github/workflows/test.yml",
+   "CHANGELOG.md",
+   "specs/evidence/0007/closure/SA-R1-01/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R1-02/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R1-03/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R1-C1/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R1-C2/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R3-01/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R3-02/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R3-03/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R3-04/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R3-C1/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R4-01/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R4-02/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R5-C1/mutation-table.json",
+   "specs/evidence/0007/sa/mutation-table.json",
+   "specs/evidence/0013/a_matrix/mutation-table.json",
+   "specs/evidence/0013/mutation-table.json",
+   "specs/evidence/0013/sa10/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-E2-01/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-E2-02/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R1-01/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R1-02/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R1-03/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R1-04/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R1-05/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R1-06/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R2-01/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R2-02/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R2-03/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R3-01/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R3-02/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R3-03/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R4-01/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R4-02/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R4-03/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R4-04/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R5-01/mutation-table.json",
+   "specs/evidence/0018/closure/0018-AR-R5-02/mutation-table.json",
+   "specs/evidence/0018/rungs/implementation/mutation-table.json",
+   "specs/evidence/0031-trust-tools/implementation/mutation-table.json",
+   "specs/evidence/0031/connection_census.py",
+   "specs/evidence/0042/decision_site_inventory_OUTPUT.json",
+   "specs/evidence/0042/retired_overrides.py",
+   "specs/evidence/0042/reviewed_points.json",
+   "specs/evidence/0042/semantic_review.py",
+   "specs/evidence/0048/closure/0048-R1-01/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R1-02/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R1-03/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R2-01/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R2-02/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R3-01/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R3-02/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R3-03/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R4-01/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R4-02/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R5-01/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R5-02/mutation-table.json",
+   "specs/evidence/0048/implementation/mutation-table.json",
+   "specs/evidence/0055/implementation_mutants.py",
+   "specs/evidence/0055/reviewer-obligations/DIGESTS.json",
+   "specs/evidence/c3-01/mutation-table.json",
+   "specs/generated/0002-audit-manifest.md",
+   "specs/skip_inventory.py",
+   "src/veracium/cli.py",
+   "src/veracium/credentials.py",
+   "src/veracium/mcp_server.py",
+   "src/veracium/store/release_migration.py",
+   "src/veracium/store/schema_version.py",
+   "src/veracium/why.py",
+   "tests/test_0031_server_reports_itself.py",
+   "tests/test_0042_retired_overrides.py",
+   "tests/test_0048_decay_bounds.py",
+   "tests/test_0055_r6_closure.py",
+   "tests/test_0055_reviewer_obligations.py",
+   "tests/test_why_cli.py"
+  ]
  },
  "rows": [
   {
@@ -1585,7 +1830,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "10 failed in 1.18s",
+   "pytest": "10 failed in 1.04s",
    "reason": null,
    "reason_seen": null,
    "what": "mask() makes one pass and returns, inert or not (I3: a single-pass mask, C5/C6) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -1780,7 +2025,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "25 failed in 4.36s",
+   "pytest": "25 failed in 4.27s",
    "reason": null,
    "reason_seen": null,
    "what": "an identifier argument with a shape passes the ingress screen instead of refusing the call (I4) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -1819,7 +2064,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.38s",
+   "pytest": "3 failed in 1.39s",
    "reason": null,
    "reason_seen": null,
    "what": "the extractor's triples are written without the model-output screen (I5) [measured: 1 more cell(s) fail by a crash, not named]"
@@ -1852,7 +2097,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.84s",
+   "pytest": "1 failed in 0.83s",
    "reason": null,
    "reason_seen": null,
    "what": "a restore whose free text carries shapes masks it without withhold_credentials=True (I6)"
@@ -1885,7 +2130,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.65s",
+   "pytest": "1 failed in 0.67s",
    "reason": null,
    "reason_seen": null,
    "what": "the no-query (proactive) read path left unmasked (I7: one read path left unmasked)"
@@ -1918,7 +2163,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.00s",
+   "pytest": "1 failed in 1.02s",
    "reason": null,
    "reason_seen": null,
    "what": "the one outward formatter returns the exception's own message, which may echo the input (I8, I17)"
@@ -1960,7 +2205,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.30s",
+   "pytest": "4 failed in 1.24s",
    "reason": null,
    "reason_seen": null,
    "what": "answer_len/answer_sha16 (and the provider-error digest) over the raw provider text (I12, I19 row P)"
@@ -2041,7 +2286,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "17 failed in 4.74s",
+   "pytest": "17 failed in 4.65s",
    "reason": null,
    "reason_seen": null,
    "what": "the store guard screens every PRESENT string, not the introduced ones (I13: dispute of a legacy row fails) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2074,7 +2319,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.01s",
+   "pytest": "1 failed in 1.02s",
    "reason": null,
    "reason_seen": null,
    "what": "remember_impl strips provenance_raises_discarded without recording it to the AuditLog (I15)"
@@ -2107,7 +2352,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.90s",
+   "pytest": "1 failed in 0.88s",
    "reason": null,
    "reason_seen": null,
    "what": "the absorption's rewritten note (composed from the stored note) written unmasked (I16 rule 1)"
@@ -2140,7 +2385,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.01s",
+   "pytest": "1 failed in 1.02s",
    "reason": null,
    "reason_seen": null,
    "what": "an exception escaping a served MCP tool reaches the SDK with its own message (I17 E1)"
@@ -2173,7 +2418,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.05s",
+   "pytest": "1 failed in 0.99s",
    "reason": null,
    "reason_seen": null,
    "what": "the served argument models echo input_value= in validation errors (I17 E2)"
@@ -2206,7 +2451,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.77s",
+   "pytest": "1 failed in 0.76s",
    "reason": null,
    "reason_seen": null,
    "what": "`veracium credentials redact` trusts the 0041 receipt instead of re-scanning (I18)"
@@ -2299,7 +2544,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "21 failed in 4.19s",
+   "pytest": "21 failed in 4.14s",
    "reason": null,
    "reason_seen": null,
    "what": "content_digest over raw legacy text (I19, census F row 13 / map rows 28-31; W4)"
@@ -2335,7 +2580,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.70s",
+   "pytest": "2 failed in 0.72s",
    "reason": null,
    "reason_seen": null,
    "what": "embedded_text, the embedder's input, over raw legacy text (I7, the embedder egress)"
@@ -2371,7 +2616,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.00s",
+   "pytest": "2 failed in 0.98s",
    "reason": null,
    "reason_seen": null,
    "what": "correct copies the prior's note into the plan unmasked, so plan_correction hashes it (I19, W5) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2437,7 +2682,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.63s",
+   "pytest": "1 failed in 0.65s",
    "reason": null,
    "reason_seen": null,
    "what": "D3 accepts an unknown credential-shaped source and digests it (I19: an unknown shape refuses first)"
@@ -2470,7 +2715,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.65s",
+   "pytest": "1 failed in 0.68s",
    "reason": null,
    "reason_seen": null,
    "what": "the served record_procedure drops the report the twin returns (I20)"
@@ -2630,7 +2875,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "26 failed in 2.40s",
+   "pytest": "26 failed in 2.38s",
    "reason": null,
    "reason_seen": null,
    "what": "v0.5.6's structural patterns, the superseded implementation: a regular-expression word boundary, so a token glued by `_` or written against CJK text is stored (I1, \u00a74a's token boundary, G1-G18) [measured: 1 more cell(s) fail by a crash, not named]"
@@ -2750,7 +2995,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "30 failed in 7.45s",
+   "pytest": "30 failed in 7.25s",
    "reason": null,
    "reason_seen": null,
    "what": "_cred_ingress admits a non-str identifier or free text again (round 4's R4-01: the isinstance(str) gate)"
@@ -2786,7 +3031,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.72s",
+   "pytest": "2 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "ensure_wiki returns a FRESH cached body unmasked again (round 4's R4-02) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -2819,7 +3064,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.69s",
+   "pytest": "1 failed in 0.66s",
    "reason": null,
    "reason_seen": null,
    "what": "RenderReceipt.admit carries the stored id raw again (round 4's R4-03 and S2: find_facts, recall, proactive) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -2855,7 +3100,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.96s",
+   "pytest": "2 failed in 0.95s",
    "reason": null,
    "reason_seen": null,
    "what": "import's procedural refusals carry their raw ids again (round 4's R4-03, the pass before the screen)"
@@ -2888,7 +3133,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.03s",
+   "pytest": "1 failed in 1.02s",
    "reason": null,
    "reason_seen": null,
    "what": "the served forget_fact receipt names surviving records by raw id again (dev's sweep, R4-03's class)"
@@ -2933,7 +3178,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.19s",
+   "pytest": "5 failed in 1.22s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder's removable text is the superseded fixed lists (round 4's R4-04: invalidation_reason, kind and retired_reason read as residual, so the remedy never targets them)"
@@ -2975,7 +3220,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 0.97s",
+   "pytest": "4 failed in 0.98s",
    "reason": null,
    "reason_seen": null,
    "what": "a record field no class names is dropped again, not reported (round 4's R4-04: fail closed)"
@@ -3011,7 +3256,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.76s",
+   "pytest": "2 failed in 0.74s",
    "reason": null,
    "reason_seen": null,
    "what": "a current record whose JSON does not parse is skipped again (research's S1)"
@@ -3044,7 +3289,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.69s",
+   "pytest": "1 failed in 0.62s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder reads only the round-3 side tables again (research's S1: supersession_refusals.relation, source_revocations.reason and every other per-user column unread)"
@@ -3080,7 +3325,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.86s",
+   "pytest": "2 failed in 0.83s",
    "reason": null,
    "reason_seen": null,
    "what": "a defect with its own formatter is re-raised as itself after the args rewrite (round 4's R4-05)"
@@ -3113,7 +3358,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.60s",
+   "pytest": "1 failed in 0.58s",
    "reason": null,
    "reason_seen": null,
    "what": "a validation location prints a caller's dict key again (research's S3)"
@@ -3155,7 +3400,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 0.70s",
+   "pytest": "4 failed in 0.67s",
    "reason": null,
    "reason_seen": null,
    "what": "the log tail is cut to the cap BEFORE it is screened again (round 4's R4-06)"
@@ -3188,7 +3433,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.65s",
+   "pytest": "1 failed in 0.66s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder's report no longer names maintain()'s pool_key destination (round 4's A1)"
@@ -3230,7 +3475,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.28s",
+   "pytest": "4 failed in 1.23s",
    "reason": null,
    "reason_seen": null,
    "what": "D3's screen reads only a str again: a bytes origin or source_id passes it to `_bounded`, whose message quotes it (round 5: R4-01's class one call down, found by the A5 census's exception-text cell)"
@@ -3273,7 +3518,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 0.98s",
+   "pytest": "4 failed in 0.96s",
    "reason": null,
    "reason_seen": null,
    "what": "recall's episode lines print the stored date unmasked again (round 5, the carrier table's `record:episode:current:date`) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -3318,7 +3563,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.05s",
+   "pytest": "5 failed in 1.03s",
    "reason": null,
    "reason_seen": null,
    "what": "the wiki compile's episode line prints the stored date unmasked again (round 5; reached by the DATED form only: a bare token sorts as a future date and the episode is not assertable)"
@@ -3357,7 +3602,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.02s",
+   "pytest": "3 failed in 0.96s",
    "reason": null,
    "reason_seen": null,
    "what": "mask_deep leaves dict keys as they are again (round 5: `veracium why` printed a legacy `outcome_counts` key)"
@@ -3390,7 +3635,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.75s",
+   "pytest": "1 failed in 0.77s",
    "reason": null,
    "reason_seen": null,
    "what": "why.find masks only its id and fact again (round 5: `why --find --json` printed `invalidation_reason`)"
@@ -3429,7 +3674,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.86s",
+   "pytest": "3 failed in 0.84s",
    "reason": null,
    "reason_seen": null,
    "what": "journal text of an already-redacted record is reported removable again (round 5: `act` redacted nothing and the token stayed)"
@@ -3465,7 +3710,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.97s",
+   "pytest": "2 failed in 0.96s",
    "reason": null,
    "reason_seen": null,
    "what": "_cred_ingress screens a str subclass by its data but hands the object on again (round 5's R5-06)"
@@ -3531,7 +3776,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.76s",
+   "pytest": "1 failed in 0.74s",
    "reason": null,
    "reason_seen": null,
    "what": "D3's callee screen returns origin and source_id unconverted again (R5-06, the callee's step)"
@@ -3570,7 +3815,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.22s",
+   "pytest": "3 failed in 1.23s",
    "reason": null,
    "reason_seen": null,
    "what": "the import screen reads mapping VALUES only again: a shaped key passes admission (round 5's R5-01)"
@@ -3606,7 +3851,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.74s",
+   "pytest": "2 failed in 0.73s",
    "reason": null,
    "reason_seen": null,
    "what": "the store guard reads mapping VALUES only again: a new shaped key passes it (round 5's R5-01)"
@@ -3639,7 +3884,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.91s",
+   "pytest": "1 failed in 0.89s",
    "reason": null,
    "reason_seen": null,
    "what": "the import screen's label prints a caller's key again (round 5's R5-02)"
@@ -3738,7 +3983,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "10 failed in 1.76s",
+   "pytest": "10 failed in 1.81s",
    "reason": null,
    "reason_seen": null,
    "what": "a served result keeps a shaped record id raw again (round 5's R5-03)"
@@ -3789,7 +4034,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "7 failed in 0.90s",
+   "pytest": "7 failed in 0.96s",
    "reason": null,
    "reason_seen": null,
    "what": "a served result keeps shaped stored text raw again (R5-03: dispute's relation)"
@@ -3822,7 +4067,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.01s",
+   "pytest": "1 failed in 0.98s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window sends from its first full line again: a white-space-joined match is cut from its label (R5-04)"
@@ -3855,7 +4100,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.77s",
+   "pytest": "1 failed in 0.76s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window ignores a PEM block open at its start again (round 5's R5-04)"
@@ -3888,7 +4133,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.72s",
+   "pytest": "1 failed in 0.73s",
    "reason": null,
    "reason_seen": null,
    "what": "mask_from keeps the cursor inside a span that crosses the send point again (R5-04)"
@@ -3924,7 +4169,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.86s",
+   "pytest": "2 failed in 0.87s",
    "reason": null,
    "reason_seen": null,
    "what": "the replacement exception keeps the notes and cause its constructor added again (round 5's R5-05)"
@@ -3996,7 +4241,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.78s",
+   "pytest": "1 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "the library dispute result carries the stored relation raw again (research's addition 2)"
@@ -4042,7 +4287,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.66s",
+   "pytest": "5 failed in 1.60s",
    "reason": null,
    "reason_seen": null,
    "what": "confirm_fact_impl and dispute_fact_impl return unprojected again (R5-03, the decorator)"
@@ -4087,7 +4332,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.84s",
+   "pytest": "5 failed in 1.79s",
    "reason": null,
    "reason_seen": null,
    "what": "forget_everything_preview's minted token is masked like a stored shape (the declared exception lost)"
@@ -4120,7 +4365,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.85s",
+   "pytest": "1 failed in 0.84s",
    "reason": null,
    "reason_seen": null,
    "what": "confirm writes an unscreened str-subclass edge_id's name into the record again (R5-06's unscreened sibling)"
@@ -4219,7 +4464,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.85s",
+   "pytest": "1 failed in 0.87s",
    "reason": null,
    "reason_seen": null,
    "what": "answer puts a str-subclass query's name in the gate's prompt again (R5-06's unscreened sibling)"
@@ -4252,7 +4497,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.73s",
+   "pytest": "1 failed in 0.71s",
    "reason": null,
    "reason_seen": null,
    "what": "_formats_as judges only the rendering's first line, so an exception that still carries notes passes (R5-05: an undeletable __notes__; round 6 moved the judgement onto the rendering)"
@@ -4285,7 +4530,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.91s",
+   "pytest": "1 failed in 0.89s",
    "reason": null,
    "reason_seen": null,
    "what": "the CLI's recall verb prints the host-record Recall's raw record ids (the census's outward check, CLI half)"
@@ -4318,7 +4563,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.20s",
+   "pytest": "1 failed in 1.21s",
    "reason": null,
    "reason_seen": null,
    "what": "a host-record method gains a caller outside Memory that no projection or masked print screens (the surface half)"
@@ -4351,7 +4596,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.80s",
+   "pytest": "1 failed in 0.79s",
    "reason": null,
    "reason_seen": null,
    "what": "edges_since returns nothing: the census's positive control (the host's own read carries the record) reaches no record"
@@ -4387,7 +4632,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.82s",
+   "pytest": "2 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window's PEM state is judged at its cut again, inside a line (S2-1; the line-start refusal then sends nothing)"
@@ -4420,7 +4665,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.73s",
+   "pytest": "1 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "pem_open_before answers at a position inside a line, where a marker can be cut in two (S2-1's mechanism)"
@@ -4492,7 +4737,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.99s",
+   "pytest": "2 failed in 1.02s",
    "reason": null,
    "reason_seen": null,
    "what": "the chain bound counts blank lines (research's chain-blank-lines-count: a many-line run ends the context early)"
@@ -4528,7 +4773,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.42s",
+   "pytest": "2 failed in 1.46s",
    "reason": null,
    "reason_seen": null,
    "what": "the chain bound judges a line raw, so an invisible-only line counts (research's chain-invisible-lines-count)"
@@ -4564,7 +4809,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.09s",
+   "pytest": "2 failed in 1.08s",
    "reason": null,
    "reason_seen": null,
    "what": "exact converts Enum members only; a plain str subclass that formats as the token passes (research's exact-only-enum)"
@@ -4597,7 +4842,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.58s",
+   "pytest": "1 failed in 0.61s",
    "reason": null,
    "reason_seen": null,
    "what": "_formats_as accepts str() plus notes again (round 5's rule): the renderer's suggestion line prints a name from obj"
@@ -4630,7 +4875,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.57s",
+   "pytest": "1 failed in 0.60s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld validation error keeps an undeclared title (R6-01's Pydantic title)"
@@ -4663,7 +4908,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.59s",
+   "pytest": "1 failed in 0.60s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld validation error copies a custom error code (R6-01's PydanticCustomError code)"
@@ -4741,7 +4986,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.15s",
+   "pytest": "3 failed in 1.10s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text admits a reason by its spelling again, not by membership of the declared set (R6-01's generic reason)"
@@ -4777,7 +5022,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.08s",
+   "pytest": "2 failed in 1.00s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text prints an undeclared field name again"
@@ -4843,7 +5088,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.60s",
+   "pytest": "1 failed in 0.59s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld group keeps its children as they are (R6-01: the child is the display)"
@@ -4898,8 +5143,8 @@
    "cells_failed": [
     "tests/test_0055_r6_closure.py::test_the_cli_defect_path_withholds_every_carrier[group:base-with-interrupt]"
    ],
-   "definition_sha256": "d2d097fa38fbe48abda8d49232552b062d88a4337f1d918cafc540974672ae6b",
-   "file": "src/veracium/cli.py",
+   "definition_sha256": "97695f87ef7e0aae4dec5607d69bc1470bc5f70bc6a76931acaf157b2c1ff35f",
+   "file": "src/veracium/credentials.py",
    "finding": "implementation",
    "good": true,
    "honest": "pass",
@@ -4915,10 +5160,10 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.65s",
+   "pytest": "1 failed in 0.61s",
    "reason": null,
    "reason_seen": null,
-   "what": "the CLI catches Exception only again: a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children"
+   "what": "the CLI catches Exception only again: a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children (round 7: anchored at the one entry boundary)"
   },
   {
    "anchor_counts": [
@@ -4948,7 +5193,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.60s",
+   "pytest": "1 failed in 0.58s",
    "reason": null,
    "reason_seen": null,
    "what": "served_result labels a value under the ORIGINAL key again (the reviewer's helper-level observation)"
@@ -5020,7 +5265,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.07s",
+   "pytest": "2 failed in 1.06s",
    "reason": null,
    "reason_seen": null,
    "what": "Binding.call catches Exception only again (its group clause made unreachable): a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children"
@@ -5056,7 +5301,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.74s",
+   "pytest": "2 failed in 0.72s",
    "reason": null,
    "reason_seen": null,
    "what": "the REPLACEMENT alone is not settled (research's addition 5: R5-05's row removed settling everywhere)"
@@ -5098,7 +5343,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.45s",
+   "pytest": "4 failed in 1.48s",
    "reason": null,
    "reason_seen": null,
    "what": "the window's start keeps no chain context: only the byte-placed every-cut test reaches a cut inside a chain (R6-02A)"
@@ -5194,7 +5439,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "22 failed in 2.49s",
+   "pytest": "22 failed in 2.47s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text judges and prints the OBJECT again: a str subclass formatting as other text, or claiming membership by __eq__/__hash__, prints its own text (research's S2-B)"
@@ -5258,7 +5503,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "11 failed in 1.70s",
+   "pytest": "11 failed in 1.64s",
    "reason": null,
    "reason_seen": null,
    "what": "the conversion moved after the membership test: a subclass whose __eq__/__hash__ claim membership passes, then prints its data (research's S2-B: the order matters)"
@@ -5297,7 +5542,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.62s",
+   "pytest": "3 failed in 0.63s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check on a group does not recurse into its children (research's safe-group-children-unchecked; the cases now built settled)"
@@ -5330,7 +5575,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.62s",
+   "pytest": "1 failed in 0.58s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check accepts a group SUBCLASS whose str() is the built-in's (research's safe-group-subclass-ok, pinned alone by _DeriveGroup)"
@@ -5363,7 +5608,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.59s",
+   "pytest": "1 failed in 0.61s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check on a validation error allows an input value (research's safe-pydantic-input-ok)"
@@ -5396,7 +5641,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.58s",
+   "pytest": "1 failed in 0.57s",
    "reason": null,
    "reason_seen": null,
    "what": "a nested group is replaced whole by the content-free defect, never rebuilt: fails safe, so only the exact shape shows it (research's group-depth-1)"
@@ -5438,7 +5683,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.14s",
+   "pytest": "4 failed in 1.15s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text omits a closed vocabulary's allowed values (E1's acceptance half; research's outward-allowed-dropped)"
@@ -5525,7 +5770,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "19 failed in 2.54s",
+   "pytest": "19 failed in 2.39s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text prints no reason at all: a declared reason goes silent (E1's acceptance half; research's outward-reason-dropped)"
@@ -5541,8 +5786,8 @@
    "cells_failed": [
     "tests/test_0055_r6_closure.py::test_the_cli_defect_path_withholds_every_carrier[cli:bare-keyboardinterrupt]"
    ],
-   "definition_sha256": "0a7571eb3af7561cc64eb93564b5708490ad9bcc441cdd67f5b72f7b1321bf49",
-   "file": "src/veracium/cli.py",
+   "definition_sha256": "68d57224ce8d6a07c72a9d414678b4e301fac95127252f88f462cf054c534156",
+   "file": "src/veracium/credentials.py",
    "finding": "implementation",
    "good": true,
    "honest": "pass",
@@ -5558,10 +5803,10 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.61s",
+   "pytest": "1 failed in 0.59s",
    "reason": null,
    "reason_seen": null,
-   "what": "the CLI no longer catches a bare KeyboardInterrupt, which escapes as raised with its message (research's cli-keyboardinterrupt-uncaught)"
+   "what": "the CLI no longer catches a bare KeyboardInterrupt, which escapes as raised with its message (research's cli-keyboardinterrupt-uncaught; round 7: anchored at the one entry boundary, which replaced the verb dispatch's kind list)"
   },
   {
    "anchor_counts": [
@@ -5603,7 +5848,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.36s",
+   "pytest": "5 failed in 1.37s",
    "reason": null,
    "reason_seen": null,
    "what": "log_tail's window doubles: the product's cut moves and the chain lies whole inside it; the witness now reads the product's cut (research's window-2mib)"
@@ -5648,21 +5893,1132 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 2.86s",
+   "pytest": "5 failed in 2.85s",
    "reason": null,
    "reason_seen": null,
    "what": "log_tail's window starts 4096 bytes earlier than the formula the test places the file by (research's start-earlier-4k)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[command]": "assertion",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[diagnostics-choice]": "assertion",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[extra]": "assertion",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[option]": "assertion",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[sub-choice]": "assertion",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[telemetry-choice]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[command]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[diagnostics-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[extra]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[option]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[sub-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[telemetry-choice]"
+   ],
+   "definition_sha256": "1d3d214658d644d8ba43e5fe71658e0127af192a7812648227d3b48562c79884",
+   "file": "src/veracium/cli.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-parser-echo",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[command]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[option]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[sub-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[telemetry-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[diagnostics-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[extra]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "6 failed in 0.76s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the closed parser prints argparse's own message again, which quotes the caller's token (R7-01)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[command]": "assertion",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[diagnostics-choice]": "assertion",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[extra]": "assertion",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[option]": "assertion",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[sub-choice]": "assertion",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[telemetry-choice]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[command]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[diagnostics-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[extra]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[option]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[sub-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[telemetry-choice]"
+   ],
+   "definition_sha256": "ad5aa8e0a7b78c8d8484f8b09b6a66b1d966e6de9f9ccf2f82ab510646e5a3fc",
+   "file": "src/veracium/cli.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-parser-root-plain",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[command]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[option]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[sub-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[telemetry-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[diagnostics-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[extra]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "6 failed in 0.74s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the root parser is argparse's own again, and with it every subparser (argparse's default parser_class is type(self))"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[diagnostics-choice]": "assertion",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[sub-choice]": "assertion",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[telemetry-choice]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[diagnostics-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[sub-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[telemetry-choice]"
+   ],
+   "definition_sha256": "28433f322b1b921ce4534c9734b7d05745baf7f34e2fdf2719120e87fd165ae9",
+   "file": "src/veracium/cli.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-subparsers-plain",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[sub-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[telemetry-choice]",
+    "tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label[diagnostics-choice]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "3 failed in 0.66s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the verbs' subparsers are argparse's own: a subcommand's refusal quotes the token (research's stage-1 addition 1)"
+  },
+  {
+   "anchor_counts": [
+    1,
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_backup_refusal_names_the_rule_not_the_reference": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_backup_refusal_names_the_rule_not_the_reference"
+   ],
+   "definition_sha256": "ee80b827569517c4a86def252574be2488e0c9f43dfcd7368fa3cf93983fbff2",
+   "file": "src/veracium/cli.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-backup-echo",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_backup_refusal_names_the_rule_not_the_reference"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.63s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the backup refusal quotes the reference again (R7-01)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[13]": "assertion",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[15]": "assertion",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[1]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[13]",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[15]",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[1]"
+   ],
+   "definition_sha256": "7f208b4afc722886cc3d15fd26c895ecabb8f0642f363bb627d9d507ca4606d0",
+   "file": "src/veracium/cli.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-write-error-raw",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[1]",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[13]",
+    "tests/test_0055_r7_closure.py::test_a_migration_write_failure_keeps_recovery_without_the_path[15]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "3 failed in 1.13s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "_migrate_walk prints the write error's own message again, which names the store path (R7-01)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_a_migration_package_escape_prints_no_path": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_a_migration_package_escape_prints_no_path"
+   ],
+   "definition_sha256": "a72e3055a71aef0453eb7307a35c7dad218987cd7fcb14e94b13feb0325e1271",
+   "file": "src/veracium/cli.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-package-escape-raw",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_a_migration_package_escape_prints_no_path"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.63s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the package escape prints the exception's own message again (dev's sweep beside R7-01)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_a_migration_diagnostic_withholds_the_callers_values": "assertion",
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_a_migration_diagnostic_withholds_the_callers_values",
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout"
+   ],
+   "definition_sha256": "2098ebc8b1d85797ba6564d6be194ffda383e0c05fd4780fda669764768eb77c",
+   "file": "src/veracium/cli.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-migrate-diagnostic-raw",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_a_migration_diagnostic_withholds_the_callers_values",
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 9.59s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the migrate verb prints 0018's diagnostic as built, naming the caller's path (dev's sweep beside R7-01)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout"
+   ],
+   "definition_sha256": "3cbca92347a4565ff252f6ebc6eb337d55360a63a4567a06f8d263ee346b40a4",
+   "file": "src/veracium/why.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-why-miss-echo",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 9.61s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why's miss names the id and user the operator passed again (research's ruling on R7-01's class)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout"
+   ],
+   "definition_sha256": "144dfa8082f71e141feb5d26483959d91b2662cae2a9f421feff77144360d0b6",
+   "file": "src/veracium/why.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-why-find-miss-echo",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 9.73s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why --find's miss quotes the operator's text again (research's ruling on R7-01's class)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout"
+   ],
+   "definition_sha256": "9305abc82bf1dcd759eae4b4d2590a29f366b9e1a114130ea37ea0a3312b56f5",
+   "file": "src/veracium/cli.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-why-json-miss-echo",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 9.71s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why --json's miss carries the id and user the operator passed again"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_refuses_an_argument_without_it": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_refuses_an_argument_without_it"
+   ],
+   "definition_sha256": "b22b22df73f265f060b54d3bd8d8dbf6a7d7ccf692462f2cd0b6632aa04ee6b6",
+   "file": "src/veracium/mcp_server.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-mcp-unknown-arg-echo",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_refuses_an_argument_without_it"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.11s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the MCP entry's argument refusal quotes the argument again (R7-01)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_CAPABILITY]": "assertion",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_ERASURE]": "assertion",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_CAPABILITY]": "assertion",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_ERASURE]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_CAPABILITY]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_ERASURE]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_CAPABILITY]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_ERASURE]"
+   ],
+   "definition_sha256": "4768d655bad7b6acfca7e2625ee6c9e87ac2240af6f4de2a3a14886e40f10dc7",
+   "file": "src/veracium/mcp_server.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-mcp-config-echo",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_CAPABILITY]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_ERASURE]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_CAPABILITY]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_ERASURE]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "4 failed in 4.56s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the MCP entry's configuration refusal prints the raw value again (R7-01)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]": "assertion",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]"
+   ],
+   "definition_sha256": "0af8a86b13e1f236d4219bf7a25e277c5dcd55b37715daa042c56f4cdf048212",
+   "file": "src/veracium/mcp_server.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-mcp-start-raw",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 2.53s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the MCP start failure prints the failure's own text again, which names the store path (R7-01)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]": "assertion",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]"
+   ],
+   "definition_sha256": "a5fe0dc8917cb3dfdedc190edd4dfaf0e6c554b9c27f1c5d7a1130a39a5d4916",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-store-diff-any",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 4.41s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "every store refusal's diff is printed, the shape reasons' too, which name the store's own objects"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[asyncio]": "assertion",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[log]": "assertion",
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[asyncio]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[log]",
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input"
+   ],
+   "definition_sha256": "e0edc4cb8cd5ffaf704d74cd1e75e98a8521b3636cfeffd95cc58584aacc89af",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-log-line-raw",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[log]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[asyncio]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "3 failed in 3.22s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the closed log handler prints another package's message (the MCP SDK's echo protocol input)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_every_veracium_log_template_withholds_its_arguments": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_every_veracium_log_template_withholds_its_arguments"
+   ],
+   "definition_sha256": "154844e048bf3256ca58af4f6fca5aa55be5f7ec224b5b008104fd509e9627a7",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-log-arg-any",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_every_veracium_log_template_withholds_its_arguments"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 2.17s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a veracium log line prints its text arguments (a store path, a user id)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input"
+   ],
+   "definition_sha256": "a52cf60d9eec5d6ed4b9358fe5c33307b28143922ab846e4c12600c5bdc8643f",
+   "file": "src/veracium/mcp_server.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-log-not-installed",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.88s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the MCP entry leaves logging to FastMCP's own handler, which prints the SDK's protocol-input lines"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input"
+   ],
+   "definition_sha256": "a8eca504fe4dfcf7742b1fd307af50a804a3cbac51ec230d69aa4c04266cd72e",
+   "file": "src/veracium/mcp_server.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-unknown-tool-sdk",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.92s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the SDK answers an unknown tool with its name again (dev's stdio probe)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input"
+   ],
+   "definition_sha256": "8bae746c798c444f0610e621428289ee807f807ac78e56a4a619206a56a05544",
+   "file": "src/veracium/mcp_server.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-request-errors-sdk",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.97s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the SDK answers an unknown prompt or resource with the request's text again (the stdio witness)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[unraisable]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[unraisable]"
+   ],
+   "definition_sha256": "aedef0af761c53e9b5ffd2179c2e5d760c2091eb5a873ca703915962602e7dda",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-hook-unraisable-off",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[unraisable]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.18s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the entry leaves the interpreter's default unraisable display, which prints the exception's or warning's own text"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[thread]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[thread]"
+   ],
+   "definition_sha256": "05f813d210db7081ed4660f3f9f1730111ff3db153dfdea91d74d4a68f78800f",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-hook-thread-off",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[thread]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.19s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the entry leaves the interpreter's default thread display, which prints the exception's or warning's own text"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[warning]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[warning]"
+   ],
+   "definition_sha256": "0ba4838b99d0cc1e0f987beaa6c4aad7dc354c02ecd6ed383cb493f452e6e99c",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-hook-showwarning-off",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[warning]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.21s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the entry leaves the interpreter's default showwarning display, which prints the exception's or warning's own text"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[asyncio]": "assertion",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[log]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[asyncio]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[log]"
+   ],
+   "definition_sha256": "e5e84f82e76641f97915854a59d70fa8d6ebf3bbc377274a4e678da9bfd1053c",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-01-hook-lastresort-off",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[log]",
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[asyncio]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 1.81s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the entry leaves the interpreter's default lastresort display, which prints the exception's or warning's own text"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[code-property]": "assertion",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[systemexit]": "assertion",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium-mcp]": "assertion",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium]": "assertion",
+    "tests/test_0055_r7_closure.py::test_the_interpreter_prints_no_text_code": "assertion",
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_withholds_a_text_exit": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[code-property]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[systemexit]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium]",
+    "tests/test_0055_r7_closure.py::test_the_interpreter_prints_no_text_code",
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_withholds_a_text_exit"
+   ],
+   "definition_sha256": "33179c2303c94b60a266d1dc21f97182686601a697cdbbe259761c2623ee81f5",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-02-entry-text-code",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[systemexit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[code-property]",
+    "tests/test_0055_r7_closure.py::test_the_interpreter_prints_no_text_code",
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_withholds_a_text_exit",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium-mcp]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "6 failed in 2.17s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "an entry passes a SystemExit whatever its code: the interpreter prints a text code (R7-02)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[baseexception]": "assertion",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[code-property]": "assertion",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[forged-product-exit]": "assertion",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[generatorexit]": "assertion",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[systemexit]": "assertion",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[user-subclass]": "assertion",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium-mcp]": "assertion",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[generatorexit-veracium-mcp]": "assertion",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[user-subclass-veracium-mcp]": "assertion",
+    "tests/test_0055_r7_closure.py::test_the_interpreter_prints_no_text_code": "assertion",
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_withholds_a_text_exit": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[baseexception]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[code-property]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[forged-product-exit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[generatorexit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[systemexit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[user-subclass]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[generatorexit-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[user-subclass-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_the_interpreter_prints_no_text_code",
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_withholds_a_text_exit"
+   ],
+   "definition_sha256": "77107e7b017e64e16d10b26efca8b6d56e4dd74fd13bb3b3ab02b617fadd8e44",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-02-entry-kind-list",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[systemexit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[generatorexit]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[baseexception]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[user-subclass]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[code-property]",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[forged-product-exit]",
+    "tests/test_0055_r7_closure.py::test_the_interpreter_prints_no_text_code",
+    "tests/test_0055_r7_closure.py::test_the_mcp_entry_withholds_a_text_exit",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[generatorexit-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[user-subclass-veracium-mcp]",
+    "tests/test_0055_r7_closure.py::test_every_exception_kind_at_both_entries[exit-text-veracium-mcp]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "11 failed in 2.39s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the entry boundary catches round 6's list of kinds again: SystemExit, GeneratorExit, a direct BaseException and a user subclass escape (R7-02)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[systemexit]": "assertion",
+    "tests/test_0055_r7_closure.py::test_a_withheld_systemexit_is_safe_where_the_interpreter_reads_it": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[systemexit]",
+    "tests/test_0055_r7_closure.py::test_a_withheld_systemexit_is_safe_where_the_interpreter_reads_it"
+   ],
+   "definition_sha256": "587f27b4f42d2e607afa1fed8a3e7777d95c6026ccbce170491c33d626eac854",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-02-withheld-systemexit-args",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_a_withheld_systemexit_is_safe_where_the_interpreter_reads_it",
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[systemexit]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 1.11s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "withheld_defect replaces a SystemExit's args only, leaving its code (the reviewer's helper case)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_final_check_reads_a_systemexit_code": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_final_check_reads_a_systemexit_code"
+   ],
+   "definition_sha256": "d51d003268be2e243fe3a667b6748204ff97979ec7d72016ff9ea838b84a3580",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-02-exit-display-unchecked",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_final_check_reads_a_systemexit_code"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.62s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the final check does not read a SystemExit's code (the table's interpreter row)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[forged-product-exit]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[forged-product-exit]"
+   ],
+   "definition_sha256": "617b461d10fbffc2ee994b407e458197e337587db0b7539a218dce6f476e2572",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-02-product-exit-code-unchecked",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[forged-product-exit]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.61s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a ProductExit passes by its id alone, whatever its code now holds (research's addition 2: by the raising site)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[user-subclass]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[user-subclass]"
+   ],
+   "definition_sha256": "77efc6c3f51dea390b972a156f67a80a0a359ff60657421a6cd1e4d14db5462d",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-02-fallback-runtimeerror",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_a_terminating_exception_leaves_the_cli_withheld[user-subclass]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.61s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the content-free replacement of a termination is an ordinary RuntimeError, which a caller's `except Exception` takes"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_an_input_bearing_prefix_is_withheld[group-child]": "assertion",
+    "tests/test_0055_r7_closure.py::test_an_input_bearing_prefix_is_withheld[leaf]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_an_input_bearing_prefix_is_withheld[group-child]",
+    "tests/test_0055_r7_closure.py::test_an_input_bearing_prefix_is_withheld[leaf]"
+   ],
+   "definition_sha256": "5b2252bb511278fe21dabde94e300e6c629c412c42a0f124d374d7fc01bcab57",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R7-03-formats-as-prefix-any",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_an_input_bearing_prefix_is_withheld[leaf]",
+    "tests/test_0055_r7_closure.py::test_an_input_bearing_prefix_is_withheld[group-child]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 0.61s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "research's stage-2 formats-as-prefix-any, its exact replacement: classed equivalent at round 6, KILLED here (R7-03)"
   }
  ],
  "summary": {
   "by_kind": {
-   "product": 99
+   "product": 129
   },
   "controls": 18,
   "controls_good": 18,
-  "good": 99,
-  "killed": 99,
-  "rows": 99,
-  "seconds": 497
+  "good": 129,
+  "killed": 129,
+  "rows": 129,
+  "seconds": 716
  }
 }

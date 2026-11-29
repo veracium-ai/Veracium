@@ -1,5 +1,5 @@
 {
- "body_sha256": "e3a23a39d411635a9cf9ef953c0c5598988ed242d24142a37b175e4c952b6b00",
+ "body_sha256": "d71dc1c602c48f7e78a634189d3c4b744d0d82dc361af31736f064c60e7e37a1",
  "controls": [
   {
    "anchor_counts": [
@@ -52,7 +52,7 @@
     "passed": 5
    }
   },
-  "commit": "ca6eaadd8d1cf6abafd27ba02e75fee3fc4af4c3",
+  "commit": "f0287eff07687e0e9ac19969a20a38b38fb57e05",
   "control_definitions": {
    "NOOP-SA-R4-01-attestation_job": "ee6edfa0da0f3dd902c86654d76d977117d33846bb085482eb25e0570dd42766"
   },
@@ -77,6 +77,8 @@
   "spec": "0007",
   "sqlite": "3.45.1",
   "tracked_changes": [
+   ".github/workflows/test.yml",
+   "CHANGELOG.md",
    "specs/evidence/0007/closure/SA-R1-01/mutation-table.json",
    "specs/evidence/0007/closure/SA-R1-02/mutation-table.json",
    "specs/evidence/0007/closure/SA-R1-03/mutation-table.json",
@@ -87,7 +89,28 @@
    "specs/evidence/0007/closure/SA-R3-03/mutation-table.json",
    "specs/evidence/0007/closure/SA-R3-04/mutation-table.json",
    "specs/evidence/0007/closure/SA-R3-C1/mutation-table.json",
-   "specs/skip_inventory.py"
+   "specs/evidence/0007/sa/mutation-table.json",
+   "specs/evidence/0031/connection_census.py",
+   "specs/evidence/0042/decision_site_inventory_OUTPUT.json",
+   "specs/evidence/0042/retired_overrides.py",
+   "specs/evidence/0042/reviewed_points.json",
+   "specs/evidence/0042/semantic_review.py",
+   "specs/evidence/0055/implementation_mutants.py",
+   "specs/evidence/0055/reviewer-obligations/DIGESTS.json",
+   "specs/generated/0002-audit-manifest.md",
+   "specs/skip_inventory.py",
+   "src/veracium/cli.py",
+   "src/veracium/credentials.py",
+   "src/veracium/mcp_server.py",
+   "src/veracium/store/release_migration.py",
+   "src/veracium/store/schema_version.py",
+   "src/veracium/why.py",
+   "tests/test_0031_server_reports_itself.py",
+   "tests/test_0042_retired_overrides.py",
+   "tests/test_0048_decay_bounds.py",
+   "tests/test_0055_r6_closure.py",
+   "tests/test_0055_reviewer_obligations.py",
+   "tests/test_why_cli.py"
   ]
  },
  "rows": [
@@ -122,7 +145,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 9.82s",
+   "pytest": "2 failed in 10.30s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded decide: the exempt bootstrap failure explains exit 1 whether or not pytest.main returned"
@@ -155,7 +178,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 9.54s",
+   "pytest": "1 failed in 9.57s",
    "reason": null,
    "reason_seen": null,
    "what": "a completion record whose status disagrees stands"
@@ -188,7 +211,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 9.07s",
+   "pytest": "1 failed in 9.33s",
    "reason": null,
    "reason_seen": null,
    "what": "a stale run's completion record stands"
@@ -203,6 +226,6 @@
   "good": 3,
   "killed": 3,
   "rows": 3,
-  "seconds": 162
+  "seconds": 175
  }
 }

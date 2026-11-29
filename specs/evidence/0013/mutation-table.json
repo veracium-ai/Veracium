@@ -1,5 +1,5 @@
 {
- "body_sha256": "0956b75190f48f711364bb696669b8c398333fbbaa9fd67c79beb4ae7486beee",
+ "body_sha256": "2c98c72263a28c71a4c2d642f1d4dea63f9e7c380b3ae5835aeb20cf5326390d",
  "controls": [
   {
    "anchor_counts": [
@@ -62,7 +62,7 @@
    "cells_passed": 12,
    "honest_passed": 3
   },
-  "commit": "6eccf1227e3df7401fd229ae4c1e469bc043548a",
+  "commit": "f0287eff07687e0e9ac19969a20a38b38fb57e05",
   "control_definitions": {
    "CTRL-unrelated-TypeError": "9b2e6d22705682c38221fb8a0e1cbbef9bef7c2e4d6a4e5e204bd43024aa7685"
   },
@@ -90,7 +90,7 @@
    "specs/evidence/0013/steptable.py": "3bd0703a285479090d542883fecd10c1165eb4857dc70c7f4f0ef1c3a5cdab29",
    "specs/evidence/mutation_kinds.py": "46d4802f8ef82e797fa285dab7afde3581db230761c5377c826ce6cdc275c8ad",
    "src/veracium/store/migration.py": "0617f144bd4152a5d513eee86590dfda36af99c6f1356f47dfe37e933b47faea",
-   "src/veracium/store/schema_version.py": "600a4e42a15990a91cff036c10587c076daf4bb4d60960bd8bd29ba55bf62e79",
+   "src/veracium/store/schema_version.py": "1f14a8a919b4622d8b3a74e316f4035108c03020c77deb7339ad66b1a4d1d3f0",
    "tests/test_0013_pa1_campaign_cells.py": "0df0af6e7812e379fab5c64f8c72528f015a114baeee652bd83350f25ec961b5"
   },
   "finding": "0013-PA1",
@@ -99,12 +99,49 @@
    "tests/test_0013_pa1_campaign_cells.py::test_honest_a_legacy_row_with_a_present_observed_at_migrates",
    "tests/test_0013_pa1_campaign_cells.py::test_honest_a_store_above_v3_migrates"
   ],
-  "platform": "Linux-7.0.0-1014-aws-x86_64-with-glibc2.39",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
   "python": "3.14.7",
   "spec": "0013",
   "sqlite": "3.45.1",
   "tracked_changes": [
-   "specs/evidence/0013/sa10/mutation-table.json"
+   ".github/workflows/test.yml",
+   "CHANGELOG.md",
+   "specs/evidence/0007/closure/SA-R1-01/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R1-02/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R1-03/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R1-C1/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R1-C2/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R3-01/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R3-02/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R3-03/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R3-04/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R3-C1/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R4-01/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R4-02/mutation-table.json",
+   "specs/evidence/0007/closure/SA-R5-C1/mutation-table.json",
+   "specs/evidence/0007/sa/mutation-table.json",
+   "specs/evidence/0013/a_matrix/mutation-table.json",
+   "specs/evidence/0031/connection_census.py",
+   "specs/evidence/0042/decision_site_inventory_OUTPUT.json",
+   "specs/evidence/0042/retired_overrides.py",
+   "specs/evidence/0042/reviewed_points.json",
+   "specs/evidence/0042/semantic_review.py",
+   "specs/evidence/0055/implementation_mutants.py",
+   "specs/evidence/0055/reviewer-obligations/DIGESTS.json",
+   "specs/generated/0002-audit-manifest.md",
+   "specs/skip_inventory.py",
+   "src/veracium/cli.py",
+   "src/veracium/credentials.py",
+   "src/veracium/mcp_server.py",
+   "src/veracium/store/release_migration.py",
+   "src/veracium/store/schema_version.py",
+   "src/veracium/why.py",
+   "tests/test_0031_server_reports_itself.py",
+   "tests/test_0042_retired_overrides.py",
+   "tests/test_0048_decay_bounds.py",
+   "tests/test_0055_r6_closure.py",
+   "tests/test_0055_reviewer_obligations.py",
+   "tests/test_why_cli.py"
   ]
  },
  "perturbations": [
@@ -20312,7 +20349,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_a_legacy_row_in_isoformat_plus0000_form_migrates",
    "outcome": "KILLED",
-   "pytest": "1 failed, 11 passed in 2.32s",
+   "pytest": "1 failed, 11 passed in 2.73s",
    "what": "present keys compared as strings: a '+00:00' legacy value re-serialised as 'Z' falsely refuses"
   },
   {
@@ -20342,7 +20379,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_an_added_key_with_a_non_default_value_refuses_at_the_chain_step",
    "outcome": "KILLED",
-   "pytest": "1 failed, 11 passed in 2.22s",
+   "pytest": "1 failed, 11 passed in 2.40s",
    "what": "a key the dump added is accepted whatever its value"
   },
   {
@@ -20372,7 +20409,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_an_undeclared_raw_key_refuses_at_the_chain_step",
    "outcome": "KILLED",
-   "pytest": "1 failed, 11 passed in 2.31s",
+   "pytest": "1 failed, 11 passed in 2.32s",
    "what": "a raw key no model declares is dropped silently, outside the retired set (0016 D2)"
   },
   {
@@ -20417,7 +20454,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_an_undeclared_raw_key_refuses_at_the_chain_step",
    "outcome": "KILLED",
-   "pytest": "9 failed, 3 passed in 1.75s",
+   "pytest": "9 failed, 3 passed in 1.77s",
    "what": "the legacy row read through the model: its dropped keys and refilled defaults pass vacuously"
   },
   {
@@ -20460,7 +20497,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_a_missing_observed_at_is_filled_from_the_one_clock_read",
    "outcome": "KILLED",
-   "pytest": "8 failed, 4 passed in 1.65s",
+   "pytest": "8 failed, 4 passed in 1.73s",
    "what": "the clock re-read per row: the fill is not the recorded value"
   },
   {
@@ -20493,7 +20530,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_a_present_observed_at_is_kept",
    "outcome": "KILLED",
-   "pytest": "3 failed, 9 passed in 2.11s",
+   "pytest": "3 failed, 9 passed in 2.20s",
    "what": "a present observed_at overwritten with the migration's clock"
   },
   {
@@ -20523,7 +20560,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_a_perturbed_stamp_refuses_at_the_stamp",
    "outcome": "KILLED",
-   "pytest": "1 failed, 11 passed in 2.25s",
+   "pytest": "1 failed, 11 passed in 2.39s",
    "what": "the stamp postcondition reads the value the step meant to write, not the database"
   },
   {
@@ -20554,7 +20591,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_a_perturbed_store_identity_refuses_at_its_step",
    "outcome": "KILLED",
-   "pytest": "1 failed, 11 passed in 2.27s",
+   "pytest": "1 failed, 11 passed in 2.44s",
    "what": "the identity postcondition run once, at the end: it still names its step, after later steps wrote"
   },
   {
@@ -20584,7 +20621,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_a_perturbed_stamp_refuses_at_the_stamp",
    "outcome": "KILLED",
-   "pytest": "1 failed, 11 passed in 2.26s",
+   "pytest": "1 failed, 11 passed in 2.52s",
    "what": "a failed postcondition commits the migration's writes before refusing"
   },
   {
@@ -20616,7 +20653,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_two_legacy_outcome_rows_both_convert",
    "outcome": "KILLED",
-   "pytest": "2 failed, 10 passed in 2.24s",
+   "pytest": "2 failed, 10 passed in 2.70s",
    "what": "research stage-2 F1: the step converts only the first legacy outcome row; a postcondition that took its outcome set from the step would find nothing to check"
   },
   {
@@ -20665,7 +20702,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_a_legacy_row_in_isoformat_plus0000_form_migrates",
    "outcome": "KILLED",
-   "pytest": "11 failed, 1 passed in 1.51s",
+   "pytest": "11 failed, 1 passed in 1.66s",
    "what": "research stage-2 F2: the step writes a row that is not JSON; the postcondition must refuse, never raise"
   },
   {
@@ -20699,7 +20736,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_a_perturbed_outcome_chain_refuses_at_its_step",
    "outcome": "KILLED",
-   "pytest": "3 failed, 9 passed in 2.35s",
+   "pytest": "3 failed, 9 passed in 2.49s",
    "what": "the chain step's postcondition removed"
   },
   {
@@ -20729,7 +20766,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_a_skipped_wiki_drop_refuses_at_its_step",
    "outcome": "KILLED",
-   "pytest": "1 failed, 11 passed in 2.18s",
+   "pytest": "1 failed, 11 passed in 2.62s",
    "what": "the wiki step's postcondition removed"
   },
   {
@@ -20759,7 +20796,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_a_perturbed_store_identity_refuses_at_its_step",
    "outcome": "KILLED",
-   "pytest": "1 failed, 11 passed in 2.24s",
+   "pytest": "1 failed, 11 passed in 2.40s",
    "what": "the identity step's postcondition removed"
   },
   {
@@ -20789,7 +20826,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_a_perturbed_baseline_event_refuses_at_its_step",
    "outcome": "KILLED",
-   "pytest": "1 failed, 11 passed in 2.21s",
+   "pytest": "1 failed, 11 passed in 2.41s",
    "what": "the baseline step's postcondition removed"
   },
   {
@@ -20819,7 +20856,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_a_skipped_store_epoch_refuses_at_its_step",
    "outcome": "KILLED",
-   "pytest": "1 failed, 11 passed in 2.17s",
+   "pytest": "1 failed, 11 passed in 2.76s",
    "what": "the epoch step's postcondition removed"
   },
   {
@@ -20849,7 +20886,7 @@
    "killer_failed": true,
    "killing_cell": "tests/test_0013_pa1_campaign_cells.py::test_cell_a_perturbed_stamp_refuses_at_the_stamp",
    "outcome": "KILLED",
-   "pytest": "1 failed, 11 passed in 2.22s",
+   "pytest": "1 failed, 11 passed in 2.33s",
    "what": "the stamp's postcondition removed"
   }
  ],
@@ -20907,8 +20944,8 @@
   "perturbations_not_applicable": 109,
   "rows": 17,
   "seconds": {
-   "part_a": 146,
-   "total": 222
+   "part_a": 151,
+   "total": 236
   }
  }
 }

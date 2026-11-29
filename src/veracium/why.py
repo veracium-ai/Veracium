@@ -301,8 +301,9 @@ def _fmt(v: Any) -> str:
 
 def render(bio: Biography) -> str:
     if not bio.found:
-        return (f"no edge {bio.edge_id!r} for user {bio.user_id!r} "
-                f"(try: veracium why --user {bio.user_id} --find <text>)")
+        # specs/0055 §4g E1 (round 7, research's ruling on R7-01's class): a miss names what was not found by its
+        # kind, never the id or user the operator passed
+        return "no edge with the given id for the given user (try: veracium why --user <user> --find <text>)"
     e = bio.edge or {}
     prov = e.get("provenance") or {}
     out = [f"{_summary(e)}", f"  id            {e.get('id')}"]
@@ -397,7 +398,7 @@ def to_json(bio: Biography) -> dict:
 
 def render_find(user_id: str, text: str, hits: list) -> str:
     if not hits:
-        return f"no edge for user {user_id!r} mentions {text!r}\n"
+        return "no fact mentions the given text\n"      # specs/0055 §4g E1 (round 7): never the operator's text
     out = []
     for h in hits:
         tag = "active" if h["active"] else f"retired:{h['invalidation_reason'] or '?'}"

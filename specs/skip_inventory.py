@@ -151,6 +151,16 @@ INVENTORY = [
                             "strategy 10 of the 0055 rounds 1-6 review) builds the served server, so the three "
                             "run cells skip without the SDK (the pydantic-floor lane); the digest cell runs without "
                             "it. Author line: all PASS with mcp installed"),
+    ("tests/test_0055_reviewer_obligations.py", "importorskip", "anthropic",
+     "optional-dependency", "the optional Anthropic SDK — the 0055 round-7 reviewer file's README requires it (its "
+                            "startup cases construct the reference provider), so its run cell skips without the extra "
+                            "in every shard lane; CI's reviewer-files job installs it and refuses the skip "
+                            "(VERACIUM_REVIEWER_EXTRAS_REQUIRED=1). Author line: PASS with anthropic installed"),
+    ("tests/test_0055_r7_closure.py", "importorskip", "mcp",
+     "optional-dependency", "the optional MCP SDK — specs/0055 round 7's live stdio cases (the SDK's log lines, its "
+                            "unknown-tool, -prompt and -resource answers, the capability line) start the real server, "
+                            "so those two cells skip without the SDK (the pydantic-floor lane); the file's other cells "
+                            "run without it. Author line: all PASS with mcp installed"),
     ("tests/test_0055_r4_closure.py", "importorskip", "mcp",
      "optional-dependency", "the optional MCP SDK — specs/0055 round 4's served-surface closures (R4-02's fresh cache "
                             "through MCP and the adapter binding, R4-03's sweep of every served tool) build or reach the "

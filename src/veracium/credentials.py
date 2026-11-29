@@ -820,6 +820,11 @@ DISPLAY_CARRIERS = {
     "outward_text:field": "ArgumentRefused.field: printed only when it is a declared argument or field name, else `[argument]`",
     "outward_text:allowed": "ArgumentRefused.allowed: built only from module constants at every raise (the R6 census)",
     "outward_text:class_name": "type(exc).__name__ at outward_text: a program identifier (out of scope, as above)",
+    # the interpreter's own display when an exception ends the process (round 7's R7-02)
+    "interpreter:SystemExit.code": "printed by the interpreter, as str(code), when it is neither None nor an int; "
+                                   "`args` do not reach it. An entry passes only None, an int or a `ProductExit` "
+                                   "(`entry_exit`), a withheld SystemExit is a fresh one whose code is its withheld "
+                                   "message, and the final check reads the code (`_exit_display_safe`)",
 }
 
 
@@ -844,6 +849,13 @@ def withheld_defect(exc: BaseException) -> BaseException:
 _GROUP_DEPTH = 64
 
 
+def _content_free(exc: BaseException, msg: str) -> BaseException:
+    """The last-resort replacement (round 7: a termination stays a termination). An `Exception` is replaced by a
+    `RuntimeError`; anything that is not one (a `BaseException` subclass, a group holding one) by a bare
+    `BaseException`, so a crash never changes category into an ordinary error a caller's `except Exception` takes."""
+    return _settled(RuntimeError(msg) if isinstance(exc, Exception) else BaseException(msg))
+
+
 def _withheld(exc: BaseException, depth: int) -> BaseException:
     msg = f"{type(exc).__name__}{_WITHHELD_SUFFIX}"
     if isinstance(exc, BaseExceptionGroup):
@@ -856,7 +868,11 @@ def _withheld(exc: BaseException, depth: int) -> BaseException:
                 return fresh.with_traceback(exc.__traceback__)
         except Exception:                                # noqa: BLE001 - fall through to the content-free defect
             pass
-        return _settled(RuntimeError(msg)).with_traceback(exc.__traceback__)
+        return _content_free(exc, msg).with_traceback(exc.__traceback__)
+    if isinstance(exc, SystemExit):
+        # round 7's R7-02: the interpreter prints a SystemExit's `code`, which replacing `args` leaves as it was, so a
+        # withheld one is always a fresh built-in whose code is the withheld message (exit status 1)
+        return _settled(SystemExit(msg)).with_traceback(exc.__traceback__)
     try:
         exc.args = (msg,)
         _settled(exc)                                    # notes may quote the input (research's S3); so may a cause
@@ -886,9 +902,9 @@ def _withheld(exc: BaseException, depth: int) -> BaseException:
     try:
         fresh = _settled(type(exc)(msg))
         if not _display_safe(fresh):
-            fresh = _settled(RuntimeError(msg))
+            fresh = _content_free(exc, msg)
     except Exception:                                    # noqa: BLE001 - a class whose constructor wants more
-        fresh = _settled(RuntimeError(msg))
+        fresh = _content_free(exc, msg)
     return fresh.with_traceback(exc.__traceback__)
 
 
@@ -954,6 +970,8 @@ def _display_safe(exc: BaseException) -> bool:
                        and not e.get("ctx") and not e.get("url")
                        and all(isinstance(x, int) or x in declared or x == "[key]" for x in e.get("loc") or ())
                        for e in full) and len(full) == len(errs)
+        if isinstance(exc, SystemExit) and not _exit_display_safe(exc):
+            return False                                 # round 7's R7-02: the interpreter's display of its code
         return (len(exc.args) == 1 and isinstance(exc.args[0], str) and _WITHHELD_MSG.fullmatch(exc.args[0]) is not None
                 and _formats_as(exc, exc.args[0]))
     except Exception:                                    # noqa: BLE001 - a check that cannot run is not a pass
@@ -1029,3 +1047,288 @@ class ArgumentTypeRefused(ArgumentRefused, TypeError):
     `ArgumentRefused` (`.field`, `.reason == "not_a_string"`; a served boundary formats it without the value) AND a
     `TypeError`, so the type contracts that predate the screen hold: 0037's `record_procedure` refuses a non-`str`
     argument with a `TypeError`."""
+
+
+# --- §4g E1 at the PROCESS's own streams (round 7's R7-01 and R7-02, with research's stage-1 additions) ---------------
+# The formatters above judge an exception that reaches them. Round 7 found displays that never reach one: argparse's own
+# refusals, the MCP entry's start and configuration refusals, a migration error printed inside its verb, the
+# interpreter's display of a `SystemExit` code, and the MCP SDK's log lines. What follows is the boundary each ENTRY
+# POINT applies ([project.scripts]: `veracium`, with `veracium mcp`, and `veracium-mcp`), and the closed renderers its
+# refusals print through. specs/evidence/0055/outward_sinks.py derives every display sink in src/ and holds each one to
+# a row of its index (tests/test_0055_r7_closure.py).
+
+#: Round 7's R7-02 (research's stage-1 addition 2): the product's own fixed lines that END A PROCESS through a
+#: `SystemExit`, each chosen AT ITS RAISING SITE by a closed id (`ProductExit(<id>)`), never recognised by matching text
+#: at a boundary. An entry boundary passes a `ProductExit` as itself only when its code is exactly its id's line.
+PRODUCT_EXITS = {
+    "cli:provider-help:selfcheck": (
+        "veracium selfcheck needs an LLM provider:\n"
+        "  pip install 'veracium-memory[anthropic]'   # the reference provider\n"
+        "  export ANTHROPIC_API_KEY=sk-...     # its credentials\n"
+        "or run Memory.self_check() with your own Complete callable — see https://docs.veracium.ai/api/"),
+    "cli:provider-help:remember": (
+        "veracium remember needs an LLM provider:\n"
+        "  pip install 'veracium-memory[anthropic]'   # the reference provider\n"
+        "  export ANTHROPIC_API_KEY=sk-...     # its credentials\n"
+        "or use Memory.remember() with your own Complete callable — see https://docs.veracium.ai/api/"),
+    "cli:no-llm": ("internal: this veracium verb should never invoke the LLM "
+                   "— please report this at github.com/veracium-ai/Veracium/issues"),
+    "mcp:unknown-argument": (
+        "veracium-mcp: unknown argument (it is withheld from this stream: it may carry the input; specs/0055 §4g E1). "
+        "This server takes no positional arguments; it is configured via environment variables (see --help)."),
+    "mcp:needs-sdk": "The MCP server needs the SDK: pip install veracium-memory[mcp]",
+    "mcp:capability-invalid": (
+        "veracium-mcp: refusing to start: VERACIUM_MCP_CAPABILITY is not one of ['none', 'direct'] (its value is "
+        "withheld from this stream: it may carry the input; specs/0055 §4g E1). Unset it for 'none'. A mistyped "
+        "attestation must fail here, not run un-attested."),
+    "mcp:erasure-invalid": (
+        "veracium-mcp: refusing to start: VERACIUM_MCP_ERASURE is not one of ['on', 'off'] (its value is withheld from "
+        "this stream: it may carry the input; specs/0055 §4g E1). Unset it for 'on'. A mistyped setting must fail here "
+        "(specs/0031 §4i)."),
+}
+
+
+class ProductExit(SystemExit):
+    """A fixed product line that ends the process (round 7's R7-02). It is constructed from a closed id in
+    `PRODUCT_EXITS` and nothing else, so what it prints is decided where it is raised; an unknown id raises `KeyError`
+    there, a defect. Its `code` is the line, which the interpreter prints (exit status 1)."""
+
+    def __init__(self, exit_id: str):
+        line = PRODUCT_EXITS[exit_id]
+        super().__init__(line)
+        self.exit_id = exit_id
+
+
+def _product_exit_ok(exc: BaseException) -> bool:
+    """A `ProductExit` exactly as the product raises one: the class itself (never a subclass, which could carry its
+    own `code`), a declared id, and the code and args equal to that id's line."""
+    try:
+        if type(exc) is not ProductExit:
+            return False
+        line = PRODUCT_EXITS.get(exc.exit_id) if type(exc.exit_id) is str else None
+        return line is not None and exc.code is line and exc.args == (line,)
+    except Exception:                                    # noqa: BLE001 - a check that cannot run is not a pass
+        return False
+
+
+def entry_exit(exc: BaseException) -> BaseException:
+    """§4g E1 at an ENTRY POINT (round 7's R7-02, closed by an allow-list, research's stage-1 addition 1): the object
+    the entry raises in place of whatever left it. Exactly two kinds pass:
+      - a `SystemExit` whose code is `None` or an `int` (`bool` included): a FRESH built-in `SystemExit` with that code,
+        so no subclass, note or attribute of the original travels with it (the interpreter prints nothing for these);
+      - the product's own `ProductExit`, as raised (`_product_exit_ok`).
+    Everything else, any `BaseException` subclass included (a `SystemExit` with a text code, `GeneratorExit`, a direct
+    `BaseException`, a user subclass), is `withheld_defect`: it still ends the process as a defect of its own class
+    where that renders safely, and its message is withheld. The caller raises the result `from None`."""
+    if isinstance(exc, SystemExit):
+        if _product_exit_ok(exc):
+            return _settled(exc)
+        try:
+            code = exc.code
+        except Exception:                                # noqa: BLE001 - an unreadable code is withheld below
+            code = exc
+        if code is None or type(code) in (int, bool):
+            return SystemExit(code)
+    if _display_safe(exc):
+        return exc                                       # already withheld (an inner entry's result: `veracium mcp`)
+    return withheld_defect(exc)
+
+
+def run_entry(body, argv):
+    """THE entry boundary (round 7's R7-01 and R7-02), shared by `veracium` (`cli.main`, with `veracium mcp`) and
+    `veracium-mcp` (`mcp_server.main`): the process's display hooks become the closed ones, then everything the entry
+    does runs inside one `except BaseException` whose result is `entry_exit`'s, raised `from None`."""
+    install_outward_hooks()
+    try:
+        return body(argv)
+    except BaseException as exc:                         # noqa: BLE001 - every kind, by the allow-list in entry_exit
+        raise entry_exit(exc) from None
+
+
+def _exit_display_safe(exc: SystemExit) -> bool:
+    """The interpreter's own display of a `SystemExit` (round 7's R7-02): it prints `str(code)` for a code that is
+    neither `None` nor an int, and nothing else of the object. Safe: no code, an int code, a withheld message, or a
+    product exit."""
+    if _product_exit_ok(exc):
+        return True
+    code = exc.code
+    if code is None or type(code) in (int, bool):
+        return True
+    return type(code) is str and _WITHHELD_MSG.fullmatch(code) is not None and exc.args == (code,)
+
+
+#: Round 7: the store refusals whose `diff` (their remedy) every raise site builds from literals, versions and the
+#: runtime's own SQLite description, never from the store's objects or path. tests/test_0055_r7_closure.py holds each
+#: raise of these reasons to that. The shape reasons' diffs name the store's tables and columns and are withheld.
+CLOSED_DIFF_REASONS = frozenset({"newer", "invalid-version", "locked", "adoption-refused", "migration-required",
+                                 "unsupported-sqlite"})
+
+
+_MODULE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*")
+
+
+def closed_failure_text(exc: BaseException) -> str:
+    """The closed rendering of a FAILURE for a process stream (round 7's R7-01: the MCP entry's start failure, a
+    migration's package escape). Built from closed fields only, never from `str(exc)`:
+      - a store refusal (`StoreVersionError`): its reason, from the closed `REASONS`, and the two versions when they
+        are ints: a newer store's refusal names the build it needs (0031 §4a-ii);
+      - a `PackageConsistencyError` carrying `closed_remedy`, a text its raising site builds from closed values (an
+        older store's offline-migration remedy);
+      - an `ImportError` naming a module: the module's dotted name (the program's own import), never its message;
+      - an `OSError` with an int `errno`: its class, the errno's symbol and the system's text for it;
+      - anything else: `outward_text`."""
+    import errno as _errno
+    import os as _os
+    from .store.schema_version import StoreVersionError, REASONS
+    if type(exc) is StoreVersionError and exc.reason in REASONS:
+        found = exc.found if type(exc.found) is int else "[withheld]"
+        expected = exc.expected if type(exc.expected) is int else "[withheld]"
+        text = (f"StoreVersionError: cannot open the store: {exc.reason} (found={found}, this build={expected}); its "
+                f"path is withheld from this stream (specs/0055 §4g E1)")
+        if exc.reason in CLOSED_DIFF_REASONS and type(exc.diff) is str:
+            text += f"\n{exc.diff}"                       # the remedy: built from literals and versions at every raise
+        elif exc.diff:
+            text += "\n(what differs names the store's own objects and is withheld here: `veracium doctor` reads it)"
+        return text
+    from .store.schema_version import PackageConsistencyError
+    if isinstance(exc, PackageConsistencyError) and type(exc.closed_remedy) is str:
+        return f"{type(exc).__name__}: {exc.closed_remedy}"
+    if isinstance(exc, ImportError) and type(exc.name) is str and _MODULE_NAME.fullmatch(exc.name):
+        # a module the PROGRAM imports (an optional extra not installed): its name is the program's, and it tells the
+        # operator what to install; the message is not printed (it can carry a path)
+        return f"{type(exc).__name__}: the module {exc.name!r} is not importable (is its extra installed?)"
+    if isinstance(exc, OSError) and type(exc.errno) is int and exc.errno in _errno.errorcode:
+        return (f"{type(exc).__name__} ({_errno.errorcode[exc.errno]}: {_os.strerror(exc.errno)}); its message is "
+                f"withheld from this stream: it may carry the input (specs/0055 §4g E1)")
+    return outward_text(exc)
+
+
+def without_values(text: str, values) -> str:
+    """`text` for a process stream with each CALLER VALUE withheld by identity (round 7): every occurrence of each
+    value, as given, as `os.path.realpath` resolves a path, and as `repr` escapes it, is replaced by a fixed label,
+    longest first; what remains is masked as any store read is (`mask_text`). For a free-text diagnostic another module
+    builds, where the caller's own arguments are known and the text is not closed."""
+    import os as _os
+    forms = set()
+    for v in values:
+        if type(v) is str and v:
+            forms |= {v, repr(v)[1:-1]}
+            try:
+                forms.add(_os.path.realpath(v))
+            except (OSError, ValueError):
+                pass
+    out = text if type(text) is str else ""
+    for form in sorted((f for f in forms if f), key=len, reverse=True):
+        out = out.replace(form, "[a value you passed, withheld from this stream: specs/0055 §4g E1]")
+    return mask_text(out)
+
+
+# The logging, warning and hook sinks (research's stage-1 addition 2). An entry point installs these over the
+# INTERPRETER'S DEFAULTS only: a host, or a test runner, that already replaced one keeps its own.
+
+_WITHHELD_LOG = "its message is withheld from this stream: it may carry the input (specs/0055 §4g E1)"
+
+
+class ClosedText(str):
+    """A log argument its CALL SITE declares closed (round 7): a value drawn from a declared vocabulary (an enum
+    member's value), never caller text. A `str` subclass, so any other handler formats it exactly as the `str`; the
+    index (specs/evidence/0055/outward_sinks.py) holds every construction of one to a declared value."""
+
+
+def _closed_log_arg(a):
+    import enum
+    if a is None or type(a) in (int, float, bool):
+        return a
+    if type(a) is ClosedText:
+        return str.__str__(a)
+    if isinstance(a, enum.Enum) and type(a.value) in (str, int):
+        return a.value                                   # a declared member's value: closed by its declaration
+    return "[withheld]"
+
+
+def closed_log_line(record) -> str:
+    """One log record as a process stream shows it (round 7): a veracium logger's message is its TEMPLATE, a literal
+    of the product's (the index holds every veracium logging call to a literal), with each argument printed only when
+    it is a number, a flag, `None` or a declared enum member, else `[withheld]`. Any other logger's message (the MCP
+    SDK's, which echo protocol input, and asyncio's) is withheld; an attached exception prints as its class name."""
+    name = record.name if type(record.name) is str else "[logger]"
+    if name.split(".")[0] == "veracium" and type(record.msg) is str:
+        args = record.args
+        try:
+            if isinstance(args, tuple) and args:
+                text = record.msg % tuple(_closed_log_arg(a) for a in args)
+            elif args:                                   # a mapping of arguments: none is shown
+                text = record.msg + " [arguments withheld]"
+            else:
+                text = record.msg
+        except Exception:                                # noqa: BLE001 - a template that will not format is shown bare
+            text = record.msg
+    else:
+        text = _WITHHELD_LOG
+    line = f"{name} {record.levelname}: {text}"
+    exc = record.exc_info[1] if isinstance(record.exc_info, tuple) and len(record.exc_info) == 3 else None
+    if isinstance(exc, BaseException):
+        line += f" [{type(exc).__name__}: {_WITHHELD_LOG}]"
+    return line
+
+
+import logging as _logging                               # noqa: E402 - the handler below is a logging.Handler
+
+
+class WithheldStderrHandler(_logging.Handler):
+    """A stderr handler that prints `closed_log_line` (round 7). It reads `sys.stderr` at each record, as the
+    interpreter's last-resort handler does, so it follows a replaced stream."""
+
+    def emit(self, record):
+        import sys
+        try:
+            sys.stderr.write(closed_log_line(record) + "\n")
+        except Exception:                                # noqa: BLE001 - logging must never raise into the caller
+            pass
+
+
+def _withheld_unraisable(unraisable) -> None:
+    import sys
+    exc = unraisable.exc_value
+    kind = type(exc).__name__ if isinstance(exc, BaseException) else "an exception"
+    sys.stderr.write(f"Exception ignored: {kind}; {_WITHHELD_LOG}\n")
+
+
+def _withheld_thread_exception(args) -> None:
+    import sys
+    exc = args.exc_value
+    if isinstance(exc, SystemExit):
+        return                                           # the interpreter's own rule: a thread's SystemExit is silent
+    kind = type(exc).__name__ if isinstance(exc, BaseException) else "an exception"
+    sys.stderr.write(f"Exception in a thread: {kind}; {_WITHHELD_LOG}\n")
+
+
+def _withheld_showwarning(message, category, filename, lineno, file=None, line=None) -> None:
+    import sys
+    name = category.__name__ if isinstance(category, type) else "Warning"
+    own = isinstance(category, type) and str(category.__module__).split(".")[0] == "veracium"
+    text = _WITHHELD_LOG                                 # another package's warning may quote its input
+    if own and type(message) is str:
+        text = message
+    elif own and isinstance(message, Warning) and len(message.args) == 1 and type(message.args[0]) is str:
+        text = message.args[0]                           # a veracium warning's text (the index holds each to a closed one)
+    (file or sys.stderr).write(f"{name}: {text}\n")
+
+
+def install_outward_hooks() -> None:
+    """At an entry point (round 7): replace each of the interpreter's DEFAULT display hooks that print an exception's
+    or a warning's own text with a closed one: the unraisable hook (destructor errors), the thread exception hook,
+    `warnings.showwarning` and logging's last-resort handler (used when no handler is configured; asyncio's
+    never-retrieved exceptions reach it). A hook something else already replaced (a host's, a test runner's) is
+    left alone."""
+    import sys
+    import threading
+    import warnings
+    if sys.unraisablehook is sys.__unraisablehook__:
+        sys.unraisablehook = _withheld_unraisable
+    if threading.excepthook is threading.__excepthook__:
+        threading.excepthook = _withheld_thread_exception
+    if warnings.showwarning is warnings._showwarning_orig:
+        warnings.showwarning = _withheld_showwarning
+    if type(_logging.lastResort) is _logging._StderrHandler:
+        _logging.lastResort = WithheldStderrHandler(_logging.WARNING)

@@ -1,5 +1,5 @@
 {
- "about": "0055's external reviewer obligations files, byte for byte from each round's results archive (coordination inbox/archive/); run unmodified by tests/test_0055_reviewer_obligations.py (strategy 10 of the rounds 1-6 review, 2026-11-28). 'cases' is the count each passes at ca6eaadd, from a git-less export with REVIEW_PIN set.",
+ "about": "0055's external reviewer obligations files, byte for byte from each round's results archive (coordination inbox/archive/); run unmodified by tests/test_0055_reviewer_obligations.py (strategy 10 of the rounds 1-6 review, 2026-11-28). 'cases' is the count each passes, from a git-less export with REVIEW_PIN set (rounds 4-6 at ca6eaadd, round 7 after its fixes); 'expected_failures' names a case that must FAIL by assertion, with the reason (round 7's R7-03 case applies the stage-2 mutant itself in memory, so its failure is that mutant's kill). 'requires' names an optional extra a file's own README requires beyond mcp (round 7's startup cases construct the reference provider): the file is skipped without it, except in CI's reviewer-files job, which installs it and refuses the skip (VERACIUM_REVIEWER_EXTRAS_REQUIRED=1).",
  "files": {
   "round4": {
    "cases": 22,
@@ -28,6 +28,21 @@
    },
    "results_archive": "0055-round6-review-results.tar.gz",
    "results_archive_sha256": "f175fe10febcfef44676b9dab8ef1c67d374969b6007eec9578e6a4b322a1aee"
+  },
+  "round7": {
+   "cases": 24,
+   "expected_failures": {
+    "test_round7_obligations.py::test_r7_03_classified_equivalent_prefix_mutant_cannot_display_input": "the case applies formats-as-prefix-any's exact replacement to _formats_as in memory and asserts no leak: it fails while that mutant is NOT equivalent, which R7-03 established and the product's prefix check keeps true"
+   },
+   "file": "test_round7_obligations.py",
+   "members": {
+    "round7/test_round7_obligations.py": "bde7adb00b11e6c1225c983feb0774c5874b370feb0aaf59ffc6745549050212"
+   },
+   "requires": [
+    "anthropic"
+   ],
+   "results_archive": "0055-round7-review-results.tar.gz",
+   "results_archive_sha256": "b0ae310034e1956439a5b54de14d4e68100639748f79ddfb5ec827198771bdbc"
   }
  }
 }

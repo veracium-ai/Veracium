@@ -119,14 +119,14 @@ OVERRIDE = {  # (module, line) -> reason class, where the module default is not 
     ("store/sqlite.py", 4407): "control-flow", ("store/sqlite.py", 3414): "argument-check",
     ("store/revocation.py", 56): "predicate-helper", ("store/revocation.py", 110): "control-flow", ("store/revocation.py", 145): "control-flow",
     ("store/revocation_sweep.py", 172): "control-flow", ("store/revocation_sweep.py", 192): "control-flow",
-    ("store/schema_version.py", 1987): "argument-check", ("store/schema_version.py", 2179): "control-flow",
+    ("store/schema_version.py", 1993): "argument-check", ("store/schema_version.py", 2188): "control-flow",
     ("telemetry.py", 466): "control-flow", ("telemetry.py", 487): "control-flow", ("telemetry.py", 514): "control-flow",
-    ("mcp_server.py", 1160): "cli-usage", ("mcp_server.py", 1166): "cli-usage", ("mcp_server.py", 1172): "cli-usage", ("mcp_server.py", 1192): "cli-usage",
     ("source_identity.py", 59): "argument-check", ("_json.py", 43): "control-flow", ("introspect.py", 54): "argument-check",
     ("__init__.py", 309): "control-flow",   # carried: __init__.py:_agent_call_path:RETURN_NONE:1
     ("__init__.py", 2198): "control-flow",   # carried: __init__.py:Memory._trust_scope_gate:RETURN_NONE:1
     ("__init__.py", 2807): "control-flow",   # carried: __init__.py:Memory.forget_everything_confirm:RAISE:2
     ("__init__.py", 2837): "internal-invariant",   # carried: __init__.py:Memory.source_revocations:RAISE:1
+    ("credentials.py", 1145): "cli-usage",   # specs/0055 round 7: run_entry, the one boundary of both entry points (veracium, veracium-mcp); its raise is the CLI's exit, not the recogniser's predicate
     ("__init__.py", 2882): "internal-invariant",   # specs/0022 §4g: a store without revocation support refuses, the Store base's refusing-default class
     ("adapters/_surface.py", 50): "internal-invariant",   # specs/0053: _registered:RAISE:1, the MCP server exposes no tool manager
     ("adapters/_surface.py", 54): "internal-invariant",   # specs/0053: _registered:RAISE:2, the served tools differ from the ones bound
@@ -157,15 +157,15 @@ OVERRIDE = {  # (module, line) -> reason class, where the module default is not 
     ("schema.py", 720): "predicate-helper",   # RII-R2-01: schema.py:assertion_view:RETURN_NONE:1
     ("schema.py", 1486): "internal-invariant",   # RII-R2-01: schema.py:_check_assertion_view_partition:RAISE:1
     ("store/migration.py", 825): "control-flow",   # carried: store/migration.py:preimage_fields:FILTER_RETURN:1
-    ("store/release_migration.py", 937): "predicate-helper",   # carried: store/release_migration.py:_mintable_base:RETURN_NONE:1
-    ("store/release_migration.py", 1572): "argument-check",   # carried: store/release_migration.py:_record_row:RAISE:1
-    ("store/release_migration.py", 1579): "predicate-helper",   # carried: store/release_migration.py:_readback_is_bound:BOOL_RETURN:1
-    ("store/release_migration.py", 1622): "argument-check",   # carried: store/release_migration.py:classify_recovery:RAISE:1
-    ("store/release_migration.py", 1712): "control-flow",   # carried: store/release_migration.py:run_release_rung:RAISE:3
-    ("store/schema_version.py", 1989): "argument-check",   # carried: store/schema_version.py:open_versioned:RAISE:2
-    ("store/schema_version.py", 1991): "argument-check",   # carried: store/schema_version.py:open_versioned:RAISE:3
-    ("store/schema_version.py", 1993): "argument-check",   # carried: store/schema_version.py:open_versioned:RAISE:4
-    ("store/schema_version.py", 2000): "argument-check",   # carried: store/schema_version.py:open_versioned:RAISE:5
+    ("store/release_migration.py", 947): "predicate-helper",   # carried: store/release_migration.py:_mintable_base:RETURN_NONE:1
+    ("store/release_migration.py", 1582): "argument-check",   # carried: store/release_migration.py:_record_row:RAISE:1
+    ("store/release_migration.py", 1589): "predicate-helper",   # carried: store/release_migration.py:_readback_is_bound:BOOL_RETURN:1
+    ("store/release_migration.py", 1632): "argument-check",   # carried: store/release_migration.py:classify_recovery:RAISE:1
+    ("store/release_migration.py", 1722): "control-flow",   # carried: store/release_migration.py:run_release_rung:RAISE:3
+    ("store/schema_version.py", 1995): "argument-check",   # carried: store/schema_version.py:open_versioned:RAISE:2
+    ("store/schema_version.py", 1997): "argument-check",   # carried: store/schema_version.py:open_versioned:RAISE:3
+    ("store/schema_version.py", 1999): "argument-check",   # carried: store/schema_version.py:open_versioned:RAISE:4
+    ("store/schema_version.py", 2006): "argument-check",   # carried: store/schema_version.py:open_versioned:RAISE:5
     ("store/sqlite.py", 4323): "control-flow",   # carried: store/sqlite.py:SqliteStore._erase_preview_keys:FILTER_RETURN:1
     ("trust_tools.py", 66): "internal-invariant",   # carried: trust_tools.py:TrustRefused.__init__:RAISE:1
     ("trust_tools.py", 105): "control-flow",   # carried: trust_tools.py:_sorted_keys:FILTER_RETURN:1
@@ -534,17 +534,17 @@ e("store/migration.py", 87, "store.migration.postcondition", "0013", "§4f (v33,
 e("store/migration.py", 848, "store.migration.version", "0013", "§4", "refuse")
 e("store/migration.py", 871, "store.migration.version", "0013", "§4", "refuse")
 e("store/sqlite.py", 3831, "store.notice.state-domain", "0041", "§11.6.6 (T4: the notice state's one writer)", "refuse")
-e("store/schema_version.py", 2033, "store.open.invalid-version", "0007", "§4a", "refuse")
-e("store/schema_version.py", 2110, "store.open.legacy", "0007", "§4h", "refuse")
-e("store/schema_version.py", 2120, "store.open.legacy", "0007", "§4h", "refuse")
-e("store/schema_version.py", 2136, "store.open.legacy", "0007", "§4h", "refuse")
-e("store/schema_version.py", 2146, "store.open.legacy", "0007", "§4h", "refuse")
-e("store/schema_version.py", 2020, "store.open.locked", "0007", "§4a", "refuse")
-e("store/schema_version.py", 2037, "store.open.newer", "0007", "§4a", "refuse")
-e("store/schema_version.py", 2007, "store.open.runtime-unsupported", "0007", "§4a-viii", "refuse")
-e("store/schema_version.py", 1905, "store.open.unaccepted-shape", "0007", "§4a-v", "refuse")
-e("store/schema_version.py", 1912, "store.open.unaccepted-shape", "0007", "§4a-v", "refuse")
-e("store/schema_version.py", 1920, "store.open.unaccepted-shape", "0007", "§4a-v", "refuse")
+e("store/schema_version.py", 2039, "store.open.invalid-version", "0007", "§4a", "refuse")
+e("store/schema_version.py", 2119, "store.open.legacy", "0007", "§4h", "refuse")
+e("store/schema_version.py", 2129, "store.open.legacy", "0007", "§4h", "refuse")
+e("store/schema_version.py", 2145, "store.open.legacy", "0007", "§4h", "refuse")
+e("store/schema_version.py", 2155, "store.open.legacy", "0007", "§4h", "refuse")
+e("store/schema_version.py", 2026, "store.open.locked", "0007", "§4a", "refuse")
+e("store/schema_version.py", 2043, "store.open.newer", "0007", "§4a", "refuse")
+e("store/schema_version.py", 2013, "store.open.runtime-unsupported", "0007", "§4a-viii", "refuse")
+e("store/schema_version.py", 1911, "store.open.unaccepted-shape", "0007", "§4a-v", "refuse")
+e("store/schema_version.py", 1918, "store.open.unaccepted-shape", "0007", "§4a-v", "refuse")
+e("store/schema_version.py", 1926, "store.open.unaccepted-shape", "0007", "§4a-v", "refuse")
 e("store/sqlite.py", 2746, "store.outcome.context-ref", "0009", "§4c", "refuse")
 e("store/sqlite.py", 2674, "store.read.input-claimed", "0010", "§4b", "withhold")
 e("store/sqlite.py", 2671, "store.read.output-not-visible", "0010", "§4b", "withhold")

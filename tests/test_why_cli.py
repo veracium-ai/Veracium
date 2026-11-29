@@ -163,7 +163,8 @@ def test_an_unknown_edge_is_reported_not_invented():
         try:
             bio = why.gather(mem.store, U, "e-000000000000")
             assert not bio.found and bio.edge is None and bio.events == []
-            assert "no edge 'e-000000000000'" in why.render(bio)
+            assert why.render(bio).startswith("no edge with the given id")      # 0055 round 7: never the id
+            assert "e-000000000000" not in why.render(bio)
             # another user's edge is not this user's
             pet = _by(mem.store, "has_pet")[0]
             assert not why.gather(mem.store, "someone-else", pet.id).found

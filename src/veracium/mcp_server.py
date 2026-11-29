@@ -877,6 +877,60 @@ def _hide_inputs_in_sdk_validation(server) -> None:
         tool.fn_metadata.arg_model = create_model(base.__name__, __base__=(base, _HiddenInput))
 
 
+#: specs/0055 §4g E1 (round 7): the tool result for a call naming no registered tool. The SDK's own is
+#: "Unknown tool: <name>", the model's argument echoed back through a route no `_served` boundary sees.
+UNKNOWN_TOOL_TEXT = "Unknown tool (its name is withheld from this surface: it may carry the input; specs/0055 §4g E1)"
+
+
+def _close_sdk_unknown_tool(server) -> None:
+    """specs/0055 §4g E1 (round 7, found by dev's stdio probe beside R7-01): the SDK's tool manager refuses a call to
+    an unregistered tool with the requested name in its error, which the SDK returns to the model as the tool result.
+    The manager's `call_tool` is wrapped so that refusal carries `UNKNOWN_TOOL_TEXT`; a registered tool's call is the
+    SDK's own, unchanged. I17 holds the outcome on the served stdio route (tests/test_0055_r7_closure.py)."""
+    manager = server._tool_manager
+    sdk_call_tool = manager.call_tool
+
+    async def call_tool(name, arguments, context=None, convert_result=False):
+        if manager.get_tool(name) is None:
+            from mcp.server.fastmcp.exceptions import ToolError
+            raise ToolError(UNKNOWN_TOOL_TEXT)
+        return await sdk_call_tool(name, arguments, context=context, convert_result=convert_result)
+
+    manager.call_tool = call_tool
+
+
+def _close_sdk_request_errors(server) -> None:
+    """specs/0055 §4g E1 (round 7, found by the stdio witness beside R7-01): the SDK answers a failed protocol request
+    with the exception's own text (`str(err)`), and its own refusals quote the request: "Unknown prompt: <name>",
+    "Unknown resource: <uri>". Every request handler but the tool call's (whose errors are the tool boundary's:
+    `_served`, `_close_sdk_unknown_tool`) is wrapped so a failure answers with a closed message naming the request
+    type, keeping an `McpError`'s code. I17 holds the outcome on the stdio route (tests/test_0055_r7_closure.py)."""
+    import functools
+    from mcp import types
+    from mcp.shared.exceptions import McpError
+    low = server._mcp_server
+
+    def closed(handler, kind):
+        @functools.wraps(handler)
+        async def wrapped(req):
+            try:
+                return await handler(req)
+            except McpError as exc:
+                code = exc.error.code if type(exc.error.code) is int else 0
+            except Exception:                            # noqa: BLE001 - answered closed, as the SDK would answer it
+                code = 0
+            raise McpError(types.ErrorData(code=code, message=REQUEST_REFUSED_TEXT.format(kind=kind))) from None
+        return wrapped
+
+    for kind, handler in list(low.request_handlers.items()):
+        if kind is not types.CallToolRequest:
+            low.request_handlers[kind] = closed(handler, kind.__name__)
+
+
+#: specs/0055 §4g E1 (round 7): a failed protocol request's answer, by its request type alone.
+REQUEST_REFUSED_TEXT = "{kind} refused (its detail is withheld from this surface: it may carry the input; specs/0055 §4g E1)"
+
+
 def build_server(mem: Memory, *, default_user: str = "default", capability=None,
                  source_id: Optional[str] = None, erasure=None):
     """Construct the MCP server with veracium's tools registered. Separated from
@@ -906,7 +960,7 @@ def build_server(mem: Memory, *, default_user: str = "default", capability=None,
     # The effective capability, to OPERATORS only (specs/0031 punch-list I3):
     # stderr-bound logging, never a tool surface.
     _log.info("veracium-mcp: host capability %r (declared once at construction; "
-              "not model-reachable)", cap.value)
+              "not model-reachable)", _cred.ClosedText(cap.value))   # a declared value (specs/0055 §4g E1, round 7)
 
     # specs/0031 §4b-iii, pinned: `user_id` comes OFF the served tool schemas.
     # The host process is the identity boundary (§4e); a model-supplied
@@ -1069,6 +1123,8 @@ def build_server(mem: Memory, *, default_user: str = "default", capability=None,
                                               issuer=issuer)
 
     _hide_inputs_in_sdk_validation(server)           # specs/0055 §4g E2
+    _close_sdk_unknown_tool(server)                  # specs/0055 §4g E1 (round 7)
+    _close_sdk_request_errors(server)                # specs/0055 §4g E1 (round 7)
     return server
 
 
@@ -1134,6 +1190,21 @@ Options:
 
 
 def main(argv=None) -> None:
+    """The `veracium-mcp` entry point (and `veracium mcp`). specs/0055 §4g E1 (round 7's R7-01 and R7-02): ONE boundary
+    around the whole start: every refusal prints a closed line (a `ProductExit` by its id, or a closed failure text),
+    a `SystemExit` passes only with no code, an int code or as a `ProductExit`, and anything else leaves as
+    `credentials.withheld_defect` rebuilds it (`credentials.entry_exit`). Before anything can log, the process's
+    display hooks are the closed ones, and its log lines are printed by `credentials.WithheldStderrHandler`, which
+    withholds the MCP SDK's messages (they echo protocol input: a malformed line, a method or tool name)."""
+    import logging
+    # FastMCP's own `configure_logging` is a `logging.basicConfig`, a no-op once the root logger has a handler: so on
+    # the stock entry this handler prints every record, at the SDK's INFO level. A host (or a test runner) that
+    # configured logging first keeps its own handlers (basicConfig does nothing then).
+    logging.basicConfig(level=logging.INFO, handlers=[_cred.WithheldStderrHandler()])
+    _cred.run_entry(_main, argv)
+
+
+def _main(argv) -> None:
     import sys
     args = sys.argv[1:] if argv is None else argv
     if "-h" in args or "--help" in args:
@@ -1157,19 +1228,20 @@ def main(argv=None) -> None:
                   "install the package for a version)")
         return
     if args:
-        raise SystemExit(f"veracium-mcp: unknown argument {args[0]!r} (see --help). "
-                         "This server takes no positional arguments; it is "
-                         "configured via environment variables.")
+        raise _cred.ProductExit("mcp:unknown-argument")  # specs/0055 §4g E1 (round 7's R7-01): never the argument
     try:
         _server_cls()
-    except ImportError as e:  # pragma: no cover
-        raise SystemExit("The MCP server needs the SDK: pip install veracium-memory[mcp]") from e
+    except ImportError:  # pragma: no cover
+        raise _cred.ProductExit("mcp:needs-sdk") from None
     try:
         mem = build_memory()
     except Exception as e:
-        # specs/0031 §4a-ii (v22.1, N4): the failure's own text, which for a store refusal carries its remedy. Startup
-        # reads no provider key, so no start failure is the key's: no key hint.
-        raise SystemExit(f"veracium-mcp: failed to start: {e}\n(see veracium-mcp --help)") from e
+        # specs/0031 §4a-ii (v22.1, N4): the failure, which for a store refusal carries its remedy (a newer store's
+        # names the build it needs). specs/0055 §4g E1 (round 7's R7-01): its CLOSED rendering, never its own text,
+        # which names the store's path. Startup reads no provider key, so no start failure is the key's: no key hint.
+        print(f"veracium-mcp: failed to start: {_cred.closed_failure_text(e)}\n(see veracium-mcp --help)",
+              file=sys.stderr)
+        raise SystemExit(1) from None
     # The environment is read ONCE, here, and passed in (specs/0031 §4a; the
     # punch-list's A6 precedence rule). `os.environ.get` yields None when the
     # variable is UNSET (absence → none) and "" when it is set empty (supplied
@@ -1183,16 +1255,10 @@ def main(argv=None) -> None:
     except ValueError as e:
         # build_server resolves the capability first, then the erasure setting (specs/0031 §4i), so the refusal names
         # the capability when it is the invalid one, and the erasure setting otherwise
+        # specs/0055 §4g E1 (round 7's R7-01): the refusal names the variable and its closed values, never the value
         cap_raw = os.environ.get("VERACIUM_MCP_CAPABILITY")
         cap_bad = cap_raw is not None and cap_raw not in [c.value for c in HostCapability]
-        var, closed, unset, why = (("VERACIUM_MCP_CAPABILITY", [c.value for c in HostCapability], "none",
-                                    "A mistyped attestation must fail here, not run un-attested.") if cap_bad else
-                                   ("VERACIUM_MCP_ERASURE", [c.value for c in ErasureSetting], "on",
-                                    "A mistyped setting must fail here (specs/0031 §4i)."))
-        raise SystemExit(
-            f"veracium-mcp: refusing to start: {var}="
-            f"{os.environ.get(var)!r} is not one of "
-            f"{closed} (unset it for '{unset}'). {why}") from e
+        raise _cred.ProductExit("mcp:capability-invalid" if cap_bad else "mcp:erasure-invalid") from None
     server.run()
 
 

@@ -1776,7 +1776,13 @@ class PackageConsistencyError(RuntimeError):
     property of a broken PACKAGE, never of the store on disk, which is why it
     deliberately escapes the closed-outcome boundaries built on this planner
     (0013 round 6 named the class so callers can preserve exactly this and
-    nothing else)."""
+    nothing else).
+
+    `closed_remedy` (specs/0055 §4g E1, round 7): a raising site whose message
+    names the store may set the same remedy built from closed values alone,
+    which a process stream prints in place of the message."""
+
+    closed_remedy = None
 
 
 class PostCommitAuditError(RuntimeError):
@@ -2061,13 +2067,16 @@ def open_versioned(conn: sqlite3.Connection, path: str, *,
                     if older is None:
                         # the remedy names the route that works on every base (0018 §4j.6.4g):
                         # the CLI walks from any base at or above FIRST_MIGRATABLE
-                        raise PackageConsistencyError(
-                            f"store {spath!r} is stamped v{found} and this build "
-                            f"is v{target}: opening does not migrate (specs/0013). "
-                            f"Migrate it offline first: stop every process using the file, "
-                            f"back it up, then run `veracium migrate --db ... "
-                            f"--i-have-quiesced --backup REF`, which walks it to v{target} "
-                            f"one schema version at a time")
+                        remedy = (f"is stamped v{found} and this build "
+                                  f"is v{target}: opening does not migrate (specs/0013). "
+                                  f"Migrate it offline first: stop every process using the file, "
+                                  f"back it up, then run `veracium migrate --db ... "
+                                  f"--i-have-quiesced --backup REF`, which walks it to v{target} "
+                                  f"one schema version at a time")
+                        err = PackageConsistencyError(f"store {spath!r} {remedy}")
+                        # specs/0055 §4g E1 (round 7): the remedy without the path, for a process stream (two ints)
+                        err.closed_remedy = f"the store {remedy}"
+                        raise err
                     older(conn, spath, found, objs, found, runtime=status)
                     _validated_current(conn, spath, found, require_stamp=True, target=target)
                     result = OpenResult("migrated", store_changed=True,

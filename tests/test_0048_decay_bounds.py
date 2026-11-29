@@ -846,7 +846,7 @@ SRC_NONLITERAL = {
     ('veracium/store/schema_version.py:manifest', 'e570e7c925fadb4580eb2e4ebaf2fe8b625768b9db63f9944145c77fef3f90b8'):
         (1, '_OBJECTS', '605a66d54de65139'),
     ('veracium/store/schema_version.py:open_versioned', 'bb4024dac0c6ee3c63c8899509bbacab1a9dc1dfc5c4b5d4f8f9caa0f999ebf9'):
-        (2, "f'PRAGMA user_version = {target}'", '97fe282024360f8a'),
+        (2, "f'PRAGMA user_version = {target}'", 'b38c31f4ed57a8d5'),   # re-reviewed 2026-11-29 (specs/0055 round 7): the older-store refusal gained a closed remedy beside its message; the SQL is still fixed by the int target alone
     ('veracium/store/schema_version.py:verify_reproduction', 'f1faaebed47e985137dd526dd1df36ee06707c126d20e91259e9583d40926338'):
         (1, 'd', '9b13912394de2129'),
 }
@@ -870,7 +870,7 @@ DB_ADMITTED = {"DataError", "DatabaseError", "Error", "IntegrityError", "Interfa
 # the one same-named non-database read in src/: (module, containing function, receiver, attribute) -> that function's
 # whole digest. Round 6: a receiver's spelling proves nothing (`import shutil as args`), so the function is reviewed
 # and frozen, and the attribute may be read or passed but is never the function of a call
-DB_NAME_EXCEPTIONS = {("veracium/cli.py", "_migrate", "args", "backup"): "a3449f0b50faa60c99970f93f188694ccbcde1ed853dcaa6d38992dff087b2a4"}
+DB_NAME_EXCEPTIONS = {("veracium/cli.py", "_migrate", "args", "backup"): "63b2385a6c9880d975f19a2c54517f07ba3753cd0c7911e78effda0fdeb144cb"}   # re-reviewed 2026-11-29, specs/0055 round 7 (R7-01): the backup refusal names the rule, not the reference; `args.backup` is still the parsed option, never a connection
 # round 5 (W2): callable accessors reach an attribute with no attribute node. src/ uses none, so all refuse, by
 # attribute, by name and by import
 ACCESSORS = {"attrgetter", "methodcaller", "getattr_static"}
@@ -901,14 +901,20 @@ SRC_IMPORTS = {
     "json": {"JSONDecodeError", "JSONDecoder", "dump", "dumps", "load", "loads"},
     "langchain_core.tools": {"StructuredTool", "ToolException"},     # specs/0053: veracium.adapters.langchain, an optional extra
     "pydantic_ai": {"ModelRetry", "Tool"},                            # specs/0053: veracium.adapters.pydantic_ai, an optional extra
-    "logging": {"Formatter", "INFO", "Logger", "getLogger"},
+    "logging": {"Formatter", "Handler", "INFO", "Logger", "WARNING", "_StderrHandler", "basicConfig", "getLogger",
+                "lastResort"},   # 0055 round 7 (R7-01): the withholding stderr handler, the MCP entry's root handler, the last resort it replaces
     "logging.handlers": {"RotatingFileHandler"},
     "math": {"inf", "isfinite", "sqrt"},
+    "errno": {"errorcode"},   # 0055 round 7 (R7-01): an OSError's closed rendering names the errno's symbol
+    "mcp": {"types"},                                     # 0055 round 7: the SDK's request-error closure (an optional extra)
+    "mcp.types": {"CallToolRequest", "ErrorData"},        # 0055 round 7: the request types it wraps, and its closed answer
     "mcp.server.fastmcp": {"FastMCP"},
+    "mcp.server.fastmcp.exceptions": {"ToolError"},       # 0055 round 7: the closed unknown-tool refusal
+    "mcp.shared.exceptions": {"McpError"},                # 0055 round 7: the closed request-error answer
     "mcp.server.mcpserver": {"MCPServer"},
     "msvcrt": {"LK_NBLCK", "LK_UNLCK", "locking"},
     "os": {"O_CREAT", "O_RDWR", "close", "environ", "fsencode", "fstat", "fsync", "getpid", "lseek", "lstat", "name", "open",
-        "path", "replace", "write"},
+        "path", "replace", "strerror", "write"},   # 0055 round 7: strerror, an errno's own system text
     "os.path": {"basename", "exists", "isabs", "join", "realpath"},
     "pathlib": {"Path"},
     "platform": {"machine", "python_version", "system"},
@@ -922,9 +928,9 @@ SRC_IMPORTS = {
     "sqlite3": {"Connection", "DatabaseError", "Error", "IntegrityError", "OperationalError", "Row", "connect",
         "sqlite_version"},
     "struct": {"error", "pack", "unpack", "unpack_from"},
-    "sys": {"argv", "stderr", "stdin"},
+    "sys": {"__unraisablehook__", "argv", "stderr", "stdin", "unraisablehook"},   # 0055 round 7: the closed unraisable display
     "tempfile": {"TemporaryDirectory", "mkdtemp"},
-    "threading": {"Lock", "RLock", "Thread", "get_ident"},
+    "threading": {"Lock", "RLock", "Thread", "__excepthook__", "excepthook", "get_ident"},   # 0055 round 7: the closed thread display
     "time": {"monotonic", "perf_counter", "sleep", "time"},
     "traceback": {"format_exception"},
     "types": {"MappingProxyType"},
@@ -935,16 +941,19 @@ SRC_IMPORTS = {
     "urllib.parse": {"quote_from_bytes"},
     "urllib.request": {"Request", "urlopen"},
     "uuid": {"UUID", "uuid4"},
-    "warnings": {"warn"},
+    "warnings": {"_showwarning_orig", "showwarning", "warn"},   # 0055 round 7: the closed warning display
     "weakref": {"WeakKeyDictionary"},
 }
 # every dunder src/ reads: `__globals__`, `__builtins__`, `__match_args__`, `__annotations__` and the rest fall outside it
-SRC_DUNDERS = {"__all__", "__cause__", "__file__", "__func__", "__getitem__", "__init__", "__name__",
+SRC_DUNDERS = {"__all__", "__cause__", "__excepthook__", "__file__", "__func__", "__getitem__", "__init__", "__module__",
+               "__name__", "__unraisablehook__",
                "__new__", "__notes__", "__setattr__", "__slots__", "__store_mutator__", "__str__", "__suppress_context__",
                "__traceback__"}
 # 0055 round 4 (research's S3): `__notes__` is DELETED from a withheld CLI defect (notes may quote the input); never read.
 # 0055 round 6 (R6-01): `__suppress_context__` is READ by the final check on a withheld group (a group's children are not
 # raised `from None`; clearing their cause suppresses their context); never written
+# 0055 round 7 (R7-01): `__unraisablehook__` and `__excepthook__` are READ to tell the interpreter's default display hook
+# from a host's; `__module__` is a warning category's, to tell veracium's own warnings from another package's
 # names src/ does not use, each reaching a namespace, a module or an evaluator whatever holds it
 REACH_NAMES = {"globals", "import_module", "locals", "model_rebuild"}
 # an attribute name src/ does not read: `pathlib.Path.parser` is `posixpath`, a module the member walk cannot see through a
@@ -958,7 +967,8 @@ IMPORT_SITES = {("veracium/portability.py", "import_memory"):
 # a class's attribute that holds a module: the walk stops at a class, so each is named here and refused by name above
 CLASS_HELD_MODULES = {("pathlib", "Path", "parser")}
 # rows the runtime audit cannot import on every lane: a platform's module or an optional extra. The tables stay AST-only
-UNAUDITED_MODULES = {"anthropic", "fcntl", "langchain_core.tools", "mcp.server.fastmcp", "mcp.server.mcpserver", "msvcrt",
+UNAUDITED_MODULES = {"anthropic", "fcntl", "langchain_core.tools", "mcp", "mcp.server.fastmcp", "mcp.server.fastmcp.exceptions",
+                     "mcp.server.mcpserver", "mcp.shared.exceptions", "mcp.types", "msvcrt",
                      "pydantic_ai"}
 # the one own module src/ passes as a value: (module, function, name) -> that function's whole digest
 OWN_MODULE_VALUES = {("veracium/store/sqlite.py", "SqliteStore.upsert_embedding", "_semantic"):
@@ -3064,11 +3074,12 @@ def test_a_closure_over_a_methods_self_is_the_method_s():
 
 def test_a_reviewed_function_may_still_not_call_the_named_attribute(monkeypatch):
     """The exception's two conditions are separate: the digest alone would let a re-review admit a call. With the planted
-    `_migrate`'s own digest admitted, its four reads pass and the call alone is refused."""
+    `_migrate`'s own digest admitted, its three reads pass and the call alone is refused (four reads until 0055 round 7,
+    whose backup refusal names the rule and no longer reads the value)."""
     rel, key = _CLI, next(iter(DB_NAME_EXCEPTIONS))
     others = _r5_others(_CLI, _CLI_AT, '    args.backup("x")\n' + _CLI_AT)
     fn = next(n for n in ast.parse(others[rel]).body if isinstance(n, ast.FunctionDef) and n.name == "_migrate")
-    assert len(_gate(SQLITE.read_text(), others)) == 5, "the four reads and the call, before the digest is admitted"
+    assert len(_gate(SQLITE.read_text(), others)) == 4, "the three reads and the call, before the digest is admitted"
     monkeypatch.setitem(DB_NAME_EXCEPTIONS, key, _digest(fn))
     bad = _gate(SQLITE.read_text(), others)       # the same text again: the patched table must reach the memo
     assert len(bad) == 1 and "`.backup` of the database API" in bad[0], bad

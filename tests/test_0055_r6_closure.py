@@ -135,7 +135,12 @@ def test_the_carrier_table_is_exactly_the_renderers_fields():
     assert _namespace(table, "builtin") == _builtin_rendered_attributes() | set(_BUILTIN_NOT_PROBED)
     assert not (_builtin_rendered_attributes() & set(_BUILTIN_NOT_PROBED))   # a probed field leaves the hand list
     assert _namespace(table, "outward_text") == _OUTWARD_TEXT_ROWS
-    assert {k.split(":", 1)[0] for k in table} == {"traceback", "pydantic", "pydantic.error", "builtin", "outward_text"}
+    # round 7's R7-02: the interpreter's own display when an exception ends the process. CPython special-cases one
+    # type there (`SystemExit`: it prints `str(code)` for a code that is neither None nor an int, Python/pythonrun.c's
+    # handle_system_exit); nothing introspectable lists it, so this namespace is the one stated by hand
+    assert _namespace(table, "interpreter") == {"SystemExit.code"}
+    assert {k.split(":", 1)[0] for k in table} == {"traceback", "pydantic", "pydantic.error", "builtin", "outward_text",
+                                                   "interpreter"}
 
 
 @pytest.mark.parametrize("row", ["traceback:exceptions", "traceback:__notes__", "traceback:_str", "pydantic.error:url",
@@ -248,6 +253,7 @@ IDS = [c[0] for c in CASES]
 #: a properly constructed instance does not render (the probe sets them on a bare instance; the render check would
 #: refuse them anyway)
 _NO_CASE = {
+    "interpreter:SystemExit.code": "a process display, not a traceback: tests/test_0055_r7_closure.py's subprocess cases",
     "traceback:__suppress_context__": "a flag", "traceback:_exc_metadata": "no constructible text",
     "traceback:_exc_type": "a type object", "traceback:_have_exc_type": "a flag", "traceback:_is_syntax_error": "a flag",
     "traceback:max_group_width": "a setting", "traceback:max_group_depth": "a setting",

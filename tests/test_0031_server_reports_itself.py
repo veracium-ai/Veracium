@@ -122,8 +122,10 @@ def test_a_tree_without_metadata_reports_a_marker_that_names_no_release(monkeypa
     assert not any(c.isdigit() for c in mcp_server.SOURCE_TREE_VERSION)
 
 
-def test_a_start_failure_states_its_own_cause_and_names_no_provider_key(tmp_path, monkeypatch):
-    """The newer-stamped store (0054 I7's case): the refusal and its remedy, and no ANTHROPIC_API_KEY hint."""
+def test_a_start_failure_states_its_own_cause_and_names_no_provider_key(tmp_path, monkeypatch, capsys):
+    """The newer-stamped store (0054 I7's case): the refusal and its remedy, and no ANTHROPIC_API_KEY hint. Since 0055
+    round 7 (R7-01) the line is printed to stderr in its closed rendering (the reason, both versions and the remedy,
+    never the store's path) and the process exits 1."""
     db = tmp_path / "newer.db"
     Memory(llm=lambda *a, **k: "", config=MemoryConfig(db_path=str(db))).close()
     c = sqlite3.connect(db)
@@ -140,10 +142,12 @@ def test_a_start_failure_states_its_own_cause_and_names_no_provider_key(tmp_path
     monkeypatch.setattr(provider, "AnthropicComplete", lambda *a, **k: (lambda *x, **y: ""))
     with pytest.raises(SystemExit) as exc:
         mcp_server.main([])
-    msg = str(exc.value)
+    assert exc.value.code == 1
+    msg = capsys.readouterr().err
     assert msg.startswith("veracium-mcp: failed to start:"), msg
     assert "newer" in msg and "SCHEMA_VERSION" in msg, msg
     assert "ANTHROPIC_API_KEY" not in msg, msg
+    assert str(db) not in msg and "newer.db" not in msg, msg      # 0055 §4g E1: the path is the caller's input
 
 
 def test_help_still_lists_the_provider_key(capsys):

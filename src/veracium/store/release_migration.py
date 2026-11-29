@@ -328,17 +328,23 @@ class MigrationAuditWriteError(RuntimeError):
         self.store_changed = facts.store_changed
         self.resulting_state = facts.resulting_state
         self.resulting_version = facts.resulting_version
-        vstr = (f"v{facts.resulting_version}"
-                if facts.resulting_version is not None
-                else facts.resulting_state)
-        super().__init__(
-            f"audit write failed after the operation ran "
-            f"(outcome {facts.outcome!r}, store committed="
-            f"{facts.transaction_committed}, audit_committed={audit_committed}, "
-            f"operation {operation_id!r}, store {store_path!r}, {vstr}); the "
-            f"audit is the record of an irreversible operation and its failure "
-            f"is surfaced loudly, never as migration-failed")
+        super().__init__(self._text(repr(store_path)))
         self.__cause__ = cause
+
+    def _text(self, store: str) -> str:
+        f = self.facts
+        vstr = f"v{f.resulting_version}" if f.resulting_version is not None else f.resulting_state
+        return (f"audit write failed after the operation ran "
+                f"(outcome {f.outcome!r}, store committed="
+                f"{f.transaction_committed}, audit_committed={self.audit_committed}, "
+                f"operation {self.operation_id!r}, store {store}, {vstr}); the "
+                f"audit is the record of an irreversible operation and its failure "
+                f"is surfaced loudly, never as migration-failed")
+
+    def outward_message(self) -> str:
+        """The message for a process stream (specs/0055 §4g E1, round 7's R7-01): every validated field the message
+        carries but the caller's store path, which stays on the exception (`store_path`) for the host."""
+        return self._text("[path withheld from this stream: specs/0055 §4g E1]")
 
 
 class MigrationAuditReadError(RuntimeError):
@@ -365,14 +371,18 @@ class MigrationAuditReadError(RuntimeError):
         self.outcome = outcome
         self.derived_resulting_state = (next(iter(allowed))
                                         if len(allowed) == 1 else "unknown")
-        super().__init__(
-            f"audit readback {failure} for operation {operation_id!r} under "
-            f"kernel outcome {outcome!r}; resulting_state "
-            f"{self.derived_resulting_state!r} (derived-from-outcome — from "
-            f"the frozen outcome-to-states map, never read from the failed "
-            f"record); the audit is the record of the operation and its read "
-            f"failure is surfaced loudly")
+        super().__init__(self.outward_message())
         self.__cause__ = cause
+
+    def outward_message(self) -> str:
+        """The message, built from the validated closed fields alone (specs/0055 §4g E1, round 7: the reviewer's
+        control found it closed; it is built the same way for a process stream as for `str(e)`)."""
+        return (f"audit readback {self.failure} for operation {self.operation_id!r} under "
+                f"kernel outcome {self.outcome!r}; resulting_state "
+                f"{self.derived_resulting_state!r} (derived-from-outcome — from "
+                f"the frozen outcome-to-states map, never read from the failed "
+                f"record); the audit is the record of the operation and its read "
+                f"failure is surfaced loudly")
 
 
 # --------------------------------------------------------------------------

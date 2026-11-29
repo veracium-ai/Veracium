@@ -35,8 +35,10 @@ def _inputs():
                          if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "OVERRIDE")
     plan_inv = json.loads((E / "inventory_at_plan.json").read_text())["sites"]
     target_inv = json.loads((E / "decision_site_inventory_OUTPUT.json").read_text())["sites"]
-    entry = ro.RETIRED_OVERRIDES[KEY]
-    retiring = {"x": {"key": ":".join(entry["group"]) + ":1", "statement": entry["statement"]}}
+    retiring = {}
+    for e in ro.RETIRED_OVERRIDES.values():                  # each group's statements, ordinal by ordinal
+        n = sum(1 for r in retiring.values() if r["key"].rsplit(":", 1)[0] == ":".join(e["group"])) + 1
+        retiring[f"x{len(retiring)}"] = {"key": ":".join(e["group"]) + f":{n}", "statement": e["statement"]}
     # where each declared site is fired, from the committed generation's reviewed points (module:qualname:kind:n)
     fired_in = {}
     for row in json.loads((E / "reviewed_points.json").read_text()).values():
@@ -50,7 +52,7 @@ def _inputs():
 def test_the_real_retirement_holds(generation):
     plan_override, plan_inv, target_inv, retiring, declared = _inputs()
     prev = retiring if generation == "retiring" else {}
-    assert ro.check(ro.RETIRED_OVERRIDES, plan_override, plan_inv, target_inv, prev, declared) == {KEY}
+    assert ro.check(ro.RETIRED_OVERRIDES, plan_override, plan_inv, target_inv, prev, declared) == set(ro.RETIRED_OVERRIDES)
 
 
 def _forge(name):
@@ -78,6 +80,10 @@ def _forge(name):
         e["replaced_by"] = ()
     elif name == "none, with no reason":
         e["replaced_by"], e["reason"] = "none", ""
+    elif name == "one of a group's statements left unretired":
+        del retired[("mcp_server.py", 558)]                  # specs/0055 round 7's group of four, three retired
+    elif name == "a group's statement quoted twice":
+        retired[("mcp_server.py", 558)]["statement"] = retired[("mcp_server.py", 548)]["statement"]
     return retired, plan_override, plan_inv, target_inv, prev, declared
 
 
@@ -92,6 +98,8 @@ FORGED = {
     "an unrelated declared site (SF2)": "are not fired in",
     "no replacement named": "not declared",
     "none, with no reason": "no reason",
+    "one of a group's statements left unretired": "the previous generation recorded",
+    "a group's statement quoted twice": "the previous generation recorded",
 }
 
 
@@ -102,7 +110,7 @@ def test_each_forged_retirement_refuses_by_name():
     # the control beside the forgeries: "none" WITH a reason is a valid retirement
     retired = copy.deepcopy(ro.RETIRED_OVERRIDES)
     retired[KEY]["replaced_by"] = "none"
-    assert ro.check(retired, *_inputs()) == {KEY}
+    assert ro.check(retired, *_inputs()) == set(ro.RETIRED_OVERRIDES)
 
 
 def test_derive_keys_without_the_retirement_still_refuses_the_vanished_group(tmp_path):

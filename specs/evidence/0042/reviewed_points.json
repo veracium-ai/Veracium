@@ -3259,114 +3259,114 @@
   "line": 3831,
   "statement": "raise _SITE_NOTICE_STATE.fire(ValueError("
  },
- "store/schema_version.py:open_versioned:2033:RAISE": {
+ "store/schema_version.py:open_versioned:2039:RAISE": {
   "decision": "enforcement",
   "reason": "enforces 0007 §4a (refuse) through site store.open.invalid-version",
   "reviewer": "dev",
   "site": "store.open.invalid-version",
   "class": "enforcement",
   "key": "store/schema_version.py:open_versioned:RAISE:8",
-  "line": 2033,
+  "line": 2039,
   "statement": "raise _SITE_OPEN_INVALID_VERSION.fire(StoreVersionError(spath, found, target,"
  },
- "store/schema_version.py:open_versioned:2110:RAISE": {
+ "store/schema_version.py:open_versioned:2119:RAISE": {
   "decision": "enforcement",
   "reason": "enforces 0007 §4h (refuse) through site store.open.legacy",
   "reviewer": "dev",
   "site": "store.open.legacy",
   "class": "enforcement",
   "key": "store/schema_version.py:open_versioned:RAISE:13",
-  "line": 2110,
+  "line": 2119,
   "statement": "raise _SITE_OPEN_LEGACY.fire(StoreVersionError("
  },
- "store/schema_version.py:open_versioned:2120:RAISE": {
+ "store/schema_version.py:open_versioned:2129:RAISE": {
   "decision": "enforcement",
   "reason": "enforces 0007 §4h (refuse) through site store.open.legacy",
   "reviewer": "dev",
   "site": "store.open.legacy",
   "class": "enforcement",
   "key": "store/schema_version.py:open_versioned:RAISE:14",
-  "line": 2120,
+  "line": 2129,
   "statement": "raise _SITE_OPEN_LEGACY.fire(StoreVersionError("
  },
- "store/schema_version.py:open_versioned:2136:RAISE": {
+ "store/schema_version.py:open_versioned:2145:RAISE": {
   "decision": "enforcement",
   "reason": "enforces 0007 §4h (refuse) through site store.open.legacy",
   "reviewer": "dev",
   "site": "store.open.legacy",
   "class": "enforcement",
   "key": "store/schema_version.py:open_versioned:RAISE:15",
-  "line": 2136,
+  "line": 2145,
   "statement": "raise _SITE_OPEN_LEGACY.fire(StoreVersionError("
  },
- "store/schema_version.py:open_versioned:2146:RAISE": {
+ "store/schema_version.py:open_versioned:2155:RAISE": {
   "decision": "enforcement",
   "reason": "enforces 0007 §4h (refuse) through site store.open.legacy",
   "reviewer": "dev",
   "site": "store.open.legacy",
   "class": "enforcement",
   "key": "store/schema_version.py:open_versioned:RAISE:16",
-  "line": 2146,
+  "line": 2155,
   "statement": "raise _SITE_OPEN_LEGACY.fire(StoreVersionError("
  },
- "store/schema_version.py:open_versioned:2020:RAISE": {
+ "store/schema_version.py:open_versioned:2026:RAISE": {
   "decision": "enforcement",
   "reason": "enforces 0007 §4a (refuse) through site store.open.locked",
   "reviewer": "dev",
   "site": "store.open.locked",
   "class": "enforcement",
   "key": "store/schema_version.py:open_versioned:RAISE:7",
-  "line": 2020,
+  "line": 2026,
   "statement": "raise _SITE_OPEN_LOCKED.fire(StoreVersionError("
  },
- "store/schema_version.py:open_versioned:2037:RAISE": {
+ "store/schema_version.py:open_versioned:2043:RAISE": {
   "decision": "enforcement",
   "reason": "enforces 0007 §4a (refuse) through site store.open.newer",
   "reviewer": "dev",
   "site": "store.open.newer",
   "class": "enforcement",
   "key": "store/schema_version.py:open_versioned:RAISE:9",
-  "line": 2037,
+  "line": 2043,
   "statement": "raise _SITE_OPEN_NEWER.fire(StoreVersionError("
  },
- "store/schema_version.py:open_versioned:2007:RAISE": {
+ "store/schema_version.py:open_versioned:2013:RAISE": {
   "decision": "enforcement",
   "reason": "enforces 0007 §4a-viii (refuse) through site store.open.runtime-unsupported",
   "reviewer": "dev",
   "site": "store.open.runtime-unsupported",
   "class": "enforcement",
   "key": "store/schema_version.py:open_versioned:RAISE:6",
-  "line": 2007,
+  "line": 2013,
   "statement": "raise _SITE_OPEN_RUNTIME_UNSUPPORTED.fire(StoreVersionError("
  },
- "store/schema_version.py:_validated_current:1905:RAISE": {
+ "store/schema_version.py:_validated_current:1911:RAISE": {
   "decision": "enforcement",
   "reason": "enforces 0007 §4a-v (refuse) through site store.open.unaccepted-shape",
   "reviewer": "dev",
   "site": "store.open.unaccepted-shape",
   "class": "enforcement",
   "key": "store/schema_version.py:_validated_current:RAISE:1",
-  "line": 1905,
+  "line": 1911,
   "statement": "raise _SITE_OPEN_UNACCEPTED_SHAPE.fire(StoreVersionError(spath, found, target,"
  },
- "store/schema_version.py:_validated_current:1912:RAISE": {
+ "store/schema_version.py:_validated_current:1918:RAISE": {
   "decision": "enforcement",
   "reason": "enforces 0007 §4a-v (refuse) through site store.open.unaccepted-shape",
   "reviewer": "dev",
   "site": "store.open.unaccepted-shape",
   "class": "enforcement",
   "key": "store/schema_version.py:_validated_current:RAISE:2",
-  "line": 1912,
+  "line": 1918,
   "statement": "raise _SITE_OPEN_UNACCEPTED_SHAPE.fire(StoreVersionError(spath, found, target,"
  },
- "store/schema_version.py:_validated_current:1920:RAISE": {
+ "store/schema_version.py:_validated_current:1926:RAISE": {
   "decision": "enforcement",
   "reason": "enforces 0007 §4a-v (refuse) through site store.open.unaccepted-shape",
   "reviewer": "dev",
   "site": "store.open.unaccepted-shape",
   "class": "enforcement",
   "key": "store/schema_version.py:_validated_current:RAISE:3",
-  "line": 1920,
+  "line": 1926,
   "statement": "raise _SITE_OPEN_UNACCEPTED_SHAPE.fire(StoreVersionError(spath, found, target,"
  },
  "store/sqlite.py:SqliteStore.append_outcome_if_head:2746:RAISE": {
@@ -5313,67 +5313,67 @@
   "line": 59,
   "statement": "raise ValueError("
  },
- "store/release_migration.py:_record_row:1572:RAISE": {
+ "store/release_migration.py:_record_row:1582:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "store/release_migration.py:_record_row:RAISE:1",
-  "line": 1572,
+  "line": 1582,
   "statement": "raise ValueError(f\"facts of no class: {changed!r}, {committed!r}\")"
  },
- "store/release_migration.py:classify_recovery:1622:RAISE": {
+ "store/release_migration.py:classify_recovery:1632:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "store/release_migration.py:classify_recovery:RAISE:1",
-  "line": 1622,
+  "line": 1632,
   "statement": "raise ValueError(f\"route {route!r}\")"
- },
- "store/schema_version.py:open_versioned:1987:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
-  "reviewer": "dev",
-  "class": "argument-check",
-  "key": "store/schema_version.py:open_versioned:RAISE:1",
-  "line": 1987,
-  "statement": "raise TypeError(f\"migrate_to must be an int, not {type(migrate_to).__name__}\")"
- },
- "store/schema_version.py:open_versioned:1989:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
-  "reviewer": "dev",
-  "class": "argument-check",
-  "key": "store/schema_version.py:open_versioned:RAISE:2",
-  "line": 1989,
-  "statement": "raise ValueError(f\"migrate_to {migrate_to} is outside {FIRST_MIGRATABLE + 1}..{SCHEMA_VERSION}\")"
- },
- "store/schema_version.py:open_versioned:1991:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
-  "reviewer": "dev",
-  "class": "argument-check",
-  "key": "store/schema_version.py:open_versioned:RAISE:3",
-  "line": 1991,
-  "statement": "raise ValueError(\"a migration target below head requires the migration hook\")"
  },
  "store/schema_version.py:open_versioned:1993:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
-  "key": "store/schema_version.py:open_versioned:RAISE:4",
+  "key": "store/schema_version.py:open_versioned:RAISE:1",
   "line": 1993,
+  "statement": "raise TypeError(f\"migrate_to must be an int, not {type(migrate_to).__name__}\")"
+ },
+ "store/schema_version.py:open_versioned:1995:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
+  "reviewer": "dev",
+  "class": "argument-check",
+  "key": "store/schema_version.py:open_versioned:RAISE:2",
+  "line": 1995,
+  "statement": "raise ValueError(f\"migrate_to {migrate_to} is outside {FIRST_MIGRATABLE + 1}..{SCHEMA_VERSION}\")"
+ },
+ "store/schema_version.py:open_versioned:1997:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
+  "reviewer": "dev",
+  "class": "argument-check",
+  "key": "store/schema_version.py:open_versioned:RAISE:3",
+  "line": 1997,
+  "statement": "raise ValueError(\"a migration target below head requires the migration hook\")"
+ },
+ "store/schema_version.py:open_versioned:1999:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
+  "reviewer": "dev",
+  "class": "argument-check",
+  "key": "store/schema_version.py:open_versioned:RAISE:4",
+  "line": 1999,
   "statement": "raise ValueError(\"a migration target below head requires the new-row hook\")"
  },
- "store/schema_version.py:open_versioned:2000:RAISE": {
+ "store/schema_version.py:open_versioned:2006:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "store/schema_version.py:open_versioned:RAISE:5",
-  "line": 2000,
+  "line": 2006,
   "statement": "raise ValueError(f\"store path exceeds {_AUDIT_STRING_CAP} bytes\")"
  },
  "store/sqlite.py:SqliteStore.__init__:469:RAISE": {
@@ -5556,77 +5556,149 @@
   "line": 167,
   "statement": "raise ValueError(\"mac length\")"
  },
- "cli.py:<module>:797:RAISE": {
+ "cli.py:<module>:843:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:<module>:RAISE:1",
-  "line": 797,
+  "line": 843,
   "statement": "raise SystemExit(main())"
  },
- "cli.py:_build_llm:72:RAISE": {
+ "cli.py:_ClosedParser.error:601:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: command-line usage and exit handling",
+  "reviewer": "dev",
+  "class": "cli-usage",
+  "key": "cli.py:_ClosedParser.error:RAISE:1",
+  "line": 601,
+  "statement": "raise SystemExit(2)"
+ },
+ "cli.py:_ClosedParser.exit:607:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: command-line usage and exit handling",
+  "reviewer": "dev",
+  "class": "cli-usage",
+  "key": "cli.py:_ClosedParser.exit:RAISE:1",
+  "line": 607,
+  "statement": "raise SystemExit(status if type(status) is int else 2)"
+ },
+ "cli.py:_build_llm:67:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_build_llm:RAISE:1",
-  "line": 72,
+  "line": 67,
   "statement": "raise"
  },
- "cli.py:_build_llm:74:RAISE": {
+ "cli.py:_build_llm:69:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_build_llm:RAISE:2",
-  "line": 74,
-  "statement": "raise SystemExit(help_text)"
+  "line": 69,
+  "statement": "raise _cred.ProductExit(help_id) from None"
  },
- "cli.py:_build_llm:76:RAISE": {
+ "cli.py:_build_llm:71:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_build_llm:RAISE:3",
-  "line": 76,
-  "statement": "raise SystemExit(help_text)"
+  "line": 71,
+  "statement": "raise _cred.ProductExit(help_id)"
  },
- "cli.py:_credentials._no_model:362:RAISE": {
+ "cli.py:_credentials._no_model:358:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_credentials._no_model:RAISE:1",
-  "line": 362,
+  "line": 358,
   "statement": "raise RuntimeError(\"the credentials remedy calls no model\")"
  },
- "cli.py:_no_llm:85:RAISE": {
+ "cli.py:_no_llm:80:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_no_llm:RAISE:1",
-  "line": 85,
-  "statement": "raise SystemExit(\"internal: this veracium verb should never invoke the LLM \""
+  "line": 80,
+  "statement": "raise _cred.ProductExit(\"cli:no-llm\")"
  },
- "cli.py:_verb_dispatch:762:RAISE": {
+ "cli.py:_verb_dispatch:808:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_verb_dispatch:RAISE:1",
-  "line": 762,
+  "line": 808,
   "statement": "raise AssertionError(f\"no dispatch for {args.cmd}\")    # unreachable while _VERBS and the branches agree"
  },
- "cli.py:main:736:RAISE": {
+ "credentials.py:run_entry:1145:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
-  "key": "cli.py:main:RAISE:1",
-  "line": 736,
-  "statement": "raise _cred.withheld_defect(exc) from None"
+  "key": "credentials.py:run_entry:RAISE:1",
+  "line": 1145,
+  "statement": "raise entry_exit(exc) from None"
+ },
+ "mcp_server.py:_close_sdk_request_errors.closed.wrapped:922:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: command-line usage and exit handling",
+  "reviewer": "dev",
+  "class": "cli-usage",
+  "key": "mcp_server.py:_close_sdk_request_errors.closed.wrapped:RAISE:1",
+  "line": 922,
+  "statement": "raise McpError(types.ErrorData(code=code, message=REQUEST_REFUSED_TEXT.format(kind=kind))) from None"
+ },
+ "mcp_server.py:_close_sdk_unknown_tool.call_tool:896:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: command-line usage and exit handling",
+  "reviewer": "dev",
+  "class": "cli-usage",
+  "key": "mcp_server.py:_close_sdk_unknown_tool.call_tool:RAISE:1",
+  "line": 896,
+  "statement": "raise ToolError(UNKNOWN_TOOL_TEXT)"
+ },
+ "mcp_server.py:_main:1231:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: command-line usage and exit handling",
+  "reviewer": "dev",
+  "class": "cli-usage",
+  "key": "mcp_server.py:_main:RAISE:1",
+  "line": 1231,
+  "statement": "raise _cred.ProductExit(\"mcp:unknown-argument\")  # specs/0055 §4g E1 (round 7's R7-01): never the argument"
+ },
+ "mcp_server.py:_main:1235:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: command-line usage and exit handling",
+  "reviewer": "dev",
+  "class": "cli-usage",
+  "key": "mcp_server.py:_main:RAISE:2",
+  "line": 1235,
+  "statement": "raise _cred.ProductExit(\"mcp:needs-sdk\") from None"
+ },
+ "mcp_server.py:_main:1244:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: command-line usage and exit handling",
+  "reviewer": "dev",
+  "class": "cli-usage",
+  "key": "mcp_server.py:_main:RAISE:3",
+  "line": 1244,
+  "statement": "raise SystemExit(1) from None"
+ },
+ "mcp_server.py:_main:1261:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: command-line usage and exit handling",
+  "reviewer": "dev",
+  "class": "cli-usage",
+  "key": "mcp_server.py:_main:RAISE:4",
+  "line": 1261,
+  "statement": "raise _cred.ProductExit(\"mcp:capability-invalid\" if cap_bad else \"mcp:erasure-invalid\") from None"
  },
  "mcp_server.py:_served.wrapped:853:RAISE": {
   "decision": "not",
@@ -5654,42 +5726,6 @@
   "key": "mcp_server.py:_veracium_version:BOOL_RETURN:1",
   "line": 815,
   "statement": "return installed_version() or SOURCE_TREE_VERSION"
- },
- "mcp_server.py:main:1160:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: command-line usage and exit handling",
-  "reviewer": "dev",
-  "class": "cli-usage",
-  "key": "mcp_server.py:main:RAISE:1",
-  "line": 1160,
-  "statement": "raise SystemExit(f\"veracium-mcp: unknown argument {args[0]!r} (see --help). \""
- },
- "mcp_server.py:main:1166:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: command-line usage and exit handling",
-  "reviewer": "dev",
-  "class": "cli-usage",
-  "key": "mcp_server.py:main:RAISE:2",
-  "line": 1166,
-  "statement": "raise SystemExit(\"The MCP server needs the SDK: pip install veracium-memory[mcp]\") from e"
- },
- "mcp_server.py:main:1172:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: command-line usage and exit handling",
-  "reviewer": "dev",
-  "class": "cli-usage",
-  "key": "mcp_server.py:main:RAISE:3",
-  "line": 1172,
-  "statement": "raise SystemExit(f\"veracium-mcp: failed to start: {e}\\n(see veracium-mcp --help)\") from e"
- },
- "mcp_server.py:main:1192:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: command-line usage and exit handling",
-  "reviewer": "dev",
-  "class": "cli-usage",
-  "key": "mcp_server.py:main:RAISE:4",
-  "line": 1192,
-  "statement": "raise SystemExit("
  },
  "mcp_server.py:served_result:300:FILTER_RETURN": {
   "decision": "not",
@@ -6645,13 +6681,13 @@
   "line": 825,
   "statement": "return [first[c] for c in entry.fields]"
  },
- "store/release_migration.py:run_release_rung:1712:RAISE": {
+ "store/release_migration.py:run_release_rung:1722:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "store/release_migration.py:run_release_rung:RAISE:4",
-  "line": 1712,
+  "line": 1722,
   "statement": "raise"
  },
  "store/revocation.py:revocation_operation:110:RAISE": {
@@ -6690,13 +6726,13 @@
   "line": 192,
   "statement": "return None"
  },
- "store/schema_version.py:open_versioned:2179:RAISE": {
+ "store/schema_version.py:open_versioned:2188:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "store/schema_version.py:open_versioned:RAISE:17",
-  "line": 2179,
+  "line": 2188,
   "statement": "raise"
  },
  "store/sqlite.py:SqliteStore.__init__:492:RAISE": {
@@ -8571,40 +8607,40 @@
   "line": 59,
   "statement": "raise NearMissError(f\"near-miss {nm.name}: its anchor occurs {o.ddl.count(nm.anchor)} time(s) in \""
  },
- "store/release_migration.py:MigrationAttestation.__new__:662:RAISE": {
+ "store/release_migration.py:MigrationAttestation.__new__:672:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:MigrationAttestation.__new__:RAISE:1",
-  "line": 662,
+  "line": 672,
   "statement": "raise ValueError(\"invalid MigrationAttestation: \""
  },
- "store/release_migration.py:MigrationAuditReadError.__init__:355:RAISE": {
+ "store/release_migration.py:MigrationAuditReadError.__init__:361:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:MigrationAuditReadError.__init__:RAISE:1",
-  "line": 355,
+  "line": 361,
   "statement": "raise ValueError(f\"operation_id {operation_id!r} is not op-<uuid4>\")"
  },
- "store/release_migration.py:MigrationAuditReadError.__init__:357:RAISE": {
+ "store/release_migration.py:MigrationAuditReadError.__init__:363:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:MigrationAuditReadError.__init__:RAISE:2",
-  "line": 357,
+  "line": 363,
   "statement": "raise ValueError(f\"failure {failure!r} is not \""
  },
- "store/release_migration.py:MigrationAuditReadError.__init__:360:RAISE": {
+ "store/release_migration.py:MigrationAuditReadError.__init__:366:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:MigrationAuditReadError.__init__:RAISE:3",
-  "line": 360,
+  "line": 366,
   "statement": "raise ValueError(f\"outcome {_safe_repr(outcome)} is not in the \""
  },
  "store/release_migration.py:MigrationAuditWriteError.__init__:308:RAISE": {
@@ -8652,310 +8688,310 @@
   "line": 321,
   "statement": "raise TypeError(\"audit_committed must be True, False, or None \""
  },
- "store/release_migration.py:MigrationResult.__new__:827:RAISE": {
+ "store/release_migration.py:MigrationResult.__new__:837:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:MigrationResult.__new__:RAISE:1",
-  "line": 827,
+  "line": 837,
   "statement": "raise ValueError(\"MigrationResult outside the 0018 §4e table: \""
  },
- "store/release_migration.py:MintError.__init__:867:RAISE": {
+ "store/release_migration.py:MintError.__init__:877:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:MintError.__init__:RAISE:1",
-  "line": 867,
+  "line": 877,
   "statement": "raise ValueError(f\"{reason!r} is not a closed mint reason\")"
  },
- "store/release_migration.py:PreflightResolution.__new__:753:RAISE": {
+ "store/release_migration.py:PreflightResolution.__new__:763:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:PreflightResolution.__new__:RAISE:1",
-  "line": 753,
+  "line": 763,
   "statement": "raise ValueError(\"invalid PreflightResolution: \""
  },
- "store/release_migration.py:ReadbackResult.__new__:418:RAISE": {
+ "store/release_migration.py:ReadbackResult.__new__:428:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:1",
-  "line": 418,
+  "line": 428,
   "statement": "raise ValueError(f\"kind {_safe_repr(kind)} is not \""
  },
- "store/release_migration.py:ReadbackResult.__new__:421:RAISE": {
+ "store/release_migration.py:ReadbackResult.__new__:431:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:2",
-  "line": 421,
+  "line": 431,
   "statement": "raise TypeError(\"problems must be an exact tuple (a list or any \""
- },
- "store/release_migration.py:ReadbackResult.__new__:424:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
-  "reviewer": "dev",
-  "class": "internal-invariant",
-  "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:3",
-  "line": 424,
-  "statement": "raise ValueError(f\"problems capped at {_PROBLEM_CAP} entries\")"
- },
- "store/release_migration.py:ReadbackResult.__new__:427:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
-  "reviewer": "dev",
-  "class": "internal-invariant",
-  "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:4",
-  "line": 427,
-  "statement": "raise TypeError(\"every problem entry must be an exact str, \""
- },
- "store/release_migration.py:ReadbackResult.__new__:430:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
-  "reviewer": "dev",
-  "class": "internal-invariant",
-  "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:5",
-  "line": 430,
-  "statement": "raise ValueError(f\"problem entries capped at \""
  },
  "store/release_migration.py:ReadbackResult.__new__:434:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
-  "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:6",
+  "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:3",
   "line": 434,
-  "statement": "raise TypeError(\"a record requires facts to be EXACTLY a \""
+  "statement": "raise ValueError(f\"problems capped at {_PROBLEM_CAP} entries\")"
  },
- "store/release_migration.py:ReadbackResult.__new__:438:RAISE": {
+ "store/release_migration.py:ReadbackResult.__new__:437:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
-  "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:7",
-  "line": 438,
-  "statement": "raise ValueError(\"a record's facts must pass the base \""
+  "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:4",
+  "line": 437,
+  "statement": "raise TypeError(\"every problem entry must be an exact str, \""
  },
- "store/release_migration.py:ReadbackResult.__new__:441:RAISE": {
+ "store/release_migration.py:ReadbackResult.__new__:440:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
-  "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:8",
-  "line": 441,
-  "statement": "raise ValueError(\"a record carries no problems\")"
+  "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:5",
+  "line": 440,
+  "statement": "raise ValueError(f\"problem entries capped at \""
  },
  "store/release_migration.py:ReadbackResult.__new__:444:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
-  "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:9",
+  "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:6",
   "line": 444,
+  "statement": "raise TypeError(\"a record requires facts to be EXACTLY a \""
+ },
+ "store/release_migration.py:ReadbackResult.__new__:448:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
+  "reviewer": "dev",
+  "class": "internal-invariant",
+  "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:7",
+  "line": 448,
+  "statement": "raise ValueError(\"a record's facts must pass the base \""
+ },
+ "store/release_migration.py:ReadbackResult.__new__:451:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
+  "reviewer": "dev",
+  "class": "internal-invariant",
+  "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:8",
+  "line": 451,
+  "statement": "raise ValueError(\"a record carries no problems\")"
+ },
+ "store/release_migration.py:ReadbackResult.__new__:454:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
+  "reviewer": "dev",
+  "class": "internal-invariant",
+  "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:9",
+  "line": 454,
   "statement": "raise ValueError(\"absent requires facts=None and problems=()\")"
  },
- "store/release_migration.py:ReadbackResult.__new__:447:RAISE": {
+ "store/release_migration.py:ReadbackResult.__new__:457:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:10",
-  "line": 447,
+  "line": 457,
   "statement": "raise ValueError(\"malformed carries no facts\")"
  },
- "store/release_migration.py:ReadbackResult.__new__:449:RAISE": {
+ "store/release_migration.py:ReadbackResult.__new__:459:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:ReadbackResult.__new__:RAISE:11",
-  "line": 449,
+  "line": 459,
   "statement": "raise ValueError(\"malformed requires at least one problem \""
  },
- "store/release_migration.py:RungReport.__new__:1527:RAISE": {
+ "store/release_migration.py:RungReport.__new__:1537:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:RungReport.__new__:RAISE:1",
-  "line": 1527,
+  "line": 1537,
   "statement": "raise ValueError(\"invalid RungReport: \" + \"; \".join(problems))"
  },
- "store/release_migration.py:_absent:477:RETURN_FALSE": {
+ "store/release_migration.py:_absent:487:RETURN_FALSE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_absent:RETURN_FALSE:1",
-  "line": 477,
+  "line": 487,
   "statement": "return False"
  },
- "store/release_migration.py:_absent:478:RETURN_FALSE": {
+ "store/release_migration.py:_absent:488:RETURN_FALSE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_absent:RETURN_FALSE:2",
-  "line": 478,
+  "line": 488,
   "statement": "return False"
  },
- "store/release_migration.py:_attempted_proven_absent:1130:RETURN_FALSE": {
+ "store/release_migration.py:_attempted_proven_absent:1140:RETURN_FALSE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_attempted_proven_absent:RETURN_FALSE:1",
-  "line": 1130,
+  "line": 1140,
   "statement": "return False"
  },
- "store/release_migration.py:_attempted_proven_absent:1132:BOOL_RETURN": {
+ "store/release_migration.py:_attempted_proven_absent:1142:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_attempted_proven_absent:BOOL_RETURN:1",
-  "line": 1132,
+  "line": 1142,
   "statement": "return entry is None or (isinstance(entry, dict) and \"attempted\" not in entry)"
  },
- "store/release_migration.py:_delegate:1389:RAISE": {
+ "store/release_migration.py:_delegate:1399:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_delegate:RAISE:1",
-  "line": 1389,
+  "line": 1399,
   "statement": "raise"
  },
- "store/release_migration.py:_delegate:1397:RAISE": {
+ "store/release_migration.py:_delegate:1407:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_delegate:RAISE:2",
-  "line": 1397,
+  "line": 1407,
   "statement": "raise err from exc"
  },
- "store/release_migration.py:_delegate:1402:RAISE": {
+ "store/release_migration.py:_delegate:1412:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_delegate:RAISE:3",
-  "line": 1402,
+  "line": 1412,
   "statement": "raise"
  },
- "store/release_migration.py:_kernel_call:1282:RAISE": {
+ "store/release_migration.py:_kernel_call:1292:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_kernel_call:RAISE:1",
-  "line": 1282,
+  "line": 1292,
   "statement": "raise                                     # §4f: the named escape"
  },
- "store/release_migration.py:_load_audit:487:RAISE": {
+ "store/release_migration.py:_load_audit:497:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_load_audit:RAISE:1",
-  "line": 487,
+  "line": 497,
   "statement": "raise ValueError(\"audit trail is not a JSON object\")"
  },
- "store/release_migration.py:_make_sink.sink:1141:RAISE": {
+ "store/release_migration.py:_make_sink.sink:1151:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_make_sink.sink:RAISE:1",
-  "line": 1141,
+  "line": 1151,
   "statement": "raise _AuditSinkWriteFailed(_safe_repr(exc)) from exc"
  },
- "store/release_migration.py:_make_sink.sink:1144:RAISE": {
+ "store/release_migration.py:_make_sink.sink:1154:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_make_sink.sink:RAISE:2",
-  "line": 1144,
+  "line": 1154,
   "statement": "raise _AuditSinkWriteFailed(f\"{_safe_repr(exc)}; read back: no attempted record for \""
  },
- "store/release_migration.py:_make_sink.sink:1146:RAISE": {
+ "store/release_migration.py:_make_sink.sink:1156:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_make_sink.sink:RAISE:3",
-  "line": 1146,
+  "line": 1156,
   "statement": "raise _AuditSinkStateUnknown(_safe_repr(exc)) from exc"
  },
- "store/release_migration.py:_make_sink.sink:1148:RAISE": {
+ "store/release_migration.py:_make_sink.sink:1158:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_make_sink.sink:RAISE:4",
-  "line": 1148,
+  "line": 1158,
   "statement": "raise _AuditSinkStateUnknown(_safe_repr(exc)) from exc"
- },
- "store/release_migration.py:_observe:884:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
-  "reviewer": "dev",
-  "class": "internal-invariant",
-  "key": "store/release_migration.py:_observe:RAISE:1",
-  "line": 884,
-  "statement": "raise _Unobservable(\"store-unopenable\","
- },
- "store/release_migration.py:_observe:890:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
-  "reviewer": "dev",
-  "class": "internal-invariant",
-  "key": "store/release_migration.py:_observe:RAISE:2",
-  "line": 890,
-  "statement": "raise _Unobservable("
  },
  "store/release_migration.py:_observe:894:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
-  "key": "store/release_migration.py:_observe:RAISE:3",
+  "key": "store/release_migration.py:_observe:RAISE:1",
   "line": 894,
+  "statement": "raise _Unobservable(\"store-unopenable\","
+ },
+ "store/release_migration.py:_observe:900:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
+  "reviewer": "dev",
+  "class": "internal-invariant",
+  "key": "store/release_migration.py:_observe:RAISE:2",
+  "line": 900,
+  "statement": "raise _Unobservable("
+ },
+ "store/release_migration.py:_observe:904:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
+  "reviewer": "dev",
+  "class": "internal-invariant",
+  "key": "store/release_migration.py:_observe:RAISE:3",
+  "line": 904,
   "statement": "raise _Unobservable(\"invalid-store\","
  },
- "store/release_migration.py:_observe:901:RAISE": {
+ "store/release_migration.py:_observe:911:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_observe:RAISE:4",
-  "line": 901,
+  "line": 911,
   "statement": "raise _Unobservable(\"invalid-store\","
  },
- "store/release_migration.py:_open_rung:1186:RAISE": {
+ "store/release_migration.py:_open_rung:1196:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_open_rung:RAISE:1",
-  "line": 1186,
+  "line": 1196,
   "statement": "raise _RungRefused(\"missing\", f\"nothing at {canonical!r}\") from exc"
  },
- "store/release_migration.py:_open_rung:1189:RAISE": {
+ "store/release_migration.py:_open_rung:1199:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_open_rung:RAISE:2",
-  "line": 1189,
+  "line": 1199,
   "statement": "raise _RungUnopenable(f\"cannot open: {_safe_repr(exc)}\") from exc"
  },
  "store/release_migration.py:_path_encoding_problem:174:RETURN_NONE": {
@@ -8967,130 +9003,130 @@
   "line": 174,
   "statement": "return None"
  },
- "store/release_migration.py:_publish_audit:520:RAISE": {
+ "store/release_migration.py:_publish_audit:530:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_publish_audit:RAISE:1",
-  "line": 520,
+  "line": 530,
   "statement": "raise _PublicationUnresolved(_safe_repr(exc)) from exc"
  },
- "store/release_migration.py:_route_delegated:1354:RAISE": {
+ "store/release_migration.py:_route_delegated:1364:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_route_delegated:RAISE:1",
-  "line": 1354,
+  "line": 1364,
   "statement": "raise MigrationAuditReadError(operation_id, \"malformed\","
  },
- "store/release_migration.py:_route_delegated:1357:RAISE": {
+ "store/release_migration.py:_route_delegated:1367:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_route_delegated:RAISE:2",
-  "line": 1357,
+  "line": 1367,
   "statement": "raise MigrationAuditReadError(operation_id, \"malformed\","
  },
- "store/release_migration.py:_route_delegated:1368:RAISE": {
+ "store/release_migration.py:_route_delegated:1378:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_route_delegated:RAISE:3",
-  "line": 1368,
+  "line": 1378,
   "statement": "raise MigrationAuditReadError(operation_id, \"mismatched\","
  },
- "store/release_migration.py:_route_delegated:1375:RAISE": {
+ "store/release_migration.py:_route_delegated:1385:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_route_delegated:RAISE:4",
-  "line": 1375,
+  "line": 1385,
   "statement": "raise MigrationAuditReadError(operation_id, \"missing\", kernel_outcome)"
  },
- "store/release_migration.py:_route_delegated:1376:RAISE": {
+ "store/release_migration.py:_route_delegated:1386:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_route_delegated:RAISE:5",
-  "line": 1376,
+  "line": 1386,
   "statement": "raise MigrationAuditReadError(operation_id, \"malformed\", kernel_outcome)"
  },
- "store/release_migration.py:_run_rung.new:1211:RAISE": {
+ "store/release_migration.py:_run_rung.new:1221:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_run_rung.new:RAISE:1",
-  "line": 1211,
+  "line": 1221,
   "statement": "raise _RungRefused(\"unaccepted\", \"an empty database where the authority attests a source: never created-into\")"
  },
- "store/release_migration.py:_run_rung.older:1204:RAISE": {
+ "store/release_migration.py:_run_rung.older:1214:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_run_rung.older:RAISE:1",
-  "line": 1204,
+  "line": 1214,
   "statement": "raise _RungRefused(\"unaccepted\", f\"no accepted v{t - 1} source where the authority attests one; \""
  },
- "store/release_migration.py:_run_rung:1221:RAISE": {
+ "store/release_migration.py:_run_rung:1231:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_run_rung:RAISE:1",
-  "line": 1221,
+  "line": 1231,
   "statement": "raise sv.PostCommitAuditError(canonical, mid, exc) from exc"
  },
- "store/release_migration.py:_terminal_published:1413:RETURN_FALSE": {
+ "store/release_migration.py:_terminal_published:1423:RETURN_FALSE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_terminal_published:RETURN_FALSE:1",
-  "line": 1413,
+  "line": 1423,
   "statement": "return False"
  },
- "store/release_migration.py:_terminal_published:1417:RETURN_NONE": {
+ "store/release_migration.py:_terminal_published:1427:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_terminal_published:RETURN_NONE:1",
-  "line": 1417,
+  "line": 1427,
   "statement": "return None"
  },
- "store/release_migration.py:_terminal_published:1419:RETURN_NONE": {
+ "store/release_migration.py:_terminal_published:1429:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_terminal_published:RETURN_NONE:2",
-  "line": 1419,
+  "line": 1429,
   "statement": "return None"
  },
- "store/release_migration.py:_terminal_published:1424:RETURN_FALSE": {
+ "store/release_migration.py:_terminal_published:1434:RETURN_FALSE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_terminal_published:RETURN_FALSE:2",
-  "line": 1424,
+  "line": 1434,
   "statement": "return False"
  },
- "store/release_migration.py:_terminal_published:1425:RETURN_NONE": {
+ "store/release_migration.py:_terminal_published:1435:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_terminal_published:RETURN_NONE:3",
-  "line": 1425,
+  "line": 1435,
   "statement": "return None"
  },
  "store/release_migration.py:_usable_store_path:181:BOOL_RETURN": {
@@ -9102,67 +9138,67 @@
   "line": 181,
   "statement": "return (type(path) is str and bool(path) and \"\\x00\" not in path"
  },
- "store/release_migration.py:_write_attempted:533:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
-  "reviewer": "dev",
-  "class": "internal-invariant",
-  "key": "store/release_migration.py:_write_attempted:RAISE:1",
-  "line": 533,
-  "statement": "raise _AppendOnceRefused(f\"append-once: operation {operation_id!r} already \""
- },
  "store/release_migration.py:_write_attempted:543:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
-  "key": "store/release_migration.py:_write_attempted:RAISE:2",
+  "key": "store/release_migration.py:_write_attempted:RAISE:1",
   "line": 543,
+  "statement": "raise _AppendOnceRefused(f\"append-once: operation {operation_id!r} already \""
+ },
+ "store/release_migration.py:_write_attempted:553:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
+  "reviewer": "dev",
+  "class": "internal-invariant",
+  "key": "store/release_migration.py:_write_attempted:RAISE:2",
+  "line": 553,
   "statement": "raise _NotPublished(_safe_repr(exc)) from exc"
- },
- "store/release_migration.py:_write_terminal:561:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
-  "reviewer": "dev",
-  "class": "internal-invariant",
-  "key": "store/release_migration.py:_write_terminal:RAISE:1",
-  "line": 561,
-  "statement": "raise TypeError(\"terminal facts must be exactly a TerminalFacts\")"
- },
- "store/release_migration.py:_write_terminal:564:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
-  "reviewer": "dev",
-  "class": "internal-invariant",
-  "key": "store/release_migration.py:_write_terminal:RAISE:2",
-  "line": 564,
-  "statement": "raise ValueError(\"refusing to write invalid terminal facts: \""
- },
- "store/release_migration.py:_write_terminal:567:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
-  "reviewer": "dev",
-  "class": "internal-invariant",
-  "key": "store/release_migration.py:_write_terminal:RAISE:3",
-  "line": 567,
-  "statement": "raise ValueError(f\"operation_id {operation_id!r} is not op-<uuid4>\")"
  },
  "store/release_migration.py:_write_terminal:571:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
-  "key": "store/release_migration.py:_write_terminal:RAISE:4",
+  "key": "store/release_migration.py:_write_terminal:RAISE:1",
   "line": 571,
+  "statement": "raise TypeError(\"terminal facts must be exactly a TerminalFacts\")"
+ },
+ "store/release_migration.py:_write_terminal:574:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
+  "reviewer": "dev",
+  "class": "internal-invariant",
+  "key": "store/release_migration.py:_write_terminal:RAISE:2",
+  "line": 574,
+  "statement": "raise ValueError(\"refusing to write invalid terminal facts: \""
+ },
+ "store/release_migration.py:_write_terminal:577:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
+  "reviewer": "dev",
+  "class": "internal-invariant",
+  "key": "store/release_migration.py:_write_terminal:RAISE:3",
+  "line": 577,
+  "statement": "raise ValueError(f\"operation_id {operation_id!r} is not op-<uuid4>\")"
+ },
+ "store/release_migration.py:_write_terminal:581:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
+  "reviewer": "dev",
+  "class": "internal-invariant",
+  "key": "store/release_migration.py:_write_terminal:RAISE:4",
+  "line": 581,
   "statement": "raise _AppendOnceRefused(f\"append-once: operation {operation_id!r} already \""
  },
- "store/release_migration.py:_write_terminal:579:RAISE": {
+ "store/release_migration.py:_write_terminal:589:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:_write_terminal:RAISE:5",
-  "line": 579,
+  "line": 589,
   "statement": "raise _NotPublished(_safe_repr(exc)) from exc"
  },
  "store/release_migration.py:backup_token_ok:150:BOOL_RETURN": {
@@ -9174,103 +9210,103 @@
   "line": 150,
   "statement": "return type(value) is str and bool(_TOKEN_RE.fullmatch(value))"
  },
- "store/release_migration.py:mint_release_authority:949:RAISE": {
+ "store/release_migration.py:mint_release_authority:1001:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
-  "key": "store/release_migration.py:mint_release_authority:RAISE:1",
-  "line": 949,
-  "statement": "raise TypeError(\"invalid attestation: \" + \"; \".join(ap))"
+  "key": "store/release_migration.py:mint_release_authority:RAISE:7",
+  "line": 1001,
+  "statement": "raise MintError("
  },
- "store/release_migration.py:mint_release_authority:951:RAISE": {
+ "store/release_migration.py:mint_release_authority:1006:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
-  "key": "store/release_migration.py:mint_release_authority:RAISE:2",
-  "line": 951,
-  "statement": "raise TypeError(f\"resolved must be exactly a PreflightResolution, is \""
- },
- "store/release_migration.py:mint_release_authority:957:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
-  "reviewer": "dev",
-  "class": "internal-invariant",
-  "key": "store/release_migration.py:mint_release_authority:RAISE:3",
-  "line": 957,
-  "statement": "raise TypeError(\"invalid resolution evidence: \" + \"; \".join(rp))"
+  "key": "store/release_migration.py:mint_release_authority:RAISE:8",
+  "line": 1006,
+  "statement": "raise MintError("
  },
  "store/release_migration.py:mint_release_authority:959:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
-  "key": "store/release_migration.py:mint_release_authority:RAISE:4",
+  "key": "store/release_migration.py:mint_release_authority:RAISE:1",
   "line": 959,
-  "statement": "raise TypeError(f\"path {_safe_repr(path)} is not a usable store path\")"
+  "statement": "raise TypeError(\"invalid attestation: \" + \"; \".join(ap))"
  },
- "store/release_migration.py:mint_release_authority:962:RAISE": {
+ "store/release_migration.py:mint_release_authority:961:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
-  "key": "store/release_migration.py:mint_release_authority:RAISE:5",
-  "line": 962,
-  "statement": "raise MintError(\"source-missing\", f\"nothing at {canonical!r}\")"
+  "key": "store/release_migration.py:mint_release_authority:RAISE:2",
+  "line": 961,
+  "statement": "raise TypeError(f\"resolved must be exactly a PreflightResolution, is \""
+ },
+ "store/release_migration.py:mint_release_authority:967:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
+  "reviewer": "dev",
+  "class": "internal-invariant",
+  "key": "store/release_migration.py:mint_release_authority:RAISE:3",
+  "line": 967,
+  "statement": "raise TypeError(\"invalid resolution evidence: \" + \"; \".join(rp))"
  },
  "store/release_migration.py:mint_release_authority:969:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
-  "key": "store/release_migration.py:mint_release_authority:RAISE:6",
+  "key": "store/release_migration.py:mint_release_authority:RAISE:4",
   "line": 969,
+  "statement": "raise TypeError(f\"path {_safe_repr(path)} is not a usable store path\")"
+ },
+ "store/release_migration.py:mint_release_authority:972:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
+  "reviewer": "dev",
+  "class": "internal-invariant",
+  "key": "store/release_migration.py:mint_release_authority:RAISE:5",
+  "line": 972,
+  "statement": "raise MintError(\"source-missing\", f\"nothing at {canonical!r}\")"
+ },
+ "store/release_migration.py:mint_release_authority:979:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
+  "reviewer": "dev",
+  "class": "internal-invariant",
+  "key": "store/release_migration.py:mint_release_authority:RAISE:6",
+  "line": 979,
   "statement": "raise MintError(\"source-changed\","
  },
- "store/release_migration.py:mint_release_authority:991:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
-  "reviewer": "dev",
-  "class": "internal-invariant",
-  "key": "store/release_migration.py:mint_release_authority:RAISE:7",
-  "line": 991,
-  "statement": "raise MintError("
- },
- "store/release_migration.py:mint_release_authority:996:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
-  "reviewer": "dev",
-  "class": "internal-invariant",
-  "key": "store/release_migration.py:mint_release_authority:RAISE:8",
-  "line": 996,
-  "statement": "raise MintError("
- },
- "store/release_migration.py:run_release_rung:1673:RAISE": {
+ "store/release_migration.py:run_release_rung:1683:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:run_release_rung:RAISE:1",
-  "line": 1673,
+  "line": 1683,
   "statement": "raise                                     # pre-mint: propagates bare"
  },
- "store/release_migration.py:run_release_rung:1675:RAISE": {
+ "store/release_migration.py:run_release_rung:1685:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:run_release_rung:RAISE:2",
-  "line": 1675,
+  "line": 1685,
   "statement": "raise"
  },
- "store/release_migration.py:run_release_rung:1704:RAISE": {
+ "store/release_migration.py:run_release_rung:1714:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/release_migration.py:run_release_rung:RAISE:3",
-  "line": 1704,
+  "line": 1714,
   "statement": "raise                                 # no readback, and never an earlier rung's context"
  },
  "store/revocation.py:_apply_statement_effect:307:RAISE": {
@@ -9669,13 +9705,13 @@
   "line": 1333,
   "statement": "raise VerificationFailure(f\"schema v{version}: {len(hits)} accepted constructor manifestations, not one\""
  },
- "store/schema_version.py:_event:1824:RAISE": {
+ "store/schema_version.py:_event:1830:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/schema_version.py:_event:RAISE:1",
-  "line": 1824,
+  "line": 1830,
   "statement": "raise ValueError(f\"audit field {name!r} exceeds \""
  },
  "store/schema_version.py:_probe_build:1059:FILTER_RETURN": {
@@ -9759,13 +9795,13 @@
   "line": 1264,
   "statement": "return None"
  },
- "store/schema_version.py:_validated_current:1924:RETURN_FALSE": {
+ "store/schema_version.py:_validated_current:1930:RETURN_FALSE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/schema_version.py:_validated_current:RETURN_FALSE:1",
-  "line": 1924,
+  "line": 1930,
   "statement": "return False"
  },
  "store/schema_version.py:accepted_digests:1725:FILTER_RETURN": {
@@ -9912,40 +9948,40 @@
   "line": 1154,
   "statement": "return problems"
  },
- "store/schema_version.py:open_versioned:2064:RAISE": {
+ "store/schema_version.py:open_versioned:2079:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/schema_version.py:open_versioned:RAISE:10",
-  "line": 2064,
-  "statement": "raise PackageConsistencyError("
+  "line": 2079,
+  "statement": "raise err"
  },
- "store/schema_version.py:open_versioned:2085:RAISE": {
+ "store/schema_version.py:open_versioned:2094:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/schema_version.py:open_versioned:RAISE:11",
-  "line": 2085,
+  "line": 2094,
   "statement": "raise PackageConsistencyError("
  },
- "store/schema_version.py:open_versioned:2093:RAISE": {
+ "store/schema_version.py:open_versioned:2102:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/schema_version.py:open_versioned:RAISE:12",
-  "line": 2093,
+  "line": 2102,
   "statement": "raise PackageConsistencyError("
  },
- "store/schema_version.py:open_versioned:2188:RAISE": {
+ "store/schema_version.py:open_versioned:2197:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/schema_version.py:open_versioned:RAISE:18",
-  "line": 2188,
+  "line": 2197,
   "statement": "raise PostCommitAuditError(spath, committed_event.adoption_id,"
  },
  "store/schema_version.py:rebuildable_keys:858:FILTER_RETURN": {
@@ -10749,94 +10785,112 @@
   "line": 105,
   "statement": "return sorted(merged.values(), key=lambda h: (h.user_id, h.carrier, h.record_kind, h.record_id))"
  },
- "credentials.py:_display_safe:938:RETURN_FALSE": {
+ "credentials.py:_display_safe:954:RETURN_FALSE": {
   "decision": "not",
-  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld, credentials.py:entry_exit",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "credentials.py:_display_safe:RETURN_FALSE:1",
-  "line": 938,
+  "line": 954,
   "statement": "return False"
  },
- "credentials.py:_display_safe:942:RETURN_FALSE": {
+ "credentials.py:_display_safe:958:RETURN_FALSE": {
   "decision": "not",
-  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld, credentials.py:entry_exit",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "credentials.py:_display_safe:RETURN_FALSE:2",
-  "line": 942,
+  "line": 958,
   "statement": "return False"
  },
- "credentials.py:_display_safe:945:RETURN_FALSE": {
+ "credentials.py:_display_safe:961:RETURN_FALSE": {
   "decision": "not",
-  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld, credentials.py:entry_exit",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "credentials.py:_display_safe:RETURN_FALSE:3",
-  "line": 945,
+  "line": 961,
   "statement": "return False"
  },
- "credentials.py:_display_safe:950:RETURN_FALSE": {
+ "credentials.py:_display_safe:966:RETURN_FALSE": {
   "decision": "not",
-  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld, credentials.py:entry_exit",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "credentials.py:_display_safe:RETURN_FALSE:4",
-  "line": 950,
+  "line": 966,
   "statement": "return False"
  },
- "credentials.py:_display_safe:953:BOOL_RETURN": {
+ "credentials.py:_display_safe:969:BOOL_RETURN": {
   "decision": "not",
-  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld, credentials.py:entry_exit",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "credentials.py:_display_safe:BOOL_RETURN:1",
-  "line": 953,
+  "line": 969,
   "statement": "return all(e.get(\"type\") in types and e.get(\"msg\") == WITHHELD_ERROR_MESSAGE and e.get(\"input\") is None"
  },
- "credentials.py:_display_safe:957:BOOL_RETURN": {
+ "credentials.py:_display_safe:974:RETURN_FALSE": {
   "decision": "not",
-  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld",
-  "reviewer": "dev",
-  "class": "predicate-helper",
-  "key": "credentials.py:_display_safe:BOOL_RETURN:2",
-  "line": 957,
-  "statement": "return (len(exc.args) == 1 and isinstance(exc.args[0], str) and _WITHHELD_MSG.fullmatch(exc.args[0]) is not None"
- },
- "credentials.py:_display_safe:960:RETURN_FALSE": {
-  "decision": "not",
-  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld, credentials.py:entry_exit",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "credentials.py:_display_safe:RETURN_FALSE:5",
-  "line": 960,
+  "line": 974,
+  "statement": "return False                                 # round 7's R7-02: the interpreter's display of its code"
+ },
+ "credentials.py:_display_safe:975:BOOL_RETURN": {
+  "decision": "not",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld, credentials.py:entry_exit",
+  "reviewer": "dev",
+  "class": "predicate-helper",
+  "key": "credentials.py:_display_safe:BOOL_RETURN:2",
+  "line": 975,
+  "statement": "return (len(exc.args) == 1 and isinstance(exc.args[0], str) and _WITHHELD_MSG.fullmatch(exc.args[0]) is not None"
+ },
+ "credentials.py:_display_safe:978:RETURN_FALSE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_withheld, credentials.py:entry_exit",
+  "reviewer": "dev",
+  "class": "predicate-helper",
+  "key": "credentials.py:_display_safe:RETURN_FALSE:6",
+  "line": 978,
   "statement": "return False"
  },
- "credentials.py:_formats_as:919:RETURN_FALSE": {
+ "credentials.py:_exit_display_safe:1157:BOOL_RETURN": {
+  "decision": "not",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_display_safe",
+  "reviewer": "dev",
+  "class": "predicate-helper",
+  "key": "credentials.py:_exit_display_safe:BOOL_RETURN:1",
+  "line": 1157,
+  "statement": "return type(code) is str and _WITHHELD_MSG.fullmatch(code) is not None and exc.args == (code,)"
+ },
+ "credentials.py:_formats_as:935:RETURN_FALSE": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_display_safe, credentials.py:_withheld",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "credentials.py:_formats_as:RETURN_FALSE:1",
-  "line": 919,
+  "line": 935,
   "statement": "return False"
  },
- "credentials.py:_formats_as:921:RETURN_FALSE": {
+ "credentials.py:_formats_as:937:RETURN_FALSE": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_display_safe, credentials.py:_withheld",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "credentials.py:_formats_as:RETURN_FALSE:2",
-  "line": 921,
+  "line": 937,
   "statement": "return False"
  },
- "credentials.py:_formats_as:927:RETURN_FALSE": {
+ "credentials.py:_formats_as:943:RETURN_FALSE": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_display_safe, credentials.py:_withheld",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "credentials.py:_formats_as:RETURN_FALSE:3",
-  "line": 927,
+  "line": 943,
   "statement": "return False"
  },
  "credentials.py:_looks_generated:120:RETURN_FALSE": {
@@ -10856,6 +10910,33 @@
   "key": "credentials.py:_looks_generated:BOOL_RETURN:1",
   "line": 122,
   "statement": "return kinds >= 3 or (kinds >= 2 and len(v) >= 12 and _DIGIT.search(v) is not None)"
+ },
+ "credentials.py:_product_exit_ok:1107:RETURN_FALSE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_exit_display_safe, credentials.py:entry_exit",
+  "reviewer": "dev",
+  "class": "predicate-helper",
+  "key": "credentials.py:_product_exit_ok:RETURN_FALSE:1",
+  "line": 1107,
+  "statement": "return False"
+ },
+ "credentials.py:_product_exit_ok:1109:BOOL_RETURN": {
+  "decision": "not",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_exit_display_safe, credentials.py:entry_exit",
+  "reviewer": "dev",
+  "class": "predicate-helper",
+  "key": "credentials.py:_product_exit_ok:BOOL_RETURN:1",
+  "line": 1109,
+  "statement": "return line is not None and exc.code is line and exc.args == (line,)"
+ },
+ "credentials.py:_product_exit_ok:1111:RETURN_FALSE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_exit_display_safe, credentials.py:entry_exit",
+  "reviewer": "dev",
+  "class": "predicate-helper",
+  "key": "credentials.py:_product_exit_ok:RETURN_FALSE:2",
+  "line": 1111,
+  "statement": "return False"
  },
  "credentials.py:_pydantic_errors:711:RETURN_NONE": {
   "decision": "not",
@@ -10920,13 +11001,13 @@
   "line": 136,
   "statement": "return False"
  },
- "credentials.py:_withheld:852:RAISE": {
+ "credentials.py:_withheld:864:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:withheld_defect, store/data_migration.py:_restore_user, store/data_migration.py:convert_rows",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "credentials.py:_withheld:RAISE:1",
-  "line": 852,
+  "line": 864,
   "statement": "raise RecursionError(\"an exception group nested too deep to rebuild\")"
  },
  "credentials.py:pem_open_before:482:BOOL_RETURN": {
@@ -11388,22 +11469,22 @@
   "line": 82,
   "statement": "return None"
  },
- "store/release_migration.py:_mintable_base:937:RETURN_NONE": {
+ "store/release_migration.py:_mintable_base:947:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by store/release_migration.py:mint_release_authority",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "store/release_migration.py:_mintable_base:RETURN_NONE:1",
-  "line": 937,
+  "line": 947,
   "statement": "return None"
  },
- "store/release_migration.py:_readback_is_bound:1579:BOOL_RETURN": {
+ "store/release_migration.py:_readback_is_bound:1589:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by cli.py:_migrate_package_escape, store/release_migration.py:_package_escape_post_mint, store/release_migration.py:_route_delegated, store/release_migration.py:classify_recovery",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "store/release_migration.py:_readback_is_bound:BOOL_RETURN:1",
-  "line": 1579,
+  "line": 1589,
   "statement": "return (readback_facts is not None and readback_facts.outcome == outcome"
  },
  "store/revocation.py:_is_ordinal_violation:56:BOOL_RETURN": {
