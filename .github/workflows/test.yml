@@ -223,14 +223,14 @@ jobs:
     name: pytest (py3.14)
     # specs/0053 (research's stage 1, S1-2): the adapter conformance job is a member too, so a red framework row blocks a
     # merge as the core's does; Phase 1a's condition is that every adapter MUST pass
-    needs: [test, shard-check, collect, adapter-conformance]
+    needs: [test, shard-check, collect, adapter-conformance, reviewer-files]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Every py3.14 shard, the coverage check and the adapter conformance suite succeeded
         run: |
-          echo "py3.14 shards: ${{ needs.test.result }}; shard-check: ${{ needs.shard-check.result }}; collect: ${{ needs.collect.result }}; adapter-conformance: ${{ needs.adapter-conformance.result }}"
-          [ "${{ needs.test.result }}" = success ] && [ "${{ needs.shard-check.result }}" = success ] && [ "${{ needs.collect.result }}" = success ] && [ "${{ needs.adapter-conformance.result }}" = success ]
+          echo "py3.14 shards: ${{ needs.test.result }}; shard-check: ${{ needs.shard-check.result }}; collect: ${{ needs.collect.result }}; adapter-conformance: ${{ needs.adapter-conformance.result }}; reviewer-files: ${{ needs.reviewer-files.result }}"
+          [ "${{ needs.test.result }}" = success ] && [ "${{ needs.shard-check.result }}" = success ] && [ "${{ needs.collect.result }}" = success ] && [ "${{ needs.adapter-conformance.result }}" = success ] && [ "${{ needs.reviewer-files.result }}" = success ]
 
   adapter-conformance:
     # specs/0053 §5: the adapter conformance suite on every push, with each framework extra installed at the version its
@@ -256,6 +256,28 @@ jobs:
           VERACIUM_ADAPTER_ROWS: langchain,pydantic_ai
           PYDANTIC_AI_NO_BANNER: "1"
         run: python -m pytest -q -rs tests/test_0053_adapter_conformance.py tests/test_0031_trust_tools_surfaces.py
+
+  reviewer-files:
+    # specs/0055 round 7: every external reviewer's obligations file, run unmodified (strategy 10), with the extras its
+    # own README requires. Round 7's startup cases construct the reference provider, so this job installs the
+    # anthropic extra, which the shard lanes do not; VERACIUM_REVIEWER_EXTRAS_REQUIRED makes its absence a FAILURE here.
+    name: reviewer obligations files (with the provider extra)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Install with the mcp and anthropic extras
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,mcp,anthropic]"
+      - name: Run the reviewer files' wrapper, skips refused
+        env:
+          TMPDIR: ${{ runner.temp }}
+          VERACIUM_REVIEWER_EXTRAS_REQUIRED: "1"
+        run: python -m pytest -q -rs tests/test_0055_reviewer_obligations.py
 
   build:
     name: build & twine check
