@@ -1,5 +1,5 @@
 {
- "body_sha256": "a8910bd9a65dcf3e4862434d37d89757363349475089083bd81d2674320b6551",
+ "body_sha256": "452735f54a146df303764ca4e03d11414b00b1e5108d7e56e4ce231c824efc99",
  "controls": [
   {
    "anchor_counts": [
@@ -46,7 +46,7 @@
     "passed": 3
    }
   },
-  "commit": "f0287eff07687e0e9ac19969a20a38b38fb57e05",
+  "commit": "d5ce3140cb893b6d3768b26fa3c448f0c341e105",
   "control_definitions": {
    "NOOP-SA-R5-C1-attestation_job": "c8777444888bf4662195743519ae4812aa42f6f93dfcfe7e3bb9943408be0934"
   },
@@ -69,8 +69,6 @@
   "spec": "0007",
   "sqlite": "3.45.1",
   "tracked_changes": [
-   ".github/workflows/test.yml",
-   "CHANGELOG.md",
    "specs/evidence/0007/closure/SA-R1-01/mutation-table.json",
    "specs/evidence/0007/closure/SA-R1-02/mutation-table.json",
    "specs/evidence/0007/closure/SA-R1-03/mutation-table.json",
@@ -83,28 +81,7 @@
    "specs/evidence/0007/closure/SA-R3-C1/mutation-table.json",
    "specs/evidence/0007/closure/SA-R4-01/mutation-table.json",
    "specs/evidence/0007/closure/SA-R4-02/mutation-table.json",
-   "specs/evidence/0007/sa/mutation-table.json",
-   "specs/evidence/0031/connection_census.py",
-   "specs/evidence/0042/decision_site_inventory_OUTPUT.json",
-   "specs/evidence/0042/retired_overrides.py",
-   "specs/evidence/0042/reviewed_points.json",
-   "specs/evidence/0042/semantic_review.py",
-   "specs/evidence/0055/implementation_mutants.py",
-   "specs/evidence/0055/reviewer-obligations/DIGESTS.json",
-   "specs/generated/0002-audit-manifest.md",
-   "specs/skip_inventory.py",
-   "src/veracium/cli.py",
-   "src/veracium/credentials.py",
-   "src/veracium/mcp_server.py",
-   "src/veracium/store/release_migration.py",
-   "src/veracium/store/schema_version.py",
-   "src/veracium/why.py",
-   "tests/test_0031_server_reports_itself.py",
-   "tests/test_0042_retired_overrides.py",
-   "tests/test_0048_decay_bounds.py",
-   "tests/test_0055_r6_closure.py",
-   "tests/test_0055_reviewer_obligations.py",
-   "tests/test_why_cli.py"
+   "specs/evidence/0007/sa/mutation-table.json"
   ]
  },
  "rows": [
@@ -139,7 +116,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 10.59s",
+   "pytest": "2 failed in 11.04s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded read boundary: an XML declaration naming no text codec raises LookupError out of decide"
@@ -154,6 +131,6 @@
   "good": 1,
   "killed": 1,
   "rows": 1,
-  "seconds": 60
+  "seconds": 59
  }
 }

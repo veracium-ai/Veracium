@@ -1,5 +1,5 @@
 {
- "body_sha256": "c1d61c1fcb17d7287269a944a755a5152c17ef30d1be2399e6f979242fa21826",
+ "body_sha256": "35062769b7a581b557d7bfd4b85ef1352c61f98cc13a0776f535126298155ec4",
  "controls": [
   {
    "anchor_counts": [
@@ -46,7 +46,7 @@
     "passed": 3
    }
   },
-  "commit": "f0287eff07687e0e9ac19969a20a38b38fb57e05",
+  "commit": "d5ce3140cb893b6d3768b26fa3c448f0c341e105",
   "control_definitions": {
    "NOOP-SA-R3-03-attestation_job": "27bc90854719db9fb5d69d3f5ab57c252be7f1f89e379c97499a92a68b263f24"
   },
@@ -69,8 +69,6 @@
   "spec": "0007",
   "sqlite": "3.45.1",
   "tracked_changes": [
-   ".github/workflows/test.yml",
-   "CHANGELOG.md",
    "specs/evidence/0007/closure/SA-R1-01/mutation-table.json",
    "specs/evidence/0007/closure/SA-R1-02/mutation-table.json",
    "specs/evidence/0007/closure/SA-R1-03/mutation-table.json",
@@ -78,28 +76,7 @@
    "specs/evidence/0007/closure/SA-R1-C2/mutation-table.json",
    "specs/evidence/0007/closure/SA-R3-01/mutation-table.json",
    "specs/evidence/0007/closure/SA-R3-02/mutation-table.json",
-   "specs/evidence/0007/sa/mutation-table.json",
-   "specs/evidence/0031/connection_census.py",
-   "specs/evidence/0042/decision_site_inventory_OUTPUT.json",
-   "specs/evidence/0042/retired_overrides.py",
-   "specs/evidence/0042/reviewed_points.json",
-   "specs/evidence/0042/semantic_review.py",
-   "specs/evidence/0055/implementation_mutants.py",
-   "specs/evidence/0055/reviewer-obligations/DIGESTS.json",
-   "specs/generated/0002-audit-manifest.md",
-   "specs/skip_inventory.py",
-   "src/veracium/cli.py",
-   "src/veracium/credentials.py",
-   "src/veracium/mcp_server.py",
-   "src/veracium/store/release_migration.py",
-   "src/veracium/store/schema_version.py",
-   "src/veracium/why.py",
-   "tests/test_0031_server_reports_itself.py",
-   "tests/test_0042_retired_overrides.py",
-   "tests/test_0048_decay_bounds.py",
-   "tests/test_0055_r6_closure.py",
-   "tests/test_0055_reviewer_obligations.py",
-   "tests/test_why_cli.py"
+   "specs/evidence/0007/sa/mutation-table.json"
   ]
  },
  "rows": [
@@ -134,7 +111,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 12.03s",
+   "pytest": "2 failed in 11.06s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded decide: run_suite's return discarded, so a pytest that exited 1 after an all-pass JUnit is evidence"
