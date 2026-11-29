@@ -362,6 +362,9 @@ def test_help_still_exits_cleanly(tmp_path, argv):
 @pytest.mark.parametrize("variable", ["VERACIUM_MCP_CAPABILITY", "VERACIUM_MCP_ERASURE"])
 @pytest.mark.parametrize("route", ["veracium-mcp", "veracium mcp"])
 def test_the_mcp_configuration_refusal_names_the_variable_only(tmp_path, variable, route):
+    # the entry reaches the configuration check only with the SDK installed (without it, it stops at the closed
+    # mcp:needs-sdk exit), so the case skips in the pydantic-floor lane
+    pytest.importorskip("mcp")
     program, argv = (MCP, []) if route == "veracium-mcp" else (CLI, ["mcp"])
     run = _run(tmp_path, program, *argv, **{variable: S})
     assert run.returncode == 1 and "refusing to start" in run.stderr and variable in run.stderr, run.stderr
@@ -384,6 +387,7 @@ def _foreign_store(path):
 def test_the_mcp_start_failure_prints_no_path(tmp_path, route):
     """A newer store: the reason, both versions and the remedy, never the path. A foreign store whose own table is
     named with the sentinel: the shape diff (the store's objects) is withheld, with a pointer to doctor."""
+    pytest.importorskip("mcp")                     # the store is opened only after the SDK import (the floor lane skips)
     program, argv = (MCP, []) if route == "veracium-mcp" else (CLI, ["mcp"])
     newer = tmp_path / f"{S}-newer.db"
     _newer_store(newer)
