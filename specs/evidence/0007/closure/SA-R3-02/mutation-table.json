@@ -1,5 +1,5 @@
 {
- "body_sha256": "7c6948db94cd23c9d91a7736161c4dd9a47dfafa831f2e970956ff1260c08729",
+ "body_sha256": "befd56c391efba3d7e410c450205b3e193515fca50e04b282ef36fa8097ac59d",
  "controls": [
   {
    "anchor_counts": [
@@ -52,7 +52,7 @@
     "passed": 5
    }
   },
-  "commit": "d5ce3140cb893b6d3768b26fa3c448f0c341e105",
+  "commit": "fc3b553957319d2a52a3d2e268bd0cd5806907cd",
   "control_definitions": {
    "NOOP-SA-R3-02-attestation_job": "35783f075a00f832b18479d6ce4fbfbbd04b700c55c82b001805aea6040ffde9"
   },
@@ -117,7 +117,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 14.46s",
+   "pytest": "2 failed in 12.87s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded rule: the JUnit's modules compared with the rule's, its nodes never compared with the invocation's own collection"
@@ -153,7 +153,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.84s",
+   "pytest": "2 failed in 0.83s",
    "reason": null,
    "reason_seen": null,
    "what": "an inherited PYTEST_ADDOPTS or PYTHONPATH reaches the suite (the reviewer's deselect route)"
@@ -168,6 +168,6 @@
   "good": 2,
   "killed": 2,
   "rows": 2,
-  "seconds": 87
+  "seconds": 78
  }
 }

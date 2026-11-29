@@ -1,5 +1,5 @@
 {
- "body_sha256": "fae11e36f6bfa1824850af0b3b4d14a255652beb54ed66500253bdc0dcdb8690",
+ "body_sha256": "a55a5d05209a9ad5326e93def1099467083202aeba284c792428ce97b7f66e23",
  "controls": [
   {
    "anchor_counts": [
@@ -52,7 +52,7 @@
     "passed": 5
    }
   },
-  "commit": "d5ce3140cb893b6d3768b26fa3c448f0c341e105",
+  "commit": "fc3b553957319d2a52a3d2e268bd0cd5806907cd",
   "control_definitions": {
    "NOOP-SA-R4-01-attestation_job": "ee6edfa0da0f3dd902c86654d76d977117d33846bb085482eb25e0570dd42766"
   },
@@ -122,7 +122,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 12.57s",
+   "pytest": "2 failed in 10.59s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded decide: the exempt bootstrap failure explains exit 1 whether or not pytest.main returned"
@@ -155,7 +155,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 10.82s",
+   "pytest": "1 failed in 11.69s",
    "reason": null,
    "reason_seen": null,
    "what": "a completion record whose status disagrees stands"
@@ -188,7 +188,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 10.79s",
+   "pytest": "1 failed in 12.24s",
    "reason": null,
    "reason_seen": null,
    "what": "a stale run's completion record stands"
@@ -203,6 +203,6 @@
   "good": 3,
   "killed": 3,
   "rows": 3,
-  "seconds": 194
+  "seconds": 213
  }
 }
