@@ -1,5 +1,5 @@
 {
- "body_sha256": "df405d2d20e78b19d3b313c2f3f98f9066969532f4c75782e49f82e299d78a0b",
+ "body_sha256": "3351b7ec97934bc02cabbaff113b0cc771f957b8854c882ba1728ef38b364291",
  "controls": [
   {
    "anchor_counts": [
@@ -46,7 +46,7 @@
     "passed": 3
    }
   },
-  "commit": "fc3b553957319d2a52a3d2e268bd0cd5806907cd",
+  "commit": "edcf20307fb81b6d5d2e59864507d986c593df8c",
   "control_definitions": {
    "NOOP-SA-R5-C1-attestation_job": "c8777444888bf4662195743519ae4812aa42f6f93dfcfe7e3bb9943408be0934"
   },
@@ -116,7 +116,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 11.04s",
+   "pytest": "2 failed in 17.51s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded read boundary: an XML declaration naming no text codec raises LookupError out of decide"
@@ -131,6 +131,6 @@
   "good": 1,
   "killed": 1,
   "rows": 1,
-  "seconds": 60
+  "seconds": 92
  }
 }
