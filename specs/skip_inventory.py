@@ -160,7 +160,10 @@ INVENTORY = [
      "optional-dependency", "the optional MCP SDK — specs/0055 round 7's live stdio cases (the SDK's log lines, its "
                             "unknown-tool, -prompt and -resource answers, the capability line) start the real server, "
                             "so those two cells skip without the SDK (the pydantic-floor lane); the file's other cells "
-                            "run without it. Author line: all PASS with mcp installed"),
+                            "run without it. Author line: all PASS with mcp installed. In 0007's attestation suite (it "
+                            "drives the store refusals and the migration's write failure, so it imports "
+                            "release_migration and schema_version), as test_0055_r6_closure.py is",
+     "job:runs"),
     ("tests/test_0055_r4_closure.py", "importorskip", "mcp",
      "optional-dependency", "the optional MCP SDK — specs/0055 round 4's served-surface closures (R4-02's fresh cache "
                             "through MCP and the adapter binding, R4-03's sweep of every served tool) build or reach the "

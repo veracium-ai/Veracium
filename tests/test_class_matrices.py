@@ -23,9 +23,10 @@ def test_every_class_matrix_holds_the_agreed_format():
 
 
 def test_the_exception_display_routes_are_derived_and_include_the_adapter_bindings():
-    """Research's routes: the adapter binding and both framework wrappers, beside the CLI and the served formatter."""
+    """Research's routes: the adapter binding and both framework wrappers, beside the CLI and the served formatter.
+    Since 0055 round 7 the CLI's body is `cli._main`: `cli.main` only hands it to the entry boundary (run_entry)."""
     r = A.routes("exception-display")
-    for must in ("veracium.cli:main", "veracium.mcp_server:_served.wrapped", "veracium.adapters._surface:Binding.call",
+    for must in ("veracium.cli:_main", "veracium.mcp_server:_served.wrapped", "veracium.adapters._surface:Binding.call",
                  "veracium.adapters.langchain:_tool.run", "veracium.adapters.pydantic_ai:_tool.run"):
         assert must in r, (must, r)
 
@@ -56,7 +57,8 @@ def _good_display():
 def test_the_display_fixture_holds_and_names_research_s_three_bypassing_sites():
     m = _good_display()
     assert A.problems(m) == []
-    assert {"veracium.cli:_migrate_walk", "veracium.mcp_server:main"} <= set(m["bypasses"]), m["bypasses"]
+    # since 0055 round 7 the start's display is in mcp_server._main (main only hands it to the entry boundary)
+    assert {"veracium.cli:_migrate_walk", "veracium.mcp_server:_main"} <= set(m["bypasses"]), m["bypasses"]
 
 
 def test_the_fixture_matrix_holds():
@@ -163,7 +165,7 @@ def test_a_planned_cell_holds_before_the_final_check():
 @pytest.mark.parametrize("change,expected", [
     (lambda m: m["bypasses"].pop("veracium.cli:_migrate_walk"), "outside every derived route"),
     (lambda m: m["bypasses"].__setitem__("veracium.somewhere:hand_typed", "x"), "not a derived display site"),
-    (lambda m: m["bypasses"].__setitem__("veracium.mcp_server:main", "  "), "outside every derived route"),
+    (lambda m: m["bypasses"].__setitem__("veracium.mcp_server:_main", "  "), "outside every derived route"),
 ], ids=["bypass-missing", "bypass-hand-typed", "bypass-empty-reason"])
 def test_the_checker_refuses_an_unaccounted_display_site(change, expected):
     """G1-3: a display of an exception's own text outside every derived route must be listed, with a reason."""
