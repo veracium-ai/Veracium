@@ -49,6 +49,9 @@ MUTATED = ("src/veracium/credentials.py", "src/veracium/__init__.py", "src/verac
            "src/veracium/introspect.py",
            # round 6's RETURN (research's stage-1 BLOCKING item: the adapter binding's group catch)
            "src/veracium/adapters/_surface.py")
+# round 8 (round 7's promise to the reviewer, README and package_mutants_0055.py: "the R6-02C row joins the committed table
+# after the pin"; Quentin 2026-11-30: "Keep both in round 8"): one FIXTURE row, whose file is a cell file already digested
+FIXTURE_MUTATED = ("tests/test_0055_r5_closure.py",)
 DIGESTED = MUTATED + CELL_FILES + ("tests/support_0055_i19.py", "specs/evidence/0055/digests.json",
                                    "specs/evidence/0055/vectors.py", "specs/evidence/mutation_protocol.py",
                                    _protocol.KINDS, SELF)
@@ -635,6 +638,19 @@ MUTANTS += [
      "research's stage-2 formats-as-prefix-any, its exact replacement: classed equivalent at round 6, KILLED here (R7-03)"),
 ]
 
+# round 8: round 6's R6-02C witness, moved here from the round-7 package's package_mutants_0055.py (same anchor, same
+# named cell, same honest node), as that package promised. Of the FIXTURE kind: it breaks the census's plant, not the
+# product, so it proves the host-record witness for `redact` discriminates.
+MUTANTS += [
+    ("R6-02C-related-plant-unshaped", "fixture", "tests/test_0055_r5_closure.py",
+     [('    rid = "ep-" + TOKEN', '    rid = "ep-unshaped"')],
+     ["tests/test_0055_r5_closure.py::test_a_host_record_return_carries_the_raw_id_and_no_log_line_does[redact]"],
+     ["tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"], None,
+     "the census's related-record plant loses its shape: the related episode is still planted and still named in "
+     "redact's surviving_derived, but its id is ordinary, so the host-record witness for redact (R6-02C: a receipt "
+     "naming a related record the caller did not pass) must go red"),
+]
+
 def _noop(rel, anchor, cells):
     return (f"NOOP-{pathlib.Path(rel).stem}", rel, [(anchor, "# no-op control: a comment, no behaviour\n" + anchor)],
             sorted(set(cells)), f"a comment edit in {rel}: its mutants' cells must all pass", "SURVIVED")
@@ -662,10 +678,11 @@ _NOOP_ANCHORS = {
     "src/veracium/why.py": "def find(",
     "src/veracium/introspect.py": "def report(",
     "src/veracium/adapters/_surface.py": "class Binding:",
+    "tests/test_0055_r5_closure.py": "def _linked_shaped_episode(tmp_path):",
 }
 
 # (id, file, [(anchor, replacement)], named cells, what, the outcome the classifier must give)
-CONTROLS = [_noop(rel, _NOOP_ANCHORS[rel], _cells_of(rel)) for rel in MUTATED] + [
+CONTROLS = [_noop(rel, _NOOP_ANCHORS[rel], _cells_of(rel)) for rel in MUTATED + FIXTURE_MUTATED] + [
     ("CTRL-unrelated-TypeError", "src/veracium/__init__.py",
      [("    def _cred_withheld(self, user_id: str, op: str, report: dict, *, source: str) -> None:\n",
        "    def _cred_withheld(self, user_id: str, op: str, report: dict, *, source: str) -> None:\n"
@@ -681,7 +698,7 @@ SUBJECT_P = _protocol.Subject(
                     "veracium.cli", "veracium.semantic", "veracium.compile", "veracium.trust_tools",
                     "veracium.diagnostics", "veracium.credential_finder", "veracium.why",
                     "veracium.introspect"),
-    import_specs=(), cells_files=CELL_FILES, kinds=("product",))
+    import_specs=(), cells_files=CELL_FILES, kinds=("product", "fixture"))
 
 definition_sha = _protocol.definition_sha
 canonical = _protocol.canonical
