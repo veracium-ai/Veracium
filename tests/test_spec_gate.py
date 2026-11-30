@@ -1774,6 +1774,53 @@ def _evidence_child_env(py, environ=None) -> dict:
                 VERACIUM_EVIDENCE_CHILD="1", PYTEST_ADDOPTS="-p no:cacheprovider")
 
 
+# THE PER-ROW LIMIT (2026-11-30, the owner: "fix the timeout with a measured per-row limit"). Every row used to run
+# under one 600 s limit. The two 0028 as-of rows each take minutes ALONE, and they run beside each other in the
+# 4-worker pool, so the margin was thin: the 2026-11-29 local suite (mean 8.9 busy cores) and CI run 46404934164's
+# first attempt (py3.14 shard 4/5, 69 min against 53 for the previous green run) both failed on that row alone, with
+# every other row clean. So a row whose measured cost is large DECLARES it here, and its limit is
+# `_EVIDENCE_TIMEOUT_MARGIN` times that cost, never below the default. The cost is what the row took ALONE (the
+# reviewer runs rows one at a time), with where and how it was measured. Rows that share a pytest node share its
+# cost, so a row naming a declared row's node must itself be declared:
+# test_a_closure_row_that_shares_a_declared_rows_node_declares_its_cost.
+_EVIDENCE_DEFAULT_TIMEOUT_S = 600
+_EVIDENCE_TIMEOUT_MARGIN = 3
+_EVIDENCE_MEASURED_COST_S = {
+    # finding id: (seconds alone, where it was measured)
+    # Both run the behavioural as-of node, each with a different second node. The box's load rose during the second
+    # run, so the gap between the figures is not shown to be the rows' own. Measured one after the other at 4863af9f on 2026-11-30 (16 cores, other seats' runs holding the load at 11 to 14), as
+    # the runner launches them: `bash -c "<row>"` with PY, VERACIUM_EVIDENCE_CHILD=1 and its PYTEST_ADDOPTS.
+    "0028-R1-3": (445, "alone at 4863af9f, 2026-11-30, load 11.3 at start; '2 passed in 444.38s'"),
+    "0028-R3-1": (602, "alone at 4863af9f, 2026-11-30, load 10.8 at start, 14.4 at end; '2 passed in 602.47s'"),
+}
+
+
+def _evidence_timeout(fid: str) -> int:
+    """The limit, in seconds, for closure row `fid`: the default, or the margin times the row's declared cost when
+    that is larger."""
+    declared = _EVIDENCE_MEASURED_COST_S.get(fid)
+    if declared is None:
+        return _EVIDENCE_DEFAULT_TIMEOUT_S
+    return max(_EVIDENCE_DEFAULT_TIMEOUT_S, _EVIDENCE_TIMEOUT_MARGIN * declared[0])
+
+
+def _evidence_nodes(evidence: str) -> set:
+    """The test files and node ids a closure row's command names (`tests/x.py` or `tests/x.py::name[...]`)."""
+    try:
+        toks = shlex.split(evidence, comments=True)
+    except ValueError:
+        toks = evidence.split()
+    return {t for t in toks if t.startswith("tests/") and ".py" in t}
+
+
+def _undeclared_sharers(closures, declared) -> list:
+    """Rows not in `declared` whose command names a node a declared row runs, or the whole file that node is in."""
+    nodes = set().union(*(_evidence_nodes(r[6]) for r in closures if r[3] in declared)) if declared else set()
+    files = {n.split("::")[0] for n in nodes}
+    return [r[3] for r in closures if r[3] not in declared
+            and any(t in nodes or t in files for t in _evidence_nodes(r[6]))]
+
+
 _SHELL_META = ("|", "&", ";", "<", ">", "`", "$(")
 
 
@@ -1851,7 +1898,8 @@ def test_an_evidence_child_is_never_an_xdist_worker_and_the_seam_gate_still_refu
     assert (stripped["PY"], stripped["VERACIUM_EVIDENCE_CHILD"]) == (str(py), "1")
 
     def run(env):
-        r = subprocess.run(evidence, shell=True, capture_output=True, text=True, cwd=root, env=env, timeout=600)
+        r = subprocess.run(evidence, shell=True, capture_output=True, text=True, cwd=root, env=env,
+                           timeout=_evidence_timeout("0030-R17-1"))
         return r.returncode, r.stdout + r.stderr
 
     rc, out = run(stripped)
@@ -1916,7 +1964,7 @@ def test_every_closure_evidence_command_actually_runs():
     mode = os.environ.get("VERACIUM_EVIDENCE_MODE", "full")
     assert mode in ("full", "collect"), f"VERACIUM_EVIDENCE_MODE must be full or collect, not {mode!r}"
 
-    import hashlib, json, time
+    import hashlib, json, signal, time
     from concurrent.futures import ThreadPoolExecutor
 
     # WHY THIS RUNS CONCURRENTLY, measured rather than assumed.
@@ -2008,17 +2056,33 @@ def test_every_closure_evidence_command_actually_runs():
         run_env = env
         if mode == "collect" and _collectable(evidence):
             run_env = dict(env, PYTEST_ADDOPTS=env["PYTEST_ADDOPTS"] + " --collect-only -q")
+        limit = _evidence_timeout(fid)
         t0 = time.monotonic()
-        r = subprocess.run(evidence, shell=True, capture_output=True,
-                           cwd=root, env=run_env, timeout=600)
+        # A row past its limit is that row's failure, named with its limit, and the other rows still run and are
+        # recorded (exit 124, timeout(1)'s status). It used to raise out of the pool and end the test on the first.
+        # Each row is its own session, and a timeout kills the whole group: killing only the shell left the 0028
+        # row's grandchildren (its checker and the pytest under it) running, measured 2026-11-30 with every row
+        # forced to a 1 s limit, and those orphans would now take cores from the rows still to run.
+        p = subprocess.Popen(evidence, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             cwd=root, env=run_env, start_new_session=True)
+        try:
+            so, se = p.communicate(timeout=limit)
+            code, out, note = p.returncode, (so or b"") + (se or b""), ""
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)
+            so, se = p.communicate()
+            code, out = 124, (so or b"") + (se or b"")
+            declared = _EVIDENCE_MEASURED_COST_S.get(fid)
+            note = (f" (timed out after its {limit} s limit: "
+                    + (f"{_EVIDENCE_TIMEOUT_MARGIN} x the {declared[0]} s measured {declared[1]})" if declared else
+                       "the default; no cost is declared in _EVIDENCE_MEASURED_COST_S)"))
         ms = int((time.monotonic() - t0) * 1000)
-        out = (r.stdout or b"") + (r.stderr or b"")
         return {
             "spec": spec, "finding": fid, "argv": evidence, "cwd": str(root),
-            "exit": r.returncode, "duration_ms": ms,
+            "exit": code, "duration_ms": ms,
             "output_sha256": hashlib.sha256(out).hexdigest(),
-        }, (None if r.returncode == 0 else
-            f"{spec} {fid}: exit {r.returncode}\n    {evidence}\n"
+        }, (None if code == 0 else
+            f"{spec} {fid}: exit {code}{note}\n    {evidence}\n"
             f"    {out.decode(errors='replace')[-2000:]}")   # 2000, not 200: a 200-char tail named the failing test
                                                                # but not its assertion (0028-R3-1, 2026-11-15)
 
@@ -2086,6 +2150,78 @@ def test_every_closure_evidence_command_actually_runs():
           f"slowest: " + ", ".join(f"{c['finding']} {c['duration_ms']}ms"
                                    for c in slowest)
           + f"; skipped: {skipped}")
+
+
+def _closures():
+    root = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(root / "specs"))
+    from closure_findings import CLOSURES
+    return CLOSURES
+
+
+def test_every_declared_evidence_cost_names_one_closure_row_and_raises_its_limit():
+    """A declared cost is for one live closure row, says where it was measured, and is large enough to matter: the
+    margin times it is above the default, so the row's limit is the measured one. A key left behind by a renamed row,
+    or a cost too small to move the limit, would read as a measured limit while the row ran under the default."""
+    ids = [r[3] for r in _closures()]
+    for fid, (cost, where) in _EVIDENCE_MEASURED_COST_S.items():
+        assert ids.count(fid) == 1, f"{fid}: declared a cost but names {ids.count(fid)} closure rows"
+        assert type(cost) is int and cost > 0 and where.strip(), (fid, cost, where)
+        assert _EVIDENCE_TIMEOUT_MARGIN * cost > _EVIDENCE_DEFAULT_TIMEOUT_S, (fid, cost)
+        assert _evidence_timeout(fid) == _EVIDENCE_TIMEOUT_MARGIN * cost, fid
+    undeclared = next(f for f in ids if f not in _EVIDENCE_MEASURED_COST_S)
+    assert _evidence_timeout(undeclared) == _EVIDENCE_DEFAULT_TIMEOUT_S
+    # the limit never falls below the default, whatever is declared
+    saved = dict(_EVIDENCE_MEASURED_COST_S)
+    try:
+        _EVIDENCE_MEASURED_COST_S[undeclared] = (1, "a forged small cost")
+        assert _evidence_timeout(undeclared) == _EVIDENCE_DEFAULT_TIMEOUT_S
+    finally:
+        _EVIDENCE_MEASURED_COST_S.clear()
+        _EVIDENCE_MEASURED_COST_S.update(saved)
+
+
+def test_a_closure_row_that_shares_a_declared_rows_node_declares_its_cost():
+    """Rows that run the same pytest node pay the same cost, so declaring one and not the other leaves the second
+    under the default: 0028-R1-3 and 0028-R3-1 both run the behavioural as-of node, and both timed out. Matrix: the
+    live ledger has no undeclared sharer; dropping either 0028 row from the declarations makes it one; a row naming
+    the node's whole file is a sharer; a row naming another node of that file is not."""
+    rows = _closures()
+    assert _undeclared_sharers(rows, _EVIDENCE_MEASURED_COST_S) == []
+    for fid in ("0028-R1-3", "0028-R3-1"):
+        assert _undeclared_sharers(rows, {k: v for k, v in _EVIDENCE_MEASURED_COST_S.items() if k != fid}) == [fid]
+    behavioural = "tests/test_0028_asof_absence.py::test_the_behavioural_form_runs_the_shipped_asof_tests_under_the_clock"
+    declared = {"D": (300, "forged")}
+    forged = [("s", "k", 1, "D", "", "", f"$PY -m pytest {behavioural} -q"),
+              ("s", "k", 1, "WHOLE-FILE", "", "", "$PY -m pytest tests/test_0028_asof_absence.py -q"),
+              ("s", "k", 1, "OTHER-NODE", "", "", "$PY -m pytest tests/test_0028_asof_absence.py::test_x -q"),
+              ("s", "k", 1, "SAME-NODE", "", "", f"$PY -m pytest {behavioural} -q -p no:randomly")]
+    assert _undeclared_sharers(forged, declared) == ["WHOLE-FILE", "SAME-NODE"]
+
+
+def test_every_closure_row_runs_under_its_own_limit():
+    """The runner and the 0030 seam-row test pass each row's limit from `_evidence_timeout`, never a literal: a
+    literal 600 at either call is the defect this table exists to remove, with the table still reading as in force.
+    The runner waits in `communicate`, and a timeout there kills the row's whole process group."""
+    import ast, inspect, textwrap
+    for fn, want in ((test_every_closure_evidence_command_actually_runs, "limit"),
+                     (test_an_evidence_child_is_never_an_xdist_worker_and_the_seam_gate_still_refuses_one, None)):
+        tree = ast.parse(textwrap.dedent(inspect.getsource(fn)))
+        runs = [c for c in ast.walk(tree) if isinstance(c, ast.Call) and any(k.arg == "timeout" for k in c.keywords)]
+        assert runs, fn.__name__
+        for c in runs:
+            t = next(k.value for k in c.keywords if k.arg == "timeout")
+            if want:
+                assert ast.unparse(t) == want, (fn.__name__, ast.unparse(t))
+                assigns = [a for a in ast.walk(tree) if isinstance(a, ast.Assign)
+                           and [ast.unparse(x) for x in a.targets] == [want]]
+                assert [ast.unparse(a.value) for a in assigns] == ["_evidence_timeout(fid)"], fn.__name__
+                assert [ast.unparse(c.func) for c in runs] == ["p.communicate"], fn.__name__
+                popen = [c for c in ast.walk(tree) if isinstance(c, ast.Call) and ast.unparse(c.func) == "subprocess.Popen"]
+                assert [ast.unparse(k.value) for c in popen for k in c.keywords if k.arg == "start_new_session"] == ["True"]
+                assert "os.killpg(p.pid, signal.SIGKILL)" in {ast.unparse(c) for c in ast.walk(tree) if isinstance(c, ast.Call)}
+            else:
+                assert ast.unparse(t) == "_evidence_timeout('0030-R17-1')", (fn.__name__, ast.unparse(t))
 
 
 def test_a_returned_verdict_must_declare_what_it_raised():
