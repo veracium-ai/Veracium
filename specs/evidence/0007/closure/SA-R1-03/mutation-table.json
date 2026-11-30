@@ -1,5 +1,5 @@
 {
- "body_sha256": "2caacc106e833d95aaf467f0ae1b6d52db34796abf0ae3c38d25de8394d0b6a0",
+ "body_sha256": "dbbb14512e6534273c676f00d5a5862d3b1b7a7577301f69b00c578ad79d7d49",
  "controls": [
   {
    "anchor_counts": [
@@ -46,7 +46,7 @@
     "passed": 2
    }
   },
-  "commit": "edcf20307fb81b6d5d2e59864507d986c593df8c",
+  "commit": "f580490d46299b9732c84c19e736c3a48757a61f",
   "control_definitions": {
    "NOOP-SA-R1-03-schema_version": "3e7fca9a3afa1043a3a8f5fee65dd4bfddb8497ac889e7643f17a9e5f87bdf5d"
   },
@@ -71,7 +71,10 @@
   "tracked_changes": [
    "specs/evidence/0007/closure/SA-R1-01/mutation-table.json",
    "specs/evidence/0007/closure/SA-R1-02/mutation-table.json",
-   "specs/evidence/0007/sa/mutation-table.json"
+   "specs/evidence/0007/sa/mutation-table.json",
+   "specs/evidence/0044/campaign/result.json",
+   "specs/evidence/0044/obligation_map.json",
+   "specs/evidence/0044/obligation_map.md"
   ]
  },
  "rows": [
@@ -101,7 +104,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.66s",
+   "pytest": "1 failed in 0.78s",
    "reason": null,
    "reason_seen": null,
    "what": "machine dropped from the key"
@@ -132,7 +135,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.69s",
+   "pytest": "1 failed in 0.66s",
    "reason": null,
    "reason_seen": null,
    "what": "the running build's machine is not canonicalised (a record's is)"

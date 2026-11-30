@@ -1,5 +1,5 @@
 {
- "body_sha256": "ed23b4e0f244d06fe88da5ec7c582b246d3e83071c2f29c22edc772cc4d44e12",
+ "body_sha256": "406c0a572091c817cfbe174b6f442f46a9ae6d98a0156f4afb99e3fe9cba16e0",
  "controls": [
   {
    "anchor_counts": [
@@ -43,7 +43,7 @@
     "passed": 1
    }
   },
-  "commit": "edcf20307fb81b6d5d2e59864507d986c593df8c",
+  "commit": "f580490d46299b9732c84c19e736c3a48757a61f",
   "control_definitions": {
    "NOOP-SA-R1-C1-0013-store-migrations": "24a60c8ca7335d44d1f42c823b92255558f67cead2a3c93934945bed8c5b126b"
   },
@@ -67,7 +67,10 @@
    "specs/evidence/0007/closure/SA-R1-01/mutation-table.json",
    "specs/evidence/0007/closure/SA-R1-02/mutation-table.json",
    "specs/evidence/0007/closure/SA-R1-03/mutation-table.json",
-   "specs/evidence/0007/sa/mutation-table.json"
+   "specs/evidence/0007/sa/mutation-table.json",
+   "specs/evidence/0044/campaign/result.json",
+   "specs/evidence/0044/obligation_map.json",
+   "specs/evidence/0044/obligation_map.md"
   ]
  },
  "rows": [

@@ -1,5 +1,5 @@
 {
- "body_sha256": "db07e3f69d755955587df73bd8577ee80ae80c0051af164cd9d117f1e68bcd97",
+ "body_sha256": "a7b3c8f7c727d19059c48df23da3bf2df1ab3263946a670e9c63023bd74b3f3f",
  "controls": [
   {
    "anchor_counts": [
@@ -52,7 +52,7 @@
     "passed": 5
    }
   },
-  "commit": "edcf20307fb81b6d5d2e59864507d986c593df8c",
+  "commit": "f580490d46299b9732c84c19e736c3a48757a61f",
   "control_definitions": {
    "NOOP-SA-R4-01-attestation_job": "ee6edfa0da0f3dd902c86654d76d977117d33846bb085482eb25e0570dd42766"
   },
@@ -87,7 +87,10 @@
    "specs/evidence/0007/closure/SA-R3-03/mutation-table.json",
    "specs/evidence/0007/closure/SA-R3-04/mutation-table.json",
    "specs/evidence/0007/closure/SA-R3-C1/mutation-table.json",
-   "specs/evidence/0007/sa/mutation-table.json"
+   "specs/evidence/0007/sa/mutation-table.json",
+   "specs/evidence/0044/campaign/result.json",
+   "specs/evidence/0044/obligation_map.json",
+   "specs/evidence/0044/obligation_map.md"
   ]
  },
  "rows": [
@@ -122,7 +125,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 15.73s",
+   "pytest": "2 failed in 11.05s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded decide: the exempt bootstrap failure explains exit 1 whether or not pytest.main returned"
@@ -155,7 +158,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 13.55s",
+   "pytest": "1 failed in 11.00s",
    "reason": null,
    "reason_seen": null,
    "what": "a completion record whose status disagrees stands"
@@ -188,7 +191,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 13.72s",
+   "pytest": "1 failed in 9.06s",
    "reason": null,
    "reason_seen": null,
    "what": "a stale run's completion record stands"
@@ -203,6 +206,6 @@
   "good": 3,
   "killed": 3,
   "rows": 3,
-  "seconds": 241
+  "seconds": 175
  }
 }

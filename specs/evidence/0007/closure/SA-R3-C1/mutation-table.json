@@ -1,5 +1,5 @@
 {
- "body_sha256": "22d5eafd2d98c2f89f51b8314d35f550a5fe30e4d4b33dbfbb2c16c9ffb95c4d",
+ "body_sha256": "5be2480653356b4762f9acb56e81e34c74d0f6d972179f70c369ab8e1451c5a9",
  "controls": [
   {
    "anchor_counts": [
@@ -43,7 +43,7 @@
     "passed": 2
    }
   },
-  "commit": "edcf20307fb81b6d5d2e59864507d986c593df8c",
+  "commit": "f580490d46299b9732c84c19e736c3a48757a61f",
   "control_definitions": {
    "NOOP-SA-R3-C1-test_0007_attestation_jobs": "0d9656f659c5488608cc6f0498cb5726c20a9219a9d21505996c6b7396972d2f"
   },
@@ -74,7 +74,10 @@
    "specs/evidence/0007/closure/SA-R3-02/mutation-table.json",
    "specs/evidence/0007/closure/SA-R3-03/mutation-table.json",
    "specs/evidence/0007/closure/SA-R3-04/mutation-table.json",
-   "specs/evidence/0007/sa/mutation-table.json"
+   "specs/evidence/0007/sa/mutation-table.json",
+   "specs/evidence/0044/campaign/result.json",
+   "specs/evidence/0044/obligation_map.json",
+   "specs/evidence/0044/obligation_map.md"
   ]
  },
  "rows": [
@@ -106,7 +109,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 4.45s",
+   "pytest": "1 failed in 3.91s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded fixture: a synthetic job case takes the host's euid, so on the reviewer's root host it is wrong-job-state instead of the behaviour it tests"
@@ -121,6 +124,6 @@
   "good": 1,
   "killed": 1,
   "rows": 1,
-  "seconds": 33
+  "seconds": 31
  }
 }
