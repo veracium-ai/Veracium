@@ -1,5 +1,5 @@
 {
- "body_sha256": "53263d878142014514d5a10ed2d99283c5a50447f4d3e638a2e72dc84bd70534",
+ "body_sha256": "7b8dc42c476c5ce9593df8df206dc42de1d67237d5cce08e3760ea7810cef659",
  "controls": [
   {
    "anchor_counts": [
@@ -118,12 +118,24 @@
     "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[thread]",
     "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[unraisable]",
     "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[warning]",
+    "tests/test_0055_r7_closure.py::test_the_entry_points_are_the_scripts_and_each_is_the_boundary",
     "tests/test_0055_r7_closure.py::test_the_final_check_reads_a_systemexit_code",
     "tests/test_0055_r7_closure.py::test_the_interpreter_prints_no_text_code",
     "tests/test_0055_r7_closure.py::test_the_mcp_entry_withholds_a_text_exit",
     "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]",
     "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]",
     "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-1-unraisable]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-2-thread]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-3-showwarning]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-4-lastresort]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-import-threading]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-1-unraisable]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-2-thread]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-3-showwarning]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-4-lastresort]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-import-threading]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-mcp-logging-setup]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C16]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C5]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C6]",
@@ -156,7 +168,7 @@
     "tests/test_0055_recogniser.py::test_the_fallback_is_reached_and_withholds_the_whole_value",
     "tests/test_0055_recogniser.py::test_the_product_equals_the_reference_on_a_seeded_fuzz"
    ],
-   "definition_sha256": "22d0a6ed6af2feab0dc850f4db0d2f4e1ea9ed2519803f8bca999e61ac616be3",
+   "definition_sha256": "8abe64754bd79d3150fa71429b9f48ace7a846b7e73242747a04cd50b07cc71a",
    "expected": "SURVIVED",
    "file": "src/veracium/credentials.py",
    "good": true,
@@ -273,12 +285,24 @@
     "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[thread]",
     "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[unraisable]",
     "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[warning]",
+    "tests/test_0055_r7_closure.py::test_the_entry_points_are_the_scripts_and_each_is_the_boundary",
     "tests/test_0055_r7_closure.py::test_the_final_check_reads_a_systemexit_code",
     "tests/test_0055_r7_closure.py::test_the_interpreter_prints_no_text_code",
     "tests/test_0055_r7_closure.py::test_the_mcp_entry_withholds_a_text_exit",
     "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]",
     "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]",
     "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-1-unraisable]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-2-thread]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-3-showwarning]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-4-lastresort]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-import-threading]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-1-unraisable]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-2-thread]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-3-showwarning]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-4-lastresort]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-import-threading]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-mcp-logging-setup]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C16]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C5]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C6]",
@@ -699,6 +723,7 @@
     "tests/test_0055_r6_closure.py::test_a_served_locator_label_never_names_a_shaped_key",
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_a_group_that_is_not_an_exception[interrupt-beside-shaped-mcp]",
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_a_group_that_is_not_an_exception[shaped-interrupt-mcp]",
+    "tests/test_0055_r7_closure.py::test_the_entry_points_are_the_scripts_and_each_is_the_boundary",
     "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_CAPABILITY]",
     "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_ERASURE]",
     "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_CAPABILITY]",
@@ -706,9 +731,10 @@
     "tests/test_0055_r7_closure.py::test_the_mcp_entry_refuses_an_argument_without_it",
     "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]",
     "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]",
-    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input"
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-mcp-logging-setup]"
    ],
-   "definition_sha256": "6bb26038268ab35b3c264395a03e0fc4c4b734e5690488f47d72e88305234920",
+   "definition_sha256": "96b241ff963337f887251e12c9c2493091619af88106607be3f21e5e9a45784d",
    "expected": "SURVIVED",
    "file": "src/veracium/mcp_server.py",
    "good": true,
@@ -740,6 +766,7 @@
     "tests/test_0055_r6_closure.py::test_a_served_locator_label_never_names_a_shaped_key",
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_a_group_that_is_not_an_exception[interrupt-beside-shaped-mcp]",
     "tests/test_0055_r6_closure.py::test_the_served_routes_withhold_a_group_that_is_not_an_exception[shaped-interrupt-mcp]",
+    "tests/test_0055_r7_closure.py::test_the_entry_points_are_the_scripts_and_each_is_the_boundary",
     "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_CAPABILITY]",
     "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_ERASURE]",
     "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_CAPABILITY]",
@@ -747,7 +774,8 @@
     "tests/test_0055_r7_closure.py::test_the_mcp_entry_refuses_an_argument_without_it",
     "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]",
     "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]",
-    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input"
+    "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-mcp-logging-setup]"
    ],
    "outcome": "SURVIVED",
    "what": "a comment edit in src/veracium/mcp_server.py: its mutants' cells must all pass"
@@ -1125,6 +1153,33 @@
    "anchor_counts": [
     1
    ],
+   "cell_kinds": {},
+   "cells_errored": [],
+   "cells_failed": [],
+   "cells_passed": [
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[a-different-assertion]",
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[an-extra-case-skips]",
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[expected-raises-a-non-assertion]"
+   ],
+   "definition_sha256": "f2e1e53dafe94b0d37fdb1fb9a2af426bff616a0c3b40c89b772b349839f01f3",
+   "expected": "SURVIVED",
+   "file": "tests/test_0055_reviewer_obligations.py",
+   "good": true,
+   "id": "NOOP-test_0055_reviewer_obligations",
+   "import": "ok",
+   "kill_kind": null,
+   "named_cells": [
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[a-different-assertion]",
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[an-extra-case-skips]",
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[expected-raises-a-non-assertion]"
+   ],
+   "outcome": "SURVIVED",
+   "what": "a comment edit in tests/test_0055_reviewer_obligations.py: its mutants' cells must all pass"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
    "cell_kinds": {
     "tests/test_0055_invariants.py::test_i20_record_procedure_keeps_its_str_and_the_twin_reports": "other: TypeError"
    },
@@ -1468,6 +1523,7 @@
     "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[thread]",
     "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[unraisable]",
     "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[warning]",
+    "tests/test_0055_r7_closure.py::test_the_entry_points_are_the_scripts_and_each_is_the_boundary",
     "tests/test_0055_r7_closure.py::test_the_final_check_reads_a_systemexit_code",
     "tests/test_0055_r7_closure.py::test_the_interpreter_prints_no_text_code",
     "tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_CAPABILITY]",
@@ -1479,6 +1535,17 @@
     "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]",
     "tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]",
     "tests/test_0055_r7_closure.py::test_the_stdio_server_echoes_no_protocol_input",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-1-unraisable]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-2-thread]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-3-showwarning]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-4-lastresort]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-import-threading]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-1-unraisable]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-2-thread]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-3-showwarning]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-4-lastresort]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-import-threading]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-mcp-logging-setup]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C16]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C5]",
     "tests/test_0055_recogniser.py::test_every_row_matches_the_reference_and_its_exact_report[C6]",
@@ -1509,22 +1576,25 @@
     "tests/test_0055_recogniser.py::test_mask_scans_at_most_five_times",
     "tests/test_0055_recogniser.py::test_the_completed_output_is_inert_and_text_idempotent",
     "tests/test_0055_recogniser.py::test_the_fallback_is_reached_and_withholds_the_whole_value",
-    "tests/test_0055_recogniser.py::test_the_product_equals_the_reference_on_a_seeded_fuzz"
+    "tests/test_0055_recogniser.py::test_the_product_equals_the_reference_on_a_seeded_fuzz",
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[a-different-assertion]",
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[an-extra-case-skips]",
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[expected-raises-a-non-assertion]"
    ]
   },
   "clean": {
    "first": {
-    "of": 360,
+    "of": 375,
     "ok": true,
-    "passed": 360
+    "passed": 375
    },
    "last": {
-    "of": 360,
+    "of": 375,
     "ok": true,
-    "passed": 360
+    "passed": 375
    }
   },
-  "commit": "9db3ac4ac461787371729e7197b531fbf78aa24c",
+  "commit": "be66a32adbf5927131883164c1fd795d6031bab8",
   "control_definitions": {
    "CTRL-unrelated-TypeError": "4bc52fe175fdb83190ec0e33c03fc45e592cba38e3c4e5be1692e62954ccfc48",
    "NOOP-__init__": "46cc0bb2bc19b49c5e71950eeb109512aaf7dafcb3918a3f20112c42628ed1e1",
@@ -1532,17 +1602,18 @@
    "NOOP-cli": "ede7c6d509685a2db1de200bd7460ad9f62eb4df4d8c58b43e40aa92caa8b0e2",
    "NOOP-compile": "1ebb730fb06489350d915b5b503f4da91e95a43bc00e33d059361ee3df03d291",
    "NOOP-credential_finder": "bea7ced18273b53eb3af17b790a4f479802c5081753f58b56332c80a481e6c4e",
-   "NOOP-credentials": "22d0a6ed6af2feab0dc850f4db0d2f4e1ea9ed2519803f8bca999e61ac616be3",
+   "NOOP-credentials": "8abe64754bd79d3150fa71429b9f48ace7a846b7e73242747a04cd50b07cc71a",
    "NOOP-diagnostics": "5484c6d4eea7dba73c993c9df2ee59faeb121196816f8e43ceece7d3994c4144",
    "NOOP-graph": "0f3002a0b260502227c8005b03b76095f2b15ceedbc5e5fc37a3b73969edf3f4",
    "NOOP-ingest": "440c7d201a358abc155c29dd97c49642ceaba458b924f07244db74dbcc7d16de",
    "NOOP-introspect": "d689c0441de3c1733208db1d666619404a29d5a10a67bcbbb8c029aac71cf383",
-   "NOOP-mcp_server": "6bb26038268ab35b3c264395a03e0fc4c4b734e5690488f47d72e88305234920",
+   "NOOP-mcp_server": "96b241ff963337f887251e12c9c2493091619af88106607be3f21e5e9a45784d",
    "NOOP-portability": "959dabbf4dd425a993e265bd85c72164d5f2df97f8ec568c696a21eaeae3c4fd",
    "NOOP-proactive": "5b360372b561ea0dced96d7d22258c79fb63c053dfe6e2e256573bc9901c7eb0",
    "NOOP-semantic": "37f606ac9feda6c09de11c617eaf2829764701dc237a2d21e9ddeca517a0abce",
    "NOOP-sqlite": "a69e6481be154bf5d0dde6d56ecb748f15ec826282ac6adea527313c9f55e719",
    "NOOP-test_0055_r5_closure": "1d75e805c9a80dec1d098a2c36e11fbcfb0597ee6574d07084293663eed5e7a2",
+   "NOOP-test_0055_reviewer_obligations": "f2e1e53dafe94b0d37fdb1fb9a2af426bff616a0c3b40c89b772b349839f01f3",
    "NOOP-trust_tools": "be12cd561afe27965a4c83a6eacee75fd3042fc80a1c9cc446aa83e26c0884c0",
    "NOOP-why": "3687f437aa3efada7ea756651bc3830b11eadf5ac6ec92228e3f1eb9df0a507e"
   },
@@ -1668,6 +1739,12 @@
    "R7-02-product-exit-code-unchecked": "617b461d10fbffc2ee994b407e458197e337587db0b7539a218dce6f476e2572",
    "R7-02-withheld-systemexit-args": "587f27b4f42d2e607afa1fed8a3e7777d95c6026ccbce170491c33d626eac854",
    "R7-03-formats-as-prefix-any": "5b2252bb511278fe21dabde94e300e6c629c412c42a0f124d374d7fc01bcab57",
+   "R8-01-mcp-logging-outside-boundary": "c8f7564af0258e57a6acc0b3b447af3baf9c0d6dded686602cdaf8005c3ca619",
+   "R8-01-setup-outside-boundary": "5cfe06d17e26bfed505ed5d9635e23010ab5a27ca55f2059b781cec1dda7d88a",
+   "R8-02-judgment-any-assertion": "f29235ee92a026bdd4852790147c9946898d4d1f938f7df6add1d78ee635128c",
+   "R8-02-judgment-any-failure-type": "01b187f542d47ae2149da5bd08e2c012c24101d4284b8cc22de98e66e84d2ec4",
+   "R8-02-judgment-skip-accepted": "f169046b39c74a618d7ccd80d8152cff1e09d7d02a481c0b3c81485672918a8c",
+   "R8-sink-showwarning-text-raw": "c6dd8331c37624df93ae5267a4bacb09c3e47cc9c3c0f3ef58e8b1cb6aa93c7d",
    "S1-named-side-tables-only": "22c889af6bcfc198ff900e65b195ebc8481c08833edfd55b46b5ea45f19cae36",
    "S1-unparsed-record-skipped": "c51dc629085b299ba5e62c09cb9de7e8479c09425e954d030eca201ef4da631f",
    "S2-1-chunk-edge-fixed-overlap": "18d49c90e47602b4edde936e19a2f85d54751ca1d119b7bace60da18010d22f9",
@@ -1680,7 +1757,7 @@
   },
   "digests": {
    "specs/evidence/0055/digests.json": "5980405e476b1c1a2711c82e819f41b1d192dad452058901ddef03b6734dd06f",
-   "specs/evidence/0055/implementation_mutants.py": "7d64906118ded66859263dd2b292cd1cc24e439a5bb50b526a7d968dfebd9e0b",
+   "specs/evidence/0055/implementation_mutants.py": "8e99fda0153f2a4e53683a53c713d2064e92a9b9373f0e28d8fe77187bdff804",
    "specs/evidence/0055/vectors.py": "a773cb2cc8f5f9a0ef01c8a8b872e3097b77cf49efe247ee749ec084b4af41d7",
    "specs/evidence/mutation_kinds.py": "46d4802f8ef82e797fa285dab7afde3581db230761c5377c826ce6cdc275c8ad",
    "specs/evidence/mutation_protocol.py": "20af47bfe846aa44b81ee0b52b2c899dc7648664c6a5c0ea8e60ecf2c184f5f4",
@@ -1689,26 +1766,28 @@
    "src/veracium/cli.py": "fa39ae608ad58a9ffb16300c36488d053497098d1dbc644989d11a6ed97ad5ac",
    "src/veracium/compile.py": "5167e3cdf499c50486db803827870a7420a528c9273a31bf9ead708f34dae465",
    "src/veracium/credential_finder.py": "bcb5ed255e30f65edfa4ad532c306ac98723bf8f994aba009cb27b18323f311c",
-   "src/veracium/credentials.py": "5d8b1420a9183ecb711642584aacb401cea807fdd59498d4ba10599f494386e6",
+   "src/veracium/credentials.py": "fb787cb679f4a5506bf7c67bcca62d9dbb0b547319b0506125d047c629ee1161",
    "src/veracium/diagnostics.py": "be0efc33f41eb91498bb0c805b6161a4995c6aa198a214da3daf62c689aa7bbc",
    "src/veracium/graph.py": "fa037af8742677f09a29516d90b467ba82c2865f04a14d806821bc7eb5811f9d",
    "src/veracium/ingest.py": "48ab98e9b6c08313f2196f0cfa45936ecfb6e36bb81b7a6edd19137612b34d2a",
    "src/veracium/introspect.py": "a7307fbd1992ebae5fc0ea74554ff3b613b822c9b43156058de83a1455ce71fd",
-   "src/veracium/mcp_server.py": "4a388b2adef727f20935ea5e6b330ac4128b34be34155f3fbb3cbcddf082f96f",
+   "src/veracium/mcp_server.py": "237aed53a4f8aa98138a4f7d9679aaa4a5e24bbf1e204494ac6289028ddd94da",
    "src/veracium/portability.py": "90f8fa23dd2366361a0b6938b677bf6beca18fa5090fdc3c0efb359028e93eec",
    "src/veracium/proactive.py": "c0acf48b4db357664b33165dd2e368b83bd3aeec660c2f1badbf0117d5fd40e2",
    "src/veracium/semantic.py": "8dec10f2ce279e035d5d52bd2cf290267917a6799056133cc8bca8de5cc33da4",
    "src/veracium/store/sqlite.py": "1f2cffdd03784f527368a1e71ead089d8790d9bf5d44ca78c63d76cad786210f",
    "src/veracium/trust_tools.py": "0d1ce3d5742fb4d7def4f6d41c0a0496074d7c830cf97f46bcdf19150321ec37",
    "src/veracium/why.py": "e457299714cbf61c78c5accbca69ad63165c7030ed3e76c9dde75962a9e04743",
-   "tests/support_0055_i19.py": "985e072bebd678f49c996310fa5a137c267e43160490f45eaabe1453ea325e3e",
-   "tests/test_0055_i19_digest_sweep.py": "9e253b4b893b13fe14196d634c7cbb71c2932f868b2670125ec88f5053a413cc",
+   "tests/support_0055_i19.py": "8734fe687a7b70d91c05170912d341e089f00629a932dadedd0cec151ca97cae",
+   "tests/test_0055_i19_digest_sweep.py": "70abba89eb18ee40985905e31e30dfa64b7aca882f4a7d3b66b180023258415a",
    "tests/test_0055_invariants.py": "ac5e497266b2781a2a7194d4923efd4a81f45df54185fd03e97166316d8e3632",
    "tests/test_0055_r4_closure.py": "d8e77310919fee872d88f9c79b82329904e004249617c62954c4ec11a1dd2f65",
    "tests/test_0055_r5_closure.py": "0182986c6c3a75da24c36f1a5f5478249351b95cc277f289a3927e0c4377e6ee",
    "tests/test_0055_r6_closure.py": "56c574336fa2799def94ed58c87ed4c8073de00f5772d0a7d8b0ddccdf5ee61a",
-   "tests/test_0055_r7_closure.py": "f38f4e23e37b02837a64fa5c28c47eb3b57b5891b7b3d3124aa29345e4b1c6aa",
-   "tests/test_0055_recogniser.py": "cccb1403bb061956e769bbca9734c633c81faae21f4585f2f738fae170a4bc06"
+   "tests/test_0055_r7_closure.py": "236a7f385959ea5236b0027f90ce8403fd907c5700886a4df5b7779101fffc26",
+   "tests/test_0055_r8_closure.py": "241586674443898f7c86a76d5b2a94c8972436afefd7b0974388ccd5f7752ba8",
+   "tests/test_0055_recogniser.py": "cccb1403bb061956e769bbca9734c633c81faae21f4585f2f738fae170a4bc06",
+   "tests/test_0055_reviewer_obligations.py": "de38a384381a14937da0575a8ec34e46cb91c5f9442ca093b8ac481ea9852795"
   },
   "finding": "implementation",
   "honest_nodes": [
@@ -1722,7 +1801,11 @@
   "spec": "0055",
   "sqlite": "3.45.1",
   "tracked_changes": [
-   "specs/evidence/0055/implementation_mutants.py"
+   "specs/evidence/0031-trust-tools/implementation/mutation-table.json",
+   "specs/evidence/0055/a5-type-census.json",
+   "specs/evidence/0055/carrier-boundaries.json",
+   "specs/evidence/0055/implementation/mutation-table.json",
+   "specs/evidence/c3-01/mutation-table.json"
   ]
  },
  "rows": [
@@ -1781,7 +1864,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "10 failed in 0.99s",
+   "pytest": "10 failed in 1.00s",
    "reason": null,
    "reason_seen": null,
    "what": "mask() makes one pass and returns, inert or not (I3: a single-pass mask, C5/C6) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -1823,7 +1906,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 0.59s",
+   "pytest": "4 failed in 0.62s",
    "reason": null,
    "reason_seen": null,
    "what": "the bound's fallback returns the partly masked text instead of withholding the value (I3, D4) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -1871,7 +1954,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 0.71s",
+   "pytest": "6 failed in 0.73s",
    "reason": null,
    "reason_seen": null,
    "what": "the labelled rule's stop list removed, so a stop word after a label is withheld (I2, K6)"
@@ -1976,7 +2059,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "25 failed in 4.04s",
+   "pytest": "25 failed in 4.17s",
    "reason": null,
    "reason_seen": null,
    "what": "an identifier argument with a shape passes the ingress screen instead of refusing the call (I4) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2015,7 +2098,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.35s",
+   "pytest": "3 failed in 1.38s",
    "reason": null,
    "reason_seen": null,
    "what": "the extractor's triples are written without the model-output screen (I5) [measured: 1 more cell(s) fail by a crash, not named]"
@@ -2048,7 +2131,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.78s",
+   "pytest": "1 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "a restore whose free text carries shapes masks it without withhold_credentials=True (I6)"
@@ -2081,7 +2164,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.61s",
+   "pytest": "1 failed in 0.63s",
    "reason": null,
    "reason_seen": null,
    "what": "the no-query (proactive) read path left unmasked (I7: one read path left unmasked)"
@@ -2114,7 +2197,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.94s",
+   "pytest": "1 failed in 0.96s",
    "reason": null,
    "reason_seen": null,
    "what": "the one outward formatter returns the exception's own message, which may echo the input (I8, I17)"
@@ -2156,7 +2239,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.23s",
+   "pytest": "4 failed in 1.28s",
    "reason": null,
    "reason_seen": null,
    "what": "answer_len/answer_sha16 (and the provider-error digest) over the raw provider text (I12, I19 row P)"
@@ -2237,7 +2320,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "17 failed in 4.53s",
+   "pytest": "17 failed in 4.47s",
    "reason": null,
    "reason_seen": null,
    "what": "the store guard screens every PRESENT string, not the introduced ones (I13: dispute of a legacy row fails) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2270,7 +2353,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.94s",
+   "pytest": "1 failed in 0.97s",
    "reason": null,
    "reason_seen": null,
    "what": "remember_impl strips provenance_raises_discarded without recording it to the AuditLog (I15)"
@@ -2303,7 +2386,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.83s",
+   "pytest": "1 failed in 0.84s",
    "reason": null,
    "reason_seen": null,
    "what": "the absorption's rewritten note (composed from the stored note) written unmasked (I16 rule 1)"
@@ -2336,7 +2419,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.93s",
+   "pytest": "1 failed in 0.98s",
    "reason": null,
    "reason_seen": null,
    "what": "an exception escaping a served MCP tool reaches the SDK with its own message (I17 E1)"
@@ -2369,7 +2452,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.93s",
+   "pytest": "1 failed in 0.97s",
    "reason": null,
    "reason_seen": null,
    "what": "the served argument models echo input_value= in validation errors (I17 E2)"
@@ -2402,7 +2485,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.71s",
+   "pytest": "1 failed in 0.74s",
    "reason": null,
    "reason_seen": null,
    "what": "`veracium credentials redact` trusts the 0041 receipt instead of re-scanning (I18)"
@@ -2495,7 +2578,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "21 failed in 3.85s",
+   "pytest": "21 failed in 3.77s",
    "reason": null,
    "reason_seen": null,
    "what": "content_digest over raw legacy text (I19, census F row 13 / map rows 28-31; W4)"
@@ -2531,7 +2614,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.66s",
+   "pytest": "2 failed in 0.67s",
    "reason": null,
    "reason_seen": null,
    "what": "embedded_text, the embedder's input, over raw legacy text (I7, the embedder egress)"
@@ -2567,7 +2650,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.01s",
+   "pytest": "2 failed in 0.97s",
    "reason": null,
    "reason_seen": null,
    "what": "correct copies the prior's note into the plan unmasked, so plan_correction hashes it (I19, W5) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2699,7 +2782,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.60s",
+   "pytest": "1 failed in 0.59s",
    "reason": null,
    "reason_seen": null,
    "what": "the store's upsert refusal quotes a stored invalidation reason unmasked (I19-F6, fixed at v0.5.5; measured: exactly this cell fails, by assertion)"
@@ -2826,7 +2909,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "26 failed in 2.28s",
+   "pytest": "26 failed in 2.36s",
    "reason": null,
    "reason_seen": null,
    "what": "v0.5.6's structural patterns, the superseded implementation: a regular-expression word boundary, so a token glued by `_` or written against CJK text is stored (I1, \u00a74a's token boundary, G1-G18) [measured: 1 more cell(s) fail by a crash, not named]"
@@ -2946,7 +3029,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "30 failed in 6.59s",
+   "pytest": "30 failed in 6.81s",
    "reason": null,
    "reason_seen": null,
    "what": "_cred_ingress admits a non-str identifier or free text again (round 4's R4-01: the isinstance(str) gate)"
@@ -2982,7 +3065,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.68s",
+   "pytest": "2 failed in 0.69s",
    "reason": null,
    "reason_seen": null,
    "what": "ensure_wiki returns a FRESH cached body unmasked again (round 4's R4-02) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -3015,7 +3098,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.61s",
+   "pytest": "1 failed in 0.64s",
    "reason": null,
    "reason_seen": null,
    "what": "RenderReceipt.admit carries the stored id raw again (round 4's R4-03 and S2: find_facts, recall, proactive) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -3051,7 +3134,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.94s",
+   "pytest": "2 failed in 0.91s",
    "reason": null,
    "reason_seen": null,
    "what": "import's procedural refusals carry their raw ids again (round 4's R4-03, the pass before the screen)"
@@ -3084,7 +3167,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.01s",
+   "pytest": "1 failed in 1.05s",
    "reason": null,
    "reason_seen": null,
    "what": "the served forget_fact receipt names surviving records by raw id again (dev's sweep, R4-03's class)"
@@ -3129,7 +3212,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.13s",
+   "pytest": "5 failed in 1.16s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder's removable text is the superseded fixed lists (round 4's R4-04: invalidation_reason, kind and retired_reason read as residual, so the remedy never targets them)"
@@ -3171,7 +3254,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 0.90s",
+   "pytest": "4 failed in 0.93s",
    "reason": null,
    "reason_seen": null,
    "what": "a record field no class names is dropped again, not reported (round 4's R4-04: fail closed)"
@@ -3207,7 +3290,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.72s",
+   "pytest": "2 failed in 0.70s",
    "reason": null,
    "reason_seen": null,
    "what": "a current record whose JSON does not parse is skipped again (research's S1)"
@@ -3240,7 +3323,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.63s",
+   "pytest": "1 failed in 0.62s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder reads only the round-3 side tables again (research's S1: supersession_refusals.relation, source_revocations.reason and every other per-user column unread)"
@@ -3276,7 +3359,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.80s",
+   "pytest": "2 failed in 0.81s",
    "reason": null,
    "reason_seen": null,
    "what": "a defect with its own formatter is re-raised as itself after the args rewrite (round 4's R4-05)"
@@ -3309,7 +3392,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.56s",
+   "pytest": "1 failed in 0.55s",
    "reason": null,
    "reason_seen": null,
    "what": "a validation location prints a caller's dict key again (research's S3)"
@@ -3351,7 +3434,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 0.64s",
+   "pytest": "4 failed in 0.70s",
    "reason": null,
    "reason_seen": null,
    "what": "the log tail is cut to the cap BEFORE it is screened again (round 4's R4-06)"
@@ -3384,7 +3467,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.61s",
+   "pytest": "1 failed in 0.62s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder's report no longer names maintain()'s pool_key destination (round 4's A1)"
@@ -3426,7 +3509,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.16s",
+   "pytest": "4 failed in 1.19s",
    "reason": null,
    "reason_seen": null,
    "what": "D3's screen reads only a str again: a bytes origin or source_id passes it to `_bounded`, whose message quotes it (round 5: R4-01's class one call down, found by the A5 census's exception-text cell)"
@@ -3469,7 +3552,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 0.87s",
+   "pytest": "4 failed in 0.96s",
    "reason": null,
    "reason_seen": null,
    "what": "recall's episode lines print the stored date unmasked again (round 5, the carrier table's `record:episode:current:date`) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -3514,7 +3597,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.03s",
+   "pytest": "5 failed in 1.01s",
    "reason": null,
    "reason_seen": null,
    "what": "the wiki compile's episode line prints the stored date unmasked again (round 5; reached by the DATED form only: a bare token sorts as a future date and the episode is not assertable)"
@@ -3553,7 +3636,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.90s",
+   "pytest": "3 failed in 0.92s",
    "reason": null,
    "reason_seen": null,
    "what": "mask_deep leaves dict keys as they are again (round 5: `veracium why` printed a legacy `outcome_counts` key)"
@@ -3586,7 +3669,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.72s",
+   "pytest": "1 failed in 0.73s",
    "reason": null,
    "reason_seen": null,
    "what": "why.find masks only its id and fact again (round 5: `why --find --json` printed `invalidation_reason`)"
@@ -3625,7 +3708,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.80s",
+   "pytest": "3 failed in 0.83s",
    "reason": null,
    "reason_seen": null,
    "what": "journal text of an already-redacted record is reported removable again (round 5: `act` redacted nothing and the token stayed)"
@@ -3661,7 +3744,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.93s",
+   "pytest": "2 failed in 0.96s",
    "reason": null,
    "reason_seen": null,
    "what": "_cred_ingress screens a str subclass by its data but hands the object on again (round 5's R5-06)"
@@ -3694,7 +3777,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.73s",
+   "pytest": "1 failed in 0.78s",
    "reason": null,
    "reason_seen": null,
    "what": "remember passes the unconverted event_type to ingest again, whose fallback summary formats it (R5-06's branch)"
@@ -3727,7 +3810,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.75s",
+   "pytest": "1 failed in 0.74s",
    "reason": null,
    "reason_seen": null,
    "what": "D3's callee screen returns origin and source_id unconverted again (R5-06, the callee's step)"
@@ -3766,7 +3849,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.14s",
+   "pytest": "3 failed in 1.18s",
    "reason": null,
    "reason_seen": null,
    "what": "the import screen reads mapping VALUES only again: a shaped key passes admission (round 5's R5-01)"
@@ -3802,7 +3885,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.72s",
+   "pytest": "2 failed in 0.71s",
    "reason": null,
    "reason_seen": null,
    "what": "the store guard reads mapping VALUES only again: a new shaped key passes it (round 5's R5-01)"
@@ -3835,7 +3918,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.88s",
+   "pytest": "1 failed in 0.86s",
    "reason": null,
    "reason_seen": null,
    "what": "the import screen's label prints a caller's key again (round 5's R5-02)"
@@ -3874,7 +3957,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.72s",
+   "pytest": "3 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "the store guard's refusal label prints a stored key again (R5-02 in the recursive guard)"
@@ -3934,7 +4017,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "10 failed in 1.63s",
+   "pytest": "10 failed in 1.74s",
    "reason": null,
    "reason_seen": null,
    "what": "a served result keeps a shaped record id raw again (round 5's R5-03)"
@@ -3985,7 +4068,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "7 failed in 0.86s",
+   "pytest": "7 failed in 0.88s",
    "reason": null,
    "reason_seen": null,
    "what": "a served result keeps shaped stored text raw again (R5-03: dispute's relation)"
@@ -4018,7 +4101,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.95s",
+   "pytest": "1 failed in 0.97s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window sends from its first full line again: a white-space-joined match is cut from its label (R5-04)"
@@ -4051,7 +4134,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.72s",
+   "pytest": "1 failed in 0.74s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window ignores a PEM block open at its start again (round 5's R5-04)"
@@ -4084,7 +4167,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.66s",
+   "pytest": "1 failed in 0.68s",
    "reason": null,
    "reason_seen": null,
    "what": "mask_from keeps the cursor inside a span that crosses the send point again (R5-04)"
@@ -4120,7 +4203,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.81s",
+   "pytest": "2 failed in 0.83s",
    "reason": null,
    "reason_seen": null,
    "what": "the replacement exception keeps the notes and cause its constructor added again (round 5's R5-05)"
@@ -4159,7 +4242,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.95s",
+   "pytest": "3 failed in 0.96s",
    "reason": null,
    "reason_seen": null,
    "what": "introspect's report carries stored relations and reasons raw again (dev's library audit: the CLI printed them)"
@@ -4238,7 +4321,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.48s",
+   "pytest": "5 failed in 1.53s",
    "reason": null,
    "reason_seen": null,
    "what": "confirm_fact_impl and dispute_fact_impl return unprojected again (R5-03, the decorator)"
@@ -4283,7 +4366,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.69s",
+   "pytest": "5 failed in 1.76s",
    "reason": null,
    "reason_seen": null,
    "what": "forget_everything_preview's minted token is masked like a stored shape (the declared exception lost)"
@@ -4316,7 +4399,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.79s",
+   "pytest": "1 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "confirm writes an unscreened str-subclass edge_id's name into the record again (R5-06's unscreened sibling)"
@@ -4349,7 +4432,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.79s",
+   "pytest": "1 failed in 0.83s",
    "reason": null,
    "reason_seen": null,
    "what": "dispute writes an unscreened str-subclass edge_id's name into the record again (R5-06's unscreened sibling)"
@@ -4382,7 +4465,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.83s",
+   "pytest": "1 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "correct derives evidence_ref from a str-subclass edge_id's name again (R5-06's unscreened sibling)"
@@ -4415,7 +4498,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.80s",
+   "pytest": "1 failed in 0.84s",
    "reason": null,
    "reason_seen": null,
    "what": "answer puts a str-subclass query's name in the gate's prompt again (R5-06's unscreened sibling)"
@@ -4448,7 +4531,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.66s",
+   "pytest": "1 failed in 0.68s",
    "reason": null,
    "reason_seen": null,
    "what": "_formats_as judges only the rendering's first line, so an exception that still carries notes passes (R5-05: an undeletable __notes__; round 6 moved the judgement onto the rendering)"
@@ -4481,7 +4564,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.83s",
+   "pytest": "1 failed in 0.86s",
    "reason": null,
    "reason_seen": null,
    "what": "the CLI's recall verb prints the host-record Recall's raw record ids (the census's outward check, CLI half)"
@@ -4514,7 +4597,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.12s",
+   "pytest": "1 failed in 1.14s",
    "reason": null,
    "reason_seen": null,
    "what": "a host-record method gains a caller outside Memory that no projection or masked print screens (the surface half)"
@@ -4547,7 +4630,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.72s",
+   "pytest": "1 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "edges_since returns nothing: the census's positive control (the host's own read carries the record) reaches no record"
@@ -4583,7 +4666,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.76s",
+   "pytest": "2 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window's PEM state is judged at its cut again, inside a line (S2-1; the line-start refusal then sends nothing)"
@@ -4616,7 +4699,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.67s",
+   "pytest": "1 failed in 0.69s",
    "reason": null,
    "reason_seen": null,
    "what": "pem_open_before answers at a position inside a line, where a marker can be cut in two (S2-1's mechanism)"
@@ -4652,7 +4735,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.78s",
+   "pytest": "2 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "the read-back carries a fixed 4096-byte overlap across a chunk edge again (round 5's form): a longer marker is cut"
@@ -4688,7 +4771,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.96s",
+   "pytest": "2 failed in 0.98s",
    "reason": null,
    "reason_seen": null,
    "what": "the chain bound counts blank lines (research's chain-blank-lines-count: a many-line run ends the context early)"
@@ -4724,7 +4807,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.39s",
+   "pytest": "2 failed in 1.43s",
    "reason": null,
    "reason_seen": null,
    "what": "the chain bound judges a line raw, so an invisible-only line counts (research's chain-invisible-lines-count)"
@@ -4760,7 +4843,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.02s",
+   "pytest": "2 failed in 1.07s",
    "reason": null,
    "reason_seen": null,
    "what": "exact converts Enum members only; a plain str subclass that formats as the token passes (research's exact-only-enum)"
@@ -4793,7 +4876,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.57s",
+   "pytest": "1 failed in 0.56s",
    "reason": null,
    "reason_seen": null,
    "what": "_formats_as accepts str() plus notes again (round 5's rule): the renderer's suggestion line prints a name from obj"
@@ -4826,7 +4909,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.55s",
+   "pytest": "1 failed in 0.56s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld validation error keeps an undeclared title (R6-01's Pydantic title)"
@@ -4859,7 +4942,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.55s",
+   "pytest": "1 failed in 0.56s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld validation error copies a custom error code (R6-01's PydanticCustomError code)"
@@ -4898,7 +4981,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.03s",
+   "pytest": "3 failed in 1.06s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text prints a custom error code again (R6-01, both served routes)"
@@ -4937,7 +5020,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.03s",
+   "pytest": "3 failed in 1.09s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text admits a reason by its spelling again, not by membership of the declared set (R6-01's generic reason)"
@@ -4973,7 +5056,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.92s",
+   "pytest": "2 failed in 0.96s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text prints an undeclared field name again"
@@ -5006,7 +5089,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.55s",
+   "pytest": "1 failed in 0.57s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld group is rebuilt through the original's derive, keeping its message (R6-01's group children)"
@@ -5039,7 +5122,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.55s",
+   "pytest": "1 failed in 0.56s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld group keeps its children as they are (R6-01: the child is the display)"
@@ -5111,7 +5194,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.57s",
+   "pytest": "1 failed in 0.59s",
    "reason": null,
    "reason_seen": null,
    "what": "the CLI catches Exception only again: a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children (round 7: anchored at the one entry boundary)"
@@ -5144,7 +5227,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.56s",
+   "pytest": "1 failed in 0.59s",
    "reason": null,
    "reason_seen": null,
    "what": "served_result labels a value under the ORIGINAL key again (the reviewer's helper-level observation)"
@@ -5180,7 +5263,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.03s",
+   "pytest": "2 failed in 1.06s",
    "reason": null,
    "reason_seen": null,
    "what": "mcp_server._served catches Exception only again (its group clause made unreachable): a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children"
@@ -5216,7 +5299,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.06s",
+   "pytest": "2 failed in 1.05s",
    "reason": null,
    "reason_seen": null,
    "what": "Binding.call catches Exception only again (its group clause made unreachable): a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children"
@@ -5252,7 +5335,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.71s",
+   "pytest": "2 failed in 0.70s",
    "reason": null,
    "reason_seen": null,
    "what": "the REPLACEMENT alone is not settled (research's addition 5: R5-05's row removed settling everywhere)"
@@ -5294,7 +5377,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.42s",
+   "pytest": "4 failed in 1.46s",
    "reason": null,
    "reason_seen": null,
    "what": "the window's start keeps no chain context: only the byte-placed every-cut test reaches a cut inside a chain (R6-02A)"
@@ -5390,7 +5473,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "22 failed in 2.35s",
+   "pytest": "22 failed in 2.42s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text judges and prints the OBJECT again: a str subclass formatting as other text, or claiming membership by __eq__/__hash__, prints its own text (research's S2-B)"
@@ -5454,7 +5537,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "11 failed in 1.52s",
+   "pytest": "11 failed in 1.57s",
    "reason": null,
    "reason_seen": null,
    "what": "the conversion moved after the membership test: a subclass whose __eq__/__hash__ claim membership passes, then prints its data (research's S2-B: the order matters)"
@@ -5526,7 +5609,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.55s",
+   "pytest": "1 failed in 0.56s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check accepts a group SUBCLASS whose str() is the built-in's (research's safe-group-subclass-ok, pinned alone by _DeriveGroup)"
@@ -5559,7 +5642,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.55s",
+   "pytest": "1 failed in 0.57s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check on a validation error allows an input value (research's safe-pydantic-input-ok)"
@@ -5592,7 +5675,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.55s",
+   "pytest": "1 failed in 0.57s",
    "reason": null,
    "reason_seen": null,
    "what": "a nested group is replaced whole by the content-free defect, never rebuilt: fails safe, so only the exact shape shows it (research's group-depth-1)"
@@ -5634,7 +5717,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.06s",
+   "pytest": "4 failed in 1.11s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text omits a closed vocabulary's allowed values (E1's acceptance half; research's outward-allowed-dropped)"
@@ -5721,7 +5804,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "19 failed in 2.25s",
+   "pytest": "19 failed in 2.28s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text prints no reason at all: a declared reason goes silent (E1's acceptance half; research's outward-reason-dropped)"
@@ -5799,7 +5882,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.27s",
+   "pytest": "5 failed in 1.32s",
    "reason": null,
    "reason_seen": null,
    "what": "log_tail's window doubles: the product's cut moves and the chain lies whole inside it; the witness now reads the product's cut (research's window-2mib)"
@@ -5844,7 +5927,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 2.76s",
+   "pytest": "5 failed in 2.81s",
    "reason": null,
    "reason_seen": null,
    "what": "log_tail's window starts 4096 bytes earlier than the formula the test places the file by (research's start-earlier-4k)"
@@ -5892,7 +5975,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 0.73s",
+   "pytest": "6 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "the closed parser prints argparse's own message again, which quotes the caller's token (R7-01)"
@@ -5940,7 +6023,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 0.71s",
+   "pytest": "6 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "the root parser is argparse's own again, and with it every subparser (argparse's default parser_class is type(self))"
@@ -5979,7 +6062,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.64s",
+   "pytest": "3 failed in 0.65s",
    "reason": null,
    "reason_seen": null,
    "what": "the verbs' subparsers are argparse's own: a subcommand's refusal quotes the token (research's stage-1 addition 1)"
@@ -6013,7 +6096,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.60s",
+   "pytest": "1 failed in 0.62s",
    "reason": null,
    "reason_seen": null,
    "what": "the backup refusal quotes the reference again (R7-01)"
@@ -6052,7 +6135,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.09s",
+   "pytest": "3 failed in 1.12s",
    "reason": null,
    "reason_seen": null,
    "what": "_migrate_walk prints the write error's own message again, which names the store path (R7-01)"
@@ -6085,7 +6168,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.61s",
+   "pytest": "1 failed in 0.62s",
    "reason": null,
    "reason_seen": null,
    "what": "the package escape prints the exception's own message again (dev's sweep beside R7-01)"
@@ -6121,7 +6204,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 9.29s",
+   "pytest": "2 failed in 9.43s",
    "reason": null,
    "reason_seen": null,
    "what": "the migrate verb prints 0018's diagnostic as built, naming the caller's path (dev's sweep beside R7-01)"
@@ -6154,7 +6237,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 9.16s",
+   "pytest": "1 failed in 9.43s",
    "reason": null,
    "reason_seen": null,
    "what": "why's miss names the id and user the operator passed again (research's ruling on R7-01's class)"
@@ -6187,7 +6270,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 9.15s",
+   "pytest": "1 failed in 9.42s",
    "reason": null,
    "reason_seen": null,
    "what": "why --find's miss quotes the operator's text again (research's ruling on R7-01's class)"
@@ -6220,7 +6303,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 9.24s",
+   "pytest": "1 failed in 9.42s",
    "reason": null,
    "reason_seen": null,
    "what": "why --json's miss carries the id and user the operator passed again"
@@ -6253,7 +6336,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.06s",
+   "pytest": "1 failed in 1.10s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry's argument refusal quotes the argument again (R7-01)"
@@ -6295,7 +6378,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 4.46s",
+   "pytest": "4 failed in 4.57s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry's configuration refusal prints the raw value again (R7-01)"
@@ -6331,7 +6414,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 2.61s",
+   "pytest": "2 failed in 2.69s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP start failure prints the failure's own text again, which names the store path (R7-01)"
@@ -6367,7 +6450,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 4.40s",
+   "pytest": "2 failed in 4.56s",
    "reason": null,
    "reason_seen": null,
    "what": "every store refusal's diff is printed, the shape reasons' too, which name the store's own objects"
@@ -6406,7 +6489,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 2.95s",
+   "pytest": "3 failed in 3.05s",
    "reason": null,
    "reason_seen": null,
    "what": "the closed log handler prints another package's message (the MCP SDK's echo protocol input)"
@@ -6439,7 +6522,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.91s",
+   "pytest": "1 failed in 2.02s",
    "reason": null,
    "reason_seen": null,
    "what": "a veracium log line prints its text arguments (a store path, a user id)"
@@ -6472,7 +6555,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.80s",
+   "pytest": "1 failed in 1.92s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry leaves logging to FastMCP's own handler, which prints the SDK's protocol-input lines"
@@ -6505,7 +6588,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.82s",
+   "pytest": "1 failed in 1.85s",
    "reason": null,
    "reason_seen": null,
    "what": "the SDK answers an unknown tool with its name again (dev's stdio probe)"
@@ -6538,7 +6621,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.81s",
+   "pytest": "1 failed in 1.90s",
    "reason": null,
    "reason_seen": null,
    "what": "the SDK answers an unknown prompt or resource with the request's text again (the stdio witness)"
@@ -6571,7 +6654,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.14s",
+   "pytest": "1 failed in 1.19s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default unraisable display, which prints the exception's or warning's own text"
@@ -6604,7 +6687,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.13s",
+   "pytest": "1 failed in 1.18s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default thread display, which prints the exception's or warning's own text"
@@ -6637,7 +6720,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.15s",
+   "pytest": "1 failed in 1.16s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default showwarning display, which prints the exception's or warning's own text"
@@ -6673,7 +6756,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.80s",
+   "pytest": "2 failed in 1.77s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default lastresort display, which prints the exception's or warning's own text"
@@ -6721,7 +6804,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 2.27s",
+   "pytest": "6 failed in 2.37s",
    "reason": null,
    "reason_seen": null,
    "what": "an entry passes a SystemExit whatever its code: the interpreter prints a text code (R7-02)"
@@ -6784,7 +6867,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "11 failed in 2.35s",
+   "pytest": "11 failed in 2.41s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry boundary catches round 6's list of kinds again: SystemExit, GeneratorExit, a direct BaseException and a user subclass escape (R7-02)"
@@ -6820,7 +6903,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.02s",
+   "pytest": "2 failed in 1.08s",
    "reason": null,
    "reason_seen": null,
    "what": "withheld_defect replaces a SystemExit's args only, leaving its code (the reviewer's helper case)"
@@ -6853,7 +6936,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.57s",
+   "pytest": "1 failed in 0.60s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check does not read a SystemExit's code (the table's interpreter row)"
@@ -6886,7 +6969,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.58s",
+   "pytest": "1 failed in 0.59s",
    "reason": null,
    "reason_seen": null,
    "what": "a ProductExit passes by its id alone, whatever its code now holds (research's addition 2: by the raising site)"
@@ -6919,7 +7002,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.58s",
+   "pytest": "1 failed in 0.60s",
    "reason": null,
    "reason_seen": null,
    "what": "the content-free replacement of a termination is an ordinary RuntimeError, which a caller's `except Exception` takes"
@@ -6955,7 +7038,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.60s",
+   "pytest": "2 failed in 0.67s",
    "reason": null,
    "reason_seen": null,
    "what": "research's stage-2 formats-as-prefix-any, its exact replacement: classed equivalent at round 6, KILLED here (R7-03)"
@@ -6988,22 +7071,256 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.73s",
+   "pytest": "1 failed in 0.76s",
    "reason": null,
    "reason_seen": null,
    "what": "the census's related-record plant loses its shape: the related episode is still planted and still named in redact's surviving_derived, but its id is ordinary, so the host-record witness for redact (R6-02C: a receipt naming a related record the caller did not pass) must go red"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_entry_points_are_the_scripts_and_each_is_the_boundary": "assertion",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-1-unraisable]": "assertion",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-2-thread]": "assertion",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-3-showwarning]": "assertion",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-4-lastresort]": "assertion",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-import-threading]": "assertion",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-1-unraisable]": "assertion",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-2-thread]": "assertion",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-3-showwarning]": "assertion",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-4-lastresort]": "assertion",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-import-threading]": "assertion",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-mcp-logging-setup]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_entry_points_are_the_scripts_and_each_is_the_boundary",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-1-unraisable]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-2-thread]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-3-showwarning]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-4-lastresort]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-import-threading]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-1-unraisable]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-2-thread]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-3-showwarning]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-4-lastresort]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-import-threading]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-mcp-logging-setup]"
+   ],
+   "definition_sha256": "5cfe06d17e26bfed505ed5d9635e23010ab5a27ca55f2059b781cec1dda7d88a",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R8-01-setup-outside-boundary",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-import-threading]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-1-unraisable]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-2-thread]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-3-showwarning]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[cli-hook-4-lastresort]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-import-threading]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-1-unraisable]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-2-thread]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-3-showwarning]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-hook-4-lastresort]",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-mcp-logging-setup]",
+    "tests/test_0055_r7_closure.py::test_the_entry_points_are_the_scripts_and_each_is_the_boundary"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "12 failed in 5.86s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the boundary's setup runs before its try again (round 7's shape): a fault installing a hook, or in the entry's setup, leaves through the interpreter's own display with its message (R8-01)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_entry_points_are_the_scripts_and_each_is_the_boundary": "assertion",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-mcp-logging-setup]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_entry_points_are_the_scripts_and_each_is_the_boundary",
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-mcp-logging-setup]"
+   ],
+   "definition_sha256": "c8f7564af0258e57a6acc0b3b447af3baf9c0d6dded686602cdaf8005c3ca619",
+   "file": "src/veracium/mcp_server.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R8-01-mcp-logging-outside-boundary",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r8_closure.py::test_a_setup_fault_at_either_entry_is_withheld[mcp_server-mcp-logging-setup]",
+    "tests/test_0055_r7_closure.py::test_the_entry_points_are_the_scripts_and_each_is_the_boundary"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 1.10s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the MCP entry configures its log handler before the boundary again: a failure there prints its message (research's stage-1 addition 1 to R8-01)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[warning]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[warning]"
+   ],
+   "definition_sha256": "c6dd8331c37624df93ae5267a4bacb09c3e47cc9c3c0f3ef58e8b1cb6aa93c7d",
+   "file": "src/veracium/credentials.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R8-sink-showwarning-text-raw",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[warning]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.17s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the warning hook writes another package's warning text as given, through its `(file or sys.stderr).write` (the sink the reviewer's answer 0 found underived; its index row's bypass)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[expected-raises-a-non-assertion]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[expected-raises-a-non-assertion]"
+   ],
+   "definition_sha256": "01b187f542d47ae2149da5bd08e2c012c24101d4284b8cc22de98e66e84d2ec4",
+   "file": "tests/test_0055_reviewer_obligations.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R8-02-judgment-any-failure-type",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "fixture",
+   "named_cells": [
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[expected-raises-a-non-assertion]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.40s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the reviewer-file judgment accepts an expected case failing by any exception, not only its assertion (R8-02)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[a-different-assertion]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[a-different-assertion]"
+   ],
+   "definition_sha256": "f29235ee92a026bdd4852790147c9946898d4d1f938f7df6add1d78ee635128c",
+   "file": "tests/test_0055_reviewer_obligations.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R8-02-judgment-any-assertion",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "fixture",
+   "named_cells": [
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[a-different-assertion]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.42s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the judgment accepts an expected case failing by an assertion other than the recorded one (research's anchor rule for R8-02)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[an-extra-case-skips]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[an-extra-case-skips]"
+   ],
+   "definition_sha256": "f169046b39c74a618d7ccd80d8152cff1e09d7d02a481c0b3c81485672918a8c",
+   "file": "tests/test_0055_reviewer_obligations.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_r4_closure.py::test_a1_the_finder_report_declares_the_pool_key"
+   ],
+   "id": "R8-02-judgment-skip-accepted",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "fixture",
+   "named_cells": [
+    "tests/test_0055_reviewer_obligations.py::test_the_judgment_refuses_each_forged_run[an-extra-case-skips]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.40s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the judgment lets another case skip without naming it (the round-7 wrapper's final-line regex broke on one)"
   }
  ],
  "summary": {
   "by_kind": {
-   "fixture": 1,
-   "product": 129
+   "fixture": 4,
+   "product": 132
   },
-  "controls": 19,
-  "controls_good": 19,
-  "good": 130,
-  "killed": 130,
-  "rows": 130,
-  "seconds": 680
+  "controls": 20,
+  "controls_good": 20,
+  "good": 136,
+  "killed": 136,
+  "rows": 136,
+  "seconds": 734
  }
 }
