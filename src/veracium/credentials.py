@@ -1134,12 +1134,18 @@ def entry_exit(exc: BaseException) -> BaseException:
     return withheld_defect(exc)
 
 
-def run_entry(body, argv):
+def run_entry(body, argv, setup=None):
     """THE entry boundary (round 7's R7-01 and R7-02), shared by `veracium` (`cli.main`, with `veracium mcp`) and
-    `veracium-mcp` (`mcp_server.main`): the process's display hooks become the closed ones, then everything the entry
-    does runs inside one `except BaseException` whose result is `entry_exit`'s, raised `from None`."""
-    install_outward_hooks()
+    `veracium-mcp` (`mcp_server.main`). Its first statement is the `try`: everything the entry does after its module
+    is imported runs inside one `except BaseException` whose result is `entry_exit`'s, raised `from None`. That
+    includes its own setup (round 8's R8-01): installing the closed display hooks, then the entry's `setup` (the MCP
+    entry's logging configuration), then the body. A setup that fails, or installs only some hooks, leaves as a
+    withheld defect like any other failure. The one thing no boundary covers is the import of the entry module and its
+    imports, which the console script performs before `main` runs: their module-level code reads no input."""
     try:
+        install_outward_hooks()
+        if setup is not None:
+            setup()
         return body(argv)
     except BaseException as exc:                         # noqa: BLE001 - every kind, by the allow-list in entry_exit
         raise entry_exit(exc) from None

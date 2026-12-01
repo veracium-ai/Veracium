@@ -55,6 +55,89 @@ def pin(tmp_path_factory):
     return out
 
 
+# Round 8 (R8-02): the run is judged from a STRUCTURED record of the child's outcomes, never from pytest's printed
+# text. The round-7 wrapper read three things from stdout (the `FAILED` lines, the final count line, and a
+# ` - AssertionError` suffix that pytest truncates at an ordinary terminal width), so it failed on a correct run at
+# COLUMNS=80. The child now loads this recording plugin (observation only: the reviewer's file runs unmodified), which
+# writes each case's phase, outcome, exception TYPE (by class) and message to a JSON file. JUnit was the stage-1
+# read's suggestion; pytest's JUnit records a failure's message but not its exception type, so a type read from JUnit
+# would be text again.
+_RECORDER = """import json, os
+import pytest
+_RECORDS = []
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    rep = outcome.get_result()
+    exc = call.excinfo.value if call.excinfo is not None else None
+    _RECORDS.append({"node": item.nodeid, "when": call.when, "outcome": rep.outcome, "xfail": hasattr(rep, "wasxfail"),
+                     "type": None if exc is None else type(exc).__module__ + "." + type(exc).__qualname__,
+                     "message": None if exc is None else str(exc)[:4000]})
+def pytest_sessionfinish(session):
+    with open(os.environ["VERACIUM_REVIEWER_OUTCOMES"], "w", encoding="utf-8") as fh:
+        json.dump(_RECORDS, fh)
+"""
+
+
+def outcomes(records: list) -> dict:
+    """{node: (status, type, message)} from the recorder's phases: `error` for a setup or teardown failure, `skipped`
+    or `xfailed` where pytest said so, else the call's `passed` or `failed` (with its exception's type and message)."""
+    out = {}
+    for r in records:
+        node, prior = r["node"], out.get(r["node"])
+        if prior and prior[0] in ("error", "skipped", "xfailed"):
+            continue
+        if r["xfail"]:
+            out[node] = ("xfailed", r["type"], r["message"])
+        elif r["outcome"] == "skipped":
+            out[node] = ("skipped", r["type"], r["message"])
+        elif r["outcome"] == "failed" and r["when"] != "call":
+            out[node] = ("error", r["type"], r["message"])
+        elif r["when"] == "call":
+            out[node] = (r["outcome"], r["type"], r["message"])
+        elif node not in out:
+            out[node] = ("setup-only", None, None)
+    return out
+
+
+def judge(work: pathlib.Path, entry: dict, env: dict, timeout: int = 900) -> list:
+    """Run `entry["file"]` in `work` (a copy of its directory) and return every way the run differs from its record;
+    an empty list accepts it. Recorded: `cases`, the number that must pass; `expected_failures`, each node that must
+    FAIL in its call phase by `builtins.AssertionError`, and, where recorded, whose message starts with
+    `message_prefix`. Nothing else may fail, error, skip or xfail. The verdict never reads the printed output."""
+    plugin_dir = work.parent / (work.name + "-recorder")
+    plugin_dir.mkdir()
+    (plugin_dir / "veracium_reviewer_recorder.py").write_text(_RECORDER, encoding="utf-8")
+    record = work.parent / (work.name + "-outcomes.json")
+    env = {**env, "VERACIUM_REVIEWER_OUTCOMES": str(record),
+           "PYTHONPATH": str(plugin_dir) + os.pathsep + env.get("PYTHONPATH", "")}
+    r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-p", "no:randomly", "-p", "no:cacheprovider",
+                        "-p", "veracium_reviewer_recorder", entry["file"]],
+                       cwd=work, env=env, capture_output=True, text=True, timeout=timeout)
+    if not record.exists():
+        return [f"no outcome record (exit {r.returncode}): {r.stderr[-600:]}"]
+    got = outcomes(json.loads(record.read_text(encoding="utf-8")))
+    expected = {node: (v if isinstance(v, dict) else {"reason": v}) for node, v in
+                (entry.get("expected_failures") or {}).items()}
+    problems = []
+    for node, want in expected.items():
+        status, typ, msg = got.get(node, ("absent", None, None))
+        if status != "failed" or typ != "builtins.AssertionError":
+            problems.append(f"{node}: expected an AssertionError failure, got {status} {typ}")
+        elif "message_prefix" in want and not (msg or "").startswith(want["message_prefix"]):
+            problems.append(f"{node}: failed by an assertion other than the recorded one: {(msg or '')[:160]!r}")
+    others = {n: v for n, v in got.items() if n not in expected}
+    for node, (status, typ, _msg) in sorted(others.items()):
+        if status != "passed":
+            problems.append(f"{node}: {status} {typ or ''}".rstrip())
+    passed = sum(1 for v in others.values() if v[0] == "passed")
+    if passed != entry["cases"]:
+        problems.append(f"{passed} passed, recorded {entry['cases']}")
+    if r.returncode != (1 if expected else 0):
+        problems.append(f"exit {r.returncode}")
+    return problems
+
+
 @pytest.mark.parametrize("round_", ROUNDS)
 def test_the_reviewer_file_passes_unmodified_in_its_own_environment(tmp_path, pin, round_):
     pytest.importorskip("mcp")      # every 0055 reviewer file builds the served server (the pydantic-floor lane has none)
@@ -66,18 +149,74 @@ def test_the_reviewer_file_passes_unmodified_in_its_own_environment(tmp_path, pi
             import anthropic  # noqa: F401 - required in that job: an ImportError fails it
         pytest.importorskip("anthropic")
     assert set(entry.get("requires", ())) <= {"anthropic"}, entry.get("requires")
+    for node, want in (entry.get("expected_failures") or {}).items():
+        for anchor in (want.get("anchor_absent_from", {}) if isinstance(want, dict) else {}).items():
+            # the recorded REASON an expected failure fails: its in-memory edit's anchor is absent from this tree
+            path, text = anchor
+            assert (pin / path).read_text(encoding="utf-8").count(text) == 0, (round_, node, path)
     work = tmp_path / "reviewer"
     shutil.copytree(HOME / round_, work)
     env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTEST_", "VERACIUM_"))}
     env.update(REVIEW_PIN=str(pin), PYTHONPATH=str(pin / "src"), PYTHONDONTWRITEBYTECODE="1")
-    r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-rf", "-p", "no:randomly", "-p", "no:cacheprovider",
-                        entry["file"]], cwd=work, env=env, capture_output=True, text=True, timeout=900)
-    last = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-300:]
-    expected = set(entry.get("expected_failures") or {})
-    failed = {ln.split(" ", 1)[1].split(" - ", 1)[0] for ln in r.stdout.splitlines() if ln.startswith("FAILED ")}
-    assert failed == expected, (round_, sorted(failed ^ expected), r.stdout[-2000:])
-    assert r.returncode == (1 if expected else 0), (round_, last, r.stdout[-2000:])
-    m = re.fullmatch(r"(?:(\d+) failed, )?(\d+) passed(?:, \d+ warnings?)? in [0-9.]+s(?: \(.*\))?", last)
-    assert m and int(m.group(2)) == entry["cases"] and int(m.group(1) or 0) == len(expected), (round_, last)
-    for node in expected:                                                         # each fails by its assertion
-        assert re.search(rf"^FAILED {re.escape(node)} - AssertionError", r.stdout, re.M), (round_, node)
+    assert judge(work, entry, env) == [], round_
+
+
+# ==== R8-02's controls: the judgment at any width, and its refusals ===================================================
+
+_LONG = "v" * 120
+_EXPECTED = ("test_synthetic.py::test_an_expected_failure_whose_node_id_is_long_enough_for_pytest_to_truncate_its_"
+             f"summary_line[{_LONG}]")
+_EXPECTED_BODY = "    assert value == 'w'\n"
+_PASSING_BODY = "    assert True\n"
+
+
+def _synthetic(tmp_path, expected_body=_EXPECTED_BODY, passing_body=_PASSING_BODY, prelude=""):
+    """A stand-in reviewer file: one case that must fail by its recorded assertion (with a node id long enough for
+    pytest to truncate its summary line), and one case that must pass."""
+    work = tmp_path / "reviewer"
+    work.mkdir()
+    (work / "test_synthetic.py").write_text(
+        "import pytest\n" + prelude +
+        f"@pytest.mark.parametrize('value', ['{_LONG}'], ids=['{_LONG}'])\n"     # an explicit id: kept whole by every pytest
+        "def test_an_expected_failure_whose_node_id_is_long_enough_for_pytest_to_truncate_its_summary_line(value):\n"
+        + expected_body +
+        "def test_the_case_that_passes():\n" + passing_body)
+    entry = {"file": "test_synthetic.py", "cases": 1,
+             "expected_failures": {_EXPECTED: {"reason": "synthetic", "message_prefix": "assert 'vvvv"}}}
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTEST_", "VERACIUM_"))}
+    return work, entry, env
+
+
+@pytest.mark.parametrize("columns", ["40", "80", "240"])
+def test_the_judgment_does_not_depend_on_terminal_width(tmp_path, columns):
+    """R8-02's reproduction, as a control: the same correct run is accepted at every width, including the ordinary
+    one at which the round-7 wrapper's text read failed."""
+    work, entry, env = _synthetic(tmp_path)
+    assert judge(work, entry, {**env, "COLUMNS": columns}) == []
+
+
+_ERRORING_FIXTURE = ("@pytest.fixture(autouse=True)\n"
+                     "def broken(request):\n"
+                     "    if 'expected_failure' in request.node.name:\n"
+                     "        raise RuntimeError('setup')\n")
+_FORGED = {
+    # what is forged: (keyword edits to the synthetic file, the reason the judgment must give)
+    "expected-raises-a-non-assertion": ({"expected_body": "    raise RuntimeError('not an assertion')\n"},
+                                        "expected an AssertionError failure"),
+    "expected-errors-in-setup": ({"prelude": _ERRORING_FIXTURE}, "expected an AssertionError failure"),
+    "a-different-assertion": ({"expected_body": "    assert False, 'another'\n"},
+                              "failed by an assertion other than the recorded one"),
+    "an-extra-case-skips": ({"passing_body": "    pytest.skip('environment')\n"}, "skipped"),
+    "an-extra-case-fails": ({"passing_body": "    assert 1 == 2\n"}, "failed"),
+}
+
+
+@pytest.mark.parametrize("forged", sorted(_FORGED))
+def test_the_judgment_refuses_each_forged_run(tmp_path, forged):
+    """Negative controls on a forged copy: the expected case failing by something other than an assertion, erroring
+    in setup, or failing by an assertion other than the recorded one; and the other case skipping or failing. Each is
+    refused, with that reason."""
+    edits, reason = _FORGED[forged]
+    work, entry, env = _synthetic(tmp_path, **edits)
+    problems = judge(work, entry, env)
+    assert any(reason in p for p in problems), (forged, problems)

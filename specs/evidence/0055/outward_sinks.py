@@ -18,6 +18,13 @@ what formats:
                 test checks by syntax tree that every printed part is a constant), or a closed renderer with the
                 WITNESS nodes that drive real input through it and the mutation-table row that bypasses it.
   ENTRY_POINTS  [project.scripts], asserted against pyproject.toml; each entry's body is the boundary.
+  write_calls   round 8 (the reviewer's answer 0; research's stage-1 read d393e765): the derivation is CLOSED BY
+                ALLOW-LIST for `.write(` and `.writelines(`. Every such call in src/veracium is a derived row (its
+                receiver resolves to a process stream: `sys.stderr`, `sys.stdout`, their dunder originals, or a `BoolOp`
+                or `IfExp` with one among its operands, as `(file or sys.stderr).write` in the warning hook), `os.write`,
+                or a declared non-sink in NON_SINK_WRITES with its reason. Any other receiver (a subscript, a call's
+                result such as `getattr(sys, "stderr")`, a name bound to a stream, a `BoolOp` with no stream operand) is
+                UNRESOLVED and fails the index's test until it is classified.
 
 A stdout `print` without `file=` is a verb's RESULT channel, not a row here: a success result or a host's own read may
 name the operator's own argument (§4e; §4g's find_facts exclusion has this shape). Which CLI cases may echo an argument
@@ -40,6 +47,20 @@ ENTRY_POINTS = {"veracium": "veracium.cli:main", "veracium-mcp": "veracium.mcp_s
 _LOG_METHODS = {"debug", "info", "warning", "warn", "error", "exception", "critical", "fatal", "log"}
 _HOOKS = {"sys.excepthook", "sys.unraisablehook", "threading.excepthook", "warnings.showwarning", "logging.lastResort",
           "_logging.lastResort"}
+_WRITE_METHODS = {"write", "writelines"}
+_STREAMS = {"stderr", "stdout", "__stderr__", "__stdout__"}
+
+#: Round 8: every `.write(`/`.writelines(` in src/veracium that is not a process stream, keyed as derive() keys a
+#: sink (`module:function:write:n`, n counting such calls in that function), with the reason it is not a sink.
+NON_SINK_WRITES = {
+    "veracium.audit:AuditLog.record:write:1": (
+        "the audit log FILE the host configured (`self.path.open('a')`), not a process stream: a stored carrier, held "
+        "by the carrier table's audit rows"),
+    **{f"veracium.portability:export_memory:write:{n}": (
+        "the export FILE the caller named (`open(path, 'w')`), not a process stream: exports are outside every remedy "
+        "by design (the finder's OUTSIDE_REMEDY), and the carrier table records what export writes")
+       for n in range(1, 8)},
+}
 
 
 # Each row: (carrier, how it is held). Carriers:
@@ -114,6 +135,9 @@ INDEX = {
                            "R7-01-log-line-raw, R7-01-log-arg-any"),
     "veracium.credentials:_withheld_thread_exception:stream-write:1": (
         "closed-renderer", "test_the_entry_hooks_withhold_each_display (the class name and a literal)"),
+    "veracium.credentials:_withheld_showwarning:stream-write:1": (
+        "closed-renderer", "test_the_entry_hooks_withhold_each_display (a veracium warning's own literal text, else a "
+                           "literal); R8-sink-showwarning-text-raw"),
     "veracium.credentials:_withheld_unraisable:stream-write:1": (
         "closed-renderer", "test_the_entry_hooks_withhold_each_display (the class name and a literal)"),
     "veracium.credentials:install_outward_hooks:hook-assign:1": ("hook", "test_the_entry_hooks_withhold_each_display; R7-01-hook-unraisable-off"),
@@ -171,6 +195,8 @@ def _kind(node, loggers: set) -> str | None:
         return None
     if not isinstance(node, ast.Call):
         return None
+    if isinstance(node.func, ast.Attribute) and node.func.attr in _WRITE_METHODS and _is_stream(node.func.value):
+        return "stream-write"                        # round 8: `(file or sys.stderr).write`, `sys.stderr.writelines`
     fn = _dotted(node.func)
     last = fn.split(".")[-1]
     if fn == "print":
@@ -198,6 +224,50 @@ def _kind(node, loggers: set) -> str | None:
             _dotted(node.func.value) in ("self", "parser", "p"):
         return "parser-call"
     return None
+
+
+def _is_stream(recv) -> bool:
+    """A receiver that is, or may be, a process stream: a dotted name ending in one, or a `BoolOp`/`IfExp` with one
+    among its operands (the operand chosen at run time may be the stream)."""
+    if isinstance(recv, ast.BoolOp):
+        return any(_is_stream(v) for v in recv.values)
+    if isinstance(recv, ast.IfExp):
+        return _is_stream(recv.body) or _is_stream(recv.orelse)
+    return _dotted(recv).split(".")[-1] in _STREAMS
+
+
+def write_calls(src: pathlib.Path = SRC) -> dict:
+    """Round 8's allow-list: {"sinks": {key: (file, line)}, "declared": {key: (file, line)}, "unresolved": [(file, line,
+    receiver source)]} over every `.write(`/`.writelines(` call in `src`. A sink is a derived row (stream-write or
+    os-write); a declared one is in NON_SINK_WRITES; anything else is unresolved."""
+    out = {"sinks": {}, "declared": {}, "unresolved": []}
+    for f in sorted(src.rglob("*.py")):
+        rel = f.relative_to(src.parent)
+        mod = ".".join(rel.with_suffix("").parts)
+        tree = ast.parse(f.read_text(encoding="utf-8"))
+        loggers = _loggers(tree)
+        counts = {}
+
+        def visit(node, stack):
+            for ch in ast.iter_child_nodes(node):
+                if isinstance(ch, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    visit(ch, stack + [ch.name])
+                    continue
+                if isinstance(ch, ast.Call) and isinstance(ch.func, ast.Attribute) and ch.func.attr in _WRITE_METHODS:
+                    fn = ".".join(stack) or "<module>"
+                    k = _kind(ch, loggers)
+                    if k in ("stream-write", "os-write"):
+                        out["sinks"][f"{mod}:{fn}:{k}"] = (str(rel), ch.lineno)
+                    else:
+                        counts[fn] = counts.get(fn, 0) + 1
+                        key = f"{mod}:{fn}:write:{counts[fn]}"
+                        if key in NON_SINK_WRITES:
+                            out["declared"][key] = (str(rel), ch.lineno)
+                        else:
+                            out["unresolved"].append((str(rel), ch.lineno, ast.unparse(ch.func.value)))
+                visit(ch, stack)
+        visit(tree, [])
+    return out
 
 
 def derive(src: pathlib.Path = SRC) -> dict:

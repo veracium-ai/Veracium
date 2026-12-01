@@ -36,7 +36,7 @@ SELF = "specs/evidence/0055/implementation_mutants.py"
 SUBJECT = "implementation"
 CELL_FILES = ("tests/test_0055_invariants.py", "tests/test_0055_recogniser.py", "tests/test_0055_i19_digest_sweep.py",
               "tests/test_0055_r4_closure.py", "tests/test_0055_r5_closure.py", "tests/test_0055_r6_closure.py",
-              "tests/test_0055_r7_closure.py")
+              "tests/test_0055_r7_closure.py", "tests/test_0055_r8_closure.py", "tests/test_0055_reviewer_obligations.py")
 MUTATED = ("src/veracium/credentials.py", "src/veracium/__init__.py", "src/veracium/ingest.py",
            "src/veracium/portability.py", "src/veracium/proactive.py", "src/veracium/store/sqlite.py",
            "src/veracium/mcp_server.py", "src/veracium/graph.py", "src/veracium/cli.py", "src/veracium/semantic.py",
@@ -51,7 +51,9 @@ MUTATED = ("src/veracium/credentials.py", "src/veracium/__init__.py", "src/verac
            "src/veracium/adapters/_surface.py")
 # round 8 (round 7's promise to the reviewer, README and package_mutants_0055.py: "the R6-02C row joins the committed table
 # after the pin"; Quentin 2026-11-30: "Keep both in round 8"): one FIXTURE row, whose file is a cell file already digested
-FIXTURE_MUTATED = ("tests/test_0055_r5_closure.py",)
+FIXTURE_MUTATED = ("tests/test_0055_r5_closure.py",
+                   # round 8 (R8-02): the reviewer-file wrapper's judgment, whose refusals its forged-run controls witness
+                   "tests/test_0055_reviewer_obligations.py")
 DIGESTED = MUTATED + CELL_FILES + ("tests/support_0055_i19.py", "specs/evidence/0055/digests.json",
                                    "specs/evidence/0055/vectors.py", "specs/evidence/mutation_protocol.py",
                                    _protocol.KINDS, SELF)
@@ -651,6 +653,54 @@ MUTANTS += [
      "naming a related record the caller did not pass) must go red"),
 ]
 
+# round 8 (the external review's R8-01 and R8-02, the sink index's answer 0; research's stage-1 read d393e765)
+_R8 = "tests/test_0055_r8_closure.py::"
+_R8_SETUP = [_R8 + f"test_a_setup_fault_at_either_entry_is_withheld[{e}-{f}]" for e in ("cli", "mcp_server")
+             for f in ("import-threading", "hook-1-unraisable", "hook-2-thread", "hook-3-showwarning", "hook-4-lastresort")]
+_RWO = "tests/test_0055_reviewer_obligations.py::"
+MUTANTS += [
+    ("R8-01-setup-outside-boundary", "product", "src/veracium/credentials.py",
+     [("    try:\n        install_outward_hooks()\n        if setup is not None:\n            setup()\n        return body(argv)\n",
+       "    install_outward_hooks()\n    if setup is not None:\n        setup()\n    try:\n        return body(argv)\n")],
+     _R8_SETUP + [_R8 + "test_a_setup_fault_at_either_entry_is_withheld[mcp_server-mcp-logging-setup]",
+                  "tests/test_0055_r7_closure.py::test_the_entry_points_are_the_scripts_and_each_is_the_boundary"],
+     [_R4 + "test_a1_the_finder_report_declares_the_pool_key"], None,
+     "the boundary's setup runs before its try again (round 7's shape): a fault installing a hook, or in the entry's "
+     "setup, leaves through the interpreter's own display with its message (R8-01)"),
+    ("R8-01-mcp-logging-outside-boundary", "product", "src/veracium/mcp_server.py",
+     [("    _cred.run_entry(_main, argv, _configure_logging)\n", "    _configure_logging()\n    _cred.run_entry(_main, argv)\n")],
+     [_R8 + "test_a_setup_fault_at_either_entry_is_withheld[mcp_server-mcp-logging-setup]",
+      "tests/test_0055_r7_closure.py::test_the_entry_points_are_the_scripts_and_each_is_the_boundary"],
+     [_R4 + "test_a1_the_finder_report_declares_the_pool_key"], None,
+     "the MCP entry configures its log handler before the boundary again: a failure there prints its message "
+     "(research's stage-1 addition 1 to R8-01)"),
+    ("R8-sink-showwarning-text-raw", "product", "src/veracium/credentials.py",
+     [("    text = _WITHHELD_LOG                                 # another package's warning may quote its input\n",
+       "    text = str(message)\n")],
+     ["tests/test_0055_r7_closure.py::test_the_entry_hooks_withhold_each_display[warning]"],
+     [_R4 + "test_a1_the_finder_report_declares_the_pool_key"], None,
+     "the warning hook writes another package's warning text as given, through its `(file or sys.stderr).write` "
+     "(the sink the reviewer's answer 0 found underived; its index row's bypass)"),
+    ("R8-02-judgment-any-failure-type", "fixture", "tests/test_0055_reviewer_obligations.py",
+     [('        if status != "failed" or typ != "builtins.AssertionError":\n', '        if status != "failed":\n')],
+     [_RWO + "test_the_judgment_refuses_each_forged_run[expected-raises-a-non-assertion]"],
+     [_R4 + "test_a1_the_finder_report_declares_the_pool_key"], None,
+     "the reviewer-file judgment accepts an expected case failing by any exception, not only its assertion (R8-02)"),
+    ("R8-02-judgment-any-assertion", "fixture", "tests/test_0055_reviewer_obligations.py",
+     [('        elif "message_prefix" in want and not (msg or "").startswith(want["message_prefix"]):\n',
+       '        elif False:\n')],
+     [_RWO + "test_the_judgment_refuses_each_forged_run[a-different-assertion]"],
+     [_R4 + "test_a1_the_finder_report_declares_the_pool_key"], None,
+     "the judgment accepts an expected case failing by an assertion other than the recorded one (research's anchor "
+     "rule for R8-02)"),
+    ("R8-02-judgment-skip-accepted", "fixture", "tests/test_0055_reviewer_obligations.py",
+     [('        if status != "passed":\n', '        if status not in ("passed", "skipped"):\n')],
+     [_RWO + "test_the_judgment_refuses_each_forged_run[an-extra-case-skips]"],
+     [_R4 + "test_a1_the_finder_report_declares_the_pool_key"], None,
+     "the judgment lets another case skip without naming it (the round-7 wrapper's final-line regex broke on one)"),
+]
+
+
 def _noop(rel, anchor, cells):
     return (f"NOOP-{pathlib.Path(rel).stem}", rel, [(anchor, "# no-op control: a comment, no behaviour\n" + anchor)],
             sorted(set(cells)), f"a comment edit in {rel}: its mutants' cells must all pass", "SURVIVED")
@@ -679,6 +729,7 @@ _NOOP_ANCHORS = {
     "src/veracium/introspect.py": "def report(",
     "src/veracium/adapters/_surface.py": "class Binding:",
     "tests/test_0055_r5_closure.py": "def _linked_shaped_episode(tmp_path):",
+    "tests/test_0055_reviewer_obligations.py": "def outcomes(records: list) -> dict:",
 }
 
 # (id, file, [(anchor, replacement)], named cells, what, the outcome the classifier must give)

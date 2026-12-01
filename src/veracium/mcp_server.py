@@ -1195,13 +1195,17 @@ def main(argv=None) -> None:
     a `SystemExit` passes only with no code, an int code or as a `ProductExit`, and anything else leaves as
     `credentials.withheld_defect` rebuilds it (`credentials.entry_exit`). Before anything can log, the process's
     display hooks are the closed ones, and its log lines are printed by `credentials.WithheldStderrHandler`, which
-    withholds the MCP SDK's messages (they echo protocol input: a malformed line, a method or tool name)."""
-    import logging
-    # FastMCP's own `configure_logging` is a `logging.basicConfig`, a no-op once the root logger has a handler: so on
-    # the stock entry this handler prints every record, at the SDK's INFO level. A host (or a test runner) that
-    # configured logging first keeps its own handlers (basicConfig does nothing then).
+    withholds the MCP SDK's messages (they echo protocol input: a malformed line, a method or tool name). The handler is
+    configured inside the boundary (round 8's R8-01): a failure configuring it is withheld like any other."""
+    _cred.run_entry(_main, argv, _configure_logging)
+
+
+def _configure_logging() -> None:
+    """The MCP entry's log handler, run by the boundary before the body. FastMCP's own `configure_logging` is a
+    `logging.basicConfig`, a no-op once the root logger has a handler: so on the stock entry this handler prints every
+    record, at the SDK's INFO level. A host (or a test runner) that configured logging first keeps its own handlers
+    (basicConfig does nothing then)."""
     logging.basicConfig(level=logging.INFO, handlers=[_cred.WithheldStderrHandler()])
-    _cred.run_entry(_main, argv)
 
 
 def _main(argv) -> None:

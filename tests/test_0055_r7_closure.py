@@ -22,6 +22,7 @@ import importlib.util
 import json
 import os
 import pathlib
+import re
 import sqlite3
 import subprocess
 import sys
@@ -105,7 +106,7 @@ def test_each_index_row_names_tests_and_mutants_that_exist():
         for word in held.replace(",", " ").replace(";", " ").split():
             if word.startswith("test_"):
                 assert word in here, (key, word)
-            elif word.startswith(("R7-", "R6-")):
+            elif re.match(r"R\d+-", word):                  # any round's row (round 8: an R8- name was unchecked)
                 assert word in rows, (key, word)
 
 
@@ -256,8 +257,11 @@ def test_the_product_exit_lines_name_the_closed_values():
 
 def test_the_entry_points_are_the_scripts_and_each_is_the_boundary():
     """research's addition 3: the entry points come from [project.scripts]; there is no __main__ module; each entry's
-    LAST statement hands its whole body to the one boundary, `credentials.run_entry`, which installs the closed hooks
-    and wraps everything in `except BaseException` -> `entry_exit(exc) from None`."""
+    ONLY statement (after its docstring) hands everything to the one boundary, `credentials.run_entry`, whose ONLY
+    statement is the `try`: the hooks' installation, the entry's setup and its body all run inside `except
+    BaseException` -> `entry_exit(exc) from None`. Round 8 (R8-01): this test had pinned the installation BEFORE the
+    `try`, which kept the defect; it now asserts the property, and tests/test_0055_r8_closure.py drives a fault at
+    each setup step through both real entries."""
     scripts = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["scripts"]
     assert scripts == OS.ENTRY_POINTS
     assert not (SRC / "veracium" / "__main__.py").exists()
@@ -265,15 +269,20 @@ def test_the_entry_points_are_the_scripts_and_each_is_the_boundary():
         mod, fn = target.split(":")
         tree = ast.parse((SRC / (mod.replace(".", "/") + ".py")).read_text(encoding="utf-8"))
         (f,) = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == fn]
-        last = ast.unparse(f.body[-1])
-        assert last in ("return _cred.run_entry(_main, argv)", "_cred.run_entry(_main, argv)"), (target, last)
-        assert not [n for n in ast.walk(f) if isinstance(n, (ast.Raise, ast.Try))], target   # nothing outside it
+        body = f.body[1:] if ast.get_docstring(f) is not None else f.body
+        assert len(body) == 1, (target, [ast.unparse(x) for x in body])
+        only = body[0].value if isinstance(body[0], (ast.Return, ast.Expr)) else None
+        assert isinstance(only, ast.Call) and ast.unparse(only.func) == "_cred.run_entry", (target, ast.unparse(body[0]))
+        assert [ast.unparse(a) for a in only.args[:2]] == ["_main", "argv"] and len(only.args) <= 3, target
+        assert not only.keywords, target
     cred = ast.parse((SRC / "veracium" / "credentials.py").read_text(encoding="utf-8"))
     (run,) = [n for n in cred.body if isinstance(n, ast.FunctionDef) and n.name == "run_entry"]
-    assert ast.unparse(run.body[1]) == "install_outward_hooks()"
-    (tr,) = [s for s in run.body if isinstance(s, ast.Try)]
-    assert run.body[-1] is tr and [ast.unparse(h.type) for h in tr.handlers] == ["BaseException"]
-    assert ast.unparse(tr.handlers[0].body[0]) == "raise entry_exit(exc) from None"
+    body = run.body[1:] if ast.get_docstring(run) is not None else run.body
+    assert len(body) == 1 and isinstance(body[0], ast.Try), [ast.unparse(x) for x in body]
+    tr = body[0]
+    assert [ast.unparse(h.type) for h in tr.handlers] == ["BaseException"] and not tr.orelse and not tr.finalbody
+    assert [ast.unparse(x) for x in tr.handlers[0].body] == ["raise entry_exit(exc) from None"]
+    assert ast.unparse(tr.body[0]) == "install_outward_hooks()"           # inside the try, first
 
 
 _PLANTED = '''
