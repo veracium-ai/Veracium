@@ -526,8 +526,9 @@ def test_d3_the_reason_is_checked_before_the_identity_digest():
         e = S.inv._seed_edge(ctx.mem)
         S.plant_prov(ctx.db, "edges", e.id, source_id=v)
         return ctx
-    ctx = run(S.Ctx(S.pathlib.Path(S.tempfile.mkdtemp(prefix="i19-d3-"))), _SRC_S)
+    ctx = S.Ctx(S.pathlib.Path(S.tempfile.mkdtemp(prefix="i19-d3-")))
     try:
+        run(ctx, _SRC_S)
         for verb in (ctx.mem.revoke_source, ctx.mem.unrevoke_source):
             for dry in (True, False):
                 with ctx.tap:
@@ -540,5 +541,48 @@ def test_d3_the_reason_is_checked_before_the_identity_digest():
         with ctx.tap:                                   # the control: a valid reason reaches the digest
             ctx.mem.revoke_source("u", None, _SRC_S, "policy", dry_run=True)
         assert [c for c in ctx.tap.calls if S.at_site(c, SITES[27]) and S.carries(c[0], GH)]
-    finally:
-        ctx.mem.close()
+    finally:                                            # the store closed, then its directory removed, on every exit
+        if ctx.mem is not None:
+            ctx.mem.close()
+        S.shutil.rmtree(ctx.tmp, ignore_errors=True)
+
+
+def test_i19_the_sweep_leaves_no_temporary_directory(tmp_path, monkeypatch):
+    """Every observation makes its own store directory, and every exit removes it (found 2026-12-01: 3,668 `i19-*`
+    directories had piled up in /tmp, one per observation, since nothing removed them). Driven through each exit of
+    `observe`: a scenario with no store, one with a store, a refusal (recorded), and an escape that is not an
+    `Exception` (propagated), with and without a store; and the D3 test, which makes its own. The control is a
+    directory made the same way and not removed: the glob sees it, so an empty glob is not a blind one."""
+    monkeypatch.setattr(S.tempfile, "tempdir", str(tmp_path))
+
+    class Stop(BaseException):
+        pass
+
+    def bare(ctx, v):
+        return None
+
+    def stored(ctx, v):
+        ctx.mem = S.inv._mem(ctx.tmp)
+        return ctx
+
+    def refused(ctx, v):
+        ctx.mem = S.inv._mem(ctx.tmp)
+        raise ValueError("refused")
+
+    def stopped_bare(ctx, v):
+        raise Stop()
+
+    def stopped_stored(ctx, v):
+        ctx.mem = S.inv._mem(ctx.tmp)
+        raise Stop()
+
+    site = SITES[27]
+    for scenario in (bare, stored, refused):
+        S.observe(scenario, site, "v", "v")
+    for scenario in (stopped_bare, stopped_stored):
+        with pytest.raises(Stop):
+            S.observe(scenario, site, "v", "v")
+    test_d3_the_reason_is_checked_before_the_identity_digest()
+    assert sorted(p.name for p in tmp_path.glob("i19-*")) == []
+    control = S.pathlib.Path(S.tempfile.mkdtemp(prefix="i19-"))
+    assert [p.name for p in tmp_path.glob("i19-*")] == [control.name]

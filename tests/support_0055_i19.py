@@ -28,6 +28,7 @@ import hashlib
 import importlib.util
 import json
 import pathlib
+import shutil
 import sqlite3
 import sys
 import tempfile
@@ -230,31 +231,34 @@ def observe(scenario, site, value, needle, *, user="u", needle_from=None) -> Obs
     needle (row 33: the MAC is over the payload carrying row 32's snapshot digest)."""
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="i19-"))
     ctx = Ctx(tmp)
-    result = None
     try:
-        result = scenario(ctx, value)
-    except Exception as exc:                          # a refusal is an observation, not a failure of the harness
-        ctx.exc = exc
-    ctx.tap.on = False
-    calls = list(ctx.tap.calls)
-    if needle_from is not None:
-        s2, base = needle_from
-        firsts = [h for c in calls if at_site(c, s2) and carries(c[0], base) for h in [c[1]]]
-        needle = firsts[0] if firsts else "\x00no-such-digest\x00"
-    if ctx.mem is not None:
+        result = None
         try:
-            p = tmp / "export.jsonl"
-            ctx.mem.export_memory(user, str(p))
-            ctx.extra_sinks["export"] = p.read_text()
-        except Exception as exc:                      # noqa: BLE001 - an export refusal is recorded, not raised
-            ctx.extra_sinks["export"] = f"export failed: {type(exc).__name__}"
-    sk = sinks(ctx, result) if ctx.mem is not None else {}
-    at = [c for c in calls if at_site(c, site)]
-    hit = [c for c in at if carries(c[0], needle)]
-    carrying = [(h, fr) for buf, h, fr in calls if carries(buf, needle)]
-    labels_of = {h: sorted(lbl for lbl, txt in sk.items() if h[:16] in txt) for h, _ in carrying}
-    if ctx.mem is not None:
-        ctx.mem.close()
+            result = scenario(ctx, value)
+        except Exception as exc:                          # a refusal is an observation, not a failure of the harness
+            ctx.exc = exc
+        ctx.tap.on = False
+        calls = list(ctx.tap.calls)
+        if needle_from is not None:
+            s2, base = needle_from
+            firsts = [h for c in calls if at_site(c, s2) and carries(c[0], base) for h in [c[1]]]
+            needle = firsts[0] if firsts else "\x00no-such-digest\x00"
+        if ctx.mem is not None:
+            try:
+                p = tmp / "export.jsonl"
+                ctx.mem.export_memory(user, str(p))
+                ctx.extra_sinks["export"] = p.read_text()
+            except Exception as exc:                      # noqa: BLE001 - an export refusal is recorded, not raised
+                ctx.extra_sinks["export"] = f"export failed: {type(exc).__name__}"
+        sk = sinks(ctx, result) if ctx.mem is not None else {}
+        at = [c for c in calls if at_site(c, site)]
+        hit = [c for c in at if carries(c[0], needle)]
+        carrying = [(h, fr) for buf, h, fr in calls if carries(buf, needle)]
+        labels_of = {h: sorted(lbl for lbl, txt in sk.items() if h[:16] in txt) for h, _ in carrying}
+    finally:                                          # every exit: the store closed, then its directory removed
+        if ctx.mem is not None:
+            ctx.mem.close()
+        shutil.rmtree(tmp, ignore_errors=True)
     return Obs(reached=bool(at), carries=bool(hit), raised=ctx.exc, found=[labels_of[h] for _, h, _ in hit],
                hexes=[h for _, h, _ in hit], carrying=carrying, labels_of=labels_of, result=result)
 
