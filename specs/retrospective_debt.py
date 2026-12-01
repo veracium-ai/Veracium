@@ -72,17 +72,18 @@ _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 #: a deferral without one is a door, and `problems()` refuses it.
 DEFERRED: dict[str, dict] = {
     "ea2e1ab": {
-        "new_due": "2026-12-01",
-        "reason": "0002 is Spec-Status: deferred; the invariant was approved in "
-                  "every external round and the retrospective deferred in every "
-                  "one. The obligation stands with the spec and is re-dated "
-                  "with it, not closed — this is the one of the seven that is "
-                  "genuinely still owed. The date is the one number in the "
-                  "disposition that nothing derives: far enough out not to be "
-                  "theatre, near enough to be real.",
-        "authorized_by": "Quentin, 2026-09-08 (\"Let's land the gate in the way "
-                         "you recommend\", relayed by research; ledger "
-                         "[Quentin, research session])",
+        "new_due": "2026-12-15",
+        "reason": "Re-dated from 2026-12-01, the date of the first deferral, which "
+                  "arrived on 2026-12-01 with the retrospective still owed: "
+                  "research is writing 0002's `## Retrospective` section, which "
+                  "discharges ea2e1ab by name, and this date is its deadline. "
+                  "The first deferral's reason stands: 0002 is Spec-Status: "
+                  "deferred; the invariant was approved in every external round "
+                  "and the retrospective deferred in every one; this is the one "
+                  "of the seven that is genuinely still owed.",
+        "authorized_by": "Quentin, 2026-12-01, first-hand to dev (\"Short re-date + "
+                         "research writes it (Recommended)\"); the first deferral, "
+                         "to 2026-12-01: Quentin, 2026-09-08, relayed by research",
     },
 }
 
