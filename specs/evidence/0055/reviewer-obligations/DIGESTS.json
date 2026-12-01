@@ -1,5 +1,5 @@
 {
- "about": "0055's external reviewer obligations files, byte for byte from each round's results archive (coordination inbox/archive/); run unmodified by tests/test_0055_reviewer_obligations.py (strategy 10 of the rounds 1-6 review, 2026-11-28). 'cases' is the count each passes, from a git-less export with REVIEW_PIN set (rounds 4-6 at ca6eaadd, round 7 after its fixes); 'expected_failures' names a case that must FAIL by `builtins.AssertionError`, with the reason, the start of that assertion's message ('message_prefix'), and where recorded a source anchor that must be absent from the tree ('anchor_absent_from'); round 7's R7-03 case applies the stage-2 mutant itself in memory, so its failure is that mutant's kill; round 8's two controls apply the reviewer's 'move inside' edit, whose anchor R8-01's fix removed. The wrapper judges each run from a structured record of its outcomes, never from pytest's printed text (round 8's R8-02). 'requires' names an optional extra a file's own README requires beyond mcp (round 7's startup cases construct the reference provider): the file is skipped without it, except in CI's reviewer-files job, which installs it and refuses the skip (VERACIUM_REVIEWER_EXTRAS_REQUIRED=1).",
+ "about": "0055's external reviewer obligations files, byte for byte from each round's results archive (coordination inbox/archive/); run unmodified by tests/test_0055_reviewer_obligations.py (strategy 10 of the rounds 1-6 review, 2026-11-28). 'cases' is the count each passes, from a git-less export with REVIEW_PIN set (rounds 4-6 at ca6eaadd, round 7 after its fixes); 'expected_failures' names a case that must FAIL by `builtins.AssertionError`, with the reason, the start of that assertion's message ('message_prefix'), and where recorded the reviewer file's own edit ('anchor_from_reviewer_file': each pattern's one match in the STORED file is that edit's anchor or replacement, read from the file, never typed here; the anchor must be absent from the tree and the replacement present once); round 7's R7-03 case applies the stage-2 mutant itself in memory, so its failure is that mutant's kill; round 8's two controls apply the reviewer's 'move inside' edit, whose anchor R8-01's fix removed. The wrapper judges each run from a structured record of its outcomes, never from pytest's printed text (round 8's R8-02). 'requires' names an optional extra a file's own README requires beyond mcp (round 7's startup cases construct the reference provider): the file is skipped without it, except in CI's reviewer-files job, which installs it and refuses the skip (VERACIUM_REVIEWER_EXTRAS_REQUIRED=1).",
  "files": {
   "round4": {
    "cases": 22,
@@ -51,15 +51,19 @@
    "cases": 4,
    "expected_failures": {
     "test_round8_obligations.py::test_control_installation_inside_boundary_withholds[cli]": {
-     "anchor_absent_from": {
-      "src/veracium/credentials.py": "    install_outward_hooks()\n    try:\n"
+     "anchor_from_reviewer_file": {
+      "absent": "^old='(.*)'$",
+      "path": "src/veracium/credentials.py",
+      "present": "^new='(.*)'$"
      },
      "message_prefix": "assert 'INSTALL-FAULT' in ''",
      "reason": "the case's control applies the reviewer's 'move inside' edit to run_entry's source in memory; after R8-01's fix the installer is already inside the try, so the edit's anchor is absent and the child stops at its anchor assertion before reaching the fault: the recorded message is the parent's first assertion, that the fault was never reached, and the anchor's absence from this tree is checked beside it"
     },
     "test_round8_obligations.py::test_control_installation_inside_boundary_withholds[mcp_server]": {
-     "anchor_absent_from": {
-      "src/veracium/credentials.py": "    install_outward_hooks()\n    try:\n"
+     "anchor_from_reviewer_file": {
+      "absent": "^old='(.*)'$",
+      "path": "src/veracium/credentials.py",
+      "present": "^new='(.*)'$"
      },
      "message_prefix": "assert 'INSTALL-FAULT' in ''",
      "reason": "the case's control applies the reviewer's 'move inside' edit to run_entry's source in memory; after R8-01's fix the installer is already inside the try, so the edit's anchor is absent and the child stops at its anchor assertion before reaching the fault: the recorded message is the parent's first assertion, that the fault was never reached, and the anchor's absence from this tree is checked beside it"

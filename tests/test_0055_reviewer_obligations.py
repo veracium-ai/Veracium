@@ -13,6 +13,7 @@ assertion, with nothing else failing (round 7's R7-03 case applies the stage-2 m
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import os
@@ -77,6 +78,15 @@ def pytest_sessionfinish(session):
     with open(os.environ["VERACIUM_REVIEWER_OUTCOMES"], "w", encoding="utf-8") as fh:
         json.dump(_RECORDS, fh)
 """
+
+
+def reviewer_literal(source: str, pattern: str) -> str:
+    """The string a reviewer file's program text assigns on its one line matching `pattern` (group 1). The program is
+    an f-string inside the file, so the line's text is unescaped twice: once as the f-string writes it into the
+    program, once as the program's own string literal. Refuses unless exactly one line matches."""
+    found = re.findall(pattern, source, re.M)
+    assert len(found) == 1, (pattern, len(found))
+    return ast.literal_eval("'" + found[0].replace("\\\\", "\\") + "'")
 
 
 def outcomes(records: list) -> dict:
@@ -150,10 +160,14 @@ def test_the_reviewer_file_passes_unmodified_in_its_own_environment(tmp_path, pi
         pytest.importorskip("anthropic")
     assert set(entry.get("requires", ())) <= {"anthropic"}, entry.get("requires")
     for node, want in (entry.get("expected_failures") or {}).items():
-        for anchor in (want.get("anchor_absent_from", {}) if isinstance(want, dict) else {}).items():
-            # the recorded REASON an expected failure fails: its in-memory edit's anchor is absent from this tree
-            path, text = anchor
-            assert (pin / path).read_text(encoding="utf-8").count(text) == 0, (round_, node, path)
+        edit = want.get("anchor_from_reviewer_file") if isinstance(want, dict) else None
+        if edit:
+            # the recorded REASON an expected failure fails: the reviewer's in-memory edit no longer applies here.
+            # Both strings are read from the STORED reviewer file (research, 2026-12-01: never a typed copy).
+            source = (HOME / round_ / entry["file"]).read_text(encoding="utf-8")
+            tree = (pin / edit["path"]).read_text(encoding="utf-8")
+            assert tree.count(reviewer_literal(source, edit["absent"])) == 0, (round_, node, "anchor present")
+            assert tree.count(reviewer_literal(source, edit["present"])) == 1, (round_, node, "replacement absent")
     work = tmp_path / "reviewer"
     shutil.copytree(HOME / round_, work)
     env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTEST_", "VERACIUM_"))}
