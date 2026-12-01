@@ -1700,13 +1700,13 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1145,
+   "line": 1151,
    "module": "credentials.py",
    "qualname": "run_entry"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 1157,
+   "line": 1163,
    "module": "credentials.py",
    "qualname": "_exit_display_safe"
   },
@@ -2329,13 +2329,6 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1231,
-   "module": "mcp_server.py",
-   "qualname": "_main"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
    "line": 1235,
    "module": "mcp_server.py",
    "qualname": "_main"
@@ -2343,14 +2336,21 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1244,
+   "line": 1239,
    "module": "mcp_server.py",
    "qualname": "_main"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1261,
+   "line": 1248,
+   "module": "mcp_server.py",
+   "qualname": "_main"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 1265,
    "module": "mcp_server.py",
    "qualname": "_main"
   },

@@ -126,7 +126,6 @@ OVERRIDE = {  # (module, line) -> reason class, where the module default is not 
     ("__init__.py", 2198): "control-flow",   # carried: __init__.py:Memory._trust_scope_gate:RETURN_NONE:1
     ("__init__.py", 2807): "control-flow",   # carried: __init__.py:Memory.forget_everything_confirm:RAISE:2
     ("__init__.py", 2837): "internal-invariant",   # carried: __init__.py:Memory.source_revocations:RAISE:1
-    ("credentials.py", 1145): "cli-usage",   # specs/0055 round 7: run_entry, the one boundary of both entry points (veracium, veracium-mcp); its raise is the CLI's exit, not the recogniser's predicate
     ("__init__.py", 2882): "internal-invariant",   # specs/0022 §4g: a store without revocation support refuses, the Store base's refusing-default class
     ("adapters/_surface.py", 50): "internal-invariant",   # specs/0053: _registered:RAISE:1, the MCP server exposes no tool manager
     ("adapters/_surface.py", 54): "internal-invariant",   # specs/0053: _registered:RAISE:2, the served tools differ from the ones bound
@@ -135,6 +134,7 @@ OVERRIDE = {  # (module, line) -> reason class, where the module default is not 
     ("compile.py", 246): "predicate-helper",   # SR2-01: the cached code-owned empty body test, consumed by needs_recompile
     ("compile.py", 474): "predicate-helper",   # carried: compile.py:_unbound_by:RETURN_NONE:1
     ("credentials.py", 472): "argument-check",   # 0055 round 5 stage 2 (S2-1): pem_open_before refuses a pos that is not a line start
+    ("credentials.py", 1151): "cli-usage",   # specs/0055 round 7: run_entry, the one boundary of both entry points (veracium, veracium-mcp); its raise is the CLI's exit, not the recogniser's predicate
     ("lifecycle.py", 64): "internal-invariant",   # specs/0048 §4D, the owner's "Refuse, name it": a store without the transition refuses (the Store base's refusing-default class)
     ("mcp_server.py", 500): "control-flow",   # carried: mcp_server.py:_trust_gates:RETURN_NONE:1
     ("mcp_server.py", 506): "control-flow",   # carried: mcp_server.py:_scope_configuration:RETURN_NONE:1

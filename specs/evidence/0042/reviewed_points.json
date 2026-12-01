@@ -5637,13 +5637,13 @@
   "line": 808,
   "statement": "raise AssertionError(f\"no dispatch for {args.cmd}\")    # unreachable while _VERBS and the branches agree"
  },
- "credentials.py:run_entry:1145:RAISE": {
+ "credentials.py:run_entry:1151:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "credentials.py:run_entry:RAISE:1",
-  "line": 1145,
+  "line": 1151,
   "statement": "raise entry_exit(exc) from None"
  },
  "mcp_server.py:_close_sdk_request_errors.closed.wrapped:922:RAISE": {
@@ -5664,40 +5664,40 @@
   "line": 896,
   "statement": "raise ToolError(UNKNOWN_TOOL_TEXT)"
  },
- "mcp_server.py:_main:1231:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: command-line usage and exit handling",
-  "reviewer": "dev",
-  "class": "cli-usage",
-  "key": "mcp_server.py:_main:RAISE:1",
-  "line": 1231,
-  "statement": "raise _cred.ProductExit(\"mcp:unknown-argument\")  # specs/0055 §4g E1 (round 7's R7-01): never the argument"
- },
  "mcp_server.py:_main:1235:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
-  "key": "mcp_server.py:_main:RAISE:2",
+  "key": "mcp_server.py:_main:RAISE:1",
   "line": 1235,
+  "statement": "raise _cred.ProductExit(\"mcp:unknown-argument\")  # specs/0055 §4g E1 (round 7's R7-01): never the argument"
+ },
+ "mcp_server.py:_main:1239:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: command-line usage and exit handling",
+  "reviewer": "dev",
+  "class": "cli-usage",
+  "key": "mcp_server.py:_main:RAISE:2",
+  "line": 1239,
   "statement": "raise _cred.ProductExit(\"mcp:needs-sdk\") from None"
  },
- "mcp_server.py:_main:1244:RAISE": {
+ "mcp_server.py:_main:1248:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "mcp_server.py:_main:RAISE:3",
-  "line": 1244,
+  "line": 1248,
   "statement": "raise SystemExit(1) from None"
  },
- "mcp_server.py:_main:1261:RAISE": {
+ "mcp_server.py:_main:1265:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "mcp_server.py:_main:RAISE:4",
-  "line": 1261,
+  "line": 1265,
   "statement": "raise _cred.ProductExit(\"mcp:capability-invalid\" if cap_bad else \"mcp:erasure-invalid\") from None"
  },
  "mcp_server.py:_served.wrapped:853:RAISE": {
@@ -10857,13 +10857,13 @@
   "line": 978,
   "statement": "return False"
  },
- "credentials.py:_exit_display_safe:1157:BOOL_RETURN": {
+ "credentials.py:_exit_display_safe:1163:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by credentials.py:_display_safe",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "credentials.py:_exit_display_safe:BOOL_RETURN:1",
-  "line": 1157,
+  "line": 1163,
   "statement": "return type(code) is str and _WITHHELD_MSG.fullmatch(code) is not None and exc.args == (code,)"
  },
  "credentials.py:_formats_as:935:RETURN_FALSE": {
