@@ -779,10 +779,20 @@ def test_the_entry_hooks_withhold_each_display(tmp_path, which):
     assert S not in run.stderr + run.stdout
 
 
+_NUDGE_AFTER_S, _NUDGE_MAX, _NUDGE_BASE = 5.0, 12, 100000
+
+
 def _stdio(tmp_path, lines, wait_for=(), **over):
     """Drive the real stdio server: send `lines` after the handshake, keep stdin OPEN until a response to each id in
     `wait_for` and to a final ping has arrived (the SDK drops requests still in flight when stdin closes), then close
-    it and collect both streams."""
+    it and collect both streams.
+
+    Round 9 (round 8's disclosed stall, carried on the owner's ruling): under CPU contention the MCP SDK's stdio server
+    can stop answering with requests already read. It reproduces on a bare FastMCP server with no Veracium code, and a
+    stack dump shows the event loop idle in epoll with a reader thread's result handed over: a lost wakeup, which new
+    input ends. So after `_NUDGE_AFTER_S` with no line while a response is still owed, the driver sends a `ping` of its
+    own (ids from `_NUDGE_BASE`), at most `_NUDGE_MAX` times, and drops their replies from the returned stdout. A nudge
+    adds no request a test asserts on, and the assertions on what the server printed are unchanged."""
     import selectors
     import time
 
@@ -799,20 +809,30 @@ def _stdio(tmp_path, lines, wait_for=(), **over):
                             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     proc.stdin.write("\n".join(msgs) + "\n")
     proc.stdin.flush()
-    want, out = set(wait_for) | {999}, []
+    want, out, nudges = set(wait_for) | {999}, [], 0
     sel = selectors.DefaultSelector()
     sel.register(proc.stdout, selectors.EVENT_READ)
     deadline = time.monotonic() + 90
+    quiet_since = time.monotonic()
     while want and time.monotonic() < deadline:
         if sel.select(timeout=1):
             line = proc.stdout.readline()
             if not line:
                 break
-            out.append(line)
+            quiet_since = time.monotonic()
             try:
-                want.discard(json.loads(line).get("id"))
+                rid = json.loads(line).get("id")
             except (ValueError, AttributeError):
-                pass
+                rid = None
+            if isinstance(rid, int) and rid >= _NUDGE_BASE:
+                continue                                  # a nudge's own reply: not the server's answer to a test
+            out.append(line)
+            want.discard(rid)
+        elif time.monotonic() - quiet_since >= _NUDGE_AFTER_S and nudges < _NUDGE_MAX:
+            nudges += 1
+            proc.stdin.write(rpc(_NUDGE_BASE + nudges, "ping") + "\n")
+            proc.stdin.flush()
+            quiet_since = time.monotonic()
     proc.stdin.close()
     rest, err = proc.communicate(timeout=60)
     assert not want, ("no response for", want, err[-500:])

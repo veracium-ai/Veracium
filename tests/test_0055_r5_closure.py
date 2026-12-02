@@ -973,6 +973,9 @@ def test_r5_05_notes_that_cannot_be_deleted_refuse_the_object():
 #                of its store, or a host-only report naming records. v0.5.9 declares this class by that property.
 #   caller-echo  only the caller's own argument (E1's library scope; `CALLER_ECHO` above pins the count).
 #   none         no stored record's id or text, or a declared refusal (`CENSUS_REFUSED`).
+#   host-supplied  not a Memory method: a callable the HOST passed to the constructor and the instance keeps as given
+#                (round 9: found when the census began reading instance attributes). Its return is the host's own
+#                provider's output; the property is checked by identity (test_a_host_supplied_callable_is_the_hosts_own).
 # `export_memory` is `none` by its RETURN (counts); its FILE copies the store as it is, by design (§4e: a host backup).
 
 RETURN_CENSUS = {
@@ -996,6 +999,8 @@ RETURN_CENSUS = {
     "import_memory": "none", "introspect": "none", "list_entities": "none", "maintain": "none",
     "record_procedure": "none", "record_procedure_report": "none", "remember": "none", "report_error": "none",
     "self_check": "none", "source_revocations": "none", "telemetry_preview": "none",
+    # host-supplied: Memory(llm=...) keeps the host's LLM provider as `self.llm`
+    "llm": "host-supplied",
 }
 HOST_RECORD = sorted(k for k, v in RETURN_CENSUS.items() if v == "host-record")
 
@@ -1038,14 +1043,66 @@ def _hits(x) -> int:
     return sum(s.count(TOKEN) for s in _strings(x))
 
 
-def _public_methods() -> set:
-    return {n for n, f in vars(Memory).items() if not n.startswith("_") and callable(f)}
+def _public_methods(cls=None, instance=None) -> set:
+    """Every public callable a caller can reach on a Memory: those defined on the class AND on each class it inherits
+    from (its MRO, `object` aside), and those set on an instance. Round 9 (round 8's queued item, carried on the
+    owner's ruling): this read `vars(Memory)` alone, so an inherited public method, or a public callable an instance
+    sets in `__init__`, was not censused (none existed; Memory's MRO is Memory, object)."""
+    if cls is None:
+        cls = Memory
+    names = set()
+    for klass in cls.__mro__:
+        if klass is object:
+            continue
+        names |= {n for n, f in vars(klass).items() if not n.startswith("_") and callable(f)}
+    if instance is not None:
+        names |= {n for n, v in vars(instance).items() if not n.startswith("_") and callable(v)}
+    return names
 
 
-def test_return_census_covers_every_public_method():
-    """By property: the census is exactly Memory's public callables (a new method fails here until it is classed)."""
-    assert set(RETURN_CENSUS) == _public_methods(), set(RETURN_CENSUS) ^ _public_methods()
+def test_return_census_covers_every_public_method(tmp_path):
+    """By property: the census is exactly Memory's public callables, inherited and instance-set ones included (a new
+    method fails here until it is classed)."""
+    m = T._mem(tmp_path)
+    try:
+        reach = _public_methods(Memory, m)
+    finally:
+        m.close()
+    assert set(RETURN_CENSUS) == reach, set(RETURN_CENSUS) ^ reach
     assert len(HOST_RECORD) == 10
+
+
+def test_a_host_supplied_callable_is_the_hosts_own(tmp_path):
+    """`host-supplied` by property: each such attribute of a constructed Memory is the very object the host passed to
+    the constructor under that name, so its return is the host's provider's, never a Memory read of the store."""
+    def provider(*a, **k):
+        return ""
+    m = Memory(llm=provider, config=MemoryConfig(db_path=str(tmp_path / "m.db")))
+    try:
+        for name in (k for k, v in RETURN_CENSUS.items() if v == "host-supplied"):
+            assert getattr(m, name) is provider, name
+    finally:
+        m.close()
+
+
+def test_the_public_method_census_finds_inherited_and_instance_set_callables():
+    """The census's control: on a stand-in class, a method inherited from a base and a public callable set on the
+    instance are both found, and a private name and a non-callable public attribute are not."""
+    class Base:
+        def inherited_method(self):
+            return None
+
+    class Stand(Base):
+        def own_method(self):
+            return None
+
+        def __init__(self):
+            self.set_on_instance = lambda: None
+            self.public_value = 3
+            self._private = lambda: None
+    got = _public_methods(Stand, Stand())
+    assert got == {"inherited_method", "own_method", "set_on_instance"}, got
+    assert _public_methods(Stand) == {"inherited_method", "own_method"}
 
 
 def _host_record_call(tmp_path, name):

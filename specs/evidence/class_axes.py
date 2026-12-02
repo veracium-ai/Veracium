@@ -52,10 +52,18 @@ INPUTS = (
     "multi-line",                   # a value whose grammar spans lines
     "window-edge",                  # a value cut by a read window or a size bound
     "non-ascii",                    # normalisation-changing, fullwidth, invisible characters
+    # round 9 (0055 round 7's R7-02 axis, queued and carried on the owner's ruling, 2026-12-02): the exception's KIND
+    # where the value arrives as or inside a terminating exception: a SystemExit with a text code, GeneratorExit,
+    # KeyboardInterrupt, a direct BaseException, a user subclass of BaseException
+    "terminating-kind",
 )
 STATES = ("fresh", "cached", "success", "failure", "replay", "recovery-after-stop")
 SINKS = ("return-value", "exception-text", "rendered-traceback", "notes-and-chain", "served-text", "cli-output",
-         "audit-log", "database", "diagnostic-log", "next-consumer")
+         "audit-log", "database", "diagnostic-log", "next-consumer",
+         # round 9 (0055 round 7's R7-01 and R7-02, carried on the owner's ruling): what the INTERPRETER prints when an
+         # exception or a text exit code leaves the process (no product formatter runs), and a line a logging handler
+         # writes to a process stream (the SDK's own handler, logging's last-resort handler)
+         "process-exit-display", "log-line")
 
 BOUNDARIES = {
     "exception-display": {"functions": ("withheld_defect", "outward_text"), "lift": ("veracium.adapters",),

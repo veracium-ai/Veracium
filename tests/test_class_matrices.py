@@ -61,6 +61,16 @@ def test_the_display_fixture_holds_and_names_research_s_three_bypassing_sites():
     assert {"veracium.cli:_migrate_walk", "veracium.mcp_server:_main"} <= set(m["bypasses"]), m["bypasses"]
 
 
+def test_the_registry_holds_round_7s_axes():
+    """0055 round 7's findings' axes, queued at round 8 and carried into round 9 on the owner's ruling: R7-02's input
+    (the terminating exception's kind) and the two sinks R7-01 and R7-02 found (the interpreter's own display of a
+    leaving exception or text exit code, and a logging handler's line on a process stream). Each is a registry value,
+    so every matrix's full product now has to cover it."""
+    assert "terminating-kind" in A.INPUTS
+    assert {"process-exit-display", "log-line"} <= set(A.SINKS)
+    assert len(set(A.INPUTS)) == len(A.INPUTS) and len(set(A.SINKS)) == len(A.SINKS)
+
+
 def test_the_fixture_matrix_holds():
     """The control for every refusal below: the unbroken matrix passes, so each refusal comes from its one change."""
     assert A.problems(_good()) == []

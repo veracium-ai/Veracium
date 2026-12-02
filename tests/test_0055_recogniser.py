@@ -274,6 +274,20 @@ I9_FLOOR_S = 0.2
 # the quadratic mutant's stride: a prefix count every this many characters, so its extra work grows as n**2
 I9_QUAD_STRIDE = 1024
 I9_QUAD_CASES = ("bearer", "pem_begin_repeated")
+# The owner's ruling on I9, option A (2026-11-30; carried into 0055 round 9, 2026-12-01): the two allocation-heavy label
+# cases take a 10x limit. Only their per-byte cost grows with size, by a CPU-dependent amount (4.81x on an EPYC 7R13,
+# 6.20x on CI's 9V45), so at 6x they could not tell linear from quadratic across machines. 10x is proved RED on them
+# by a stronger quadratic term (stride 64, about 14.4x), measured in a RECORDED evidence run outside CI
+# (specs/evidence/0055/i9_label_evidence.py: one 4 MiB call takes about a minute), read by
+# test_i9_the_label_limit_is_proved_red_by_the_recorded_evidence_run. Their 6x-scale ratio stays in the record.
+I9_LABEL_RATIO = 10.0
+I9_LABEL_CASES = ("label_repeated", "label_no_value")
+I9_LABEL_QUAD_STRIDE = 64
+
+
+def _i9_limit(name: str) -> float:
+    """The asserted 4 MiB / 1 MiB limit for a named input: 10x for the two label cases, 6x for every other."""
+    return I9_LABEL_RATIO if name in I9_LABEL_CASES else I9_RATIO
 
 
 def _on_the_named_runner() -> bool:
@@ -325,7 +339,7 @@ def _i9_measure(mask, inputs, runs=5):
                     cpu[i].append(time.thread_time() - c0)
         rounds(runs)
         cpus = [min(c) for c in cpu]
-        if cpus[2] / max(cpus[1], 1e-9) > I9_RATIO and cpus[2] > I9_FLOOR_S:
+        if cpus[2] / max(cpus[1], 1e-9) > _i9_limit(name) and cpus[2] > I9_FLOOR_S:
             rounds(runs)                                   # measured again: the minimum over all rounds decides
             cpus = [min(c) for c in cpu]
         meds = [statistics.median(w[:3]) for w in walls]
@@ -333,8 +347,8 @@ def _i9_measure(mask, inputs, runs=5):
         ratio = cpus[2] / max(cpus[1], 1e-9)
         record.append({"case": name, "sizes_bytes": list(I9_SIZES), "median_s": [round(x, 4) for x in meds],
                        "cpu_min_s": [round(x, 4) for x in cpus], "ratio_256k_1m": round(step, 2),
-                       "ratio": round(ratio, 2), "rounds": len(cpu[0])})
-        if ratio > I9_RATIO and cpus[2] > I9_FLOOR_S:
+                       "ratio": round(ratio, 2), "ratio_limit": _i9_limit(name), "rounds": len(cpu[0])})
+        if ratio > _i9_limit(name) and cpus[2] > I9_FLOOR_S:
             over_ratio.append(name)
         if meds[1] >= I9_CEILING_S:
             over_ceiling.append(name)
@@ -342,7 +356,8 @@ def _i9_measure(mask, inputs, runs=5):
 
 
 def test_i9_the_recogniser_is_linear_on_the_named_inputs(record_testsuite_property):
-    """I9 (§5): at most 6x the time for 4x the input, from 1 MiB to 4 MiB, and 1 MiB screens in under 2 s on the named
+    """I9 (§5): at most 6x the time for 4x the input, from 1 MiB to 4 MiB (10x on the two label cases, I9_LABEL_RATIO:
+    the owner's option A), and 1 MiB screens in under 2 s on the named
     CI runner. Off the runner the ratio is asserted and the absolute time is recorded only: a shared host's time is not
     the runner's (round 3's A1). The record goes to VERACIUM_0055_I9_RECORD when set, and always into the JUnit file as
     the testsuite property `veracium_0055_i9`: each CI lane's junit.xml is uploaded in its `ci-evidence-*` artifact and
@@ -370,7 +385,8 @@ def test_i9_the_recogniser_is_linear_on_the_named_inputs(record_testsuite_proper
         "ci_job": os.environ.get("VERACIUM_CI_JOB_NAME"), "python": platform.python_version(),
         "machine": platform.machine(), "cpu_model": _cpu_model(), "cpus": os.cpu_count(),
         "load_at_end": [round(x, 2) for x in os.getloadavg()],
-        "ratio_limit": I9_RATIO, "floor_s": I9_FLOOR_S, "ceiling_s": I9_CEILING_S, "cases": record}
+        "ratio_limit": I9_RATIO, "label_ratio_limit": I9_LABEL_RATIO, "label_cases": list(I9_LABEL_CASES),
+        "floor_s": I9_FLOOR_S, "ceiling_s": I9_CEILING_S, "cases": record}
     record_testsuite_property("veracium_0055_i9", json.dumps(doc, sort_keys=True))
     path = os.environ.get("VERACIUM_0055_I9_RECORD")
     if path:
@@ -378,6 +394,63 @@ def test_i9_the_recogniser_is_linear_on_the_named_inputs(record_testsuite_proper
     assert not over_ratio, (over_ratio, record)
     if _on_the_named_runner():
         assert not over_ceiling, (over_ceiling, record)
+
+
+def _label_evidence():
+    import importlib.util
+    path = Path(__file__).resolve().parents[1] / "specs" / "evidence" / "0055" / "i9_label_evidence.py"
+    spec = importlib.util.spec_from_file_location("veracium_i9_label_evidence", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_i9_the_label_limit_is_proved_red_by_the_recorded_evidence_run():
+    """I9's RED for the 10x label limit (option A): the recorded evidence run (specs/evidence/0055/
+    i9_label_evidence.json, written by its script's --write outside CI) measured the stride-64 quadratic mutant over
+    THIS tree's mask and measurement code, and both label cases read over I9_LABEL_RATIO."""
+    E = _label_evidence()
+    assert E.problems() == []
+
+
+def _tamper_ratio(d):
+    d["stride64"]["label_no_value"] = I9_LABEL_RATIO
+
+
+def _tamper_stride(d):
+    d["stride"] = I9_QUAD_STRIDE
+
+
+def _tamper_limit(d):
+    d["limit"] = I9_RATIO
+
+
+def _tamper_case(d):
+    d["stride64"].pop("label_repeated")
+
+
+def _tamper_digest(d):
+    d["inputs_sha256"]["src/veracium/credentials.py"] = "0" * 64
+
+
+_LABEL_TAMPERS = [(_tamper_ratio, "not over the"), (_tamper_stride, "is not the test's I9_LABEL_QUAD_STRIDE"),
+                  (_tamper_limit, "is not the test's I9_LABEL_RATIO"), (_tamper_case, "no recorded stride-64 ratio"),
+                  (_tamper_digest, "stale")]
+
+
+@pytest.mark.parametrize("tamper,expected", _LABEL_TAMPERS, ids=[t.__name__.lstrip("_") for t, _ in _LABEL_TAMPERS])
+def test_i9_the_label_evidence_check_refuses_each_tampered_record(tamper, expected):
+    """The evidence check's controls: the recorded file passes untouched, and each one change refuses it for that
+    reason: a ratio at the limit (not RED), the gate's own stride, the 6x limit, a missing case, a stale digest."""
+    import copy
+    E = _label_evidence()
+    T = E._tests()
+    doc = json.loads(E.OUT.read_text(encoding="utf-8"), object_pairs_hook=E._strict_pairs)
+    assert E.problems_of(doc, T) == []
+    forged = copy.deepcopy(doc)
+    tamper(forged)
+    probs = E.problems_of(forged, T)
+    assert any(expected in p for p in probs), (expected, probs)
 
 
 def test_i9_a_quadratic_mask_reads_red():

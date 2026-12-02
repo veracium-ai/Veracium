@@ -1,0 +1,123 @@
+{
+ "about": "0055 I9, option A (the owner's ruling, 2026-11-30; carried into round 9): the RECORDED evidence run that proves the",
+ "cases": [
+  "label_repeated",
+  "label_no_value"
+ ],
+ "inputs_sha256": {
+  "measurement": "2a68361e0ceb610c6ac4ef0fdaa67b7d0412d29f166f59124c4ccf580d44887d",
+  "src/veracium/credentials.py": "fb787cb679f4a5506bf7c67bcca62d9dbb0b547319b0506125d047c629ee1161"
+ },
+ "limit": 10.0,
+ "machine": {
+  "cpu_model": "AMD EPYC 7R13 Processor",
+  "cpus": 16,
+  "load_at_end": [
+   7.16,
+   4.02,
+   2.17
+  ],
+  "python": "3.14.7"
+ },
+ "mutant_record": [
+  {
+   "case": "label_repeated",
+   "cpu_min_s": [
+    0.2178,
+    2.0904,
+    27.1578
+   ],
+   "median_s": [
+    0.2255,
+    2.1061,
+    27.2402
+   ],
+   "ratio": 12.99,
+   "ratio_256k_1m": 9.6,
+   "ratio_limit": 10.0,
+   "rounds": 4,
+   "sizes_bytes": [
+    262144,
+    1048576,
+    4194304
+   ]
+  },
+  {
+   "case": "label_no_value",
+   "cpu_min_s": [
+    0.2131,
+    2.088,
+    27.8349
+   ],
+   "median_s": [
+    0.2154,
+    2.1179,
+    29.2481
+   ],
+   "ratio": 13.33,
+   "ratio_256k_1m": 9.8,
+   "ratio_limit": 10.0,
+   "rounds": 4,
+   "sizes_bytes": [
+    262144,
+    1048576,
+    4194304
+   ]
+  }
+ ],
+ "product_ratio": {
+  "label_no_value": 4.26,
+  "label_repeated": 4.24
+ },
+ "product_record": [
+  {
+   "case": "label_repeated",
+   "cpu_min_s": [
+    0.1225,
+    0.5329,
+    2.2592
+   ],
+   "median_s": [
+    0.1255,
+    0.5685,
+    2.2922
+   ],
+   "ratio": 4.24,
+   "ratio_256k_1m": 4.35,
+   "ratio_limit": 10.0,
+   "rounds": 5,
+   "sizes_bytes": [
+    262144,
+    1048576,
+    4194304
+   ]
+  },
+  {
+   "case": "label_no_value",
+   "cpu_min_s": [
+    0.1142,
+    0.505,
+    2.1509
+   ],
+   "median_s": [
+    0.1174,
+    0.5191,
+    2.2431
+   ],
+   "ratio": 4.26,
+   "ratio_256k_1m": 4.42,
+   "ratio_limit": 10.0,
+   "rounds": 5,
+   "sizes_bytes": [
+    262144,
+    1048576,
+    4194304
+   ]
+  }
+ ],
+ "stride": 64,
+ "stride64": {
+  "label_no_value": 13.33,
+  "label_repeated": 12.99
+ }
+}

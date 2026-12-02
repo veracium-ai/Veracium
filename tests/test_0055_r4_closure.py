@@ -26,6 +26,7 @@ from __future__ import annotations
 import ast
 import asyncio
 import contextlib
+import datetime
 import importlib.util
 import inspect
 import io
@@ -392,10 +393,13 @@ def _shaped_store(tmp_path):
     m.store._conn.execute("UPDATE edges SET id=?, json=? WHERE id=?", (rid, json.dumps(doc), e.id))
     m.store._conn.execute("UPDATE edge_event SET edge_id=?, state=? WHERE edge_id=?", (rid, json.dumps(doc), e.id))
     m.store._conn.commit()
-    m.store.add_episode(Episode(id="ep-" + TOKEN, user_id="u", date="2026-11-24", summary="I live in Denver",
+    # dated today (UTC): the proactive exit, recall(None), shows only the last `proactive_recent_days` (7) days, so a fixed
+    # date aged out of it on 2026-12-02 and the receipt came back empty (CI 46776309438)
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    m.store.add_episode(Episode(id="ep-" + TOKEN, user_id="u", date=today, summary="I live in Denver",
                                 provenance=Provenance(author_of_evidence=EvidenceAuthor.USER, evidence_ref="ev-x")))
     plain = T._seed_edge(m)
-    m.store.add_episode(Episode(id="ep2-" + TOKEN, user_id="u", date="2026-11-24", summary="source episode",
+    m.store.add_episode(Episode(id="ep2-" + TOKEN, user_id="u", date=today, summary="source episode",
                                 provenance=Provenance(author_of_evidence=EvidenceAuthor.USER,
                                                       evidence_ref=plain.provenance.evidence_ref)))
     return m, plain
