@@ -75,6 +75,15 @@
    },
    "results_archive": "0055-round8-review-results.tar.gz",
    "results_archive_sha256": "cb57d870a8059b6a7cd83d897fbe0adb9a00f268050ca9d87e4d3f60d5cf290c"
+  },
+  "round9": {
+   "cases": 8,
+   "file": "test_round9_obligations.py",
+   "members": {
+    "round9/test_round9_obligations.py": "130da7c3041c6bb0dc254b82cc0e62e8ece564cd91b63cc35b719bc3115e6625"
+   },
+   "results_archive": "0055-round9-review-results.tar.gz",
+   "results_archive_sha256": "f0833314f4119ad6f54669657dea8ad0652f7d8e42946036800c7d4a51d676be"
   }
  }
 }

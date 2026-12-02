@@ -6,6 +6,7 @@
  ],
  "inputs_sha256": {
   "measurement": "2a68361e0ceb610c6ac4ef0fdaa67b7d0412d29f166f59124c4ccf580d44887d",
+  "mutant": "d78cc145d7a60d677bd1462f443d2d3a9f1f950ba6fce5df101592b0616a298e",
   "src/veracium/credentials.py": "fb787cb679f4a5506bf7c67bcca62d9dbb0b547319b0506125d047c629ee1161"
  },
  "limit": 10.0,
@@ -13,9 +14,9 @@
   "cpu_model": "AMD EPYC 7R13 Processor",
   "cpus": 16,
   "load_at_end": [
-   7.16,
-   4.02,
-   2.17
+   4.01,
+   3.65,
+   3.36
   ],
   "python": "3.14.7"
  },
@@ -23,16 +24,16 @@
   {
    "case": "label_repeated",
    "cpu_min_s": [
-    0.2178,
-    2.0904,
-    27.1578
+    0.2181,
+    2.0933,
+    27.2321
    ],
    "median_s": [
-    0.2255,
-    2.1061,
-    27.2402
+    0.2216,
+    2.1036,
+    27.3691
    ],
-   "ratio": 12.99,
+   "ratio": 13.01,
    "ratio_256k_1m": 9.6,
    "ratio_limit": 10.0,
    "rounds": 4,
@@ -45,17 +46,17 @@
   {
    "case": "label_no_value",
    "cpu_min_s": [
-    0.2131,
-    2.088,
-    27.8349
+    0.2103,
+    2.0883,
+    27.206
    ],
    "median_s": [
-    0.2154,
-    2.1179,
-    29.2481
+    0.2114,
+    2.143,
+    27.324
    ],
-   "ratio": 13.33,
-   "ratio_256k_1m": 9.8,
+   "ratio": 13.03,
+   "ratio_256k_1m": 9.93,
    "ratio_limit": 10.0,
    "rounds": 4,
    "sizes_bytes": [
@@ -66,24 +67,24 @@
   }
  ],
  "product_ratio": {
-  "label_no_value": 4.26,
-  "label_repeated": 4.24
+  "label_no_value": 4.13,
+  "label_repeated": 4.27
  },
  "product_record": [
   {
    "case": "label_repeated",
    "cpu_min_s": [
-    0.1225,
-    0.5329,
-    2.2592
+    0.1221,
+    0.5242,
+    2.2403
    ],
    "median_s": [
-    0.1255,
-    0.5685,
-    2.2922
+    0.1247,
+    0.5322,
+    2.3643
    ],
-   "ratio": 4.24,
-   "ratio_256k_1m": 4.35,
+   "ratio": 4.27,
+   "ratio_256k_1m": 4.29,
    "ratio_limit": 10.0,
    "rounds": 5,
    "sizes_bytes": [
@@ -95,17 +96,17 @@
   {
    "case": "label_no_value",
    "cpu_min_s": [
-    0.1142,
-    0.505,
-    2.1509
+    0.116,
+    0.5201,
+    2.1467
    ],
    "median_s": [
-    0.1174,
-    0.5191,
-    2.2431
+    0.1162,
+    0.5211,
+    2.1646
    ],
-   "ratio": 4.26,
-   "ratio_256k_1m": 4.42,
+   "ratio": 4.13,
+   "ratio_256k_1m": 4.48,
    "ratio_limit": 10.0,
    "rounds": 5,
    "sizes_bytes": [
@@ -117,7 +118,7 @@
  ],
  "stride": 64,
  "stride64": {
-  "label_no_value": 13.33,
-  "label_repeated": 12.99
+  "label_no_value": 13.03,
+  "label_repeated": 13.01
  }
 }

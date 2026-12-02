@@ -36,7 +36,9 @@ SELF = "specs/evidence/0055/implementation_mutants.py"
 SUBJECT = "implementation"
 CELL_FILES = ("tests/test_0055_invariants.py", "tests/test_0055_recogniser.py", "tests/test_0055_i19_digest_sweep.py",
               "tests/test_0055_r4_closure.py", "tests/test_0055_r5_closure.py", "tests/test_0055_r6_closure.py",
-              "tests/test_0055_r7_closure.py", "tests/test_0055_r8_closure.py", "tests/test_0055_reviewer_obligations.py")
+              "tests/test_0055_r7_closure.py", "tests/test_0055_r8_closure.py", "tests/test_0055_reviewer_obligations.py",
+              # round 9's RETURN (R9-01, R9-02): the raw-stream and label-evidence controls
+              "tests/test_0055_r9_closure.py")
 MUTATED = ("src/veracium/credentials.py", "src/veracium/__init__.py", "src/veracium/ingest.py",
            "src/veracium/portability.py", "src/veracium/proactive.py", "src/veracium/store/sqlite.py",
            "src/veracium/mcp_server.py", "src/veracium/graph.py", "src/veracium/cli.py", "src/veracium/semantic.py",
@@ -53,8 +55,11 @@ MUTATED = ("src/veracium/credentials.py", "src/veracium/__init__.py", "src/verac
 # after the pin"; Quentin 2026-11-30: "Keep both in round 8"): one FIXTURE row, whose file is a cell file already digested
 FIXTURE_MUTATED = ("tests/test_0055_r5_closure.py",
                    # round 8 (R8-02): the reviewer-file wrapper's judgment, whose refusals its forged-run controls witness
-                   "tests/test_0055_reviewer_obligations.py")
+                   "tests/test_0055_reviewer_obligations.py",
+                   # round 9's RETURN: R9-01's stdio driver (a cell file) and R9-02's label-evidence check (digested below)
+                   "tests/test_0055_r7_closure.py", "specs/evidence/0055/i9_label_evidence.py")
 DIGESTED = MUTATED + CELL_FILES + ("tests/support_0055_i19.py", "specs/evidence/0055/digests.json",
+                                   "specs/evidence/0055/i9_label_evidence.py", "specs/evidence/0055/i9_label_evidence.json",
                                    "specs/evidence/0055/vectors.py", "specs/evidence/mutation_protocol.py",
                                    _protocol.KINDS, SELF)
 
@@ -658,6 +663,7 @@ _R8 = "tests/test_0055_r8_closure.py::"
 _R8_SETUP = [_R8 + f"test_a_setup_fault_at_either_entry_is_withheld[{e}-{f}]" for e in ("cli", "mcp_server")
              for f in ("import-threading", "hook-1-unraisable", "hook-2-thread", "hook-3-showwarning", "hook-4-lastresort")]
 _RWO = "tests/test_0055_reviewer_obligations.py::"
+_R9 = "tests/test_0055_r9_closure.py::"
 MUTANTS += [
     ("R8-01-setup-outside-boundary", "product", "src/veracium/credentials.py",
      [("    try:\n        install_outward_hooks()\n        if setup is not None:\n            setup()\n        return body(argv)\n",
@@ -698,6 +704,45 @@ MUTANTS += [
      [_RWO + "test_the_judgment_refuses_each_forged_run[an-extra-case-skips]"],
      [_R4 + "test_a1_the_finder_report_declares_the_pool_key"], None,
      "the judgment lets another case skip without naming it (the round-7 wrapper's final-line regex broke on one)"),
+    # round 9's RETURN, R9-01: the content stream is the raw stream; only the ids issued as nudges leave the parsed view
+    ("R9-01-content-drops-nudge-replies", "fixture", "tests/test_0055_r7_closure.py",
+     [('    out_b, err_b = bytes(raw[out_fd]), bytes(raw[proc.stderr.fileno()])\n',
+       '    out_b, err_b = b"".join(x for x in bytes(raw[out_fd]).splitlines(True) if b\'"id": 1000\' not in x), '
+       'bytes(raw[proc.stderr.fileno()])\n')],
+     [_R9 + "test_a_value_in_a_real_nudge_reply_is_in_the_raw_stdout",
+      _R9 + "test_an_unsolicited_reply_is_in_the_raw_stdout_whatever_its_id[nudge-range-first]"],
+     [_R9 + "test_an_unsolicited_reply_is_in_the_raw_stdout_whatever_its_id[low]"], None,
+     "the driver drops nudge-range replies from the stdout a content assertion reads (R9-01's defect)"),
+    ("R9-01-parsed-view-open-range", "fixture", "tests/test_0055_r7_closure.py",
+     [('        if isinstance(m, dict) and m.get("id") in nudge_ids:\n',
+       '        if isinstance(m, dict) and isinstance(m.get("id"), int) and m.get("id") >= _NUDGE_BASE:\n')],
+     [_R9 + "test_the_parsed_view_keeps_an_unsolicited_reply_whatever_its_id[nudge-range]"],
+     [_R9 + "test_the_parsed_view_keeps_an_unsolicited_reply_whatever_its_id[low]"], None,
+     "the parsed view excludes an open id range, not the ids issued (R9-01: an unsolicited high id vanishes)"),
+    # round 9's RETURN, R9-02: the label-evidence record is checked down to its measurements
+    ("R9-02-label-evidence-accepts-nan", "fixture", "specs/evidence/0055/i9_label_evidence.py",
+     [('    return json.loads(text, object_pairs_hook=_strict_pairs, parse_constant=_refuse_constant)\n',
+       '    return json.loads(text, object_pairs_hook=_strict_pairs)\n')],
+     [_R9 + "test_the_label_evidence_check_refuses_each_malformed_or_contradictory_record[nan]",
+      _R9 + "test_the_label_evidence_check_refuses_each_malformed_or_contradictory_record[inf]"],
+     [_R9 + "test_the_label_evidence_check_refuses_each_malformed_or_contradictory_record[duplicate_row]"], None,
+     "the record's reader takes NaN and Infinity as floats (R9-02)"),
+    ("R9-02-label-evidence-summary-unreconciled", "fixture", "specs/evidence/0055/i9_label_evidence.py",
+     [('            if not inside(s):\n', '            if False:\n')],
+     [_R9 + "test_the_label_evidence_check_refuses_each_malformed_or_contradictory_record[contradict]",
+      _R9 + "test_the_label_evidence_check_refuses_each_malformed_or_contradictory_record[summary_disagrees]"],
+     [_R9 + "test_the_label_evidence_check_refuses_each_malformed_or_contradictory_record[duplicate_row]"], None,
+     "the summary figure is not reconciled with its row's measurements (R9-02's contradictory record)"),
+    ("R9-02-label-evidence-row-unreconciled", "fixture", "specs/evidence/0055/i9_label_evidence.py",
+     [('            if not inside(stored):\n', '            if False:\n')],
+     [_R9 + "test_the_label_evidence_check_refuses_each_malformed_or_contradictory_record[row_disagrees]"],
+     [_R9 + "test_the_label_evidence_check_refuses_each_malformed_or_contradictory_record[duplicate_row]"], None,
+     "a row's stored ratio is not reconciled with its own CPU measurements (R9-02)"),
+    ("R9-02-label-evidence-duplicate-rows", "fixture", "specs/evidence/0055/i9_label_evidence.py",
+     [('            if names.count(case) != 1:\n', '            if names.count(case) < 1:\n')],
+     [_R9 + "test_the_label_evidence_check_refuses_each_malformed_or_contradictory_record[duplicate_row]"],
+     [_R9 + "test_the_label_evidence_check_refuses_each_malformed_or_contradictory_record[missing_row]"], None,
+     "two rows for one label case are accepted (R9-02: refuse absent or duplicate rows)"),
 ]
 
 
@@ -730,6 +775,9 @@ _NOOP_ANCHORS = {
     "src/veracium/adapters/_surface.py": "class Binding:",
     "tests/test_0055_r5_closure.py": "def _linked_shaped_episode(tmp_path):",
     "tests/test_0055_reviewer_obligations.py": "def outcomes(records: list) -> dict:",
+    # round 9's RETURN
+    "tests/test_0055_r7_closure.py": "def _stdio(tmp_path, lines, wait_for=(), **over):",
+    "specs/evidence/0055/i9_label_evidence.py": "def problems_of(doc: dict, T) -> list:",
 }
 
 # (id, file, [(anchor, replacement)], named cells, what, the outcome the classifier must give)

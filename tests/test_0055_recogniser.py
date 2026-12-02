@@ -433,8 +433,13 @@ def _tamper_digest(d):
     d["inputs_sha256"]["src/veracium/credentials.py"] = "0" * 64
 
 
-_LABEL_TAMPERS = [(_tamper_ratio, "not over the"), (_tamper_stride, "is not the test's I9_LABEL_QUAD_STRIDE"),
-                  (_tamper_limit, "is not the test's I9_LABEL_RATIO"), (_tamper_case, "no recorded stride-64 ratio"),
+# round 9's RETURN (R9-02): the check now reconciles each summary figure with its row's measurements, so a summary
+# pulled down to the limit is refused as a contradiction, and a missing figure as one not per case. The consistent
+# "not RED" record is tests/test_0055_r9_closure.py's `not_red_but_consistent`.
+_LABEL_TAMPERS = [(_tamper_ratio, "stride64 label_no_value: the summary 10.0 is not the measurements'"),
+                  (_tamper_stride, "is not the test's I9_LABEL_QUAD_STRIDE"),
+                  (_tamper_limit, "is not the test's I9_LABEL_RATIO"),
+                  (_tamper_case, "stride64: not exactly one figure per label case"),
                   (_tamper_digest, "stale")]
 
 
@@ -445,7 +450,7 @@ def test_i9_the_label_evidence_check_refuses_each_tampered_record(tamper, expect
     import copy
     E = _label_evidence()
     T = E._tests()
-    doc = json.loads(E.OUT.read_text(encoding="utf-8"), object_pairs_hook=E._strict_pairs)
+    doc = E.load(E.OUT.read_text(encoding="utf-8"))
     assert E.problems_of(doc, T) == []
     forged = copy.deepcopy(doc)
     tamper(forged)

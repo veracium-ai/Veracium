@@ -788,11 +788,18 @@ def _stdio(tmp_path, lines, wait_for=(), **over):
     it and collect both streams.
 
     Round 9 (round 8's disclosed stall, carried on the owner's ruling): under CPU contention the MCP SDK's stdio server
-    can stop answering with requests already read. It reproduces on a bare FastMCP server with no Veracium code, and a
-    stack dump shows the event loop idle in epoll with a reader thread's result handed over: a lost wakeup, which new
-    input ends. So after `_NUDGE_AFTER_S` with no line while a response is still owed, the driver sends a `ping` of its
-    own (ids from `_NUDGE_BASE`), at most `_NUDGE_MAX` times, and drops their replies from the returned stdout. A nudge
-    adds no request a test asserts on, and the assertions on what the server printed are unchanged."""
+    can stop answering with requests already read (modelcontextprotocol/python-sdk#3964). New input ends it, so after
+    `_NUDGE_AFTER_S` with no output while a response is still owed, the driver sends a `ping` of its own (ids from
+    `_NUDGE_BASE`), at most `_NUDGE_MAX` times.
+
+    Round 9's RETURN (R9-01): the nudge must never narrow what a content assertion reads. `.stdout` and `.stderr` are
+    the RAW streams: every byte the child wrote, read with os.read under the selector (never readline, which blocks on
+    a partial line), a final unterminated line included, decoded once with surrogateescape (lossless). Nothing is
+    dropped, and a nudge's reply stays in `.stdout`. Separately, for matching expected ids: `.parsed` is every complete
+    JSON line but the replies to the ids this driver ACTUALLY issued as nudges (`.nudge_ids`, a recorded set, never a
+    numeric range); `.raw_line_count` counts every line the child wrote. `.stdout_bytes`/`.stderr_bytes` are the bytes
+    as read."""
+    import os
     import selectors
     import time
 
@@ -805,38 +812,78 @@ def _stdio(tmp_path, lines, wait_for=(), **over):
                                    "clientInfo": {"name": "r7", "version": "0"}}),
              json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"})]
     msgs = first + [x if isinstance(x, str) else rpc(*x) for x in lines] + [rpc(999, "ping")]
-    proc = subprocess.Popen([sys.executable, "-c", MCP], env=_env(tmp_path, **over), cwd=tmp_path, text=True,
+    proc = subprocess.Popen([sys.executable, "-c", MCP], env=_env(tmp_path, **over), cwd=tmp_path,
                             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    proc.stdin.write("\n".join(msgs) + "\n")
+    proc.stdin.write(("\n".join(msgs) + "\n").encode())
     proc.stdin.flush()
-    want, out, nudges = set(wait_for) | {999}, [], 0
+    raw = {proc.stdout.fileno(): bytearray(), proc.stderr.fileno(): bytearray()}
     sel = selectors.DefaultSelector()
-    sel.register(proc.stdout, selectors.EVENT_READ)
-    deadline = time.monotonic() + 90
-    quiet_since = time.monotonic()
-    while want and time.monotonic() < deadline:
-        if sel.select(timeout=1):
-            line = proc.stdout.readline()
-            if not line:
-                break
-            quiet_since = time.monotonic()
+    for f in (proc.stdout, proc.stderr):
+        sel.register(f.fileno(), selectors.EVENT_READ)
+    open_fds = set(raw)
+    want, nudge_ids, scanned = set(wait_for) | {999}, set(), 0
+    out_fd = proc.stdout.fileno()
+
+    def pump(timeout):
+        """Read whatever is ready, as bytes; True if stdout produced anything."""
+        got = False
+        for key, _ in sel.select(timeout=timeout):
+            chunk = os.read(key.fd, 65536)
+            if not chunk:
+                sel.unregister(key.fd)
+                open_fds.discard(key.fd)
+                continue
+            raw[key.fd].extend(chunk)
+            got = got or key.fd == out_fd
+        return got
+
+    def ids_in_new_complete_lines():
+        nonlocal scanned
+        buf = raw[out_fd]
+        end = buf.rfind(b"\n") + 1
+        for line in bytes(buf[scanned:end]).splitlines():
             try:
                 rid = json.loads(line).get("id")
             except (ValueError, AttributeError):
                 rid = None
-            if isinstance(rid, int) and rid >= _NUDGE_BASE:
-                continue                                  # a nudge's own reply: not the server's answer to a test
-            out.append(line)
             want.discard(rid)
-        elif time.monotonic() - quiet_since >= _NUDGE_AFTER_S and nudges < _NUDGE_MAX:
-            nudges += 1
-            proc.stdin.write(rpc(_NUDGE_BASE + nudges, "ping") + "\n")
+        scanned = max(scanned, end)
+
+    deadline = time.monotonic() + 90
+    quiet_since = time.monotonic()
+    while want and out_fd in open_fds and time.monotonic() < deadline:
+        if pump(1):
+            quiet_since = time.monotonic()
+            ids_in_new_complete_lines()
+        elif time.monotonic() - quiet_since >= _NUDGE_AFTER_S and len(nudge_ids) < _NUDGE_MAX:
+            nid = _NUDGE_BASE + len(nudge_ids) + 1
+            nudge_ids.add(nid)
+            proc.stdin.write((rpc(nid, "ping") + "\n").encode())
             proc.stdin.flush()
             quiet_since = time.monotonic()
     proc.stdin.close()
-    rest, err = proc.communicate(timeout=60)
+    end_by = time.monotonic() + 60
+    while open_fds and time.monotonic() < end_by:
+        pump(1)
+    proc.wait(timeout=max(1, end_by - time.monotonic()))
+    ids_in_new_complete_lines()
+    out_b, err_b = bytes(raw[out_fd]), bytes(raw[proc.stderr.fileno()])
+    err = err_b.decode("utf-8", "surrogateescape")
     assert not want, ("no response for", want, err[-500:])
-    return subprocess.CompletedProcess(proc.args, proc.returncode, "".join(out) + rest, err)
+    run = subprocess.CompletedProcess(proc.args, proc.returncode, out_b.decode("utf-8", "surrogateescape"), err)
+    run.stdout_bytes, run.stderr_bytes, run.nudge_ids = out_b, err_b, frozenset(nudge_ids)
+    run.raw_line_count = len(out_b.splitlines())
+    parsed = []
+    for line in out_b.splitlines():
+        try:
+            m = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(m, dict) and m.get("id") in nudge_ids:
+            continue                                      # a reply to a nudge this driver sent: id matching only
+        parsed.append(m)
+    run.parsed = parsed
+    return run
 
 
 def test_the_stdio_server_echoes_no_protocol_input(tmp_path):
@@ -857,8 +904,7 @@ def test_the_stdio_server_echoes_no_protocol_input(tmp_path):
     ], wait_for=(3, 4, 6, 7))
     assert S not in run.stderr and S not in run.stdout
     assert C._WITHHELD_LOG in run.stderr                          # the SDK's lines were reached, and withheld
-    by_id = {m.get("id"): m for m in (json.loads(x) for x in run.stdout.splitlines() if x.startswith("{"))
-             if isinstance(m, dict)}
+    by_id = {m.get("id"): m for m in run.parsed if isinstance(m, dict)}
     assert by_id[3]["result"]["isError"] and by_id[3]["result"]["content"][0]["text"] == UNKNOWN_TOOL_TEXT, by_id[3]
     from veracium.mcp_server import REQUEST_REFUSED_TEXT
     assert by_id[6]["error"]["message"] == REQUEST_REFUSED_TEXT.format(kind="GetPromptRequest"), by_id[6]

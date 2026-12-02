@@ -1516,6 +1516,9 @@ def test_no_plain_json_load_at_evidence_boundaries():
         # tests/test_0055_reviewer_obligations.py; hardening a read would make them no longer the reviewer's file.
         "0055/reviewer-obligations/round4/test_review_obligations.py": (4, REVIEWER_FILE),
         "0055/reviewer-obligations/round5/test_round5_obligations.py": (3, REVIEWER_FILE),
+        # 2026-12-02, 0055 round 9's RETURN: the reviewer's round-9 file, stored the same way (its four reads parse the
+        # synthetic child's lines and the label record it forges; the record checker under test reads strictly)
+        "0055/reviewer-obligations/round9/test_round9_obligations.py": (4, REVIEWER_FILE),
         "0051/holdout-h5/merge_h5.py": (1, HOLDOUT_0051),
     }
     bad = []
