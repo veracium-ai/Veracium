@@ -48,6 +48,13 @@ def test_the_control_fails_when_the_shift_did_not_apply():
     assert L.control("", "+30d")["passed"] is False
 
 
+def test_the_planted_window_fixture_fails_to_prove_a_shift_when_none_applies(tmp_path):
+    """Research's control: with no shift the planted fixture passes at +0 AND at the 'shift', so the control refuses."""
+    L = _lane()
+    r = L.planted_fixture("", "+30d", tmp_path)
+    assert r["passes_at_plus0"] is True and r["fails_at_shift"] is False and r["passed"] is False
+
+
 def test_the_expected_nodes_are_real_test_functions_of_the_deadline_gate():
     L = _lane()
     tree = ast.parse((ROOT / "tests" / "test_spec_gate.py").read_text(encoding="utf-8"))

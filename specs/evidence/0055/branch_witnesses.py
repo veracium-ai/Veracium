@@ -221,8 +221,13 @@ def derive() -> dict:
 
 
 def summary_line(doc: dict) -> str:
-    return "; ".join(f"{inv} {s['rows']} rows, {s['with_mutant']} with a discriminating mutant"
-                     for inv, s in doc["summary"].items())
+    """Research's form: the totals first (rows: N; with a discriminating mutant: K; without: N - K, each listed with its
+    scope limit), then each inventory's."""
+    n = sum(s["rows"] for s in doc["summary"].values())
+    k = sum(s["with_mutant"] for s in doc["summary"].values())
+    return (f"rows: {n}; with a discriminating mutant: {k}; without: {n - k} (each listed with its scope limit) -- "
+            + "; ".join(f"{inv} {s['rows']} rows, {s['with_mutant']} with a discriminating mutant"
+                        for inv, s in doc["summary"].items()))
 
 
 def problems_of(doc: dict, fresh: dict) -> list:

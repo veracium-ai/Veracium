@@ -65,6 +65,28 @@ print(json.dumps({"today": datetime.date.today().isoformat(), "child_today": chi
 """
 
 
+PLANTED = """import datetime
+SEEDED = datetime.date.fromisoformat({seeded!r})          # the day the lane ran: inside a 7-day now-relative window
+
+
+def test_a_fixture_dated_inside_a_now_relative_window():
+    assert (datetime.date.today() - SEEDED).days < 7
+"""
+
+
+def planted_fixture(lib: str, shift: str, work: pathlib.Path) -> dict:
+    """Research's stage-1 control: a planted fixture dated inside a now-relative window must PASS at +0 and FAIL at the
+    shift. If it passes at the shift, the shift is not in effect and nothing after it is evidence."""
+    work.mkdir(parents=True, exist_ok=True)
+    f = work / "test_planted_window_fixture.py"
+    f.write_text(PLANTED.format(seeded=datetime.date.today().isoformat()), encoding="utf-8")
+    base = [sys.executable, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "no:randomly", str(f)]
+    plain = subprocess.run(base, cwd=work, capture_output=True, text=True, timeout=120)
+    shifted = subprocess.run(base, cwd=work, env=shifted_env(lib, shift), capture_output=True, text=True, timeout=120)
+    return {"passes_at_plus0": plain.returncode == 0, "fails_at_shift": shifted.returncode == 1,
+            "passed": plain.returncode == 0 and shifted.returncode == 1}
+
+
 def control(lib: str, shift: str) -> dict:
     """The shift reached this interpreter and its subprocesses; sleep, waits and the monotonic clock still work."""
     real = datetime.date.today()
@@ -144,6 +166,10 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     ctl = control(a.libfaketime, a.shift)
     print(f"control: {'PASSED' if ctl['passed'] else 'FAILED'} {json.dumps(ctl['got'])} (wanted {ctl['wanted_today']})")
+    ctl["planted"] = planted_fixture(a.libfaketime, a.shift, out / "planted")
+    print(f"planted window fixture: passes at +0 {ctl['planted']['passes_at_plus0']}, fails at {a.shift} "
+          f"{ctl['planted']['fails_at_shift']}")
+    ctl["passed"] = ctl["passed"] and ctl["planted"]["passed"]
     if not ctl["passed"]:
         (out / "verdict.json").write_text(json.dumps({"control": ctl, "green": False}, indent=1) + "\n")
         print("SHIFTED-CLOCK: RED (the shift did not apply; nothing else is evidence)")
