@@ -52,7 +52,10 @@ jobs:
             grep -q -- "-D${f} " Makefile || { echo "Makefile has no -D${f}: the pinned source changed"; exit 1; }
             sed -i "s/ -D${f} / /" Makefile
           done
-          make -s libfaketime.so.1
+          # the runner's newer gcc rejects one line of 0.9.10 under the Makefile's -Werror (libfaketime.c:2509,
+          # "assignment discards 'const' qualifier", glibc's const-correct strchr); the source stays the pinned bytes,
+          # and only that one diagnostic is made a warning (run 46955955054 failed here)
+          make -s FAKETIME_COMPILE_CFLAGS="-Wno-error=discarded-qualifiers" libfaketime.so.1
           echo "LIBFAKETIME=$PWD/libfaketime.so.1" >> "$GITHUB_ENV"
       - name: Run the suite at the shifted clock
         env:
