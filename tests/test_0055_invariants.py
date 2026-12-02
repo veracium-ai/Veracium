@@ -393,8 +393,12 @@ def test_i7_no_legacy_credential_reaches_a_model_or_a_tool_result(tmp_path):
     from veracium import compile as _compile
     _compile.compile_wiki(mem.store, stub, "u", mem.config.relations)
     payloads = [p for _role, p in stub.prompts] + embedded + results
+    # short=False (2026-12-02, CI 46922628222's floor 1/5 went red here): this test plants no short secret (hunter2, the
+    # GitHub token, the Stripe key), and its payloads carry ids, digests and timestamps, where a four-digit PIN of the
+    # table occurs by chance: the red run found "7351" inside why's timeline timestamp "16:22:50.735169". The PINs are
+    # checked where they are planted (I12's prompts, and _leaks' stored text).
     for p in payloads:
-        assert not _secrets_in(p) and V.STRIPE not in p, p[:200]
+        assert not _secrets_in(p, short=False) and V.STRIPE not in p, p[:200]
     mem.close()
 
 
