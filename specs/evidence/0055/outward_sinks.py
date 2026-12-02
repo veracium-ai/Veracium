@@ -131,7 +131,8 @@ INDEX = {
     "veracium.compile:compile_wiki:logging:1": ("template", "test_every_veracium_log_template_withholds_its_arguments"),
     "veracium.compile:compile_wiki:logging:2": ("template", "test_every_veracium_log_template_withholds_its_arguments"),
     "veracium.credentials:WithheldStderrHandler.emit:stream-write:1": (
-        "closed-renderer", "test_the_stdio_server_echoes_no_protocol_input, test_the_entry_hooks_withhold_each_display; "
+        "closed-renderer", "test_the_stdio_server_echoes_no_protocol_input, test_the_entry_hooks_withhold_each_display, "
+                           "test_every_veracium_log_template_withholds_its_arguments; "
                            "R7-01-log-line-raw, R7-01-log-arg-any"),
     "veracium.credentials:_withheld_thread_exception:stream-write:1": (
         "closed-renderer", "test_the_entry_hooks_withhold_each_display (the class name and a literal)"),
