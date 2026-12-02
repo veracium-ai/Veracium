@@ -1,0 +1,66 @@
+name: shifted-clock
+
+# The standing shifted-clock lane (0055 round 10, on the owner's ruling "Carry both", 2026-12-02). The whole suite with
+# the WALL clock shifted +30 days, so a test fixture dated inside a now-relative window fails here weeks before it fails
+# on the real date (the 2026-11-24 fixture that aged out on 2026-12-02 and turned CI run 46776309438 red). The verdict
+# is exact: .github/shifted_clock.py derives the expected failures (the retrospective deadline gate's, when an
+# obligation is past its date at the shifted clock) and fails on any other failure and on any expected one that passed.
+on:
+  schedule:
+    - cron: "17 6 * * 1"          # Mondays 06:17 UTC
+  workflow_dispatch:
+    inputs:
+      shift:
+        description: "the wall-clock shift, e.g. +30d"
+        default: "+30d"
+
+permissions:
+  contents: read
+
+env:
+  # libfaketime, pinned by version AND sha256 of the release tarball (the one the lane's control was proven against)
+  LIBFAKETIME_VERSION: "0.9.10"
+  LIBFAKETIME_SHA256: "729ad33b9c750a50d9c68e97b90499680a74afd1568d859c574c0fe56fe7947f"
+
+jobs:
+  shifted-clock:
+    name: suite at a shifted wall clock (${{ inputs.shift || '+30d' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0              # the deadline gate and the spec index derive from history
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,mcp]" pytest-xdist
+      - name: Build libfaketime (pinned; the wall clock only)
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -sSL -o lft.tar.gz "https://github.com/wolfcw/libfaketime/archive/refs/tags/v${LIBFAKETIME_VERSION}.tar.gz"
+          echo "${LIBFAKETIME_SHA256}  lft.tar.gz" | sha256sum -c -
+          tar xzf lft.tar.gz
+          cd "libfaketime-${LIBFAKETIME_VERSION}/src"
+          # compile out sleep/timer/pthread/stat/utime interception: only the wall clock is shifted, so waits behave
+          for f in FAKE_PTHREAD FAKE_STAT FAKE_UTIME FAKE_SLEEP FAKE_TIMERS; do
+            grep -q -- "-D${f} " Makefile || { echo "Makefile has no -D${f}: the pinned source changed"; exit 1; }
+            sed -i "s/ -D${f} / /" Makefile
+          done
+          make -s libfaketime.so.1
+          echo "LIBFAKETIME=$PWD/libfaketime.so.1" >> "$GITHUB_ENV"
+      - name: Run the suite at the shifted clock
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: python .github/shifted_clock.py --libfaketime "$LIBFAKETIME" --out "$RUNNER_TEMP/shifted" --shift "${{ inputs.shift || '+30d' }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shifted-clock
+          path: ${{ runner.temp }}/shifted
+          if-no-files-found: error
