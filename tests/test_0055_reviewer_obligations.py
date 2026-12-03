@@ -253,8 +253,8 @@ def test_round_10s_expected_skip_stands_only_while_no_row_has_the_defect_shape()
 
 def test_round_10s_record_with_another_skip_reason_is_refused(tmp_path, pin):
     """Research's stage-1 control on the REAL record: round 10's run, judged against its record with the expected skip's
-    reason replaced, is refused (the allowance is that entry's, for that reason only)."""
-    pytest.importorskip("mcp")
+    reason replaced, is refused (the allowance is that entry's, for that reason only). Round 10's file builds no
+    served server (its cases run the I9 checker, a collection and the lane's controller), so it needs no `mcp`."""
     try:
         import xdist  # noqa: F401 - [dev] declares it; refused, never skipped (as the round-10 case above)
     except ImportError:
@@ -329,7 +329,8 @@ _FORGED = {
 
 
 def test_an_expected_skip_with_its_recorded_reason_is_accepted(tmp_path):
-    work, entry, env = _synthetic(tmp_path, skip_body="    pytest.skip('the recorded reason')\n")
+    work, entry, env = _synthetic(tmp_path, skip_body=(
+        "    pytest.skip('the recorded reason')\n"))   # a string the synthetic file holds: a mention, not a site
     assert judge(work, entry, env) == []
 
 
