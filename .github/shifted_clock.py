@@ -101,9 +101,16 @@ def control(lib: str, shift: str) -> dict:
     return {"passed": passed, "wanted_today": want, "got": got, "stderr": r.stderr[-500:]}
 
 
+# The deadline gate's own wording for an obligation past its date (specs/retrospective_debt.py's `problems`): only this
+# condition is expected; any other problem it reports (a malformed deferral, a supersession without its fields) is not
+# a legitimate wall-clock read and stays unexpected (R10-03, the reviewer's answer 4).
+OBLIGATION = re.compile(r"^([0-9a-f]{7,40}) due \d{4}-\d{2}-\d{2}")
+
+
 def expected_failures(lib: str, shift: str) -> dict:
-    """The deadline gate run under the same shifted clock: if it reports an obligation past its date, its nodes are
-    expected to fail. Derived, never typed."""
+    """The deadline gate run under the same shifted clock. Each OVERDUE OBLIGATION it reports is recorded by its
+    identity, and its two nodes are expected to fail FOR THAT CAUSE: judge requires each failure's text to name every
+    overdue obligation as a token. Derived, never typed."""
     probe = ("import json, pathlib, sys; sys.path.insert(0, 'specs'); import retrospective_debt as r; "
              "print(json.dumps(r.problems(pathlib.Path('.'))))")
     r = subprocess.run([sys.executable, "-c", probe], cwd=ROOT, env=shifted_env(lib, shift), capture_output=True,
@@ -111,7 +118,12 @@ def expected_failures(lib: str, shift: str) -> dict:
     if r.returncode != 0:
         raise SystemExit(f"the deadline gate could not be evaluated under the shift:\n{r.stderr[-800:]}")
     problems = json.loads(r.stdout.strip().splitlines()[-1])
-    return {"deadline_problems": problems, "expected": dict(DEADLINE_NODES) if problems else {}}
+    overdue = [m.group(1) for m in map(OBLIGATION.match, problems) if m]
+    other = [p for p in problems if not OBLIGATION.match(p)]
+    expected = ({node: {"why": why, "obligations": overdue} for node, why in DEADLINE_NODES.items()}
+                if overdue else {})
+    return {"deadline_problems": problems, "overdue_obligations": overdue, "other_problems": other,
+            "expected": expected}
 
 
 def seam_files() -> list:
@@ -124,35 +136,139 @@ def seam_files() -> list:
     return sorted(out)
 
 
-def failed_nodes(xml_path: pathlib.Path) -> set:
-    out = set()
+# pytest's exit statuses (pytest.ExitCode). Only 0 and 1 are a completed run; every other status is refused, whatever
+# the JUnit file says (R10-03: a process that ended unsuccessfully after writing clean JUnit read GREEN).
+COMPLETED_EXITS = {0: "all passed", 1: "tests failed"}
+REFUSED_EXITS = {2: "interrupted", 3: "internal error", 4: "usage error", 5: "no tests collected"}
+
+
+def read_junit(xml_path: pathlib.Path, phase: int):
+    """(failures: node -> {phase, text}, the number of test cases) from one phase's JUnit file."""
+    failures, cases = {}, 0
     for tc in ET.parse(xml_path).getroot().iter("testcase"):
-        if tc.find("failure") is not None or tc.find("error") is not None:
-            cls, name = tc.get("classname", ""), tc.get("name", "")
-            out.add(cls.replace(".", "/") + ".py::" + name)
-    return out
+        cases += 1
+        f = tc.find("failure")
+        if f is None:
+            f = tc.find("error")
+        if f is not None:
+            node = tc.get("classname", "").replace(".", "/") + ".py::" + tc.get("name", "")
+            failures[node] = {"phase": phase, "text": (f.get("message") or "") + "\n" + (f.text or "")}
+    return failures, cases
 
 
-def judge(failed: set, expected: dict) -> dict:
-    """Exact: every failure expected, every expected node failed."""
-    unexpected = sorted(failed - set(expected))
-    stale = sorted(set(expected) - failed)
-    return {"green": not unexpected and not stale, "unexpected": unexpected, "expected_but_passed": stale,
-            "failed": sorted(failed), "expected": expected}
+class SuiteResult(frozenset):
+    """run_suite's result: the set of failed node ids, carrying what each phase's PROCESS did. judge refuses a set
+    without this record, so the verdict can never rest on JUnit alone."""
+
+    def __new__(cls, failures: dict, phases: list):
+        obj = super().__new__(cls, failures)
+        obj.failures, obj.phases = failures, phases
+        return obj
 
 
-def run_suite(lib: str, shift: str, out: pathlib.Path, workers: str) -> set:
+def run_suite(lib: str, shift: str, out: pathlib.Path, workers: str) -> SuiteResult:
+    """The suite two-phase at the shifted clock: exactly two pytest processes. Each phase's old JUnit file is removed
+    before it runs, so a leftover file is never read as this run's; each exit status is recorded."""
     env = shifted_env(lib, shift)
     seam = seam_files()
     ign = [f"--ignore={f}" for f in seam]
     base = [sys.executable, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider", "-r", "fE"]
-    with open(out / "p1.out", "w") as fh:
-        subprocess.run(base + ["-n", workers, *ign, f"--junitxml={out / 'p1.xml'}"], cwd=ROOT, env=env, stdout=fh,
-                       stderr=subprocess.STDOUT)
-    with open(out / "p2.out", "w") as fh:
-        subprocess.run(base + [*seam, f"--junitxml={out / 'p2.xml'}"], cwd=ROOT, env=env, stdout=fh,
-                       stderr=subprocess.STDOUT)
-    return failed_nodes(out / "p1.xml") | failed_nodes(out / "p2.xml")
+    failures, phases = {}, []
+    for phase, args in ((1, ["-n", workers, *ign]), (2, list(seam))):
+        xml = out / f"p{phase}.xml"
+        xml.unlink(missing_ok=True)
+        if phase == 2 and not seam:
+            phases.append({"phase": 2, "exit": None, "junit": False, "cases": 0, "failed": 0,
+                           "refused": "no phase-2 files: an empty file list would run the whole suite again"})
+            continue
+        with open(out / f"p{phase}.out", "w") as fh:
+            r = subprocess.run(base + args + [f"--junitxml={xml}"], cwd=ROOT, env=env, stdout=fh,
+                               stderr=subprocess.STDOUT)
+        rec = {"phase": phase, "exit": r.returncode, "junit": xml.exists(), "cases": 0, "failed": 0}
+        if rec["junit"]:
+            f, rec["cases"] = read_junit(xml, phase)
+            rec["failed"] = len(f)
+            failures.update(f)
+        phases.append(rec)
+    return SuiteResult(failures, phases)
+
+
+# pytest's summary: "N tests collected in", "1 test collected, 1 error in", "no tests collected, 1 error in"
+COLLECTED = re.compile(r"^(?:no tests|(\d+) tests?) collected(?:, (\d+) errors?)?", re.M)
+
+
+def collect(lib: str, shift: str) -> dict:
+    """Each phase's collection, IN THE SHIFTED ENVIRONMENT and under the same file set, with its collection errors, so
+    a module that fails to import only at the shifted clock cannot be missing from both sides of the reconciliation."""
+    env = shifted_env(lib, shift)
+    seam = seam_files()
+    base = [sys.executable, "-B", "-m", "pytest", "-q", "--collect-only", "-p", "no:cacheprovider"]
+    got = {}
+    for phase, args in ((1, [f"--ignore={f}" for f in seam]), (2, list(seam))):
+        r = subprocess.run(base + args, cwd=ROOT, env=env, capture_output=True, text=True)
+        m = COLLECTED.search(r.stdout)
+        got[phase] = {"exit": r.returncode, "collected": int(m.group(1) or 0) if m else None,
+                      "errors": int(m.group(2) or 0) if m else None}
+    return got
+
+
+def _token(ident: str):
+    return re.compile(rf"(?<![0-9A-Fa-f]){re.escape(ident)}(?![0-9A-Fa-f])")
+
+
+def process_problems(failed, collected=None) -> list:
+    """What makes a run not a result: refused or missing exit statuses, missing JUnit, a status the JUnit contradicts,
+    and (when given) a collection the phases' JUnit does not account for."""
+    if not isinstance(failed, SuiteResult):
+        return ["no process record: the result is not run_suite's (its exit statuses are unknown)"]
+    out = []
+    if [p["phase"] for p in failed.phases] != [1, 2]:
+        out.append(f"phases {[p['phase'] for p in failed.phases]}, not [1, 2]")
+    for p in failed.phases:
+        n, code = p["phase"], p["exit"]
+        if p.get("refused"):
+            out.append(f"phase {n}: {p['refused']}")
+            continue
+        if code not in COMPLETED_EXITS:
+            out.append(f"phase {n} exited {code} ({REFUSED_EXITS.get(code, 'not a pytest result')})")
+        if not p["junit"]:
+            out.append(f"phase {n} wrote no JUnit file")
+        elif code == 1 and not p["failed"]:
+            out.append(f"phase {n} exited 1 with no failed case in its JUnit")
+        elif code == 0 and p["failed"]:
+            out.append(f"phase {n} exited 0 with {p['failed']} failed case(s) in its JUnit")
+    if collected is not None:
+        for p in failed.phases:
+            c = collected.get(p["phase"]) or {}
+            if c.get("collected") is None or c.get("errors"):
+                out.append(f"phase {p['phase']}: its collection did not complete ({c})")
+            elif c["collected"] != p["cases"]:
+                out.append(f"phase {p['phase']}: {p['cases']} JUnit cases for {c['collected']} collected")
+    return out
+
+
+def judge(failed, expected: dict, collected=None) -> dict:
+    """Exact: the run is a completed result, every failure is expected, every expected node failed, and each expected
+    failure names its overdue obligation(s) as tokens. An expected failure with no obligation identity is refused."""
+    failed_set = set(failed)
+    unexpected = sorted(failed_set - set(expected))
+    stale = sorted(set(expected) - failed_set)
+    process = process_problems(failed, collected)
+    causes = []
+    for node in sorted(set(expected) & failed_set):
+        want = expected[node]
+        obs = want.get("obligations") if isinstance(want, dict) else None
+        if not obs:
+            causes.append(f"{node}: expected with no obligation identity")
+            continue
+        text = failed.failures[node]["text"] if isinstance(failed, SuiteResult) else ""
+        missing = [o for o in obs if not _token(o).search(text)]
+        if missing:
+            causes.append(f"{node}: its failure does not name the overdue obligation(s) {missing}")
+    green = not unexpected and not stale and not process and not causes
+    return {"green": green, "unexpected": unexpected, "expected_but_passed": stale, "failed": sorted(failed_set),
+            "expected": expected, "process_problems": process, "cause_problems": causes,
+            "phases": getattr(failed, "phases", None), "collected": collected}
 
 
 def main(argv=None) -> int:
@@ -175,18 +291,29 @@ def main(argv=None) -> int:
         print("SHIFTED-CLOCK: RED (the shift did not apply; nothing else is evidence)")
         return 1
     exp = expected_failures(a.libfaketime, a.shift)
-    print(f"deadline gate under the shift: {len(exp['deadline_problems'])} problem(s); expected failures: "
+    print(f"deadline gate under the shift: {len(exp['deadline_problems'])} problem(s); overdue obligations "
+          f"{exp['overdue_obligations']}; other problems {len(exp['other_problems'])}; expected failures: "
           f"{len(exp['expected'])}")
+    collected = collect(a.libfaketime, a.shift)
+    print(f"collection at the shift: {json.dumps(collected, sort_keys=True)}")
     failed = run_suite(a.libfaketime, a.shift, out, a.workers)
-    v = judge(failed, exp["expected"])
-    v.update(control=ctl, shift=a.shift, deadline_problems=exp["deadline_problems"])
+    for p in failed.phases:
+        print(f"phase {p['phase']}: exit {p['exit']}; JUnit {'present' if p['junit'] else 'MISSING'}; "
+              f"{p['cases']} cases, {p['failed']} failed")
+    v = judge(failed, exp["expected"], collected)
+    v.update(control=ctl, shift=a.shift, deadline_problems=exp["deadline_problems"],
+             overdue_obligations=exp["overdue_obligations"], other_problems=exp["other_problems"])
     (out / "verdict.json").write_text(json.dumps(v, indent=1, sort_keys=True) + "\n")
     for n in v["unexpected"]:
         print(f"UNEXPECTED FAILURE (a time-bomb or a regression): {n}")
     for n in v["expected_but_passed"]:
         print(f"EXPECTED BUT PASSED (a stale expectation): {n}")
+    for n in v["process_problems"]:
+        print(f"NOT A RESULT: {n}")
+    for n in v["cause_problems"]:
+        print(f"WRONG CAUSE: {n}")
     print(f"SHIFTED-CLOCK: {'GREEN' if v['green'] else 'RED'} at {a.shift}: {len(failed)} failed, "
-          f"{len(v['expected'])} expected")
+          f"{len(v['expected'])} expected; overdue obligations {exp['overdue_obligations']}")
     return 0 if v["green"] else 1
 
 

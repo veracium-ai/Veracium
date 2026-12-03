@@ -38,7 +38,9 @@ CELL_FILES = ("tests/test_0055_invariants.py", "tests/test_0055_recogniser.py", 
               "tests/test_0055_r4_closure.py", "tests/test_0055_r5_closure.py", "tests/test_0055_r6_closure.py",
               "tests/test_0055_r7_closure.py", "tests/test_0055_r8_closure.py", "tests/test_0055_reviewer_obligations.py",
               # round 9's RETURN (R9-01, R9-02): the raw-stream and label-evidence controls
-              "tests/test_0055_r9_closure.py")
+              "tests/test_0055_r9_closure.py",
+              # round 10's RETURN (R10-01..03): the CI I9 checker, the branch-witness index, the shifted-clock lane
+              "tests/test_0055_r10_closure.py", "tests/test_0055_branch_witnesses.py", "tests/test_shifted_clock_lane.py")
 MUTATED = ("src/veracium/credentials.py", "src/veracium/__init__.py", "src/veracium/ingest.py",
            "src/veracium/portability.py", "src/veracium/proactive.py", "src/veracium/store/sqlite.py",
            "src/veracium/mcp_server.py", "src/veracium/graph.py", "src/veracium/cli.py", "src/veracium/semantic.py",
@@ -57,10 +59,15 @@ FIXTURE_MUTATED = ("tests/test_0055_r5_closure.py",
                    # round 8 (R8-02): the reviewer-file wrapper's judgment, whose refusals its forged-run controls witness
                    "tests/test_0055_reviewer_obligations.py",
                    # round 9's RETURN: R9-01's stdio driver (a cell file) and R9-02's label-evidence check (digested below)
-                   "tests/test_0055_r7_closure.py", "specs/evidence/0055/i9_label_evidence.py")
+                   "tests/test_0055_r7_closure.py", "specs/evidence/0055/i9_label_evidence.py",
+                   # round 10's RETURN: the CI I9 checker (R10-01), the index (R10-02), the lane's controller (R10-03)
+                   "specs/evidence/0055/i9_from_ci.py", "specs/evidence/0055/branch_witnesses.py",
+                   ".github/shifted_clock.py")
 DIGESTED = MUTATED + CELL_FILES + ("tests/support_0055_i19.py", "specs/evidence/0055/digests.json",
                                    "specs/evidence/0055/i9_label_evidence.py", "specs/evidence/0055/i9_label_evidence.json",
                                    "specs/evidence/0055/vectors.py", "specs/evidence/mutation_protocol.py",
+                                   "specs/evidence/0055/i9_from_ci.py", "specs/evidence/0055/branch_witnesses.py",
+                                   ".github/shifted_clock.py",
                                    _protocol.KINDS, SELF)
 
 # (id, kind, file, [(anchor, replacement)], named cells, honest nodes, reason, what)
@@ -664,6 +671,14 @@ _R8_SETUP = [_R8 + f"test_a_setup_fault_at_either_entry_is_withheld[{e}-{f}]" fo
              for f in ("import-threading", "hook-1-unraisable", "hook-2-thread", "hook-3-showwarning", "hook-4-lastresort")]
 _RWO = "tests/test_0055_reviewer_obligations.py::"
 _R9 = "tests/test_0055_r9_closure.py::"
+_R10 = "tests/test_0055_r10_closure.py::"
+_DMG = _R10 + "test_each_damaged_row_or_record_is_refused_for_its_own_reason["
+_BW = "tests/test_0055_branch_witnesses.py::"
+_PLANT = _BW + "test_the_check_refuses_each_planted_defect["
+_LN = "tests/test_shifted_clock_lane.py::"
+_CI = "specs/evidence/0055/i9_from_ci.py"
+_IDX = "specs/evidence/0055/branch_witnesses.py"
+_LANE = ".github/shifted_clock.py"
 MUTANTS += [
     ("R8-01-setup-outside-boundary", "product", "src/veracium/credentials.py",
      [("    try:\n        install_outward_hooks()\n        if setup is not None:\n            setup()\n        return body(argv)\n",
@@ -743,6 +758,111 @@ MUTANTS += [
      [_R9 + "test_the_label_evidence_check_refuses_each_malformed_or_contradictory_record[duplicate_row]"],
      [_R9 + "test_the_label_evidence_check_refuses_each_malformed_or_contradictory_record[missing_row]"], None,
      "two rows for one label case are accepted (R9-02: refuse absent or duplicate rows)"),
+    # round 10's RETURN, R10-01: the CI I9 checker validates the record, not only the ratio (each row undoes one check)
+    ("R10-01-ci-missing-row-accepted", "fixture", _CI,
+     [('        if n not in names:\n            out.append(f"case-missing', '        if False:\n            out.append(f"case-missing')],
+     [_DMG + "missing_case]"], [_DMG + "duplicate_case]"], None,
+     "a lane with a named case's row missing reads OK (R10-01, the reviewer's first record)"),
+    ("R10-01-ci-duplicate-row-accepted", "fixture", _CI,
+     [('    for n in sorted({n for n in names if names.count(n) > 1}, key=str):',
+       '    for n in sorted({n for n in names if names.count(n) > 2}, key=str):')],
+     [_DMG + "duplicate_case]"], [_DMG + "missing_case]"], None,
+     "a lane with one case's row duplicated reads OK (R10-01)"),
+    ("R10-01-ci-extra-case-accepted", "fixture", _CI,
+     [('    for n in sorted({n for n in names if n not in d["cases"]}, key=str):', '    for n in []:')],
+     [_DMG + "extra_case]", _R10 + "test_the_case_set_is_bound_to_the_pin"], [_DMG + "missing_case]"], None,
+     "a row for a case the pin does not name is accepted, so the case set is not bound to the pin (research's stage 1)"),
+    ("R10-01-ci-sizes-unchecked", "fixture", _CI,
+     [('    if c.get("sizes_bytes") != d["sizes"]:', '    if c.get("sizes_bytes") is None:')],
+     [_DMG + "wrong_sizes]"], [_DMG + "negative_wall]"], None,
+     "a row measured at other sizes ([1, 2, 3]) reads OK (R10-01)"),
+    ("R10-01-ci-wall-unchecked", "fixture", _CI,
+     [('    if not _three_fp(c.get("median_s")):\n', '    if not isinstance(c.get("median_s"), list):\n')],
+     [_DMG + "negative_wall]", _DMG + "two_walls]"], [_DMG + "wrong_sizes]"], None,
+     "a row's wall medians are not checked to be three finite positive measurements ([-1, -1, -1]: R10-01)"),
+    ("R10-01-ci-constants-unchecked", "fixture", _CI,
+     [('    for key in ("ratio_limit", "floor_s", "ceiling_s"):', '    for key in ("ratio_limit",):')],
+     [_DMG + "floor_raised]", _DMG + "ceiling_raised]", _R10 + "test_the_floor_and_the_ceiling_are_separate_refusals"],
+     [_DMG + "case_limit_raised]"], None,
+     "the record's floor and wall ceiling are not held to the pin's, so a raised floor exempts cases (research's stage 1)"),
+    ("R10-01-ci-ceiling-unchecked", "fixture", _CI,
+     [('    if named_runner and _three_fp(c.get("median_s")) and c["median_s"][1] >= ceiling_s:', '    if False:')],
+     [_DMG + "over_the_ceiling]"], [_DMG + "over_its_limit]"], None,
+     "the named runner's 1 MiB wall ceiling is printed but not checked (research's stage 1: 'never checked')"),
+    ("R10-01-ci-junit-substring-binding", "fixture", _CI,
+     [('    if not (isinstance(files, dict) and files.get("junit.xml") == h):', '    if h not in json.dumps(files):')],
+     [_R10 + "test_the_junit_is_bound_by_its_own_key_not_as_a_substring"], [_R10 + "test_a_valid_lane_holds"], None,
+     "the JUnit is bound as a substring of the manifest's files map, under any key (research's stage 1)"),
+    ("R10-01-ci-tarball-commit-unbound", "fixture", _CI,
+     [('            if t.pax_headers.get("comment") == pin:', '            if True:')],
+     [_R10 + "test_the_two_argument_form_reads_the_definition_bound_to_the_pin"],
+     [_R10 + "test_a_definitions_file_beside_the_checker_serves_a_git_less_copy"], None,
+     "the two-argument form reads a pinned-source tarball of ANOTHER commit as the pin's definition"),
+    # R10-02: a published command selects its witnesses (each row undoes one check)
+    ("R10-02-index-selector-by-function-name", "fixture", _IDX,
+     [('    return set() if "[" in arg else {i for i in ids if i.startswith(arg + "[")}',
+       '    return {i for i in ids if i.startswith(arg.split("[")[0] + "[")}')],
+     [_PLANT + "truncated_prefix]", _PLANT + "missing_bracket]", _PLANT + "renamed_parameter]"],
+     [_BW + "test_the_branch_witness_index_is_current"], None,
+     "a selector is checked by its function name, so `...[close` reads live (R10-02's defect)"),
+    ("R10-02-index-command-without-node", "fixture", _IDX,
+     [('            if argv[:len(PYTEST)] != PYTEST or not nodes:', '            if False:')],
+     [_PLANT + "no_node_argument]"], [_BW + "test_the_branch_witness_index_is_current"], None,
+     "a witnessed row's command with no node argument is accepted (research: a bare pytest runs the whole suite)"),
+    ("R10-02-index-command-on-no-witness-row", "fixture", _IDX,
+     [('            if cmd != NO_COMMAND:', '            if False:')],
+     [_PLANT + "command_on_no_witness_row]"], [_BW + "test_the_branch_witness_index_is_current"], None,
+     "a row with no witness may publish a command (the 15 sink rows' bare `python -m pytest -q`)"),
+    ("R10-02-index-kill-outside-the-row", "fixture", _IDX,
+     [('            elif d.get("node") not in selected:', '            elif False:')],
+     [_PLANT + "kill_outside_the_row]"], [_BW + "test_the_branch_witness_index_is_current"], None,
+     "a mutant's kill on a node outside the row's witnesses is credited to the row (research's sibling-prefix class)"),
+    ("R10-02-index-sibling-prefix-attribution", "fixture", _IDX,
+     [('        disc = _discriminating(nodes, kills)\n',
+       '        disc = _discriminating(nodes, kills) + [{"mutant": i, "node": n} for n, ids in kills.items()\n'
+       '                                                 if n.startswith(f"{R5}::test_a_none_return_carries_no_stored_shape[{name}") for i in ids]\n')],
+     [_BW + "test_a_kill_on_a_sibling_method_is_not_attributed"],
+     [_BW + "test_every_inventory_row_is_indexed_and_the_summary_counts_the_rows"], None,
+     "the derivation attributes kills by the `[name` prefix, so `forget` takes `forget_everything_confirm`'s (research)"),
+    # R10-03: the lane's verdict rests on the processes' results, not on JUnit alone (each row undoes one check)
+    ("R10-03-lane-exit-status-discarded", "fixture", _LANE,
+     [('        if code not in COMPLETED_EXITS:', '        if False:')],
+     [_LN + "test_every_status_outside_zero_and_one_is_refused[3-internal error]",
+      _LN + "test_a_real_child_exiting_unsuccessfully_with_clean_junit_is_refused[3]"],
+     [_LN + "test_the_verdict_is_green_only_when_the_failures_are_exactly_the_expected_ones"], None,
+     "a phase that exits 3 after clean JUnit reads GREEN (R10-03's defect)"),
+    ("R10-03-lane-bare-set-accepted", "fixture", _LANE,
+     [('    if not isinstance(failed, SuiteResult):\n        return ["no process record: the result is not run_suite\'s (its exit statuses are unknown)"]',
+       '    if not isinstance(failed, SuiteResult):\n        return []')],
+     [_LN + "test_a_bare_set_without_the_process_record_is_refused"],
+     [_LN + "test_the_verdict_is_green_only_when_the_failures_are_exactly_the_expected_ones"], None,
+     "a result with no process record (a bare set of JUnit failures) is judged (R10-03)"),
+    ("R10-03-lane-stale-junit-read", "fixture", _LANE,
+     [('        xml.unlink(missing_ok=True)\n', '        pass\n')],
+     [_LN + "test_a_stale_junit_is_never_read_as_this_runs"],
+     [_LN + "test_a_real_clean_run_is_green_and_its_collection_reconciles"], None,
+     "an earlier run's p1.xml is read as this run's when phase 1 writes none (research's stage-1 control)"),
+    ("R10-03-lane-cause-unchecked", "fixture", _LANE,
+     [('        if missing:\n            causes.append(', '        if False:\n            causes.append(')],
+     [_LN + "test_an_expected_failure_for_another_cause_is_refused"],
+     [_LN + "test_the_verdict_is_green_only_when_the_failures_are_exactly_the_expected_ones"], None,
+     "an expected node failing for a cause other than its overdue obligation reads GREEN (R10-03's cause criterion)"),
+    ("R10-03-lane-obligation-substring", "fixture", _LANE,
+     [('    return re.compile(rf"(?<![0-9A-Fa-f]){re.escape(ident)}(?![0-9A-Fa-f])")', '    return re.compile(re.escape(ident))')],
+     [_LN + "test_the_obligation_is_matched_as_a_token_never_inside_a_longer_hex"],
+     [_LN + "test_an_expected_failure_for_another_cause_is_refused"], None,
+     "the obligation identity is matched inside a longer hex string (research: match it as a token)"),
+    ("R10-03-lane-collection-unreconciled", "fixture", _LANE,
+     [('            elif c["collected"] != p["cases"]:', '            elif False:')],
+     [_LN + "test_the_collection_must_be_the_junit_cases_with_no_errors"],
+     [_LN + "test_a_real_clean_run_is_green_and_its_collection_reconciles"], None,
+     "a partial run whose JUnit does not account for the collection reads as the whole suite (R10-03)"),
+    # the stored gate's expected skip (round 10's reviewer file): only its node, only for its recorded reason
+    ("R10-gate-expected-skip-any-reason", "fixture", "tests/test_0055_reviewer_obligations.py",
+     [('        if status != "skipped" or not (msg or "").startswith(want["message_prefix"]):', '        if status != "skipped":')],
+     [_RWO + "test_the_judgment_refuses_each_forged_run[an-expected-skip-for-another-reason]"],
+     [_RWO + "test_the_judgment_refuses_each_forged_run[an-expected-skip-that-runs]"], None,
+     "the gate accepts round 10's expected skip for any reason, not its recorded one"),
 ]
 
 
@@ -778,6 +898,10 @@ _NOOP_ANCHORS = {
     # round 9's RETURN
     "tests/test_0055_r7_closure.py": "def _stdio(tmp_path, lines, wait_for=(), **over):",
     "specs/evidence/0055/i9_label_evidence.py": "def problems_of(doc: dict, T) -> list:",
+    # round 10's RETURN
+    "specs/evidence/0055/i9_from_ci.py": "def lane_problems(pin: str, d: dict, lane: pathlib.Path):",
+    "specs/evidence/0055/branch_witnesses.py": "def problems_of(doc: dict, fresh: dict, ids: list | None = None) -> list:",
+    ".github/shifted_clock.py": "def judge(failed, expected: dict, collected=None) -> dict:",
 }
 
 # (id, file, [(anchor, replacement)], named cells, what, the outcome the classifier must give)

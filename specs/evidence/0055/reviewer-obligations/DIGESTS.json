@@ -1,6 +1,64 @@
 {
  "about": "0055's external reviewer obligations files, byte for byte from each round's results archive (coordination inbox/archive/); run unmodified by tests/test_0055_reviewer_obligations.py (strategy 10 of the rounds 1-6 review, 2026-11-28). 'cases' is the count each passes, from a git-less export with REVIEW_PIN set (rounds 4-6 at ca6eaadd, round 7 after its fixes); 'expected_failures' names a case that must FAIL by `builtins.AssertionError`, with the reason, the start of that assertion's message ('message_prefix'), and where recorded the reviewer file's own edit ('anchor_from_reviewer_file': each pattern's one match in the STORED file is that edit's anchor or replacement, read from the file, never typed here; the anchor must be absent from the tree and the replacement present once); round 7's R7-03 case applies the stage-2 mutant itself in memory, so its failure is that mutant's kill; round 8's two controls apply the reviewer's 'move inside' edit, whose anchor R8-01's fix removed. The wrapper judges each run from a structured record of its outcomes, never from pytest's printed text (round 8's R8-02). 'requires' names an optional extra a file's own README requires beyond mcp (round 7's startup cases construct the reference provider): the file is skipped without it, except in CI's reviewer-files job, which installs it and refuses the skip (VERACIUM_REVIEWER_EXTRAS_REQUIRED=1).",
  "files": {
+  "round10": {
+   "cases": 8,
+   "expected_skips": {
+    "test_round10_obligations.py::test_branch_index_commands_select_live_witnesses[NOTSET]": {
+     "message_prefix": "got empty parameter set",
+     "reason": "R10-02's 22 cases are parametrized at import from the rows whose witness carries a '[' with no closing ']', the defect's own shape; after the fix no row has it, so pytest reports the empty parameter set as one skip. The 22 keys the reviewer's independent.xml failed (reviewer_failed_keys) are held instead by test_the_reviewers_22_branch_index_rows_are_rows_whose_commands_collect."
+    }
+   },
+   "file": "test_round10_obligations.py",
+   "members": {
+    "round10/package/definitions/84cfebb22267fac6c5ddc05f51d2c4b64be19f63-test_0055_recogniser.py": "5c7c7187ccfe9ceb5a2a161e1bee1bdf3df04f0dc3f27e0b7236b4def153c7f4",
+    "round10/test_round10_obligations.py": "aebd25614308e91368acb53fc8ad523417af0c9cd9d5ee39b17afcc207ca4d7a"
+   },
+   "needs_xdist": true,
+   "package": {
+    "build/i9-named-runner/definitions/84cfebb22267fac6c5ddc05f51d2c4b64be19f63-test_0055_recogniser.py": {
+     "sha256": "5c7c7187ccfe9ceb5a2a161e1bee1bdf3df04f0dc3f27e0b7236b4def153c7f4",
+     "stored": "round10/package/definitions/84cfebb22267fac6c5ddc05f51d2c4b64be19f63-test_0055_recogniser.py"
+    },
+    "build/i9-named-runner/floor-3/junit.xml": {
+     "sha256": "3642d87f88ecf1fb5df09d96932a9ad63f549c5255e49322a00e88513a566098",
+     "stored": "round10/package/floor-3/junit.xml"
+    },
+    "build/i9-named-runner/floor-3/manifest.json": {
+     "sha256": "11c293e05b66c9df0d8f95e06bf1bd14e3eff806b02ee71af025c7ea2bb45851",
+     "stored": "round10/package/floor-3/manifest.json"
+    },
+    "build/i9-named-runner/i9_from_ci.py": {
+     "tree": "specs/evidence/0055/i9_from_ci.py"
+    }
+   },
+   "results_archive": "0055-round10-review-results.tar.gz",
+   "results_archive_sha256": "4be0a40c8eb6459a3680b1d18852f29b18078241051c69a7450527085cc54c7a",
+   "reviewer_failed_keys": [
+    "answer",
+    "close",
+    "correct",
+    "describe_procedures",
+    "diagnostics_preview",
+    "embed_backfill",
+    "export_memory",
+    "flush_telemetry",
+    "forget",
+    "forget_everything_confirm",
+    "forget_everything_preview",
+    "import_memory",
+    "introspect",
+    "list_entities",
+    "maintain",
+    "record_procedure",
+    "record_procedure_report",
+    "remember",
+    "report_error",
+    "self_check",
+    "source_revocations",
+    "telemetry_preview"
+   ]
+  },
   "round4": {
    "cases": 22,
    "file": "test_review_obligations.py",

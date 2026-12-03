@@ -21,6 +21,16 @@ table's own run, never asserted. A row with none is listed as such ("no discrimi
 saying why; nothing is filled in. Each row also carries the command that re-runs its witness, its result, and the
 tree it was derived at (the table's body digest and the src digest).
 
+Round 10 (R10-02): a published command must SELECT its witnesses. The witnesses are read from an actual
+`pytest --collect-only` of the inventories' test files at derive time (bound by the collection's digest), so a
+return-census `none` row names its method's collected parametrizations, never the mutation table's `[name` prefix (kept
+as its own field, `table_prefix`), which pytest cannot select. A kill is attributed to a row only on one of the row's own
+collected ids (a prefix over-matched sibling methods: `[forget` took `[forget_everything_confirm-...]`). A row with no
+witness publishes no command: `(none: no witness)` (its old command, a bare `python -m pytest -q`, ran the whole suite).
+--check parses each row's command exactly as published (shlex) and refuses a command with no node argument, a command
+whose arguments are not the row's witnesses, a `[...]` argument that is not a collected id, a function argument with no
+collected test, and a command on a row with no witness; then it collects every published argument in one real run.
+
 The invariant matrix is not a fifth inventory here: it is itself the claim-to-witness index for I1-I20, generated at
 stage time from the same table (build/gen_matrix.py).
 
@@ -37,6 +47,8 @@ import importlib.util
 import json
 import pathlib
 import re
+import shlex
+import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -46,6 +58,32 @@ TABLE = HERE / "implementation" / "mutation-table.json"
 R4, R5, R7, CB = ("tests/test_0055_r4_closure.py", "tests/test_0055_r5_closure.py", "tests/test_0055_r7_closure.py",
                   "tests/test_0055_carrier_boundaries.py")
 INVENTORIES = ("sink-index", "a5-census", "return-census", "carrier-table")
+NO_COMMAND = "(none: no witness)"
+PYTEST = ["python", "-m", "pytest", "-q"]
+COLLECTED_FILES = (R4, R5, R7, CB)
+
+
+def _pytest(args: list):
+    """A pytest child from the tree's root, its environment cleared of an enclosing run's PYTEST_ variables."""
+    import os
+    env = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST_")}
+    return subprocess.run([sys.executable, "-B", "-m", "pytest", "-p", "no:randomly", "-p", "no:cacheprovider", *args],
+                          cwd=ROOT, env=env, capture_output=True, text=True)
+
+
+def collect_ids(files=COLLECTED_FILES) -> list:
+    """The node ids an actual `pytest --collect-only` of these files gives, sorted."""
+    r = _pytest(["--collect-only", "-q", *files])
+    if r.returncode != 0:
+        raise RuntimeError(f"collection failed (exit {r.returncode}):\n{r.stdout[-800:]}{r.stderr[-400:]}")
+    return sorted(line.strip() for line in r.stdout.splitlines() if "::" in line and not line.startswith(" "))
+
+
+def selects(arg: str, ids: set) -> set:
+    """The collected ids a node argument selects: an exact id, or every parametrization of a file::function."""
+    if arg in ids:
+        return {arg}
+    return set() if "[" in arg else {i for i in ids if i.startswith(arg + "[")}
 
 
 def _strict_pairs(pairs):
@@ -97,7 +135,7 @@ def _discriminating(nodes: list, kills: dict) -> list:
     out = set()
     for want in nodes:
         for node, ids in kills.items():
-            if node == want or node.startswith(want + "["):
+            if node == want or ("[" not in want and node.startswith(want + "[")):
                 out |= {(i, node) for i in ids}
     return [{"mutant": i, "node": n} for i, n in sorted(out)]
 
@@ -140,7 +178,7 @@ def _a5_rows(kills: dict) -> list:
     return rows
 
 
-def _return_rows(kills: dict) -> list:
+def _return_rows(kills: dict, ids: set) -> list:
     sys.path.insert(0, str(ROOT / "src"))
     T = _module("bw_r5_closure", ROOT / R5)
     rows = []
@@ -149,23 +187,20 @@ def _return_rows(kills: dict) -> list:
             nodes = [f"{R5}::test_a_host_record_return_carries_the_raw_id_and_no_log_line_does[{name}]",
                      f"{R5}::test_a_host_record_method_reaches_no_outward_surface_but_through_a_screened_caller"]
         elif cls == "none":
-            nodes = [f"{R5}::test_a_none_return_carries_no_stored_shape[{name}"]
+            nodes = sorted(i for i in ids if i.startswith(f"{R5}::test_a_none_return_carries_no_stored_shape[")
+                           and i.split("[", 1)[1].split("-", 1)[0] == name)
         elif cls == "caller-echo":
             nodes = [f"{R5}::test_{name}_echoes_only_the_callers_id"] if f"test_{name}_echoes_only_the_callers_id" in \
                 _functions(R5) else [f"{R5}::test_return_census_covers_every_public_method"]
         else:                                                                     # host-supplied
             nodes = [f"{R5}::test_a_host_supplied_callable_is_the_hosts_own"]
-        disc = []
-        for n in nodes:
-            if n.endswith(f"[{name}"):                    # a parametrization whose id begins with the method name
-                disc += [{"mutant": i, "node": node} for node, ids in kills.items() if node.startswith(n) for i in ids]
-            else:
-                disc += _discriminating([n], kills)
+        disc = _discriminating(nodes, kills)
         rows.append({
             "inventory": "return-census", "key": name,
             "input_state": "a store holding a credential-shaped legacy record id, and shaped stored text",
             "boundary": f"Memory.{name}'s return", "output_state": f"carries {cls}",
-            "witnesses": [n.rstrip("[") if n.endswith(f"[{name}") else n for n in nodes], "named_mutants": [],
+            "witnesses": nodes, "named_mutants": [],
+            "table_prefix": f"{R5}::test_a_none_return_carries_no_stored_shape[{name}" if cls == "none" else None,
             "discriminating": sorted(disc, key=lambda d: (d["mutant"], d["node"])),
             "scope_limit": "what the return carries for the planted store; a host-supplied callable is the host's own",
         })
@@ -205,19 +240,21 @@ def _src_digest() -> str:
     return h.hexdigest()
 
 
-def derive() -> dict:
+def derive(ids: list | None = None) -> dict:
     table = _table()
     kills = killers(table)
-    rows = _sink_rows(kills) + _a5_rows(kills) + _return_rows(kills) + _carrier_rows(kills)
+    ids = collect_ids() if ids is None else ids
+    idset = set(ids)
+    rows = _sink_rows(kills) + _a5_rows(kills) + _return_rows(kills, idset) + _carrier_rows(kills)
     for r in rows:
-        r["command"] = "python -m pytest -q " + " ".join(f"'{w}'" for w in r["witnesses"])
+        r["command"] = shlex.join(PYTEST + r["witnesses"]) if r["witnesses"] else NO_COMMAND
         r["result"] = (f"KILLED by {len({d['mutant'] for d in r['discriminating']})} committed mutant(s)"
                        if r["discriminating"] else "no discriminating mutant")
     summary = {inv: {"rows": sum(r["inventory"] == inv for r in rows),
                      "with_mutant": sum(r["inventory"] == inv and bool(r["discriminating"]) for r in rows)}
                for inv in INVENTORIES}
     return {"about": __doc__.splitlines()[0], "table_body_sha256": table.get("body_sha256"), "src_digest": _src_digest(),
-            "summary": summary, "rows": rows}
+            "collected_sha256": hashlib.sha256("\n".join(ids).encode()).hexdigest(), "summary": summary, "rows": rows}
 
 
 def summary_line(doc: dict) -> str:
@@ -230,9 +267,10 @@ def summary_line(doc: dict) -> str:
                         for inv, s in doc["summary"].items()))
 
 
-def problems_of(doc: dict, fresh: dict) -> list:
+def problems_of(doc: dict, fresh: dict, ids: list | None = None) -> list:
     """Every way a stored index fails to hold (an empty list holds)."""
     out = []
+    idset = set(collect_ids() if ids is None else ids)
     key = lambda r: (r.get("inventory"), r.get("key"))
     have, want = [key(r) for r in doc.get("rows", [])], [key(r) for r in fresh["rows"]]
     for k in sorted(set(want) - set(have)):
@@ -242,18 +280,36 @@ def problems_of(doc: dict, fresh: dict) -> list:
     dup = sorted({k for k in have if have.count(k) > 1})
     out += [f"duplicate row: {k[0]} {k[1]}" for k in dup]
     kills = killers(_table())
-    funcs = {}
     for r in doc.get("rows", []):
-        for w in r.get("witnesses", []):
-            rel, _, name = w.partition("::")
-            fn = name.split("[")[0]
-            if rel not in funcs:
-                funcs[rel] = _functions(rel) if (ROOT / rel).exists() else set()
-            if fn not in funcs[rel]:
-                out.append(f"dead witness node: {w} ({r['inventory']} {r['key']})")
+        where = f"({r.get('inventory')} {r.get('key')})"
+        wit = r.get("witnesses", [])
+        cmd = r.get("command")
+        selected = set()
+        if not wit:
+            if cmd != NO_COMMAND:
+                out.append(f"a command on a row with no witness: {cmd!r} {where}")
+        else:
+            try:
+                argv = shlex.split(cmd or "")
+            except ValueError as e:
+                argv = []
+                out.append(f"an unparseable command: {cmd!r} ({e}) {where}")
+            nodes = argv[len(PYTEST):]
+            if argv[:len(PYTEST)] != PYTEST or not nodes:
+                out.append(f"a command with no node argument: {cmd!r} {where}")
+            elif nodes != wit:
+                out.append(f"a command whose arguments are not the row's witnesses: {cmd!r} {where}")
+            for w in sorted(set(nodes) | set(wit)):          # the published arguments AND the witness field
+                sel = selects(w, idset)
+                if not sel:
+                    out.append(f"dead witness node: {w} selects no collected test {where}")
+                selected |= sel
         for d in r.get("discriminating", []):
             if d.get("mutant") not in kills.get(d.get("node"), []):
                 out.append(f"{r['inventory']} {r['key']}: {d.get('mutant')} did not fail {d.get('node')}")
+            elif d.get("node") not in selected:
+                out.append(f"{r['inventory']} {r['key']}: {d.get('mutant')}'s node {d.get('node')} is not one of the "
+                           f"row's witness tests")
         for m in r.get("named_mutants", []):
             if not any(d["mutant"] == m for d in r.get("discriminating", [])):
                 out.append(f"{r['inventory']} {r['key']}: the named mutant {m} fails none of the row's witness nodes")
@@ -264,6 +320,15 @@ def problems_of(doc: dict, fresh: dict) -> list:
     return out
 
 
+def published_args(doc: dict) -> list:
+    """Every node argument the index publishes, read from each command exactly as written."""
+    out = set()
+    for r in doc.get("rows", []):
+        if r.get("command") and r["command"] != NO_COMMAND:
+            out |= set(shlex.split(r["command"])[len(PYTEST):])
+    return sorted(out)
+
+
 def problems() -> list:
     if not OUT.exists():
         return [f"{OUT.name} does not exist; run --write"]
@@ -271,13 +336,22 @@ def problems() -> list:
         doc = load(OUT.read_text(encoding="utf-8"))
     except ValueError as e:
         return [f"{OUT.name} is not valid: {e}"]
-    return problems_of(doc, derive())
+    ids = collect_ids()
+    probs = problems_of(doc, derive(ids), ids)
+    args = published_args(doc)
+    if args and not probs:
+        # the published arguments, collected as a reader would run them (one run; a dead one fails it)
+        r = _pytest(["--collect-only", "-q", *args])
+        if r.returncode != 0:
+            probs.append(f"the published commands do not all collect: exit {r.returncode}")
+    return probs
 
 
 def main(argv) -> int:
     if "--write" in argv:
-        doc = derive()
-        probs = problems_of(doc, doc)
+        ids = collect_ids()
+        doc = derive(ids)
+        probs = problems_of(doc, doc, ids)
         if probs:
             for p in probs:
                 print(f"REFUSED: {p}")

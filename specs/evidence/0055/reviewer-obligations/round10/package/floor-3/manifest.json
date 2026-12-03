@@ -1,0 +1,32 @@
+{
+ "argv": [
+  "pytest",
+  "-q",
+  "-p",
+  "ci_shard",
+  "--junitxml=/home/runner/work/_temp/ci-evidence/junit.xml"
+ ],
+ "exit": 0,
+ "files": {
+  "junit.xml": "3642d87f88ecf1fb5df09d96932a9ad63f549c5255e49322a00e88513a566098",
+  "pip-freeze.txt": "bf62168734b61c21b6205441a5fa8f8ff12385483a688ba8bae8c2f92c9839cf",
+  "pytest-output.txt": "1bb538d2b12614b6a3e241354cdc2ae55b0e0b239cdb3081f5fef7ba1b3cae1d",
+  "selected.txt": "ca2b66ae6fcd25d650078c88f620e99dad9cca85e311ce4b071f75d2ab72a217",
+  "shard-report.json": "6bbcd79967357ed8cebbed55d93f4b077a8d6c6abcff8c4409bac85ff5167cb4",
+  "summary-tail.txt": "a4208d9dd42a64ac90402ad2a464730608a54e8fd84794a1e391ca0ba3234b37"
+ },
+ "github_sha": "84cfebb22267fac6c5ddc05f51d2c4b64be19f63",
+ "head": "84cfebb22267fac6c5ddc05f51d2c4b64be19f63",
+ "implementation": "CPython",
+ "job": "min-deps",
+ "job_name": "pytest (pydantic floor, 3/5)",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+ "python": "3.14.10 (main, Oct 26 2026, 14:17:03) [GCC 15.2.0]",
+ "run_attempt": "1",
+ "run_id": "46966016396",
+ "shard": "3/5",
+ "workflow_blob": "4b9d955821e2680af5f0a24d1424a5a3d8ea3668",
+ "workflow_path": ".github/workflows/test.yml",
+ "workflow_ref": "veracium-ai/Veracium/.github/workflows/test.yml@refs/heads/main",
+ "workflow_sha": "84cfebb22267fac6c5ddc05f51d2c4b64be19f63"
+}

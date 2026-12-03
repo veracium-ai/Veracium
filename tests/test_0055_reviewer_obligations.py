@@ -49,10 +49,28 @@ def test_every_reviewer_file_is_byte_for_byte_its_recorded_digest():
 @pytest.fixture(scope="module")
 def pin(tmp_path_factory):
     """A git-less export of this tree, as the reviewer ran it: `src/`, `tests/` and `specs/evidence/0055/` (the 0055
-    tests read the vectors there), no repository metadata."""
+    tests read the vectors there), and `.github/shifted_clock.py` (round 10's file loads the lane's controller), no
+    repository metadata."""
     out = tmp_path_factory.mktemp("review-pin")
     for part in ("src", "tests", "specs/evidence/0055"):
         shutil.copytree(ROOT / part, out / part, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    (out / ".github").mkdir()
+    shutil.copy2(ROOT / ".github" / "shifted_clock.py", out / ".github" / "shifted_clock.py")
+    return out
+
+
+def review_package(entry: dict, out: pathlib.Path) -> pathlib.Path:
+    """The `REVIEW_PACKAGE` a reviewer file reads (round 10's: its I9 CI checker and one CI lane), assembled from the
+    entry's `package` map: a `tree` file is THIS tree's (the checker under test), a `stored` file is the reviewer-era
+    artifact kept beside the reviewer's file, byte for byte by its recorded digest."""
+    for rel, src in entry["package"].items():
+        dest = out / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if "tree" in src:
+            shutil.copy2(ROOT / src["tree"], dest)
+        else:
+            assert _sha256(HOME / src["stored"]) == src["sha256"], (rel, "the stored artifact is not its digest")
+            shutil.copy2(HOME / src["stored"], dest)
     return out
 
 
@@ -114,7 +132,9 @@ def judge(work: pathlib.Path, entry: dict, env: dict, timeout: int = 900) -> lis
     """Run `entry["file"]` in `work` (a copy of its directory) and return every way the run differs from its record;
     an empty list accepts it. Recorded: `cases`, the number that must pass; `expected_failures`, each node that must
     FAIL in its call phase by `builtins.AssertionError`, and, where recorded, whose message starts with
-    `message_prefix`. Nothing else may fail, error, skip or xfail. The verdict never reads the printed output."""
+    `message_prefix`; `expected_skips`, each node that must SKIP with a message starting with its `message_prefix`
+    (round 10: the reviewer's R10-02 parameters are read from the defect's own shape, so the fixed tree gives pytest's
+    empty-parameter-set skip). Nothing else may fail, error, skip or xfail. The verdict never reads the printed output."""
     plugin_dir = work.parent / (work.name + "-recorder")
     plugin_dir.mkdir()
     (plugin_dir / "veracium_reviewer_recorder.py").write_text(_RECORDER, encoding="utf-8")
@@ -136,7 +156,12 @@ def judge(work: pathlib.Path, entry: dict, env: dict, timeout: int = 900) -> lis
             problems.append(f"{node}: expected an AssertionError failure, got {status} {typ}")
         elif "message_prefix" in want and not (msg or "").startswith(want["message_prefix"]):
             problems.append(f"{node}: failed by an assertion other than the recorded one: {(msg or '')[:160]!r}")
-    others = {n: v for n, v in got.items() if n not in expected}
+    skips = entry.get("expected_skips") or {}
+    for node, want in skips.items():
+        status, _typ, msg = got.get(node, ("absent", None, None))
+        if status != "skipped" or not (msg or "").startswith(want["message_prefix"]):
+            problems.append(f"{node}: expected a skip ({want['message_prefix']!r}), got {status} {(msg or '')[:120]!r}")
+    others = {n: v for n, v in got.items() if n not in expected and n not in skips}
     for node, (status, typ, _msg) in sorted(others.items()):
         if status != "passed":
             problems.append(f"{node}: {status} {typ or ''}".rstrip())
@@ -168,12 +193,83 @@ def test_the_reviewer_file_passes_unmodified_in_its_own_environment(tmp_path, pi
             tree = (pin / edit["path"]).read_text(encoding="utf-8")
             assert tree.count(reviewer_literal(source, edit["absent"])) == 0, (round_, node, "anchor present")
             assert tree.count(reviewer_literal(source, edit["present"])) == 1, (round_, node, "replacement absent")
+    if entry.get("needs_xdist"):
+        # round 10's controller cases run the lane's phase 1 with `-n`: without pytest-xdist it exits 4 and those cases
+        # fail for a reason the reviewer's file does not name. [dev] declares it; its absence is refused, never skipped.
+        try:
+            import xdist  # noqa: F401
+        except ImportError:
+            pytest.fail(f"{round_} needs pytest-xdist (the [dev] extra declares it); refusing to run it without")
     work = tmp_path / "reviewer"
-    shutil.copytree(HOME / round_, work)
+    shutil.copytree(HOME / round_, work, ignore=shutil.ignore_patterns("package"))
     env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTEST_", "VERACIUM_"))}
     env.update(REVIEW_PIN=str(pin), PYTHONPATH=str(pin / "src"), PYTHONDONTWRITEBYTECODE="1")
+    if entry.get("package"):
+        env["REVIEW_PACKAGE"] = str(review_package(entry, tmp_path / "package"))
     assert judge(work, entry, env) == [], round_
 
+
+
+def _bw_index():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("gate_bw", ROOT / "specs/evidence/0055/branch_witnesses.py")
+    B = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(B)
+    return B, B.load(B.OUT.read_text(encoding="utf-8"))
+
+
+def test_the_reviewers_22_branch_index_rows_are_rows_whose_commands_collect():
+    """Round 10's R10-02 cases cannot pass after the fix (their parameters are read from the defect's own shape, so the
+    fixed tree gives one empty-parameter-set skip: the entry's `expected_skips`). So the 22 keys the reviewer's
+    independent.xml failed are held here instead. Research's stage-1 tightening: "collects" means it selects THAT key's
+    own cases. Each key's published command, split as a shell reads it, is collected alone; it must collect at least one
+    id, and every collected id must be `test_a_none_return_carries_no_stored_shape[<key>-...]`, so a command naming the
+    whole function (which would exit 0) still fails."""
+    import shlex
+    keys = DIGESTS["files"]["round10"]["reviewer_failed_keys"]
+    assert len(keys) == len(set(keys)) == 22
+    B, doc = _bw_index()
+    rows = {r["key"]: r for r in doc["rows"] if r["inventory"] == "return-census"}
+    stem = "tests/test_0055_r5_closure.py::test_a_none_return_carries_no_stored_shape["
+    for k in keys:
+        assert k in rows and rows[k]["witnesses"], k
+        argv = shlex.split(rows[k]["command"])
+        assert argv[:4] == ["python", "-m", "pytest", "-q"] and argv[4:], k
+        r = B._pytest(["--collect-only", "-q", *argv[4:]])
+        got = [line.strip() for line in r.stdout.splitlines() if "::" in line and not line.startswith(" ")]
+        assert r.returncode == 0 and got, (k, r.stdout[-600:])
+        assert all(g.startswith(stem) and g[len(stem):].split("-", 1)[0] == k for g in got), (k, got)
+
+
+def test_round_10s_expected_skip_stands_only_while_no_row_has_the_defect_shape():
+    """Research's stage-1 tightening: the skip is tied to its CONDITION, not only its text. The reviewer's parameters are
+    the rows whose witness carries a `[` with no closing `]`; the skip stands only while no row of the stored index has
+    that shape, computed over EVERY inventory (their file reads only return-census rows, so such a row in another
+    inventory would go unseen by it, not skipped)."""
+    _, doc = _bw_index()
+    shaped = [(r["inventory"], r["key"], w) for r in doc["rows"] for w in r["witnesses"] if "[" in w and not w.endswith("]")]
+    assert shaped == [], shaped[:5]
+
+
+def test_round_10s_record_with_another_skip_reason_is_refused(tmp_path, pin):
+    """Research's stage-1 control on the REAL record: round 10's run, judged against its record with the expected skip's
+    reason replaced, is refused (the allowance is that entry's, for that reason only)."""
+    pytest.importorskip("mcp")
+    try:
+        import xdist  # noqa: F401 - [dev] declares it; refused, never skipped (as the round-10 case above)
+    except ImportError:
+        pytest.fail("round 10's record needs pytest-xdist (the [dev] extra declares it)")
+    import copy
+    entry = copy.deepcopy(DIGESTS["files"]["round10"])
+    (node,) = entry["expected_skips"]
+    entry["expected_skips"][node]["message_prefix"] = "a different reason"
+    work = tmp_path / "reviewer"
+    shutil.copytree(HOME / "round10", work, ignore=shutil.ignore_patterns("package"))
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTEST_", "VERACIUM_"))}
+    env.update(REVIEW_PIN=str(pin), PYTHONPATH=str(pin / "src"), PYTHONDONTWRITEBYTECODE="1",
+               REVIEW_PACKAGE=str(review_package(entry, tmp_path / "package")))
+    problems = judge(work, entry, env)
+    assert any(p.startswith(f"{node}: expected a skip ('a different reason'), got skipped") for p in problems), problems
 
 # ==== R8-02's controls: the judgment at any width, and its refusals ===================================================
 
@@ -184,7 +280,7 @@ _EXPECTED_BODY = "    assert value == 'w'\n"
 _PASSING_BODY = "    assert True\n"
 
 
-def _synthetic(tmp_path, expected_body=_EXPECTED_BODY, passing_body=_PASSING_BODY, prelude=""):
+def _synthetic(tmp_path, expected_body=_EXPECTED_BODY, passing_body=_PASSING_BODY, prelude="", skip_body=None):
     """A stand-in reviewer file: one case that must fail by its recorded assertion (with a node id long enough for
     pytest to truncate its summary line), and one case that must pass."""
     work = tmp_path / "reviewer"
@@ -194,9 +290,12 @@ def _synthetic(tmp_path, expected_body=_EXPECTED_BODY, passing_body=_PASSING_BOD
         f"@pytest.mark.parametrize('value', ['{_LONG}'], ids=['{_LONG}'])\n"     # an explicit id: kept whole by every pytest
         "def test_an_expected_failure_whose_node_id_is_long_enough_for_pytest_to_truncate_its_summary_line(value):\n"
         + expected_body +
-        "def test_the_case_that_passes():\n" + passing_body)
+        "def test_the_case_that_passes():\n" + passing_body
+        + ("def test_the_case_that_skips():\n" + skip_body if skip_body is not None else ""))
     entry = {"file": "test_synthetic.py", "cases": 1,
              "expected_failures": {_EXPECTED: {"reason": "synthetic", "message_prefix": "assert 'vvvv"}}}
+    if skip_body is not None:
+        entry["expected_skips"] = {"test_synthetic.py::test_the_case_that_skips": {"message_prefix": "the recorded"}}
     env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTEST_", "VERACIUM_"))}
     return work, entry, env
 
@@ -222,7 +321,16 @@ _FORGED = {
                               "failed by an assertion other than the recorded one"),
     "an-extra-case-skips": ({"passing_body": "    pytest.skip('environment')\n"}, "skipped"),
     "an-extra-case-fails": ({"passing_body": "    assert 1 == 2\n"}, "failed"),
+    # round 10's expected skip: only its node, only for its recorded reason
+    "an-expected-skip-for-another-reason": ({"skip_body": "    pytest.skip('a different reason')\n"},
+                                            "expected a skip ('the recorded'), got skipped"),
+    "an-expected-skip-that-runs": ({"skip_body": "    assert True\n"}, "expected a skip ('the recorded'), got passed"),
 }
+
+
+def test_an_expected_skip_with_its_recorded_reason_is_accepted(tmp_path):
+    work, entry, env = _synthetic(tmp_path, skip_body="    pytest.skip('the recorded reason')\n")
+    assert judge(work, entry, env) == []
 
 
 @pytest.mark.parametrize("forged", sorted(_FORGED))

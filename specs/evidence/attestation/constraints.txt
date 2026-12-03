@@ -22,6 +22,8 @@ colorama==0.4.6 ; sys_platform == 'win32'
     # via pytest
 cryptography==50.0.2
     # via pyjwt
+execnet==2.1.2
+    # via pytest-xdist
 h11==0.16.0
     # via
     #   httpcore
@@ -67,7 +69,10 @@ pytest==9.1.1
     # via
     #   veracium (pyproject.toml)
     #   pytest-randomly
+    #   pytest-xdist
 pytest-randomly==5.0.0
+    # via veracium (pyproject.toml)
+pytest-xdist==3.8.0
     # via veracium (pyproject.toml)
 python-dotenv==1.2.4
     # via pydantic-settings
