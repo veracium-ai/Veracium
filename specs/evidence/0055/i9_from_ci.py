@@ -110,7 +110,7 @@ def limit_for(d: dict, case: str) -> float:
     return d["label_ratio_limit"] if d["label_cases"] and case in d["label_cases"] else d["ratio_limit"]
 
 
-def _pairs(pairs):
+def _strict_pairs(pairs):
     out = {}
     for k, v in pairs:
         if k in out:
@@ -124,7 +124,7 @@ def _refuse_constant(name):
 
 
 def strict_loads(text):
-    return json.loads(text, object_pairs_hook=_pairs, parse_constant=_refuse_constant)
+    return json.loads(text, object_pairs_hook=_strict_pairs, parse_constant=_refuse_constant)
 
 
 def _fp(x):

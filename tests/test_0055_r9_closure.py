@@ -343,6 +343,15 @@ def transform_sites(path: str, text: str) -> list:
 
 _WHITESPACE_WITNESS = "only a non-emptiness witness; the sentinel check beside it reads the untransformed capture"
 DECLARED = {
+    # round 10's RETURN: the stored gate's R10-02 companion reads pytest's `--collect-only -q` listing, one node id per
+    # line; the ids themselves are what it checks (each must be its key's own case), not an output's content
+    ("tests/test_0055_reviewer_obligations.py", "test_the_reviewers_22_branch_index_rows_are_rows_whose_commands_collect",
+     "strip", "line.strip()"): "parses pytest's collected-id listing; the ids are the subject, not a content capture",
+    ("tests/test_0055_reviewer_obligations.py", "test_the_reviewers_22_branch_index_rows_are_rows_whose_commands_collect",
+     "filtered-comprehension", "[line.strip() for line in r.stdout.splitlines() if '::' in line and (not line.startswith(' '))]"):
+        "selects the node-id lines of pytest's collected-id listing; the ids are the subject, not a content capture",
+    ("tests/test_0055_reviewer_obligations.py", "test_the_reviewers_22_branch_index_rows_are_rows_whose_commands_collect",
+     "slice", "g[len(stem):]"): "reads a collected id's parameter part to match it to its key; the id is the subject",
     ("tests/test_0055_carrier_sweep.py", "_sweep", "strip", "r.stdout.strip()"):
         "parses the child's verdict line; the content checks run inside the child",
     ("tests/test_0055_r5_closure.py", "test_the_cli_recall_verb_prints_no_planted_shape", "strip", "out.out.strip()"):
