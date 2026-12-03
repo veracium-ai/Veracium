@@ -23,6 +23,7 @@ Exit 0 iff the control passed and the verdict is exact. Writes <dir>/verdict.jso
 from __future__ import annotations
 
 import argparse
+import collections
 import datetime
 import json
 import os
@@ -103,7 +104,8 @@ def control(lib: str, shift: str) -> dict:
 
 # The deadline gate's own wording for an obligation past its date (specs/retrospective_debt.py's `problems`): only this
 # condition is expected; any other problem it reports (a malformed deferral, a supersession without its fields) is not
-# a legitimate wall-clock read and stays unexpected (R10-03, the reviewer's answer 4).
+# a legitimate wall-clock read, and judge refuses it by name even when an overdue obligation is reported beside it
+# (R10-03, the reviewer's answer 4; the both-at-once cell from round 10's stage 2).
 OBLIGATION = re.compile(r"^([0-9a-f]{7,40}) due \d{4}-\d{2}-\d{2}")
 
 
@@ -216,18 +218,33 @@ def _token(ident: str):
     return re.compile(rf"(?<![0-9A-Fa-f]){re.escape(ident)}(?![0-9A-Fa-f])")
 
 
+def _count(v) -> bool:
+    """A count or a status as a process reports it: an int, never a bool (False == 0 and True == 1 compare equal)."""
+    return type(v) is int and v >= 0
+
+
 def process_problems(failed, collected=None) -> list:
     """What makes a run not a result: refused or missing exit statuses, missing JUnit, a status the JUnit contradicts,
-    and (when given) a collection the phases' JUnit does not account for."""
+    a failure set the phase records do not account for, and (when given) a collection that did not exit 0 or that the
+    phases' JUnit does not account for. Every status and count must be an int (round 10's stage 2: `"exit": false`
+    passed `!= 0`), and every field is read with .get, so a record missing one is refused, never a KeyError."""
     if not isinstance(failed, SuiteResult):
         return ["no process record: the result is not run_suite's (its exit statuses are unknown)"]
     out = []
-    if [p["phase"] for p in failed.phases] != [1, 2]:
-        out.append(f"phases {[p['phase'] for p in failed.phases]}, not [1, 2]")
+    if [p.get("phase") for p in failed.phases] != [1, 2]:
+        out.append(f"phases {[p.get('phase') for p in failed.phases]}, not [1, 2]")
     for p in failed.phases:
-        n, code = p["phase"], p["exit"]
+        n, code = p.get("phase"), p.get("exit")
         if p.get("refused"):
             out.append(f"phase {n}: {p['refused']}")
+            continue
+        bad = [k for k in ("cases", "failed") if not _count(p.get(k))]
+        if type(code) is not int:                        # a status may be negative (a signal), never a bool
+            bad.insert(0, "exit")
+        if type(p.get("junit")) is not bool:
+            bad.append("junit")
+        if bad:
+            out.append(f"phase {n}: its record's {bad} are not a process's values ({p})")
             continue
         if code not in COMPLETED_EXITS:
             out.append(f"phase {n} exited {code} ({REFUSED_EXITS.get(code, 'not a pytest result')})")
@@ -237,19 +254,27 @@ def process_problems(failed, collected=None) -> list:
             out.append(f"phase {n} exited 1 with no failed case in its JUnit")
         elif code == 0 and p["failed"]:
             out.append(f"phase {n} exited 0 with {p['failed']} failed case(s) in its JUnit")
+    by_phase = collections.Counter(f.get("phase") if isinstance(f, dict) else None for f in failed.failures.values())
+    recorded = {p.get("phase"): p.get("failed") for p in failed.phases if not p.get("refused")}
+    if set(failed) != set(failed.failures) or by_phase != collections.Counter(
+            {n: k for n, k in recorded.items() if k}):
+        out.append(f"the failure set {dict(by_phase)} is not the phases' recorded failures {recorded}")
     if collected is not None:
         for p in failed.phases:
-            c = collected.get(p["phase"]) or {}
-            if c.get("collected") is None or c.get("errors"):
-                out.append(f"phase {p['phase']}: its collection did not complete ({c})")
-            elif c["collected"] != p["cases"]:
-                out.append(f"phase {p['phase']}: {p['cases']} JUnit cases for {c['collected']} collected")
+            c = collected.get(p.get("phase")) or {}
+            if c.get("exit") != 0 or type(c.get("exit")) is not int or not _count(c.get("collected")) \
+                    or not _count(c.get("errors")) or c.get("errors"):
+                out.append(f"phase {p.get('phase')}: its collection did not complete ({c})")
+            elif c["collected"] != p.get("cases"):
+                out.append(f"phase {p.get('phase')}: {p.get('cases')} JUnit cases for {c['collected']} collected")
     return out
 
 
-def judge(failed, expected: dict, collected=None) -> dict:
+def judge(failed, expected: dict, collected=None, other_problems=()) -> dict:
     """Exact: the run is a completed result, every failure is expected, every expected node failed, and each expected
-    failure names its overdue obligation(s) as tokens. An expected failure with no obligation identity is refused."""
+    failure names its overdue obligation(s) as tokens. An expected failure with no obligation identity is refused, and
+    so is any deadline-gate problem other than an overdue obligation (`other_problems`, from expected_failures): the
+    expected nodes' failure would otherwise carry it unseen beside the obligation it names (round 10's stage 2)."""
     failed_set = set(failed)
     unexpected = sorted(failed_set - set(expected))
     stale = sorted(set(expected) - failed_set)
@@ -265,6 +290,8 @@ def judge(failed, expected: dict, collected=None) -> dict:
         missing = [o for o in obs if not _token(o).search(text)]
         if missing:
             causes.append(f"{node}: its failure does not name the overdue obligation(s) {missing}")
+    for prob in other_problems:
+        causes.append(f"the deadline gate reports a problem that is not an overdue obligation: {prob}")
     green = not unexpected and not stale and not process and not causes
     return {"green": green, "unexpected": unexpected, "expected_but_passed": stale, "failed": sorted(failed_set),
             "expected": expected, "process_problems": process, "cause_problems": causes,
@@ -300,7 +327,7 @@ def main(argv=None) -> int:
     for p in failed.phases:
         print(f"phase {p['phase']}: exit {p['exit']}; JUnit {'present' if p['junit'] else 'MISSING'}; "
               f"{p['cases']} cases, {p['failed']} failed")
-    v = judge(failed, exp["expected"], collected)
+    v = judge(failed, exp["expected"], collected, exp["other_problems"])
     v.update(control=ctl, shift=a.shift, deadline_problems=exp["deadline_problems"],
              overdue_obligations=exp["overdue_obligations"], other_problems=exp["other_problems"])
     (out / "verdict.json").write_text(json.dumps(v, indent=1, sort_keys=True) + "\n")

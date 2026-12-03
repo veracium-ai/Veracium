@@ -113,10 +113,10 @@ def test_an_expectation_without_an_obligation_identity_is_refused():
 def test_the_collection_must_be_the_junit_cases_with_no_errors():
     L = _lane()
     r = _result(L, {}, cases=(5, 2))
-    assert L.judge(r, {}, {1: {"collected": 5, "errors": 0}, 2: {"collected": 2, "errors": 0}})["green"]
-    v = L.judge(r, {}, {1: {"collected": 5, "errors": 0}, 2: {"collected": 3, "errors": 0}})
+    assert L.judge(r, {}, {1: {"exit": 0, "collected": 5, "errors": 0}, 2: {"exit": 0, "collected": 2, "errors": 0}})["green"]
+    v = L.judge(r, {}, {1: {"exit": 0, "collected": 5, "errors": 0}, 2: {"exit": 0, "collected": 3, "errors": 0}})
     assert v["process_problems"] == ["phase 2: 2 JUnit cases for 3 collected"]
-    v = L.judge(r, {}, {1: {"collected": 5, "errors": 1}, 2: {"collected": 2, "errors": 0}})
+    v = L.judge(r, {}, {1: {"exit": 0, "collected": 5, "errors": 1}, 2: {"exit": 0, "collected": 2, "errors": 0}})
     assert v["process_problems"][0].startswith("phase 1: its collection did not complete")
 
 
@@ -214,6 +214,100 @@ def test_a_real_failure_for_the_expected_cause_is_green_and_for_another_cause_re
     (root / "tests/test_first.py").write_text(f"def test_first():\n    assert False, '{OB} due 2026-08-07'\n")
     r = L.run_suite("", "+30d", out, "1")
     assert L.judge(r, _exp(node))["green"]
+
+
+OTHER = "0041-P3: deferral row malformed (no supersession fields)"
+
+
+@pytest.mark.parametrize("overdue,other", [(False, False), (True, False), (False, True), (True, True)])
+def test_a_deadline_problem_other_than_an_overdue_obligation_is_refused_in_every_cell(overdue, other):
+    """Round 10's stage 2 (research, nit 1): judge never read `other_problems`, so with an overdue obligation AND
+    another deadline-gate problem the expected nodes failed naming the obligation and the lane read GREEN. The whole
+    overdue x other matrix: green only where no other problem is reported."""
+    L = _lane()
+    failures = {A: f"AssertionError: ['{OB} due 2026-08-07', '{OTHER}']"} if overdue or other else {}
+    r = _result(L, failures, exits=(1 if failures else 0, 0))
+    v = L.judge(r, _exp(A) if overdue else {}, None, [OTHER] if other else [])
+    assert v["green"] is (not other), v
+    if other:
+        assert f"the deadline gate reports a problem that is not an overdue obligation: {OTHER}" in v["cause_problems"]
+
+
+def _main_with(L, monkeypatch, tmp_path, other):
+    """main end to end with every child stubbed: what main hands judge is what is under test."""
+    monkeypatch.setattr(L, "control", lambda lib, shift: {"passed": True, "got": {}, "wanted_today": None})
+    monkeypatch.setattr(L, "planted_fixture", lambda lib, shift, out: {
+        "passed": True, "passes_at_plus0": True, "fails_at_shift": True})
+    problems = [f"{OB} due 2026-08-07"] + ([OTHER] if other else [])
+    monkeypatch.setattr(L, "expected_failures", lambda lib, shift: {
+        "deadline_problems": problems, "overdue_obligations": [OB], "other_problems": problems[1:],
+        "expected": _exp(A)})
+    monkeypatch.setattr(L, "collect", lambda lib, shift: {1: {"exit": 0, "collected": 5, "errors": 0},
+                                                          2: {"exit": 0, "collected": 2, "errors": 0}})
+    monkeypatch.setattr(L, "run_suite", lambda lib, shift, out, w: _result(
+        L, {A: f"AssertionError: {problems}"}, exits=(1, 0)))
+    rc = L.main(["--libfaketime", "x", "--out", str(tmp_path)])
+    return rc, __import__("json").loads((tmp_path / "verdict.json").read_text())
+
+
+def test_main_hands_the_other_deadline_problems_to_the_judge(tmp_path, monkeypatch):
+    L = _lane()
+    rc, v = _main_with(L, monkeypatch, tmp_path, other=False)
+    assert rc == 0 and v["green"] is True
+    rc, v = _main_with(L, monkeypatch, tmp_path, other=True)
+    assert rc == 1 and v["green"] is False and v["other_problems"] == [OTHER] and any(
+        OTHER in c for c in v["cause_problems"])
+
+
+@pytest.mark.parametrize("field,value", [(f, v) for f in ("exit", "junit", "cases", "failed")
+                                         for v in (False, True, None, "0", 0.0, "missing")
+                                         if not (f == "junit" and type(v) is bool)])   # a bool is junit's own type
+def test_a_phase_record_whose_values_are_not_a_processs_is_refused(field, value):
+    """Round 10's stage 2 (research, nit 2): `"exit": false` passed `!= 0`, since False == 0. Every status and count
+    must be an int (never a bool), JUnit presence a bool, and a missing field is refused rather than raising."""
+    L = _lane()
+    good = {"exit": 0, "junit": True, "cases": 5, "failed": 0}
+    r = _result(L, {})
+    rec = dict(r.phases[0])
+    if value == "missing":
+        del rec[field]
+    else:
+        rec[field] = value
+    v = L.judge(L.SuiteResult({}, [rec, r.phases[1]]), {})
+    assert not v["green"] and any(p.startswith("phase 1: its record's") for p in v["process_problems"]), v
+    assert good == {k: r.phases[0][k] for k in good}
+
+
+@pytest.mark.parametrize("field", ["exit", "collected", "errors"])
+@pytest.mark.parametrize("value", [False, None, "0", 0.0, "missing", 2])
+def test_a_collection_record_that_is_not_a_clean_collection_is_refused(field, value):
+    L = _lane()
+    r = _result(L, {}, cases=(5, 2))
+    c = {1: {"exit": 0, "collected": 5, "errors": 0}, 2: {"exit": 0, "collected": 2, "errors": 0}}
+    assert L.judge(r, {}, c)["green"]
+    if value == "missing":
+        del c[1][field]
+    else:
+        c[1][field] = value
+    if (field, value) == ("collected", 2):
+        want = "phase 1: 5 JUnit cases for 2 collected"
+    else:
+        want = "phase 1: its collection did not complete"
+    v = L.judge(r, {}, c)
+    assert not v["green"] and any(p.startswith(want) for p in v["process_problems"]), v
+
+
+def test_a_failure_set_the_phase_records_do_not_account_for_is_refused():
+    L = _lane()
+    ok = _result(L, {A: f"{OB} due"}, exits=(1, 0))
+    assert L.judge(ok, _exp(A))["green"]
+    phases = [dict(p) for p in ok.phases]
+    phases[0]["failed"] = 2                                          # the record claims a failure the set lacks
+    v = L.judge(L.SuiteResult(ok.failures, phases), _exp(A))
+    assert not v["green"] and any(p.startswith("the failure set") for p in v["process_problems"])
+    stray = {A: {"phase": 3, "text": f"{OB} due"}}                    # a failure in no phase
+    v = L.judge(L.SuiteResult(stray, [dict(p) for p in ok.phases]), _exp(A))
+    assert not v["green"] and any(p.startswith("the failure set") for p in v["process_problems"])
 
 
 def test_the_control_fails_when_the_shift_did_not_apply():
