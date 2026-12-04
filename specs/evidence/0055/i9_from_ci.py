@@ -13,12 +13,18 @@ the sizes, the ratio limit and its floor, the wall ceiling, the per-case label l
 one, and the `test_i9_` test functions. A lane is checked against that definition and nothing else:
 
 - the JUnit is bound by its own key in the manifest (`files["junit.xml"]` equals its sha256); the manifest names the
-  pin as its commit and head, and the job exited 0; the record is one strict-JSON document (no duplicate keys, no NaN
-  or Infinity) from the named runner;
-- every `test_i9_` function the pin defines is in the lane, and every `test_i9_` case there passed;
-- the record's constants are the pin's: ratio_limit, floor_s, ceiling_s and, when the pin has per-case limits, the
-  label cases and their limit (a pin without them is read under the single-limit rule: no record may carry them);
-- the rows are EXACTLY the pin's cases, each once: a missing case, a duplicate and an extra case are refused;
+  pin as its commit and head, and the job exited the integer 0 (never `false`, `0.0` or a string, which Python
+  compares equal to 0: round 11's R11-02); the manifest and the record are each one strict-JSON object (no duplicate
+  keys, no NaN or Infinity), the record from the named runner;
+- every `test_i9_` function the pin defines is in the lane, and every `test_i9_` case there occurs ONCE by its identity
+  (classname, name) and passed: a repeated identity is refused, and a nonpassing occurrence is reported whatever comes
+  before or after it (round 11's R11-01: the last occurrence stood for the others, so a clean duplicate erased a failure);
+- every value is the pin's AS THE PIN WRITES IT (equal and of one type, recursively: an int never stands for the pin's
+  float, nor a float for its int): the record's constants are the pin's ratio_limit, floor_s, ceiling_s and, when the
+  pin has per-case limits, the label cases and their limit (a pin without them is read under the single-limit rule: no
+  record may carry them);
+- the rows are EXACTLY the pin's cases, each once, each named by a string: a missing case, a duplicate and an extra case
+  are refused, and a case that is not a string makes the record invalid;
 - every row has the pin's sizes, three finite positive wall medians and three finite positive CPU minima, at least
   five rounds, and the pin's own limit for that case; its stored ratios lie in the interval the stored CPU minima and
   their rounding allow (4 decimals on the minima, 2 on the ratios: [(c4 - e)/(c1 + e), (c4 + e)/(c1 - e)] with
@@ -33,6 +39,7 @@ Usage: python3 -I -B i9_from_ci.py <pin> [<the pin's tests/test_0055_recogniser.
 from __future__ import annotations
 
 import ast
+import collections
 import hashlib
 import json
 import math
@@ -44,7 +51,7 @@ RATIO_HALF_UNIT = 0.005 + 1e-9      # round(ratio, 2)
 CPU_HALF_UNIT = 0.00005              # round(cpu_min_s, 4)
 MIN_ROUNDS = 5
 REASONS = ("junit-not-bound", "commit", "job-exit", "record-count", "record-invalid", "not-named-runner",
-           "test-missing", "test-not-passed", "constant", "case-missing", "case-duplicate", "case-extra", "sizes",
+           "test-missing", "test-not-passed", "test-duplicate", "constant", "case-missing", "case-duplicate", "case-extra", "sizes",
            "median", "cpu", "rounds", "case-limit", "ratio-unsound", "over-limit", "over-ceiling")
 
 
@@ -131,6 +138,14 @@ def _fp(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) and x > 0
 
 
+def _same(a, b):
+    """Equal AND of one type, recursively: JSON's `false`, `0.0` and `6` compare equal to 0 and 6.0 in Python, and a
+    record is only the pin's when it states the pin's values as the pin writes them (round 11's R11-02)."""
+    if isinstance(b, list):
+        return isinstance(a, list) and len(a) == len(b) and all(_same(x, y) for x, y in zip(a, b))
+    return type(a) is type(b) and a == b
+
+
 def _three_fp(v):
     return isinstance(v, list) and len(v) == 3 and all(map(_fp, v))
 
@@ -151,7 +166,7 @@ def _in_interval(stored, lo_cpu, hi_cpu):
 def row_problems(c: dict, d: dict, named_runner: bool, floor_s: float, ceiling_s: float) -> list:
     """Why one measurement row does not hold, each with its reason key."""
     name, out = c.get("case"), []
-    if c.get("sizes_bytes") != d["sizes"]:
+    if not _same(c.get("sizes_bytes"), d["sizes"]):
         out.append(f"sizes: {name}: {c.get('sizes_bytes')} is not the pin's {d['sizes']}")
     if not _three_fp(c.get("median_s")):
         out.append(f"median: {name}: median_s {c.get('median_s')} is not three finite positive measurements")
@@ -165,7 +180,7 @@ def row_problems(c: dict, d: dict, named_runner: bool, floor_s: float, ceiling_s
     if d["label_cases"] is None:
         if "ratio_limit" in c:
             out.append(f"case-limit: {name}: a per-case ratio_limit under the pin's single-limit rule")
-    elif c.get("ratio_limit") != want:
+    elif not _same(c.get("ratio_limit"), want):
         out.append(f"case-limit: {name}: ratio_limit {c.get('ratio_limit')} is not the pin's {want}")
     if _three_fp(cpu):
         if not _in_interval(c.get("ratio"), cpu[1], cpu[2]):
@@ -183,35 +198,53 @@ def row_problems(c: dict, d: dict, named_runner: bool, floor_s: float, ceiling_s
 def lane_problems(pin: str, d: dict, lane: pathlib.Path):
     """(problems, the lane's record or None, the JUnit's sha256, the manifest). Every problem starts with its reason."""
     j = lane / "junit.xml"
-    m = strict_loads((lane / "manifest.json").read_text(encoding="utf-8"))
     h = hashlib.sha256(j.read_bytes()).hexdigest()
     out = []
+    try:
+        m = strict_loads((lane / "manifest.json").read_text(encoding="utf-8"))
+    except ValueError as e:
+        m = {}
+        out.append(f"record-invalid: the manifest is not strict JSON: {e}")
+    if not isinstance(m, dict):
+        out.append(f"record-invalid: the manifest is a {type(m).__name__}, not an object")
+        m = {}
     files = m.get("files")
     if not (isinstance(files, dict) and files.get("junit.xml") == h):
         out.append(f"junit-not-bound: the manifest's files[\"junit.xml\"] is not the JUnit's sha256 {h}")
     if m.get("github_sha") != pin or m.get("head") != pin:
         out.append(f"commit: the manifest names {m.get('github_sha')} / {m.get('head')}, not the pin {pin}")
-    if m.get("exit") != 0:
-        out.append(f"job-exit: the job exited {m.get('exit')}")
+    if not _same(m.get("exit"), 0):                      # an int 0: never false, 0.0, "0" or missing (R11-02)
+        out.append(f"job-exit: the job exited {m.get('exit')!r}, not the integer 0")
     root = ET.parse(j).getroot()
     rec = []
     for p in root.iter("property"):
         if p.get("name") == "veracium_0055_i9":
             try:
-                rec.append(strict_loads(p.get("value")))
+                v = strict_loads(p.get("value") or "")
             except ValueError as e:
                 out.append(f"record-invalid: {e}")
-    tests = {}
+                continue
+            if not isinstance(v, dict):
+                out.append(f"record-invalid: the I9 record is a {type(v).__name__}, not an object")
+                continue
+            rec.append(v)
+    # Every occurrence of an I9 testcase counts, keyed by its identity (classname, name). A repeated identity is
+    # refused, and a nonpassing occurrence is reported whatever comes before or after it: the last occurrence never
+    # stands for the others (round 11's R11-01: a later passing duplicate erased an earlier failure).
+    seen, bad = collections.Counter(), set()
     for tc in root.iter("testcase"):
         if tc.get("classname") == "tests.test_0055_recogniser" and tc.get("name", "").startswith("test_i9_"):
-            tests[tc.get("name")] = not any(x.tag in ("failure", "error", "skipped") for x in tc)
-    have = {n.split("[", 1)[0] for n in tests}
+            seen[tc.get("name")] += 1
+            if any(x.tag in ("failure", "error", "skipped") for x in tc):
+                bad.add(tc.get("name"))
+    have = {n.split("[", 1)[0] for n in seen}
     for t in d["tests"]:
         if t not in have:
             out.append(f"test-missing: {t} is not in the lane")
-    for n, ok in sorted(tests.items()):
-        if not ok:
-            out.append(f"test-not-passed: {n}")
+    for n in sorted(n for n, k in seen.items() if k > 1):
+        out.append(f"test-duplicate: tests.test_0055_recogniser::{n} occurs {seen[n]} times")
+    for n in sorted(bad):
+        out.append(f"test-not-passed: {n}")
     if len(rec) != 1:
         if not any(p.startswith("record-invalid") for p in out):
             out.append(f"record-count: {len(rec)} I9 records, not one")
@@ -220,16 +253,16 @@ def lane_problems(pin: str, d: dict, lane: pathlib.Path):
     if r.get("named_runner") is not True:
         out.append("not-named-runner: the record was not taken on the named runner")
     for key in ("ratio_limit", "floor_s", "ceiling_s"):
-        if r.get(key) != d[key]:
+        if not _same(r.get(key), d[key]):
             out.append(f"constant: the record's {key} {r.get(key)} is not the pin's {d[key]}")
     if d["label_cases"] is None:
         for key in ("label_cases", "label_ratio_limit"):
             if key in r:
                 out.append(f"constant: the record carries {key} under the pin's single-limit rule")
     else:
-        if r.get("label_cases") != d["label_cases"]:
+        if not _same(r.get("label_cases"), d["label_cases"]):
             out.append(f"constant: the record's label_cases {r.get('label_cases')} are not the pin's {d['label_cases']}")
-        if r.get("label_ratio_limit") != d["label_ratio_limit"]:
+        if not _same(r.get("label_ratio_limit"), d["label_ratio_limit"]):
             out.append(f"constant: the record's label_ratio_limit {r.get('label_ratio_limit')} is not the pin's "
                        f"{d['label_ratio_limit']}")
     rows = r.get("cases")
@@ -237,6 +270,9 @@ def lane_problems(pin: str, d: dict, lane: pathlib.Path):
         out.append("record-invalid: cases is not a list of rows")
         return out, r, h, m
     names = [c.get("case") for c in rows]
+    if not all(type(n) is str for n in names):
+        out.append(f"record-invalid: a row's case is not a string: {[n for n in names if type(n) is not str]!r}")
+        return out, r, h, m
     for n in sorted({n for n in names if names.count(n) > 1}, key=str):
         out.append(f"case-duplicate: {n} has {names.count(n)} rows")
     for n in d["cases"]:
@@ -255,7 +291,8 @@ def report(pin: str, d: dict, lane: pathlib.Path) -> tuple:
     lines = [f"== {lane.name}: job {m.get('job_name')!r}; exit {m.get('exit')}; commit {m.get('github_sha')}; "
              f"junit sha256 {h}; {len(probs)} problem(s); {'OK' if not probs else 'FAIL'}"]
     lines += [f"   PROBLEM {p}" for p in probs]
-    if r is not None and isinstance(r.get("cases"), list):
+    rows = r.get("cases") if r is not None else None
+    if isinstance(rows, list) and all(isinstance(c, dict) and type(c.get("case")) is str for c in rows):
         lines.append(f"   runner: {r.get('cpu_model')}, {r.get('cpus')} CPUs, {r.get('machine')}, Python {r.get('python')}; "
                      f"named_runner {r.get('named_runner')}; shard {r.get('ci_shard')}")
         lines.append(f"   asserted: 4 MiB / 1 MiB CPU ratio <= its limit where the 4 MiB CPU >= {d['floor_s']} s; "

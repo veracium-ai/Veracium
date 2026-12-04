@@ -258,4 +258,5 @@ def test_every_refusal_reason_is_declared(C):
     covered = set().union(*(w for _, w in DAMAGES.values()))
     assert covered <= set(C.REASONS)
     assert set(C.REASONS) - covered == {"junit-not-bound", "commit", "job-exit", "record-count", "record-invalid",
-                                        "test-missing", "test-not-passed"}
+                                        "test-missing", "test-not-passed",
+                                        "test-duplicate"}     # round 11's R11-01: tests/test_0055_r11_closure.py

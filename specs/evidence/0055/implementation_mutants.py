@@ -40,7 +40,9 @@ CELL_FILES = ("tests/test_0055_invariants.py", "tests/test_0055_recogniser.py", 
               # round 9's RETURN (R9-01, R9-02): the raw-stream and label-evidence controls
               "tests/test_0055_r9_closure.py",
               # round 10's RETURN (R10-01..03): the CI I9 checker, the branch-witness index, the shifted-clock lane
-              "tests/test_0055_r10_closure.py", "tests/test_0055_branch_witnesses.py", "tests/test_shifted_clock_lane.py")
+              "tests/test_0055_r10_closure.py", "tests/test_0055_branch_witnesses.py", "tests/test_shifted_clock_lane.py",
+              # round 11's RETURN (R11-01, R11-02): the I9 checker's testcase identities and value types, and the class
+              "tests/test_0055_r11_closure.py")
 MUTATED = ("src/veracium/credentials.py", "src/veracium/__init__.py", "src/veracium/ingest.py",
            "src/veracium/portability.py", "src/veracium/proactive.py", "src/veracium/store/sqlite.py",
            "src/veracium/mcp_server.py", "src/veracium/graph.py", "src/veracium/cli.py", "src/veracium/semantic.py",
@@ -682,6 +684,11 @@ _CI = "specs/evidence/0055/i9_from_ci.py"
 _IDX = "specs/evidence/0055/branch_witnesses.py"
 _LANE = ".github/shifted_clock.py"
 _INV = "tests/test_0055_invariants.py::"
+_R11 = "tests/test_0055_r11_closure.py::"
+_REP = _R11 + "test_a_repeated_i9_testcase_never_hides_a_nonpassing_occurrence["
+_TYP = _R11 + "test_a_value_not_written_as_the_pin_writes_it_is_refused["
+_LRP = _R11 + "test_the_lane_refuses_a_repeated_node_in_its_junit["
+_GOC = _R11 + "test_the_gates_outcomes_never_let_a_later_pass_erase_a_failed_call["
 MUTANTS += [
     ("R8-01-setup-outside-boundary", "product", "src/veracium/credentials.py",
      [("    try:\n        install_outward_hooks()\n        if setup is not None:\n            setup()\n        return body(argv)\n",
@@ -776,7 +783,7 @@ MUTANTS += [
      [_DMG + "extra_case]", _R10 + "test_the_case_set_is_bound_to_the_pin"], [_DMG + "missing_case]"], None,
      "a row for a case the pin does not name is accepted, so the case set is not bound to the pin (research's stage 1)"),
     ("R10-01-ci-sizes-unchecked", "fixture", _CI,
-     [('    if c.get("sizes_bytes") != d["sizes"]:', '    if c.get("sizes_bytes") is None:')],
+     [('    if not _same(c.get("sizes_bytes"), d["sizes"]):', '    if c.get("sizes_bytes") is None:')],
      [_DMG + "wrong_sizes]"], [_DMG + "negative_wall]"], None,
      "a row measured at other sizes ([1, 2, 3]) reads OK (R10-01)"),
     ("R10-01-ci-wall-unchecked", "fixture", _CI,
@@ -912,6 +919,64 @@ MUTANTS += [
       _INV + "test_a_short_secret_is_found_as_a_token_and_never_inside_another[seed-id]"],
      [_INV + "test_a_short_secret_is_found_as_a_token_and_never_inside_another[pin-sentence]"], None,
      "a PIN read anywhere it occurs, a timestamp's fraction included (the chance collision af2659ce met)"),
+    # round 11's RETURN: R11-01 (a repeated I9 testcase), R11-02 (a non-integer exit) and the class (research's
+    # stage-1 read bbf1ad90). Each row restores one defect; the reviewer's own file, stored in the gate, kills the two
+    # named ones as well
+    ("R11-01-ci-last-occurrence-wins", "fixture", _CI,
+     [('            seen[tc.get("name")] += 1\n            if any(x.tag in ("failure", "error", "skipped") for x in tc):\n'
+       '                bad.add(tc.get("name"))\n',
+       '            seen[tc.get("name")] = 1\n            if any(x.tag in ("failure", "error", "skipped") for x in tc):\n'
+       '                bad.add(tc.get("name"))\n            else:\n                bad.discard(tc.get("name"))\n')],
+     [_REP + "failure-nonpassing_then_passed]", _REP + "error-nonpassing_then_passed]",
+      _REP + "skipped-nonpassing_then_passed]", _R11 + "test_a_repeated_i9_testcase_is_refused_even_when_both_pass",
+      _RWO + "test_the_reviewer_file_passes_unmodified_in_its_own_environment[round11]"],
+     [_R11 + "test_a_single_nonpassing_i9_testcase_is_not_passed"], None,
+     "the checker keeps an I9 testcase's last occurrence: a later clean duplicate erases a failure (R11-01's defect)"),
+    ("R11-02-ci-exit-compared-loosely", "fixture", _CI,
+     [('    if not _same(m.get("exit"), 0):', '    if m.get("exit") != 0:')],
+     [_R11 + "test_the_manifest_exit_is_the_integer_zero[False]", _R11 + "test_the_manifest_exit_is_the_integer_zero[0.0]",
+      _RWO + "test_the_reviewer_file_passes_unmodified_in_its_own_environment[round11]"],
+     [_R11 + "test_the_manifest_exit_is_the_integer_zero[1]"], None,
+     "the manifest's exit compared with `!= 0`, so `false` and `0.0` read as a clean job (R11-02's defect)"),
+    ("R11-class-ci-sizes-loose", "fixture", _CI,
+     [('    if not _same(c.get("sizes_bytes"), d["sizes"]):', '    if c.get("sizes_bytes") != d["sizes"]:')],
+     [_TYP + "sizes-floats]"], [_TYP + "sizes-strings]"], None,
+     "a row's sizes as floats equal the pin's ints (research's stage-1 probe)"),
+    ("R11-class-ci-row-limit-loose", "fixture", _CI,
+     [('    elif not _same(c.get("ratio_limit"), want):', '    elif c.get("ratio_limit") != want:')],
+     [_TYP + "row-limit-int]"], [_TYP + "sizes-strings]"], None,
+     "a row's limit written as another number type passes as the pin's (research's stage-1 probe)"),
+    ("R11-class-ci-constants-loose", "fixture", _CI,
+     [('        if not _same(r.get(key), d[key]):', '        if r.get(key) != d[key]:')],
+     [_TYP + "ratio_limit-int]", _TYP + "ceiling_s-int]"], [_TYP + "floor_s-string]"], None,
+     "the record's constants compared by value alone: `6` stands for the pin's `6.0` (R11-02's class, recursed)"),
+    ("R11-class-ci-case-type-unchecked", "fixture", _CI,
+     [('    if not all(type(n) is str for n in names):', '    if False:')],
+     [_R11 + "test_a_row_whose_case_is_not_a_string_is_record_invalid_and_never_raises[7]",
+      _R11 + "test_a_row_whose_case_is_not_a_string_is_record_invalid_and_never_raises[None]"],
+     [_R11 + "test_the_valid_lane_holds"], None,
+     "a row's case need not be a string (a list crashed the checker; an int reads as an extra case)"),
+    ("R11-class-lane-repeats-folded", "fixture", _LANE,
+     [('    return failures, cases, sorted(n for n, k in seen.items() if k > 1)', '    return failures, cases, []')],
+     [_LRP + "failed-then-passed]", _LRP + "token-then-other-cause]", _LRP + "passed-twice]"],
+     [_R11 + "test_a_once_only_junit_reports_no_repeat_and_judges_green"], None,
+     "the lane folds a repeated node into one entry, so a second cause hides behind the first (R11-01's class)"),
+    ("R11-class-lane-last-failure-text", "fixture", _LANE,
+     [('            failures.setdefault(node, {"phase": phase, "text": (f.get("message") or "") + "\\n" + (f.text or "")})',
+       '            failures[node] = {"phase": phase, "text": (f.get("message") or "") + "\\n" + (f.text or "")}')],
+     [_R11 + "test_the_lane_keeps_the_first_failure_text_of_a_node"],
+     [_R11 + "test_a_once_only_junit_reports_no_repeat_and_judges_green"], None,
+     "a node's second failure text replaces its first (the shape research's stage 1 named in read_junit)"),
+    ("R11-class-lane-repeats-not-judged", "fixture", _LANE,
+     [('        if p["duplicates"]:', '        if False:')],
+     [_LRP + "failed-then-passed]", _LRP + "other-cause-then-token]"],
+     [_R11 + "test_a_once_only_junit_reports_no_repeat_and_judges_green"], None,
+     "read_junit reports the repeat, but the judge never refuses it"),
+    ("R11-class-gate-outcomes-pass-erases-failure", "fixture", "tests/test_0055_reviewer_obligations.py",
+     [('        if prior and prior[0] == "failed" and r["when"] == "call" and r["outcome"] == "passed" and not r["xfail"]:\n'
+       '            continue\n', '')],
+     [_GOC + "failed-then-passed]", _GOC + "rerun-after-teardown]"], [_GOC + "passed-then-failed]"], None,
+     "the stored gate reads a failed call followed by a passed call as passed (research's stage-1 item 4)"),
     # the stored gate's expected skip (round 10's reviewer file): only its node, only for its recorded reason
     ("R10-gate-expected-skip-any-reason", "fixture", "tests/test_0055_reviewer_obligations.py",
      [('        if status != "skipped" or not (msg or "").startswith(want["message_prefix"]):', '        if status != "skipped":')],

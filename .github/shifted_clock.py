@@ -145,17 +145,21 @@ REFUSED_EXITS = {2: "interrupted", 3: "internal error", 4: "usage error", 5: "no
 
 
 def read_junit(xml_path: pathlib.Path, phase: int):
-    """(failures: node -> {phase, text}, the number of test cases) from one phase's JUnit file."""
-    failures, cases = {}, 0
+    """(failures: node -> {phase, text}, the number of test cases, the node ids that occur more than once) from one
+    phase's JUnit file. A repeated node id is returned, never folded: keyed by node, a second failure's text would
+    replace the first's, so an expected node that failed twice could pass the token check on one cause while the other
+    carried another (round 11's R11-01 class). judge refuses any repeat, passing or failing."""
+    failures, cases, seen = {}, 0, collections.Counter()
     for tc in ET.parse(xml_path).getroot().iter("testcase"):
         cases += 1
+        seen[tc.get("classname", "").replace(".", "/") + ".py::" + tc.get("name", "")] += 1
         f = tc.find("failure")
         if f is None:
             f = tc.find("error")
         if f is not None:
             node = tc.get("classname", "").replace(".", "/") + ".py::" + tc.get("name", "")
-            failures[node] = {"phase": phase, "text": (f.get("message") or "") + "\n" + (f.text or "")}
-    return failures, cases
+            failures.setdefault(node, {"phase": phase, "text": (f.get("message") or "") + "\n" + (f.text or "")})
+    return failures, cases, sorted(n for n, k in seen.items() if k > 1)
 
 
 class SuiteResult(frozenset):
@@ -180,15 +184,15 @@ def run_suite(lib: str, shift: str, out: pathlib.Path, workers: str) -> SuiteRes
         xml = out / f"p{phase}.xml"
         xml.unlink(missing_ok=True)
         if phase == 2 and not seam:
-            phases.append({"phase": 2, "exit": None, "junit": False, "cases": 0, "failed": 0,
+            phases.append({"phase": 2, "exit": None, "junit": False, "cases": 0, "failed": 0, "duplicates": [],
                            "refused": "no phase-2 files: an empty file list would run the whole suite again"})
             continue
         with open(out / f"p{phase}.out", "w") as fh:
             r = subprocess.run(base + args + [f"--junitxml={xml}"], cwd=ROOT, env=env, stdout=fh,
                                stderr=subprocess.STDOUT)
-        rec = {"phase": phase, "exit": r.returncode, "junit": xml.exists(), "cases": 0, "failed": 0}
+        rec = {"phase": phase, "exit": r.returncode, "junit": xml.exists(), "cases": 0, "failed": 0, "duplicates": []}
         if rec["junit"]:
-            f, rec["cases"] = read_junit(xml, phase)
+            f, rec["cases"], rec["duplicates"] = read_junit(xml, phase)
             rec["failed"] = len(f)
             failures.update(f)
         phases.append(rec)
@@ -227,7 +231,9 @@ def process_problems(failed, collected=None) -> list:
     """What makes a run not a result: refused or missing exit statuses, missing JUnit, a status the JUnit contradicts,
     a failure set the phase records do not account for, and (when given) a collection that did not exit 0 or that the
     phases' JUnit does not account for. Every status and count must be an int (round 10's stage 2: `"exit": false`
-    passed `!= 0`), and every field is read with .get, so a record missing one is refused, never a KeyError."""
+    passed `!= 0`), and every field is read with .get, so a record missing one is refused, never a KeyError. A phase
+    whose JUnit repeats a test case (`duplicates`, from read_junit) is refused whatever the repeat's outcomes (round
+    11's R11-01 class: one occurrence must never stand for another)."""
     if not isinstance(failed, SuiteResult):
         return ["no process record: the result is not run_suite's (its exit statuses are unknown)"]
     out = []
@@ -243,11 +249,15 @@ def process_problems(failed, collected=None) -> list:
             bad.insert(0, "exit")
         if type(p.get("junit")) is not bool:
             bad.append("junit")
+        if not (isinstance(p.get("duplicates"), list) and all(type(x) is str for x in p["duplicates"])):
+            bad.append("duplicates")
         if bad:
             out.append(f"phase {n}: its record's {bad} are not a process's values ({p})")
             continue
         if code not in COMPLETED_EXITS:
             out.append(f"phase {n} exited {code} ({REFUSED_EXITS.get(code, 'not a pytest result')})")
+        if p["duplicates"]:
+            out.append(f"phase {n}: its JUnit repeats test case(s) {p['duplicates']}; each must occur once")
         if not p["junit"]:
             out.append(f"phase {n} wrote no JUnit file")
         elif code == 1 and not p["failed"]:

@@ -109,11 +109,15 @@ def reviewer_literal(source: str, pattern: str) -> str:
 
 def outcomes(records: list) -> dict:
     """{node: (status, type, message)} from the recorder's phases: `error` for a setup or teardown failure, `skipped`
-    or `xfailed` where pytest said so, else the call's `passed` or `failed` (with its exception's type and message)."""
+    or `xfailed` where pytest said so, else the call's `passed` or `failed` (with its exception's type and message).
+    A nonpassing status is never replaced by a later `passed`: a second call record for one node (a rerun) cannot erase
+    a failed call, in either order (round 11's R11-01, the same shape as the I9 checker's testcase map)."""
     out = {}
     for r in records:
         node, prior = r["node"], out.get(r["node"])
         if prior and prior[0] in ("error", "skipped", "xfailed"):
+            continue
+        if prior and prior[0] == "failed" and r["when"] == "call" and r["outcome"] == "passed" and not r["xfail"]:
             continue
         if r["xfail"]:
             out[node] = ("xfailed", r["type"], r["message"])

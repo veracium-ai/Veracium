@@ -59,6 +59,25 @@
     "telemetry_preview"
    ]
   },
+  "round11": {
+   "cases": 10,
+   "file": "test_round11_obligations.py",
+   "members": {
+    "round11/test_round11_obligations.py": "ca2757235a13a4707b2b0133b079ff18743847c0c996bce8501fa9494410ce7b"
+   },
+   "package": {
+    "build/i9-named-runner/floor-2/junit.xml": {
+     "sha256": "d928b346c26e4453c0d3e421a8f7d04fd0958148243d89de805054a6c5670d96",
+     "stored": "round11/package/floor-2/junit.xml"
+    },
+    "build/i9-named-runner/floor-2/manifest.json": {
+     "sha256": "e8467b9af760ad614dee738beac8698bcf2087fa90b98837f8cae154496d93e9",
+     "stored": "round11/package/floor-2/manifest.json"
+    }
+   },
+   "results_archive": "0055-round11-review-results.tar.gz",
+   "results_archive_sha256": "460a982b22e098a6229fbdbd0a09b09dd4ba95ec60bd1f5513a64e100ef7a728"
+  },
   "round4": {
    "cases": 22,
    "file": "test_review_obligations.py",

@@ -35,8 +35,8 @@ OB = "ea2e1ab"
 def _result(L, failures: dict, exits=(0, 0), cases=(5, 2)):
     """A SuiteResult as run_suite builds it: `failures` maps node -> failure text, all in phase 1."""
     f = {n: {"phase": 1, "text": t} for n, t in failures.items()}
-    phases = [{"phase": 1, "exit": exits[0], "junit": True, "cases": cases[0], "failed": len(f)},
-              {"phase": 2, "exit": exits[1], "junit": True, "cases": cases[1], "failed": 0}]
+    phases = [{"phase": 1, "exit": exits[0], "junit": True, "cases": cases[0], "failed": len(f), "duplicates": []},
+              {"phase": 2, "exit": exits[1], "junit": True, "cases": cases[1], "failed": 0, "duplicates": []}]
     return L.SuiteResult(f, phases)
 
 
@@ -266,7 +266,7 @@ def test_a_phase_record_whose_values_are_not_a_processs_is_refused(field, value)
     """Round 10's stage 2 (research, nit 2): `"exit": false` passed `!= 0`, since False == 0. Every status and count
     must be an int (never a bool), JUnit presence a bool, and a missing field is refused rather than raising."""
     L = _lane()
-    good = {"exit": 0, "junit": True, "cases": 5, "failed": 0}
+    good = {"exit": 0, "junit": True, "cases": 5, "failed": 0, "duplicates": []}
     r = _result(L, {})
     rec = dict(r.phases[0])
     if value == "missing":
