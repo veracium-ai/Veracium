@@ -127,7 +127,14 @@ def _dump_digest(db: str) -> str:
     return hashlib.sha256(_dump(db).encode()).hexdigest()
 
 
-_SEEDED = [0]
+# ONE counter per process, however many times this module is loaded. Sibling files load it by path under their own
+# names (tests/test_0055_r4_closure.py, _r5_, _r6_, support_0055_i19.py), and each load used to get its own counter,
+# so two loads both minted `e-seed000001`. A test that seeds one store through one load and an import source through
+# another (test_0055_r5_closure's `import_memory` rows) then imported an edge whose id the destination already held
+# with other content, and was refused, whenever no earlier test had advanced either counter: run alone, as the
+# branch-witness index publishes it (found at round 11's pin). The list lives in sys.modules under a fixed name.
+_SEEDED = vars(sys.modules.setdefault("_veracium_test_0055_seed_counter",
+                                     type(sys)("_veracium_test_0055_seed_counter"))).setdefault("counter", [0])
 
 
 def _seed_edge(mem, uid="u", text="I live in Denver"):
