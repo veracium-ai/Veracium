@@ -200,9 +200,9 @@ _DISPOSITIONED = {
 }
 
 
-def _episode_text_consumers():
+def _episode_text_consumers(root=SRC):
     found = set()
-    for f in sorted(SRC.rglob("*.py")):
+    for f in sorted(root.rglob("*.py")):
         text = f.read_text()
         if re.search(r"\.summary\b", text) or re.search(
                 r"episodes\s*\(", text):
@@ -226,13 +226,21 @@ def test_episode_text_consumers_are_exhaustive():
 def test_the_inventory_gate_bites(tmp_path):
     """The ADVERSARIAL FIXTURE: an unguarded consumer reading only
     `ep.summary` must FAIL the sweep. A gate nobody has watched fail is a
-    gate nobody has tested."""
-    rogue = SRC / "zz_rogue_consumer_fixture.py"
-    rogue.write_text('def leak(eps):\n    return "\\n".join(ep.summary for ep in eps)\n')
-    try:
-        undispositioned = _episode_text_consumers() - _DISPOSITIONED
-        assert "zz_rogue_consumer_fixture.py" in undispositioned, (
-            "the sweep did NOT catch an unguarded ep.summary consumer — "
-            "N15's gate is decorative")
-    finally:
-        rogue.unlink()
+    gate nobody has tested.
+
+    The fixture is planted in a COPY of src/veracium, never the live tree
+    (2026-12-04, a 0055 round-12 gating suite: under xdist this test's file
+    in the live src/ was listed by test_0048_decay_bounds's gate on another
+    worker and gone before it was read, FileNotFoundError; 40 tests glob
+    src/). The copy also shows the live tree, unplanted, is clean."""
+    import shutil
+    copy = tmp_path / "veracium"
+    shutil.copytree(SRC, copy, ignore=shutil.ignore_patterns("__pycache__"))
+    assert _episode_text_consumers(copy) == _episode_text_consumers()
+    (copy / "zz_rogue_consumer_fixture.py").write_text(
+        'def leak(eps):\n    return "\\n".join(ep.summary for ep in eps)\n')
+    undispositioned = _episode_text_consumers(copy) - _DISPOSITIONED
+    assert "zz_rogue_consumer_fixture.py" in undispositioned, (
+        "the sweep did NOT catch an unguarded ep.summary consumer — "
+        "N15's gate is decorative")
+    assert not (SRC / "zz_rogue_consumer_fixture.py").exists()
