@@ -977,6 +977,14 @@ MUTANTS += [
        '            continue\n', '')],
      [_GOC + "failed-then-passed]", _GOC + "rerun-after-teardown]"], [_GOC + "passed-then-failed]"], None,
      "the stored gate reads a failed call followed by a passed call as passed (research's stage-1 item 4)"),
+    ("R11s2-gate-repeated-phase-accepted", "fixture", "tests/test_0055_reviewer_obligations.py",
+     [('    problems = repeated_phases(records)\n', '    problems = []\n')],
+     [_RWO + "test_the_judgment_refuses_each_forged_run[a-rerun-crash-then-the-assertion]",
+      _RWO + "test_the_judgment_refuses_each_forged_run[a-rerun-failed-then-skipped]",
+      _RWO + "test_the_judgment_refuses_each_forged_run[a-rerun-skipped-then-failed]"],
+     [_RWO + "test_the_judgment_refuses_each_forged_run[an-extra-case-fails]"], None,
+     "the gate judges a rerun by its later record: a crash then the expected assertion reads as the assertion, and a "
+     "failure beside the expected skip reads as the skip (research's stage 2, a427800a)"),
     # the stored gate's expected skip (round 10's reviewer file): only its node, only for its recorded reason
     ("R10-gate-expected-skip-any-reason", "fixture", "tests/test_0055_reviewer_obligations.py",
      [('        if status != "skipped" or not (msg or "").startswith(want["message_prefix"]):', '        if status != "skipped":')],

@@ -15,7 +15,10 @@ The class, each held below by a damaged copy that must be refused for its OWN re
   - a row's case is a string, else `record-invalid` (research: a list crashed the checker with a TypeError), and a
     record or manifest that is not a JSON object is refused the same way rather than raising;
   - the shifted-clock lane's `read_junit` had the same keyed-by-node shape (a second failure's text replaced the
-    first's), and the stored gate's `outcomes()` read a failed call followed by a passed call as `passed`.
+    first's), and the stored gate's `outcomes()` read a failed call followed by a passed call as `passed`;
+  - research's stage 2 (a427800a): `outcomes()` still let a later NONPASSING record stand for an earlier one (a crash
+    then the expected assertion; a failure beside the expected skip), so the gate now refuses any repeated phase
+    record outright (`repeated_phases`), as the checker and the lane refuse a repeated testcase.
 """
 from __future__ import annotations
 
@@ -302,3 +305,23 @@ def _call(outcome, when="call", xfail=False):
 def test_the_gates_outcomes_never_let_a_later_pass_erase_a_failed_call(G, records, want):
     """Research's stage-1 item 4: outcomes() kept error, skipped and xfailed against a later record, but not failed."""
     assert G.outcomes(records)["t.py::a"][0] == want
+
+
+# round 11's stage 2 (research a427800a): the gate refuses a repeated phase record whatever its outcomes, as the
+# checker and the lane refuse a repeated testcase (v0.5.17's "the same rule")
+@pytest.mark.parametrize("records", [
+    [dict(_call("failed"), type="builtins.TypeError"), _call("failed")],
+    [_call("failed"), dict(_call("failed"), type="builtins.TypeError")],
+    [_call("failed"), _call("skipped")],
+    [_call("skipped"), _call("failed")],
+    [_call("failed"), _call("passed")],
+    [_call("passed", "setup"), _call("passed", "setup"), _call("passed")],
+], ids=["crash-then-assertion", "assertion-then-crash", "failed-then-skipped", "skipped-then-failed",
+        "failed-then-passed", "setup-twice"])
+def test_the_gate_refuses_any_repeated_phase_record(G, records):
+    probs = G.repeated_phases(records)
+    assert len(probs) == 1 and "recorded 2 times" in probs[0], probs
+
+
+def test_one_record_per_phase_is_not_a_repeat(G):
+    assert G.repeated_phases([_call("passed", "setup"), _call("failed"), _call("passed", "teardown")]) == []

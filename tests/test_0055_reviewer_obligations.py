@@ -14,6 +14,7 @@ assertion, with nothing else failing (round 7's R7-03 case applies the stage-2 m
 from __future__ import annotations
 
 import ast
+import collections
 import hashlib
 import json
 import os
@@ -132,6 +133,17 @@ def outcomes(records: list) -> dict:
     return out
 
 
+def repeated_phases(records: list) -> list:
+    """Every (node, phase) the recorder saw more than once, as a refusal. One run of each case is the record: a rerun's
+    later record never stands for an earlier one, whatever either outcome was (round 11's stage 2, research a427800a:
+    outcomes() kept a `failed` only against a later `passed`, so a TypeError call then an AssertionError call read as
+    the expected assertion, and failed then skipped read as the expected skip). The I9 checker and the lane refuse a
+    repeated testcase the same way (v0.5.17)."""
+    seen = collections.Counter((r["node"], r["when"]) for r in records)
+    return [f"{node}: its {when} phase was recorded {n} times; one run of each case is the record"
+            for (node, when), n in sorted(seen.items()) if n > 1]
+
+
 def judge(work: pathlib.Path, entry: dict, env: dict, timeout: int = 900) -> list:
     """Run `entry["file"]` in `work` (a copy of its directory) and return every way the run differs from its record;
     an empty list accepts it. Recorded: `cases`, the number that must pass; `expected_failures`, each node that must
@@ -150,10 +162,11 @@ def judge(work: pathlib.Path, entry: dict, env: dict, timeout: int = 900) -> lis
                        cwd=work, env=env, capture_output=True, text=True, timeout=timeout)
     if not record.exists():
         return [f"no outcome record (exit {r.returncode}): {r.stderr[-600:]}"]
-    got = outcomes(json.loads(record.read_text(encoding="utf-8")))
+    records = json.loads(record.read_text(encoding="utf-8"))
+    got = outcomes(records)
     expected = {node: (v if isinstance(v, dict) else {"reason": v}) for node, v in
                 (entry.get("expected_failures") or {}).items()}
-    problems = []
+    problems = repeated_phases(records)
     for node, want in expected.items():
         status, typ, msg = got.get(node, ("absent", None, None))
         if status != "failed" or typ != "builtins.AssertionError":
@@ -284,7 +297,8 @@ _EXPECTED_BODY = "    assert value == 'w'\n"
 _PASSING_BODY = "    assert True\n"
 
 
-def _synthetic(tmp_path, expected_body=_EXPECTED_BODY, passing_body=_PASSING_BODY, prelude="", skip_body=None):
+def _synthetic(tmp_path, expected_body=_EXPECTED_BODY, passing_body=_PASSING_BODY, prelude="", skip_body=None,
+               conftest=None):
     """A stand-in reviewer file: one case that must fail by its recorded assertion (with a node id long enough for
     pytest to truncate its summary line), and one case that must pass."""
     work = tmp_path / "reviewer"
@@ -296,6 +310,8 @@ def _synthetic(tmp_path, expected_body=_EXPECTED_BODY, passing_body=_PASSING_BOD
         + expected_body +
         "def test_the_case_that_passes():\n" + passing_body
         + ("def test_the_case_that_skips():\n" + skip_body if skip_body is not None else ""))
+    if conftest is not None:
+        (work / "conftest.py").write_text(conftest)
     entry = {"file": "test_synthetic.py", "cases": 1,
              "expected_failures": {_EXPECTED: {"reason": "synthetic", "message_prefix": "assert 'vvvv"}}}
     if skip_body is not None:
@@ -316,6 +332,19 @@ _ERRORING_FIXTURE = ("@pytest.fixture(autouse=True)\n"
                      "def broken(request):\n"
                      "    if 'expected_failure' in request.node.name:\n"
                      "        raise RuntimeError('setup')\n")
+# A rerun, made real: each item's whole protocol runs twice, as a rerun plugin would, so the recorder sees two records
+# for each of its phases. Nothing installed here reruns (stage 2: no rerun plugin), so the control supplies one.
+_RERUN = """import pytest
+from _pytest.runner import runtestprotocol
+@pytest.hookimpl(tryfirst=True)
+def pytest_runtest_protocol(item, nextitem):
+    item.ihook.pytest_runtest_logstart(nodeid=item.nodeid, location=item.location)
+    runtestprotocol(item, nextitem=None, log=True)
+    runtestprotocol(item, nextitem=nextitem, log=True)
+    item.ihook.pytest_runtest_logfinish(nodeid=item.nodeid, location=item.location)
+    return True
+"""
+
 _FORGED = {
     # what is forged: (keyword edits to the synthetic file, the reason the judgment must give)
     "expected-raises-a-non-assertion": ({"expected_body": "    raise RuntimeError('not an assertion')\n"},
@@ -329,6 +358,20 @@ _FORGED = {
     "an-expected-skip-for-another-reason": ({"skip_body": "    pytest.skip('a different reason')\n"},
                                             "expected a skip ('the recorded'), got skipped"),
     "an-expected-skip-that-runs": ({"skip_body": "    assert True\n"}, "expected a skip ('the recorded'), got passed"),
+    # round 11's stage 2: a case run twice (a rerun, made real by _RERUN's protocol hook) is refused whatever its two
+    # outcomes, in both orders: a crash then the expected assertion, the reverse, and a failure beside the expected skip
+    "a-rerun-crash-then-the-assertion": ({"conftest": _RERUN, "prelude": "_N = [0]\n", "expected_body": (
+        "    _N[0] += 1\n    if _N[0] == 1:\n        raise TypeError('the first run crashed')\n    assert value == 'w'\n")},
+        "phase was recorded 2 times"),
+    "a-rerun-the-assertion-then-a-crash": ({"conftest": _RERUN, "prelude": "_N = [0]\n", "expected_body": (
+        "    _N[0] += 1\n    if _N[0] == 2:\n        raise TypeError('the second run crashed')\n    assert value == 'w'\n")},
+        "phase was recorded 2 times"),
+    "a-rerun-failed-then-skipped": ({"conftest": _RERUN, "prelude": "_S = [0]\n", "skip_body": (
+        "    _S[0] += 1\n    assert _S[0] != 1, 'the first run failed'\n    pytest.skip('the recorded reason')\n")},
+        "phase was recorded 2 times"),
+    "a-rerun-skipped-then-failed": ({"conftest": _RERUN, "prelude": "_S = [0]\n", "skip_body": (
+        "    _S[0] += 1\n    assert _S[0] != 2, 'the second run failed'\n    pytest.skip('the recorded reason')\n")},
+        "phase was recorded 2 times"),
 }
 
 
