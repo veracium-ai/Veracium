@@ -1522,6 +1522,9 @@ def test_no_plain_json_load_at_evidence_boundaries():
         # 2026-12-03, 0055 round 10's RETURN: the reviewer's round-10 file, stored the same way (its three reads parse the
         # branch index it reads and the I9 record it forges into a lane; the CI checker under test reads strictly)
         "0055/reviewer-obligations/round10/test_round10_obligations.py": (3, REVIEWER_FILE),
+        # 2026-12-04, 0055 round 11's RETURN: the reviewer's round-11 file, stored the same way (its two reads parse the
+        # I9 record and the manifest of the lane it damages; the CI checker under test reads both strictly)
+        "0055/reviewer-obligations/round11/test_round11_obligations.py": (2, REVIEWER_FILE),
         "0051/holdout-h5/merge_h5.py": (1, HOLDOUT_0051),
     }
     bad = []
