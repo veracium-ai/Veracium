@@ -14,6 +14,7 @@ import asyncio
 import hashlib
 import importlib.util
 import json
+import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -43,11 +44,50 @@ NEAR_MISS = [(rid, t) for rid, g, t, e in V.ROWS if g == "near-miss"]
 ZW = "​"
 
 
+#: A value under seven characters (the PINs "4821", "7351", "0042") occurs by chance inside ids, hex digests and
+#: timestamps (CI 46922628222 found "7351" inside the timestamp "16:22:50.735169"). It is matched only as a whole
+#: token, with no letter or digit on either side (round 11, I12's carried class fix, research's digit boundary widened
+#: to letters: across 200,000 random sha256 digests a digit-only boundary matched a PIN in 72, this one in 0). That is
+#: sound only while no plant puts a short value beside a letter or a digit, which
+#: test_no_plant_puts_a_short_secret_beside_a_letter_or_digit holds.
+SHORT_SECRET = 7
+_SHORT_RE = {sv: re.compile(rf"(?<![0-9A-Za-z]){re.escape(sv)}(?![0-9A-Za-z])") for sv in V.SECRET_VALUES
+             if len(sv) < SHORT_SECRET}
+
+
 def _secrets_in(text: str, *, short: bool = True) -> list:
-    """The table's secret values present in `text`. A value under seven characters (the PINs, "4821") occurs by chance
-    inside ids and hex digests, so `short=False` leaves those out; `_stored_text` checks them where text is stored."""
+    """The table's secret values present in `text`: a long value anywhere, a short one (under SHORT_SECRET characters)
+    only as a whole token (`_SHORT_RE`). `short=False` leaves the short values out altogether, for a text that is
+    nothing but ids and digests (`_dump`); `_stored_text` checks them where text is stored."""
     flat = text.replace(ZW, "")
-    return [sv for sv in V.SECRET_VALUES if (short or len(sv) >= 7) and sv in flat]
+    return [sv for sv in V.SECRET_VALUES
+            if (sv in flat if len(sv) >= SHORT_SECRET else short and _SHORT_RE[sv].search(flat))]
+
+
+def test_no_plant_puts_a_short_secret_beside_a_letter_or_digit():
+    """The guard `_SHORT_RE` rests on: every place a vectors text holds a short secret, it is a whole token, so the
+    boundary match can never miss a planted value. The vectors' strings are read wherever they are, never listed."""
+    texts = set()
+    for name in dir(V):
+        val = getattr(V, name)
+        for x in (val if isinstance(val, (list, tuple)) else [val]):
+            texts.update(y for y in (x if isinstance(x, tuple) else [x]) if isinstance(y, str))
+    occurrences = [(t, m) for t in texts for sv in _SHORT_RE for m in re.finditer(re.escape(sv), t)]
+    assert occurrences, "no plant holds a short secret, so the guard proves nothing"
+    beside = [t[max(0, m.start() - 8):m.end() + 8] for t, m in occurrences
+              if t[m.start() - 1:m.start()].isalnum() or t[m.end():m.end() + 1].isalnum()]
+    assert beside == [], beside
+
+
+@pytest.mark.parametrize("text,found", [
+    ("my PIN is 7351.", ["7351"]), ("pin:4821", ["4821"]), ("code 0042\n", ["0042"]), ("(7351)", ["7351"]),
+    ("why at 16:22:50.735169", []), ("sha c7351f0a9e", []), ("e-seed00004821", []), ("v1.0042b", []), ("x73510", []),
+], ids=["pin-sentence", "pin-colon", "pin-newline", "pin-parens", "timestamp", "hex-digest", "seed-id", "version",
+        "digit-run"])
+def test_a_short_secret_is_found_as_a_token_and_never_inside_another(text, found):
+    """The boundary in both directions: a planted PIN is found beside punctuation and space, and the chance forms the
+    suite met or can meet (a timestamp's fraction, a hex digest, an id, a version) are not read as one."""
+    assert _secrets_in(text) == found
 
 
 def _stored_text(db: str) -> str:
@@ -400,12 +440,11 @@ def test_i7_no_legacy_credential_reaches_a_model_or_a_tool_result(tmp_path):
     from veracium import compile as _compile
     _compile.compile_wiki(mem.store, stub, "u", mem.config.relations)
     payloads = [p for _role, p in stub.prompts] + embedded + results
-    # short=False (2026-12-02, CI 46922628222's floor 1/5 went red here): this test plants no short secret (hunter2, the
-    # GitHub token, the Stripe key), and its payloads carry ids, digests and timestamps, where a four-digit PIN of the
-    # table occurs by chance: the red run found "7351" inside why's timeline timestamp "16:22:50.735169". The PINs are
-    # checked where they are planted (I12's prompts, and _leaks' stored text).
+    # The short values are checked too (round 11): `_secrets_in` matches a PIN only as a whole token, so the chance
+    # collision that turned CI 46922628222's floor 1/5 red here ("7351" inside the timestamp "16:22:50.735169") no
+    # longer reads as one; af2659ce had left them out with short=False.
     for p in payloads:
-        assert not _secrets_in(p, short=False) and V.STRIPE not in p, p[:200]
+        assert not _secrets_in(p) and V.STRIPE not in p, p[:200]
     mem.close()
 
 

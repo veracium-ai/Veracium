@@ -62,7 +62,9 @@ FIXTURE_MUTATED = ("tests/test_0055_r5_closure.py",
                    "tests/test_0055_r7_closure.py", "specs/evidence/0055/i9_label_evidence.py",
                    # round 10's RETURN: the CI I9 checker (R10-01), the index (R10-02), the lane's controller (R10-03)
                    "specs/evidence/0055/i9_from_ci.py", "specs/evidence/0055/branch_witnesses.py",
-                   ".github/shifted_clock.py")
+                   ".github/shifted_clock.py",
+                   # round 11: I12's carried class fix, the short-secret token match (a cell file, so digested already)
+                   "tests/test_0055_invariants.py")
 DIGESTED = MUTATED + CELL_FILES + ("tests/support_0055_i19.py", "specs/evidence/0055/digests.json",
                                    "specs/evidence/0055/i9_label_evidence.py", "specs/evidence/0055/i9_label_evidence.json",
                                    "specs/evidence/0055/vectors.py", "specs/evidence/mutation_protocol.py",
@@ -679,6 +681,7 @@ _LN = "tests/test_shifted_clock_lane.py::"
 _CI = "specs/evidence/0055/i9_from_ci.py"
 _IDX = "specs/evidence/0055/branch_witnesses.py"
 _LANE = ".github/shifted_clock.py"
+_INV = "tests/test_0055_invariants.py::"
 MUTANTS += [
     ("R8-01-setup-outside-boundary", "product", "src/veracium/credentials.py",
      [("    try:\n        install_outward_hooks()\n        if setup is not None:\n            setup()\n        return body(argv)\n",
@@ -896,6 +899,19 @@ MUTANTS += [
      [_LN + "test_a_failure_set_the_phase_records_do_not_account_for_is_refused"],
      [_LN + "test_the_verdict_is_green_only_when_the_failures_are_exactly_the_expected_ones"], None,
      "a failure set the phase records do not account for (a count claimed, a failure in no phase) is judged"),
+    # round 11: I12's carried class fix. A short secret matches only as a whole token; each row weakens the boundary
+    ("R11-I12-short-digit-boundary", "fixture", "tests/test_0055_invariants.py",
+     [('rf"(?<![0-9A-Za-z]){re.escape(sv)}(?![0-9A-Za-z])"', 'rf"(?<![0-9]){re.escape(sv)}(?![0-9])"')],
+     [_INV + "test_a_short_secret_is_found_as_a_token_and_never_inside_another[hex-digest]",
+      _INV + "test_a_short_secret_is_found_as_a_token_and_never_inside_another[version]"],
+     [_INV + "test_a_short_secret_is_found_as_a_token_and_never_inside_another[pin-sentence]"], None,
+     "a PIN read inside a hex digest or a version string, bordered by letters (research's digit-only boundary)"),
+    ("R11-I12-short-substring", "fixture", "tests/test_0055_invariants.py",
+     [("_SHORT_RE[sv].search(flat))]", "sv in flat)]")],
+     [_INV + "test_a_short_secret_is_found_as_a_token_and_never_inside_another[timestamp]",
+      _INV + "test_a_short_secret_is_found_as_a_token_and_never_inside_another[seed-id]"],
+     [_INV + "test_a_short_secret_is_found_as_a_token_and_never_inside_another[pin-sentence]"], None,
+     "a PIN read anywhere it occurs, a timestamp's fraction included (the chance collision af2659ce met)"),
     # the stored gate's expected skip (round 10's reviewer file): only its node, only for its recorded reason
     ("R10-gate-expected-skip-any-reason", "fixture", "tests/test_0055_reviewer_obligations.py",
      [('        if status != "skipped" or not (msg or "").startswith(want["message_prefix"]):', '        if status != "skipped":')],
@@ -941,6 +957,7 @@ _NOOP_ANCHORS = {
     "specs/evidence/0055/i9_from_ci.py": "def lane_problems(pin: str, d: dict, lane: pathlib.Path):",
     "specs/evidence/0055/branch_witnesses.py": "def problems_of(doc: dict, fresh: dict, ids: list | None = None) -> list:",
     ".github/shifted_clock.py": "def judge(failed, expected: dict, collected=None, other_problems=()) -> dict:",
+    "tests/test_0055_invariants.py": "SHORT_SECRET = 7",
 }
 
 # (id, file, [(anchor, replacement)], named cells, what, the outcome the classifier must give)
