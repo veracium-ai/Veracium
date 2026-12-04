@@ -373,7 +373,7 @@
  ],
  "campaign": {
   "defined": 546,
-  "pin_digest": "ab1ee108517c970cb74fcfe14d87cad48cb0e0c1f9398c0d35d62fdfdfdb8faf",
+  "pin_digest": "eb3d1c6ea4c3b1007f4d5b1839522af0ead5b4b08b32b643b14077c0d41c0f17",
   "results": 546,
   "retired": [
    {
@@ -396,7 +396,7 @@
    "killed": 546,
    "mutants": 546
   },
-  "tree_digest": "ab1ee108517c970cb74fcfe14d87cad48cb0e0c1f9398c0d35d62fdfdfdb8faf"
+  "tree_digest": "eb3d1c6ea4c3b1007f4d5b1839522af0ead5b4b08b32b643b14077c0d41c0f17"
  },
  "findings_unbound_kills": [],
  "gates": {
