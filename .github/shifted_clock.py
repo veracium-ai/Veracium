@@ -18,13 +18,18 @@ The verdict is exact. The failures must be EXACTLY the expected ones, and every 
     (a stale expectation).
 
 Usage: python .github/shifted_clock.py --libfaketime <libfaketime.so.1> --out <dir> [--shift +30d] [--workers N]
-Exit 0 iff the control passed and the verdict is exact. Writes <dir>/verdict.json, p1.xml, p2.xml, p1.out, p2.out.
+Exit 0 iff the control passed, the verdict is exact, and the run directory's files are the verdict's. Writes
+<dir>/verdict.json, p1.xml, p2.xml, p1.out, p2.out. Each phase's record in verdict.json carries `junit_sha256`, the
+sha256 of the JUnit bytes its judgment read (null when the phase wrote none): round 11's verdict asked for the phase
+XML hashes with their swap control. `--verify <dir>` re-reads a run directory against its verdict.json and exits 0
+only when every phase's file hashes to its record (verify_run), so a copied run can be checked without re-running it.
 """
 from __future__ import annotations
 
 import argparse
 import collections
 import datetime
+import hashlib
 import json
 import os
 import pathlib
@@ -144,13 +149,16 @@ COMPLETED_EXITS = {0: "all passed", 1: "tests failed"}
 REFUSED_EXITS = {2: "interrupted", 3: "internal error", 4: "usage error", 5: "no tests collected"}
 
 
-def read_junit(xml_path: pathlib.Path, phase: int):
+def read_junit(xml_path, phase: int):
     """(failures: node -> {phase, text}, the number of test cases, the node ids that occur more than once) from one
     phase's JUnit file. A repeated node id is returned, never folded: keyed by node, a second failure's text would
     replace the first's, so an expected node that failed twice could pass the token check on one cause while the other
-    carried another (round 11's R11-01 class). judge refuses any repeat, passing or failing."""
+    carried another (round 11's R11-01 class). judge refuses any repeat, passing or failing. `xml_path` may be the
+    file's bytes: run_suite reads each phase's file ONCE and both hashes and parses those bytes, so the recorded
+    junit_sha256 is the identity of what was judged by construction (round 12's stage 1)."""
     failures, cases, seen = {}, 0, collections.Counter()
-    for tc in ET.parse(xml_path).getroot().iter("testcase"):
+    root = ET.fromstring(xml_path) if isinstance(xml_path, bytes) else ET.parse(xml_path).getroot()
+    for tc in root.iter("testcase"):
         cases += 1
         seen[tc.get("classname", "").replace(".", "/") + ".py::" + tc.get("name", "")] += 1
         f = tc.find("failure")
@@ -184,15 +192,21 @@ def run_suite(lib: str, shift: str, out: pathlib.Path, workers: str) -> SuiteRes
         xml = out / f"p{phase}.xml"
         xml.unlink(missing_ok=True)
         if phase == 2 and not seam:
-            phases.append({"phase": 2, "exit": None, "junit": False, "cases": 0, "failed": 0, "duplicates": [],
+            phases.append({"phase": 2, "exit": None, "junit": False, "junit_sha256": None, "cases": 0, "failed": 0,
+                           "duplicates": [],
                            "refused": "no phase-2 files: an empty file list would run the whole suite again"})
             continue
         with open(out / f"p{phase}.out", "w") as fh:
             r = subprocess.run(base + args + [f"--junitxml={xml}"], cwd=ROOT, env=env, stdout=fh,
                                stderr=subprocess.STDOUT)
-        rec = {"phase": phase, "exit": r.returncode, "junit": xml.exists(), "cases": 0, "failed": 0, "duplicates": []}
+        rec = {"phase": phase, "exit": r.returncode, "junit": xml.exists(), "junit_sha256": None, "cases": 0,
+               "failed": 0, "duplicates": []}
         if rec["junit"]:
-            f, rec["cases"], rec["duplicates"] = read_junit(xml, phase)
+            # the identity of the bytes this phase's judgment reads (round 11's verdict: "phase XML hashes with their
+            # swap control"); verify_run binds verdict.json to the files by it
+            data = xml.read_bytes()
+            rec["junit_sha256"] = hashlib.sha256(data).hexdigest()
+            f, rec["cases"], rec["duplicates"] = read_junit(data, phase)
             rec["failed"] = len(f)
             failures.update(f)
         phases.append(rec)
@@ -218,6 +232,83 @@ def collect(lib: str, shift: str) -> dict:
     return got
 
 
+_SHA256 = re.compile(r"[0-9a-f]{64}")
+
+
+def _strict_object(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"duplicate key {k!r}")
+        out[k] = v
+    return out
+
+
+def phase_set_problem(phases):
+    """None when `phases` is exactly two records whose phase ids are the ints 1 then 2; else why not. A bool or float
+    compares equal to an int ([True, 2] == [1, 2]), so each id's type is checked too (round 12's stage 1)."""
+    ids = [p.get("phase") if isinstance(p, dict) else p for p in phases] if isinstance(phases, list) else phases
+    if isinstance(phases, list) and all(isinstance(p, dict) for p in phases) and len(ids) == 2 \
+            and all(type(i) is int for i in ids) and ids == [1, 2]:
+        return None
+    return f"phases {ids!r}, not exactly the int phases [1, 2]"
+
+
+def record_problem(p):
+    """Why one phase record is not a process's values (None when it is), by the same rules process_problems and
+    verify_run both read: a refused phase is a reason with no JUnit; any other phase has int statuses and counts, a
+    bool `junit`, a list of repeated node ids, and the sha256 of its JUnit bytes (64 lowercase hex), null with none."""
+    n = p.get("phase")
+    if p.get("refused"):
+        if type(p["refused"]) is str and p.get("junit") is False and p.get("junit_sha256", "missing") is None:
+            return None
+        return f"phase {n}: a refused phase's record must be a reason with no JUnit ({p})"
+    bad = [k for k in ("cases", "failed") if not _count(p.get(k))]
+    if type(p.get("exit")) is not int:                   # a status may be negative (a signal), never a bool
+        bad.insert(0, "exit")
+    if type(p.get("junit")) is not bool:
+        bad.append("junit")
+    if not (isinstance(p.get("duplicates"), list) and all(type(x) is str for x in p["duplicates"])):
+        bad.append("duplicates")
+    digest = p.get("junit_sha256", "missing")
+    if not ((p.get("junit") is True and type(digest) is str and _SHA256.fullmatch(digest))
+            or (p.get("junit") is False and digest is None)):
+        bad.append("junit_sha256")      # a JUnit file has its sha256 (64 lowercase hex); no file, null
+    return f"phase {n}: its record's {bad} are not a process's values ({p})" if bad else None
+
+
+def verify_run(out: pathlib.Path) -> list:
+    """Every way a run directory's files differ from its verdict.json (round 11's verdict, the standing request: "phase
+    XML hashes with their swap control"). The verdict records each phase's JUnit sha256 as its judgment read it; here
+    each phase's p<n>.xml is re-read and must hash to it, and a phase recorded with no JUnit must have no file. A
+    swapped, edited or removed file, or a verdict with no phase records, is refused; an empty list accepts the run."""
+    try:
+        v = json.loads((out / "verdict.json").read_text(encoding="utf-8"), object_pairs_hook=_strict_object)
+    except (OSError, ValueError) as e:
+        return [f"verdict.json is not readable strict JSON: {e}"]
+    phases = v.get("phases") if isinstance(v, dict) else None
+    if not (isinstance(phases, list) and phases and all(isinstance(p, dict) for p in phases)):
+        return ["verdict.json has no phase records"]
+    # the records are exactly phases 1 and 2, each typed as process_problems types it (one reader), and every phase
+    # file in the directory is one a record names (round 12's stage 1: a dropped record, a phase recorded twice, a
+    # p3.xml nobody names, or a phase id of "1", true or 1.0 each verified OK before)
+    problems = [x for x in [phase_set_problem(phases)] + [record_problem(p) for p in phases] if x]
+    named = {f"p{p.get('phase')}.xml" for p in phases if p.get("junit") is True}
+    for f in sorted(x.name for x in out.glob("p*.xml")):
+        if f not in named:
+            problems.append(f"{f} is in the run directory, but no phase record of the verdict read it")
+    if problems:
+        return problems
+    for p in (p for p in phases if p.get("junit") is True):     # each record is typed above: its digest is a sha256
+        n, f, want = p["phase"], out / f"p{p['phase']}.xml", p["junit_sha256"]
+        if not f.is_file():
+            problems.append(f"phase {n}: {f.name} is missing; the verdict read a file with sha256 {want}")
+        elif hashlib.sha256(f.read_bytes()).hexdigest() != want:
+            problems.append(f"phase {n}: {f.name} is not the file the verdict read: sha256 "
+                            f"{hashlib.sha256(f.read_bytes()).hexdigest()}, the verdict's {want}")
+    return problems
+
+
 def _token(ident: str):
     return re.compile(rf"(?<![0-9A-Fa-f]){re.escape(ident)}(?![0-9A-Fa-f])")
 
@@ -237,22 +328,17 @@ def process_problems(failed, collected=None) -> list:
     if not isinstance(failed, SuiteResult):
         return ["no process record: the result is not run_suite's (its exit statuses are unknown)"]
     out = []
-    if [p.get("phase") for p in failed.phases] != [1, 2]:
-        out.append(f"phases {[p.get('phase') for p in failed.phases]}, not [1, 2]")
+    bad_set = phase_set_problem(failed.phases)
+    if bad_set:
+        out.append(bad_set)
     for p in failed.phases:
         n, code = p.get("phase"), p.get("exit")
         if p.get("refused"):
             out.append(f"phase {n}: {p['refused']}")
             continue
-        bad = [k for k in ("cases", "failed") if not _count(p.get(k))]
-        if type(code) is not int:                        # a status may be negative (a signal), never a bool
-            bad.insert(0, "exit")
-        if type(p.get("junit")) is not bool:
-            bad.append("junit")
-        if not (isinstance(p.get("duplicates"), list) and all(type(x) is str for x in p["duplicates"])):
-            bad.append("duplicates")
+        bad = record_problem(p)
         if bad:
-            out.append(f"phase {n}: its record's {bad} are not a process's values ({p})")
+            out.append(bad)
             continue
         if code not in COMPLETED_EXITS:
             out.append(f"phase {n} exited {code} ({REFUSED_EXITS.get(code, 'not a pytest result')})")
@@ -310,11 +396,20 @@ def judge(failed, expected: dict, collected=None, other_problems=()) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--libfaketime", required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--libfaketime")
+    ap.add_argument("--out")
     ap.add_argument("--shift", default="+30d")
     ap.add_argument("--workers", default="auto")
+    ap.add_argument("--verify", metavar="DIR", help="re-read a run directory against its verdict.json and exit")
     a = ap.parse_args(argv)
+    if a.verify:
+        problems = verify_run(pathlib.Path(a.verify))
+        for prob in problems:
+            print(f"NOT THE VERDICT'S FILES: {prob}")
+        print(f"SHIFTED-CLOCK VERIFY: {'OK' if not problems else 'REFUSED'}: {a.verify}")
+        return 0 if not problems else 1
+    if not (a.libfaketime is not None and a.out):
+        ap.error("--libfaketime and --out are required unless --verify is given")
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     ctl = control(a.libfaketime, a.shift)
@@ -340,7 +435,14 @@ def main(argv=None) -> int:
     v = judge(failed, exp["expected"], collected, exp["other_problems"])
     v.update(control=ctl, shift=a.shift, deadline_problems=exp["deadline_problems"],
              overdue_obligations=exp["overdue_obligations"], other_problems=exp["other_problems"])
+    v["file_problems"] = []
     (out / "verdict.json").write_text(json.dumps(v, indent=1, sort_keys=True) + "\n")
+    bound = verify_run(out)                 # the verdict names the files it read; a file that moved is no result
+    if bound:                               # and the verdict says so, rather than green beside a non-zero exit
+        v.update(green=False, file_problems=bound)
+        (out / "verdict.json").write_text(json.dumps(v, indent=1, sort_keys=True) + "\n")
+    for n in bound:
+        print(f"NOT THE VERDICT'S FILES: {n}")
     for n in v["unexpected"]:
         print(f"UNEXPECTED FAILURE (a time-bomb or a regression): {n}")
     for n in v["expected_but_passed"]:
@@ -351,7 +453,7 @@ def main(argv=None) -> int:
         print(f"WRONG CAUSE: {n}")
     print(f"SHIFTED-CLOCK: {'GREEN' if v['green'] else 'RED'} at {a.shift}: {len(failed)} failed, "
           f"{len(v['expected'])} expected; overdue obligations {exp['overdue_obligations']}")
-    return 0 if v["green"] else 1
+    return 0 if v["green"] else 1            # a run whose files are not its verdict's was rewritten as not green
 
 
 if __name__ == "__main__":

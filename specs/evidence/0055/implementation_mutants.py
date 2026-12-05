@@ -689,6 +689,9 @@ _REP = _R11 + "test_a_repeated_i9_testcase_never_hides_a_nonpassing_occurrence["
 _TYP = _R11 + "test_a_value_not_written_as_the_pin_writes_it_is_refused["
 _LRP = _R11 + "test_the_lane_refuses_a_repeated_node_in_its_junit["
 _GOC = _R11 + "test_the_gates_outcomes_never_let_a_later_pass_erase_a_failed_call["
+_SW = _LN + "test_a_run_whose_files_are_not_the_verdicts_is_refused["
+_TY = _LN + "test_a_phase_record_whose_junit_sha256_is_not_its_files_is_refused["
+_ID = _LN + "test_a_phase_id_that_only_compares_equal_to_1_is_refused["
 MUTANTS += [
     ("R8-01-setup-outside-boundary", "product", "src/veracium/credentials.py",
      [("    try:\n        install_outward_hooks()\n        if setup is not None:\n            setup()\n        return body(argv)\n",
@@ -882,13 +885,13 @@ MUTANTS += [
      [_LN + "test_a_deadline_problem_other_than_an_overdue_obligation_is_refused_in_every_cell[True-True]"], None,
      "the judge refuses other problems, but the lane's main never hands them over"),
     ("R10s2-lane-exit-bool-accepted", "fixture", _LANE,
-     [('        if type(code) is not int:', '        if not isinstance(code, int):')],
+     [('    if type(p.get("exit")) is not int:', '    if not isinstance(p.get("exit"), int):')],   # round 12: record_problem
      [_LN + "test_a_phase_record_whose_values_are_not_a_processs_is_refused[exit-False]",
       _LN + "test_a_phase_record_whose_values_are_not_a_processs_is_refused[exit-True]"],
      [_LN + "test_a_phase_record_whose_values_are_not_a_processs_is_refused[exit-None]"], None,
      "a phase record with `\"exit\": false` passes as exit 0 (research's nit 2)"),
     ("R10s2-lane-counts-unchecked", "fixture", _LANE,
-     [('        bad = [k for k in ("cases", "failed") if not _count(p.get(k))]', '        bad = []')],
+     [('    bad = [k for k in ("cases", "failed") if not _count(p.get(k))]', '    bad = []')],   # round 12: record_problem
      [_LN + "test_a_phase_record_whose_values_are_not_a_processs_is_refused[cases-False]",
       _LN + "test_a_phase_record_whose_values_are_not_a_processs_is_refused[failed-None]"],
      [_LN + "test_a_phase_record_whose_values_are_not_a_processs_is_refused[exit-None]"], None,
@@ -985,6 +988,58 @@ MUTANTS += [
      [_RWO + "test_the_judgment_refuses_each_forged_run[an-extra-case-fails]"], None,
      "the gate judges a rerun by its later record: a crash then the expected assertion reads as the assertion, and a "
      "failure beside the expected skip reads as the skip (research's stage 2, a427800a)"),
+    # round 12 (round 11's verdict, its standing request; Quentin 2026-12-05, "Carry it"): each phase's JUnit sha256 in
+    # the lane's verdict, re-read by verify_run against the run directory (the swap control), with research's stage-1
+    # read (536a36a7): the verdict's phase set, one typing reader, and one read of each file. Each row drops one check
+    ("R12-lane-digest-not-recorded", "fixture", _LANE,
+     [('            rec["junit_sha256"] = hashlib.sha256(data).hexdigest()\n', '            pass\n')],
+     [_LN + "test_a_real_run_is_bound_to_its_verdict_by_each_phases_sha256"],
+     [_TY + "True-None]"], None,
+     "a phase's JUnit file is read but its sha256 is never recorded, so the verdict cannot name the bytes it judged"),
+    ("R12-lane-digest-untyped", "fixture", _LANE,
+     [('    if not ((p.get("junit") is True and type(digest) is str and _SHA256.fullmatch(digest))\n',
+       '    if False and not ((p.get("junit") is True and type(digest) is str and _SHA256.fullmatch(digest))\n')],
+     [_TY + "True-None]", _TY + "True-5]", _SW + "digest-not-lowercase-hex]"],
+     [_LN + "test_the_verdict_is_green_only_when_the_failures_are_exactly_the_expected_ones"], None,
+     "a phase record's junit_sha256 is trusted whatever it is (null beside a JUnit file, a number, uppercase hex), "
+     "by process_problems and by verify_run, which share the rule"),
+    ("R12-lane-verify-hash-unchecked", "fixture", _LANE,
+     [('        elif hashlib.sha256(f.read_bytes()).hexdigest() != want:\n', '        elif False:\n')],
+     [_SW + "p1-edited]", _SW + "phases-swapped]", _SW + "digest-of-the-other-phase]"],
+     [_SW + "p2-removed]"], None,
+     "verify_run checks a phase file exists but never hashes it: an edited or swapped p1.xml reads as the verdict's"),
+    ("R12s1-main-verdict-stays-green", "fixture", _LANE,
+     [('        v.update(green=False, file_problems=bound)\n', '        v.update(file_problems=bound)\n')],
+     [_LN + "test_main_refuses_a_run_whose_files_are_not_its_verdicts"],
+     [_LN + "test_main_hands_the_other_deadline_problems_to_the_judge"], None,
+     "main re-reads its run directory but its verdict stays green and it exits 0 whatever the files are (research's "
+     "stage-1 mark: a green verdict beside a non-zero exit; the verdict now carries the result, and the exit reads it)"),
+    ("R12s1-phase-set-untyped", "fixture", _LANE,
+     [('            and all(type(i) is int for i in ids) and ids == [1, 2]:\n', '            and ids == [1, 2]:\n')],
+     [_ID + "True]", _ID + "1.0]", _SW + "phase-as-bool]", _SW + "phase-as-float]"],
+     [_ID + "'1']"], None,
+     "a phase id of true or 1.0 passes as phase 1, since both compare equal to it (research's stage 1)"),
+    ("R12s1-verify-phase-set-unchecked", "fixture", _LANE,
+     [('    problems = [x for x in [phase_set_problem(phases)] + [record_problem(p) for p in phases] if x]\n',
+       '    problems = [x for x in [record_problem(p) for p in phases] if x]\n')],
+     [_SW + "phase-2-record-removed]", _SW + "phase-1-recorded-twice]", _SW + "phase-as-string]"],
+     [_SW + "p1-edited]"], None,
+     "verify_run binds each record to its file but never the verdict's phase set: a dropped or doubled record verifies"),
+    ("R12s1-verify-records-untyped", "fixture", _LANE,
+     [('    problems = [x for x in [phase_set_problem(phases)] + [record_problem(p) for p in phases] if x]\n',
+       '    problems = [x for x in [phase_set_problem(phases)] if x]\n')],
+     [_SW + "digest-not-lowercase-hex]"], [_SW + "p1-edited]"], None,
+     "verify_run reads the records without process_problems' typing rules (two readers, research's stage 1)"),
+    ("R12s1-verify-unnamed-file-accepted", "fixture", _LANE,
+     [('        if f not in named:\n', '        if False:\n')],
+     [_SW + "an-unnamed-p3]", _SW + "a-file-the-verdict-did-not-read]"], [_SW + "p1-edited]"], None,
+     "a phase file in the run directory that no record names (a p3.xml, or one the verdict never read) is accepted"),
+    ("R12s1-run-suite-reads-twice", "fixture", _LANE,
+     [('            f, rec["cases"], rec["duplicates"] = read_junit(data, phase)\n',
+       '            f, rec["cases"], rec["duplicates"] = read_junit(xml, phase)\n')],
+     [_LN + "test_run_suite_hashes_and_parses_the_same_bytes"],
+     [_LN + "test_a_real_clean_run_is_green_and_its_collection_reconciles"], None,
+     "the digest and the judgment read the file twice, so the recorded identity holds only if nothing wrote between"),
     # the stored gate's expected skip (round 10's reviewer file): only its node, only for its recorded reason
     ("R10-gate-expected-skip-any-reason", "fixture", "tests/test_0055_reviewer_obligations.py",
      [('        if status != "skipped" or not (msg or "").startswith(want["message_prefix"]):', '        if status != "skipped":')],

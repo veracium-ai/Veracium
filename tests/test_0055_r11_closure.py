@@ -241,9 +241,9 @@ def _junit(tmp_path, occurrences):
 
 
 def _phases(failures, cases, dups):
-    return [{"phase": 1, "exit": 1 if failures else 0, "junit": True, "cases": cases, "failed": len(failures),
-             "duplicates": dups},
-            {"phase": 2, "exit": 0, "junit": True, "cases": 1, "failed": 0, "duplicates": []}]
+    return [{"phase": 1, "exit": 1 if failures else 0, "junit": True, "junit_sha256": "1" * 64, "cases": cases,
+             "failed": len(failures), "duplicates": dups},
+            {"phase": 2, "exit": 0, "junit": True, "junit_sha256": "2" * 64, "cases": 1, "failed": 0, "duplicates": []}]
 
 
 @pytest.mark.parametrize("occurrences", [

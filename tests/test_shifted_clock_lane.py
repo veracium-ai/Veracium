@@ -32,11 +32,24 @@ A, B = "tests/test_x.py::test_a", "tests/test_x.py::test_b"
 OB = "ea2e1ab"
 
 
-def _result(L, failures: dict, exits=(0, 0), cases=(5, 2)):
-    """A SuiteResult as run_suite builds it: `failures` maps node -> failure text, all in phase 1."""
+def _result(L, failures: dict, exits=(0, 0), cases=(5, 2), out=None, digests=None):
+    """A SuiteResult as run_suite builds it: `failures` maps node -> failure text, all in phase 1. With `out`, each
+    phase's p<n>.xml is written there and its record carries that file's sha256 (or `digests[n]`, to plant a mismatch);
+    without it, a well-formed stand-in digest."""
+    import hashlib
     f = {n: {"phase": 1, "text": t} for n, t in failures.items()}
-    phases = [{"phase": 1, "exit": exits[0], "junit": True, "cases": cases[0], "failed": len(f), "duplicates": []},
-              {"phase": 2, "exit": exits[1], "junit": True, "cases": cases[1], "failed": 0, "duplicates": []}]
+    sha = {}
+    for n in (1, 2):
+        if out is not None:
+            (out / f"p{n}.xml").write_text(f"<testsuite name='phase {n}'/>\n")
+            sha[n] = hashlib.sha256((out / f"p{n}.xml").read_bytes()).hexdigest()
+        else:
+            sha[n] = f"{n}" * 64
+        sha[n] = (digests or {}).get(n, sha[n])
+    phases = [{"phase": 1, "exit": exits[0], "junit": True, "junit_sha256": sha[1], "cases": cases[0],
+               "failed": len(f), "duplicates": []},
+              {"phase": 2, "exit": exits[1], "junit": True, "junit_sha256": sha[2], "cases": cases[1], "failed": 0,
+               "duplicates": []}]
     return L.SuiteResult(f, phases)
 
 
@@ -233,7 +246,7 @@ def test_a_deadline_problem_other_than_an_overdue_obligation_is_refused_in_every
         assert f"the deadline gate reports a problem that is not an overdue obligation: {OTHER}" in v["cause_problems"]
 
 
-def _main_with(L, monkeypatch, tmp_path, other):
+def _main_with(L, monkeypatch, tmp_path, other, digests=None):
     """main end to end with every child stubbed: what main hands judge is what is under test."""
     monkeypatch.setattr(L, "control", lambda lib, shift: {"passed": True, "got": {}, "wanted_today": None})
     monkeypatch.setattr(L, "planted_fixture", lambda lib, shift, out: {
@@ -245,7 +258,7 @@ def _main_with(L, monkeypatch, tmp_path, other):
     monkeypatch.setattr(L, "collect", lambda lib, shift: {1: {"exit": 0, "collected": 5, "errors": 0},
                                                           2: {"exit": 0, "collected": 2, "errors": 0}})
     monkeypatch.setattr(L, "run_suite", lambda lib, shift, out, w: _result(
-        L, {A: f"AssertionError: {problems}"}, exits=(1, 0)))
+        L, {A: f"AssertionError: {problems}"}, exits=(1, 0), out=out, digests=digests))
     rc = L.main(["--libfaketime", "x", "--out", str(tmp_path)])
     return rc, __import__("json").loads((tmp_path / "verdict.json").read_text())
 
@@ -266,7 +279,7 @@ def test_a_phase_record_whose_values_are_not_a_processs_is_refused(field, value)
     """Round 10's stage 2 (research, nit 2): `"exit": false` passed `!= 0`, since False == 0. Every status and count
     must be an int (never a bool), JUnit presence a bool, and a missing field is refused rather than raising."""
     L = _lane()
-    good = {"exit": 0, "junit": True, "cases": 5, "failed": 0, "duplicates": []}
+    good = {"exit": 0, "junit": True, "junit_sha256": "1" * 64, "cases": 5, "failed": 0, "duplicates": []}
     r = _result(L, {})
     rec = dict(r.phases[0])
     if value == "missing":
@@ -346,3 +359,163 @@ def test_the_workflow_pins_libfaketime_by_version_and_sha256_and_runs_the_lane()
     assert "sha256sum -c -" in wf and "python .github/shifted_clock.py" in wf
     for f in ("FAKE_PTHREAD", "FAKE_STAT", "FAKE_UTIME", "FAKE_SLEEP", "FAKE_TIMERS"):
         assert f in wf, f
+
+
+# ==== round 12 (round 11's verdict, its standing request: "phase XML hashes with their swap control"; Quentin
+# 2026-12-05, "Carry it"): verdict.json records each phase's JUnit sha256 as its judgment read it, and verify_run (and
+# `--verify DIR`) re-reads the run directory against it. The controls run REAL pytest children, then damage the run.
+
+def _real_run(tmp_path, monkeypatch, L):
+    import json
+    _needs_xdist()
+    _, out = _tree(tmp_path, monkeypatch, L)
+    r = L.run_suite("", "+30d", out, "1")
+    v = L.judge(r, {}, L.collect("", "+30d"))
+    assert v["green"] and all(_SHA.fullmatch(p["junit_sha256"]) for p in v["phases"]), v["phases"]
+    (out / "verdict.json").write_text(json.dumps(v, indent=1, sort_keys=True) + "\n")
+    return out
+
+
+_SHA = __import__("re").compile(r"[0-9a-f]{64}")
+
+
+def _cli_verify(L, out):
+    import subprocess
+    import sys
+    r = subprocess.run([sys.executable, "-I", "-B", str(ROOT / ".github" / "shifted_clock.py"), "--verify", str(out)],
+                       capture_output=True, text=True)
+    return r.returncode, r.stdout
+
+
+def test_a_real_run_is_bound_to_its_verdict_by_each_phases_sha256(tmp_path, monkeypatch):
+    import hashlib
+    import json
+    L = _lane()
+    out = _real_run(tmp_path, monkeypatch, L)
+    v = json.loads((out / "verdict.json").read_text())
+    for p in v["phases"]:
+        assert p["junit_sha256"] == hashlib.sha256((out / f"p{p['phase']}.xml").read_bytes()).hexdigest()
+    assert L.verify_run(out) == []
+    rc, text = _cli_verify(L, out)
+    assert rc == 0 and "SHIFTED-CLOCK VERIFY: OK" in text, text
+
+
+def _damage(out, how):
+    import json
+    v = json.loads((out / "verdict.json").read_text())
+    p1, p2 = out / "p1.xml", out / "p2.xml"
+    if how == "p1-edited":
+        p1.write_bytes(p1.read_bytes() + b"\n")
+    elif how == "p2-removed":
+        p2.unlink()
+    elif how == "phases-swapped":
+        a, b = p1.read_bytes(), p2.read_bytes()
+        p1.write_bytes(b)
+        p2.write_bytes(a)
+    elif how == "digest-of-the-other-phase":
+        v["phases"][0]["junit_sha256"] = v["phases"][1]["junit_sha256"]
+    elif how == "digest-not-lowercase-hex":
+        v["phases"][0]["junit_sha256"] = v["phases"][0]["junit_sha256"].upper()
+    elif how == "a-file-the-verdict-did-not-read":
+        v["phases"][0]["junit"], v["phases"][0]["junit_sha256"] = False, None
+    elif how == "no-phase-records":
+        del v["phases"]
+    # round 12's stage 1 (research 536a36a7): the verdict's phase SET, not only each record's file
+    elif how == "phase-2-record-removed":
+        del v["phases"][1]
+    elif how == "phase-1-recorded-twice":
+        v["phases"][1] = dict(v["phases"][0])
+    elif how == "an-unnamed-p3":
+        (out / "p3.xml").write_bytes(p1.read_bytes())
+    elif how in ("phase-as-string", "phase-as-bool", "phase-as-float"):
+        v["phases"][0]["phase"] = {"phase-as-string": "1", "phase-as-bool": True, "phase-as-float": 1.0}[how]
+    if how != "duplicate-key":
+        (out / "verdict.json").write_text(json.dumps(v, indent=1, sort_keys=True) + "\n")
+    else:
+        (out / "verdict.json").write_text('{"phases": [], "phases": []}\n')
+
+
+SWAPS = {
+    "p1-edited": "phase 1: p1.xml is not the file the verdict read",
+    "p2-removed": "phase 2: p2.xml is missing",
+    "phases-swapped": "phase 1: p1.xml is not the file the verdict read",
+    "digest-of-the-other-phase": "phase 1: p1.xml is not the file the verdict read",
+    "digest-not-lowercase-hex": "phase 1: its record's ['junit_sha256'] are not a process's values",
+    "a-file-the-verdict-did-not-read": "p1.xml is in the run directory, but no phase record of the verdict read it",
+    "no-phase-records": "verdict.json has no phase records",
+    "duplicate-key": "verdict.json is not readable strict JSON",
+    "phase-2-record-removed": "phases [1], not exactly the int phases [1, 2]",
+    "phase-1-recorded-twice": "phases [1, 1], not exactly the int phases [1, 2]",
+    "an-unnamed-p3": "p3.xml is in the run directory, but no phase record of the verdict read it",
+    "phase-as-string": "phases ['1', 2], not exactly the int phases [1, 2]",
+    "phase-as-bool": "phases [True, 2], not exactly the int phases [1, 2]",
+    "phase-as-float": "phases [1.0, 2], not exactly the int phases [1, 2]",
+}
+
+
+@pytest.mark.parametrize("how", sorted(SWAPS))
+def test_a_run_whose_files_are_not_the_verdicts_is_refused(tmp_path, monkeypatch, how):
+    """The swap control: a real run, then one file edited, removed or swapped, or the verdict's record of them changed.
+    Each is refused for its own reason, by the function and by the CLI."""
+    L = _lane()
+    out = _real_run(tmp_path, monkeypatch, L)
+    _damage(out, how)
+    problems = L.verify_run(out)
+    assert any(p.startswith(SWAPS[how]) for p in problems), problems
+    rc, text = _cli_verify(L, out)
+    assert rc == 1 and "SHIFTED-CLOCK VERIFY: REFUSED" in text and SWAPS[how] in text, text
+
+
+@pytest.mark.parametrize("junit,digest", [(True, None), (True, "missing"), (True, "A" * 64), (True, "1" * 63),
+                                          (True, "x" * 64), (True, 5), (True, True), (False, "1" * 64),
+                                          (False, "missing"), (False, "")], ids=repr)
+def test_a_phase_record_whose_junit_sha256_is_not_its_files_is_refused(junit, digest):
+    """A JUnit file's record carries its sha256, 64 lowercase hex; a phase with no file carries null."""
+    L = _lane()
+    r = _result(L, {})
+    rec = dict(r.phases[0], junit=junit)
+    if digest == "missing":
+        del rec["junit_sha256"]
+    else:
+        rec["junit_sha256"] = digest
+    v = L.judge(L.SuiteResult({}, [rec, r.phases[1]]), {})
+    assert not v["green"] and any(p.startswith("phase 1: its record's") and "junit_sha256" in p
+                                  for p in v["process_problems"]), v["process_problems"]
+
+
+def test_main_refuses_a_run_whose_files_are_not_its_verdicts(tmp_path, monkeypatch, capsys):
+    """main re-reads its own run directory after writing the verdict: a green judgment over files that do not hash to
+    the record is no result, and the verdict is rewritten to say so (not green, with its file_problems; round 12's
+    stage 1 marked a green verdict beside a non-zero exit)."""
+    L = _lane()
+    rc, v = _main_with(L, monkeypatch, tmp_path, other=False)
+    assert rc == 0 and v["green"] is True
+    rc, v = _main_with(L, monkeypatch, tmp_path, other=False, digests={1: "f" * 64})
+    assert rc == 1 and v["green"] is False and v["file_problems"][0].startswith("phase 1: p1.xml is not the file")
+    assert "NOT THE VERDICT'S FILES: phase 1: p1.xml" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("ident", [True, 1.0, "1", None], ids=repr)
+def test_a_phase_id_that_only_compares_equal_to_1_is_refused(ident):
+    """[True, 2] == [1, 2] in Python: the phase set is the ints 1 and 2, each once, by type as well as value."""
+    L = _lane()
+    r = _result(L, {})
+    phases = [dict(r.phases[0], phase=ident), r.phases[1]]
+    v = L.judge(L.SuiteResult({}, phases), {})
+    assert not v["green"] and any(p.startswith(f"phases [{ident!r}, 2], not exactly the int phases [1, 2]")
+                                  for p in v["process_problems"]), v["process_problems"]
+
+
+def test_run_suite_hashes_and_parses_the_same_bytes(tmp_path, monkeypatch):
+    """Round 12's stage 1: the digest and the judgment read each phase's file ONCE. read_junit is handed the bytes, and
+    those bytes hash to the record's junit_sha256, so the recorded identity is of what was judged by construction."""
+    import hashlib
+    _needs_xdist()
+    L = _lane()
+    _, out = _tree(tmp_path, monkeypatch, L)
+    seen, real = [], L.read_junit
+    monkeypatch.setattr(L, "read_junit", lambda src, phase: (seen.append((phase, src)), real(src, phase))[1])
+    r = L.run_suite("", "+30d", out, "1")
+    assert [ph for ph, _ in seen] == [1, 2] and all(isinstance(src, bytes) for _, src in seen), seen
+    for (ph, src), rec in zip(seen, r.phases):
+        assert rec["phase"] == ph and rec["junit_sha256"] == hashlib.sha256(src).hexdigest()
