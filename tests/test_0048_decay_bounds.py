@@ -3897,8 +3897,6 @@ DECLARED = {
         "in range by its inputs: the maximum of two stored, validated confidences",
     ("src/veracium/store/sqlite.py", "float(values['confidence'])"):
         "0022's recompute: a value the sweep folded from stored confidences; and C revalidates the edge it writes",
-    ("src/veracium/store/sqlite.py", "min((e.provenance.confidence for e in inputs)) if inputs else base.confidence"):
-        "in range by its inputs: the minimum of validated episodes' confidences (an EPISODE, outside C, §4C)",
     ("src/veracium/store/sqlite.py", "max(edge.provenance.confidence, 0.9)"):
         "confirm: the maximum of a stored confidence and 0.9",
 }
@@ -3910,7 +3908,9 @@ def test_declared_bounds_hold_on_every_write_path(tmp_path):
     the AST census of specs/evidence/0048/census_0048.py — every `model_copy(update=…)` writing a bounded field, every
     whole-provenance replacement, nothing UNRESOLVED — equals the declared table, each site with its reason. The
     decayed stamp is no longer a `model_copy`: it is built validated in the store's transition (§4B), so the census
-    has four confidence writers, not the five §2c-ii row 8 measured before the change."""
+    has four confidence writers, not the five §2c-ii row 8 measured before the change. 2026-12-05, 0002's
+    retrospective: the consolidation output is built by the validating constructor too (one rule per Provenance
+    field), so its `min(...) if inputs else base.confidence` writer left the census, and three remain."""
     import subprocess, sys, os
     fields = _bounded_fields()
     assert [(c.__name__, f) for c, f, _ in fields] == [("Provenance", "confidence")], fields

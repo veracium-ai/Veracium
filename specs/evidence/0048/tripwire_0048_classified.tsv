@@ -14,7 +14,8 @@
 #
 # Classes (closed; the test refuses any other):
 #   census-writer               a token of one of the confidence writers census_0048 counts (§2c-ii row 8: five at
-#                               0048's pin; four once §4B builds the decayed stamp by validation):
+#                               0048's pin; four once §4B builds the decayed stamp by validation; three once 0002's
+#                               retrospective builds the consolidation output by validation, 2026-12-05):
 #                               the model_copy call, or its `confidence` key and value
 #   edge-json-writer            one of the seven edge json writers census_0048 counts (§2c-ii row 8)
 #   copy-other-fields           model_copy whose update names no `confidence` (or a deep copy with no update);
@@ -43,18 +44,21 @@
 #                               receipts, redactions, embeddings, the wiki, counters, identity)
 #   verb-as-text                `update`, `insert` or `replace` as a word that is not SQL: prose, a word list, an
 #                               operation name, a codec's error handler
-#   validated-write             a Provenance whose `confidence` is set through `Provenance.model_validate`, so
-#                               pydantic checks the bound (0048 §4B's decayed stamp in the §4D transition), and the
-#                               line computing the value it validates
+#   validated-write             a Provenance whose `confidence` is set through `Provenance.model_validate`, or through
+#                               the validating constructor `Provenance(**…)`, so pydantic checks the bound (0048 §4B's
+#                               decayed stamp in the §4D transition; since 2026-12-05 the consolidation output's rule
+#                               table, 0002's retrospective), and the line computing the value it validates
 # 2026-12-05 (dev, 0002's retrospective): the consolidation output's provenance is built from one rule per field, so the
-# old construction's four rows (its base.model_copy among them) became the confidence rule's three; class unchanged.
+# old construction's four census-writer rows (its base.model_copy among them) became the confidence rule's three, class
+# validated-write: the output is built by the validating constructor, which census_0048 does not count (it counts
+# model_copy writes, which skip validation), so tests/test_0048_decay_bounds.py's DECLARED loses that writer.
 census-writer	src/veracium/graph.py	confidence	"confidence": max(incoming.provenance.confidence,
 census-writer	src/veracium/graph.py	confidence	prior.provenance.confidence),
 census-writer	src/veracium/graph.py	model_copy	incoming.provenance = incoming.provenance.model_copy(update={
 census-writer	src/veracium/graph.py	str:confidence	"confidence": max(incoming.provenance.confidence,
-census-writer	src/veracium/store/sqlite.py	confidence	"confidence": lambda inputs, op: (min(e.provenance.confidence for e in inputs) if inputs
-census-writer	src/veracium/store/sqlite.py	str:confidence	"confidence": lambda inputs, op: (min(e.provenance.confidence for e in inputs) if inputs
-census-writer	src/veracium/store/sqlite.py	str:confidence	else _default("confidence")),
+validated-write	src/veracium/store/sqlite.py	confidence	"confidence": lambda inputs, op: (min(e.provenance.confidence for e in inputs) if inputs
+validated-write	src/veracium/store/sqlite.py	str:confidence	"confidence": lambda inputs, op: (min(e.provenance.confidence for e in inputs) if inputs
+validated-write	src/veracium/store/sqlite.py	str:confidence	else _default("confidence")),
 census-writer	src/veracium/store/sqlite.py	confidence	"confidence": max(edge.provenance.confidence, 0.9)})
 census-writer	src/veracium/store/sqlite.py	model_copy	edge.provenance = edge.provenance.model_copy(update={ # frozen Provenance (0037 v23)
 census-writer	src/veracium/store/sqlite.py	model_copy	edge.provenance = edge.provenance.model_copy(update={ # frozen Provenance (0037 v23)
