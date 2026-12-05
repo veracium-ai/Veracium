@@ -75,11 +75,12 @@ discharging the 0.4.4 hotfix `ea2e1ab`).
   input was an agent-written dispute or correction episode, and while it did, `export` stamped the store at format 15,
   which readers older than 15 refuse. A batch with an assistant-authored member and a user's episode first came out
   `derived_from=user`, one rung above the batch's floor, and the same batch in another order gave other values.
-- **Changed: the output is built from one rule per `Provenance` field, never from a copy of the first input.**
-  `call_path` and `producer` are absent (the store's consolidation wrote it); `record_kind` is `procedural` if any
-  input is; `basis` is the whole set's minimum (observed ≤ stated); `derived_from` is the lowest-rung influence below
-  SYSTEM (third party, else assistant, else none). The other seven fields are unchanged. A `Provenance` field added
-  later has no default here: the store refuses to build an output until it has a rule.
+- **Changed: the output is built field by field, never from a copy of the first input.** `call_path`,
+  `producer`, `record_kind` and `basis` are absent: the store's consolidation wrote the summary, and a summary is an
+  episode, which never carries a procedural stamp (specs/0037: only `record_procedure` and the extractor produce
+  procedural records). `derived_from` is the lowest-rung influence below SYSTEM (third party, else assistant, else
+  none). The other seven fields are unchanged. A `Provenance` field added later is not carried by default: the store
+  refuses to build an output until the field is classified, either computed by a rule or absent.
 - **Not re-labelled:** summaries written before this release keep the values they were written with; a store whose
   export is held at 15 only by such a summary still exports at 15 while that summary is in it.
 - No trust decision reads any of the five on an episode (episodes route on disclosure, already the whole set's

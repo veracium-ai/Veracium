@@ -7,9 +7,13 @@ its first input was an agent-written dispute audit episode, and that kept the st
 derivation for this change found three more fields still taken from the first input (`record_kind`, `basis`,
 `producer`) and one override whose else-branch still was (`derived_from`, when no input is third-party).
 
-The close is structural, not per field: the store builds the output from a table with one rule per `Provenance` field,
-never from a copy of `inputs[0]`, and refuses to build one when the table and the model's fields differ. So:
-  * the table must name exactly the model's fields (a field added later fails here until it is given a rule);
+The close is structural, not per field: the store builds the output, never copying `inputs[0]`. Every `Provenance`
+field is COMPUTED by its rule or ABSENT (left at its None default), and the store refuses to build an output otherwise.
+`record_kind` and `basis` are ABSENT: the output is an episode, and specs/0037 says an episode's procedural stamp is
+always absent (only the two producers of V-TWO-PRODUCERS stamp `procedural`). A first version of this fix carried an
+input's stamp forward, making consolidation a third producer; 0037's producer sweep refused it. So:
+  * the table and the absent set together name exactly the model's fields, disjointly (a field added later fails here
+    until it is classified), and an absent field defaults to None;
   * the output is a function of the input SET: every rotation of the inputs gives the same provenance;
   * each field's value is the rule's, on input sets where the first input's value differs from the rule's for
     every field (so a rule replaced by "inherit from the first input" is caught for each field);
@@ -77,28 +81,50 @@ EXPECTED = {
         "author_of_evidence": EvidenceAuthor.SYSTEM, "evidence_ref": OP,
         "observed_at": T0 + timedelta(days=3), "disclosure": Disclosure.QUARANTINED, "confidence": 0.5,
         "derived_from": EvidenceAuthor.ASSISTANT, "source_id": None, "origin": None,
-        "record_kind": "procedural", "basis": "observed", "producer": None, "call_path": None},
+        "record_kind": None, "basis": None, "producer": None, "call_path": None},
     "procedural-first": {
         "author_of_evidence": EvidenceAuthor.SYSTEM, "evidence_ref": OP,
         "observed_at": T0 + timedelta(days=2), "disclosure": Disclosure.USE_ONLY, "confidence": 0.6,
         "derived_from": EvidenceAuthor.THIRD_PARTY, "source_id": None, "origin": None,
-        "record_kind": "procedural", "basis": "observed", "producer": None, "call_path": None},
+        "record_kind": None, "basis": None, "producer": None, "call_path": None},
 }
 SETS = {"declarative-first": _set_declarative_first, "procedural-first": _set_procedural_first}
 
 
-def test_the_rule_table_names_exactly_the_models_fields():
-    """The enumeration: a `Provenance` field without a consolidation rule fails here, and the derivation refuses to
-    build an output, rather than the field travelling from the first input by default."""
-    assert set(_sqlite._OUTPUT_PROVENANCE_RULES) == set(Provenance.model_fields)
+def test_every_field_is_classified_computed_or_absent():
+    """The enumeration: a `Provenance` field that is neither computed nor absent fails here, and the derivation refuses
+    to build an output, rather than the field travelling by default."""
+    rules, absent = set(_sqlite._OUTPUT_PROVENANCE_RULES), set(_sqlite._OUTPUT_PROVENANCE_ABSENT)
+    assert rules | absent == set(Provenance.model_fields) and not rules & absent
+    assert absent == {"record_kind", "basis", "producer", "call_path"}
+    assert all(Provenance.model_fields[f].default is None for f in absent)
     assert set(EXPECTED["declarative-first"]) == set(Provenance.model_fields), "this test's table is stale"
 
 
 def test_an_unclassified_field_refuses_construction(monkeypatch):
     rules = dict(_sqlite._OUTPUT_PROVENANCE_RULES)
-    rules.pop("call_path")
+    rules.pop("confidence")
     monkeypatch.setattr(_sqlite, "_OUTPUT_PROVENANCE_RULES", rules)
-    with pytest.raises(RuntimeError, match="call_path"):
+    with pytest.raises(RuntimeError, match="unclassified field.*confidence"):
+        _derive(_set_declarative_first())
+
+
+def test_a_procedural_stamp_put_back_in_the_table_refuses_construction(monkeypatch):
+    """The third-producer guard: a rule for an ABSENT field (here record_kind, carrying an input's stamp forward, the
+    first version of this fix) is refused at construction, not only by 0037's syntactic sweep."""
+    rules = dict(_sqlite._OUTPUT_PROVENANCE_RULES)
+    rules["record_kind"] = lambda inputs, op: ("procedural" if any(e.provenance.procedural for e in inputs) else None)
+    monkeypatch.setattr(_sqlite, "_OUTPUT_PROVENANCE_RULES", rules)
+    with pytest.raises(RuntimeError, match="both computed and absent.*record_kind"):
+        _derive(_set_procedural_first())
+
+
+def test_an_absent_field_with_a_non_none_default_refuses_construction(monkeypatch):
+    monkeypatch.setattr(_sqlite, "_OUTPUT_PROVENANCE_ABSENT", _sqlite._OUTPUT_PROVENANCE_ABSENT | {"confidence"})
+    rules = dict(_sqlite._OUTPUT_PROVENANCE_RULES)
+    rules.pop("confidence")
+    monkeypatch.setattr(_sqlite, "_OUTPUT_PROVENANCE_RULES", rules)
+    with pytest.raises(RuntimeError, match="default is not None.*confidence"):
         _derive(_set_declarative_first())
 
 

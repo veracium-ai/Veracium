@@ -1310,9 +1310,10 @@ The construction stayed the same until the change that adopts this section:
   episode's `call_path`, which is what a dispute audit episode written through an agent tool carries. Dispute audit
   episodes have the default kind, so they are consolidation candidates. The system-authored output carried
   `call_path: mcp_direct` where its control carried none.
-- **The other fields, from dev's sweep at `ed6a29dd`** (eight of twelve new field tests failed there):
-  - `record_kind`, `basis` and `producer` also came from the first input. `basis` read `stated` where the set's
-    minimum, under 0037's order observed ≤ stated, is `observed`.
+- **The other fields, from dev's sweep at `ed6a29dd`** (ten of fourteen new field tests failed there):
+  - `record_kind`, `basis` and `producer` also came from the first input. On an episode all three belong absent:
+    0037 says an episode's procedural stamp is always absent (V-NO-EPISODE), and only the host's and the extractor's
+    paths produce a procedural record (V-TWO-PRODUCERS).
   - **`derived_from` had a second defect, separate from the one this hotfix fixed.** The hotfix fixed it for a set
     with a third-party member. With none, the output still took the first input's value. So a batch with an
     assistant-authored member, in an order that put a user's episode first, came out `derived_from=USER`. Its capped
@@ -1331,9 +1332,11 @@ The construction stayed the same until the change that adopts this section:
    repaired fields and left the copy-then-override in place, so each new `Provenance` field inherits from the first
    input by default. The structural close builds the output from an explicit list, so that a field nobody has
    classified fails construction rather than travelling silently. The change that adopts this section makes it.
-   `_derive_output_metadata` now builds a fresh `Provenance` from a table with one rule per field, copies nothing
-   from `inputs[0]`, and raises if the table and `Provenance.model_fields` differ. Each rule is witnessed by a mutant
-   that restores inheritance for its field (dev: 13 of 13 killed, including one that restores the old construction).
+   `_derive_output_metadata` now builds a fresh `Provenance`: each computed field from a rule of its own, copying
+   nothing from `inputs[0]`. It leaves the four fields an episode never carries (`record_kind`, `basis`, `producer`,
+   `call_path`) at their default, None, never setting them. It raises unless every field is either computed or absent,
+   never both, and every absent field defaults to None. Its mutants: dev's run kills 14 of 14, including the old
+   construction and this fix's own first version.
 2. **A retrospective bound to a broad audit spec cannot close.** 0002's own text says "a retrospective must be
    closeable". Attaching this obligation to an eight-round audit of every maintenance operation made it wait on that
    audit, so it sat four months past its date, behind two deferrals. 0038's retrospective was a one-section record

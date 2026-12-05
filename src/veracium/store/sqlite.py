@@ -454,7 +454,8 @@ def _cred_introduced(doc, prior, path: str = ""):
     return None
 
 
-# ---- a consolidation output's provenance: one rule per field (specs/0010 X23, 0021 W8, 0002's retrospective) ---
+# ---- a consolidation output's provenance: every field classified (specs/0010 X23, 0021 W8, 0002's retrospective) --
+# A field is either COMPUTED, by its rule in _OUTPUT_PROVENANCE_RULES, or ABSENT, left at the model's default (None).
 # Each rule takes (inputs, operation_id), where `inputs` is the claimed set as read at the fenced write, and must be a
 # function of the SET: no rule may read `inputs[0]` or depend on order. With no inputs (which the write path cannot
 # reach: a GENERATING operation holds visible inputs), a rule gives the model's own default.
@@ -480,15 +481,6 @@ def _out_derived_from(inputs, _op):
     return None if floor == _authority_rungs["system"] else _AUTHOR_BY_RUNG[floor]
 
 
-def _out_basis(inputs, _op):
-    """specs/0037 §3 (V-BASIS-CAP-ONLY): the whole-set minimum under observed ≤ stated, the rule absorption uses."""
-    from ..graph import _min_basis
-    out = None
-    for e in inputs:
-        out = _min_basis(out, e.provenance.basis)
-    return out
-
-
 _OUTPUT_PROVENANCE_RULES = {
     # store-authored and store-identified (0.4.4; 0021 §4a/W8: the inherited identity is CLEARED, so membership travels
     # only through the 0014 ledger: origin=None resolves to the LOCAL singleton at read, source_id=None is not groupable)
@@ -505,17 +497,18 @@ _OUTPUT_PROVENANCE_RULES = {
     "confidence": lambda inputs, op: (min(e.provenance.confidence for e in inputs) if inputs
                                       else _default("confidence")),
     "derived_from": _out_derived_from,
-    # specs/0037's procedural floor (§4a: procedural iff the stamp OR a basis): destroying it would launder a
-    # procedure into recall, so the output is procedural when ANY input is, and its basis is the whole-set minimum
-    "record_kind": lambda inputs, op: ("procedural" if any(e.provenance.procedural for e in inputs) else None),
-    "basis": _out_basis,
-    # write-time facts about the act that wrote THIS record, which is the store's consolidation: neither the host's
-    # record_procedure nor the extractor minted it (0037 v23 §4a-iii), and no agent tool called it (0031 §4f; absence on
-    # a record that is not an audit episode says nothing about a path). Before 0002's retrospective, both came from the
-    # first input, so an agent-written dispute audit episode put `mcp_direct` on a summary and held the export at 15.
-    "producer": lambda inputs, op: None,
-    "call_path": lambda inputs, op: None,
 }
+
+# ABSENT on every consolidation output, never set here, so the model's default (None) stands:
+#   record_kind, basis: the output is an EPISODE, and specs/0037 (§4a, around its V-NO-EPISODE passage) says an
+#     episode's procedural stamp is always absent: no writer produces a procedural episode, and only the two producers
+#     of V-TWO-PRODUCERS (record_procedure, the extractor) ever stamp `procedural`. Consolidation is neither, so it must
+#     not become a third (a rule carrying an input's stamp forward did, and the 0037 producer sweep refused it).
+#   producer: names which of those two producers minted a procedural record (0037 v23 §4a-iii); none did.
+#   call_path: no agent tool wrote the output (0031 §4f; absence on a record that is not an audit episode says nothing
+#     about a path). Before 0002's retrospective all four came from the first input, so an agent-written dispute audit
+#     episode put `mcp_direct` on a summary and held the store's export at format 15.
+_OUTPUT_PROVENANCE_ABSENT = frozenset(("record_kind", "basis", "producer", "call_path"))
 
 
 class SqliteStore(Store):
@@ -3620,19 +3613,29 @@ class SqliteStore(Store):
         the claimed inputs (specs/0010 §4d/§4d-ii/X23 — mirrors lifecycle's whole-set
         minimum-trust rule). Empty inputs cannot occur on the write path (a GENERATING
         op holds visible inputs), but guard defensively."""
-        # specs/0002's retrospective (discharging ea2e1ab): the output is BUILT from one rule per
-        # `Provenance` field, never copied from `inputs[0]` and then overridden. That copy-then-override
-        # was the defect of 0.4.4, 0.4.7, 0.4.8 and 0021's F1, each fixing the fields it named while
-        # every other field kept travelling from the first input; the last five (record_kind, basis,
-        # producer, call_path, and derived_from's non-third-party branch) are closed here. A field
-        # with no rule refuses construction, so a field added later cannot inherit by default.
-        missing = set(Provenance.model_fields) ^ set(_OUTPUT_PROVENANCE_RULES)
-        if missing:
+        # specs/0002's retrospective (discharging ea2e1ab): the output is BUILT, never copied from
+        # `inputs[0]` and then overridden. That copy-then-override was the defect of 0.4.4, 0.4.7, 0.4.8
+        # and 0021's F1, each fixing the fields it named while every other field kept travelling from the
+        # first input; the last five (record_kind, basis, producer, call_path, and derived_from's
+        # non-third-party branch) are closed here. Every field must be classified COMPUTED or ABSENT,
+        # and an ABSENT field must default to None: otherwise construction is refused, so a field added
+        # later cannot travel by default, and a procedural stamp cannot be put back into the table.
+        rules, absent = set(_OUTPUT_PROVENANCE_RULES), _OUTPUT_PROVENANCE_ABSENT
+        unclassified = set(Provenance.model_fields) - rules - absent
+        problems = ([f"unclassified field(s) {sorted(unclassified)}"] if unclassified else []) + (
+            [f"field(s) both computed and absent {sorted(rules & absent)}"] if rules & absent else []) + (
+            [f"not a Provenance field {sorted((rules | absent) - set(Provenance.model_fields))}"]
+            if (rules | absent) - set(Provenance.model_fields) else []) + (
+            [f"absent field(s) whose default is not None "
+             f"{sorted(f for f in absent & set(Provenance.model_fields) if Provenance.model_fields[f].default is not None)}"]
+            if any(Provenance.model_fields[f].default is not None for f in absent & set(Provenance.model_fields)) else [])
+        if problems:
             raise RuntimeError(
-                f"consolidation output provenance: no rule for field(s) {sorted(missing)} — every "
-                f"Provenance field needs one in _OUTPUT_PROVENANCE_RULES (specs/0002 retrospective)")
-        prov = Provenance(**{f: rule(inputs, operation_id)
-                             for f, rule in _OUTPUT_PROVENANCE_RULES.items()})
+                "consolidation output provenance: " + "; ".join(problems) + " — every Provenance field is "
+                "COMPUTED (_OUTPUT_PROVENANCE_RULES) or ABSENT (_OUTPUT_PROVENANCE_ABSENT, default None) "
+                "(specs/0002 retrospective)")
+        prov = Provenance.model_validate({f: rule(inputs, operation_id)
+                                          for f, rule in _OUTPUT_PROVENANCE_RULES.items()})
         dates = sorted(e.date for e in inputs) if inputs else [""]
         return prov, dates[0], dates[-1]
 
