@@ -46,17 +46,18 @@
 #   validated-write             a Provenance whose `confidence` is set through `Provenance.model_validate`, so
 #                               pydantic checks the bound (0048 §4B's decayed stamp in the §4D transition), and the
 #                               line computing the value it validates
+# 2026-12-05 (dev, 0002's retrospective): the consolidation output's provenance is built from one rule per field, so the
+# old construction's four rows (its base.model_copy among them) became the confidence rule's three; class unchanged.
 census-writer	src/veracium/graph.py	confidence	"confidence": max(incoming.provenance.confidence,
 census-writer	src/veracium/graph.py	confidence	prior.provenance.confidence),
 census-writer	src/veracium/graph.py	model_copy	incoming.provenance = incoming.provenance.model_copy(update={
 census-writer	src/veracium/graph.py	str:confidence	"confidence": max(incoming.provenance.confidence,
-census-writer	src/veracium/store/sqlite.py	confidence	"confidence": (min(e.provenance.confidence for e in inputs)
+census-writer	src/veracium/store/sqlite.py	confidence	"confidence": lambda inputs, op: (min(e.provenance.confidence for e in inputs) if inputs
+census-writer	src/veracium/store/sqlite.py	str:confidence	"confidence": lambda inputs, op: (min(e.provenance.confidence for e in inputs) if inputs
+census-writer	src/veracium/store/sqlite.py	str:confidence	else _default("confidence")),
 census-writer	src/veracium/store/sqlite.py	confidence	"confidence": max(edge.provenance.confidence, 0.9)})
-census-writer	src/veracium/store/sqlite.py	confidence	if inputs else base.confidence),
 census-writer	src/veracium/store/sqlite.py	model_copy	edge.provenance = edge.provenance.model_copy(update={ # frozen Provenance (0037 v23)
 census-writer	src/veracium/store/sqlite.py	model_copy	edge.provenance = edge.provenance.model_copy(update={ # frozen Provenance (0037 v23)
-census-writer	src/veracium/store/sqlite.py	model_copy	prov = base.model_copy(update={
-census-writer	src/veracium/store/sqlite.py	str:confidence	"confidence": (min(e.provenance.confidence for e in inputs)
 census-writer	src/veracium/store/sqlite.py	str:confidence	"confidence": float(values["confidence"])})
 census-writer	src/veracium/store/sqlite.py	str:confidence	"confidence": float(values["confidence"])})
 census-writer	src/veracium/store/sqlite.py	str:confidence	"confidence": max(edge.provenance.confidence, 0.9)})

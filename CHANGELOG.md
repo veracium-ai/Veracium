@@ -67,6 +67,26 @@ amendment `0041/confirm-quoting`; specs/0009 v7.1).
 - **Who must act:** a host that calls `correct()` on facts it lists from the store, and an agent driver that matches
   `correct_fact`'s refusal names; neither sees a new refusal unless the fact is under `unclassified`.
 
+**A consolidated summary's provenance no longer depends on which episode came first** (specs/0002's retrospective,
+discharging the 0.4.4 hotfix `ea2e1ab`).
+- **Fixed (pre-existing since 0.4.4): five provenance fields of a consolidation output were still taken from the
+  first input episode.** `call_path`, `record_kind`, `basis` and `producer` were copied from it, and `derived_from`
+  was too whenever no input was third-party. So a summary no agent wrote carried `call_path: mcp_direct` when its first
+  input was an agent-written dispute or correction episode, and while it did, `export` stamped the store at format 15,
+  which readers older than 15 refuse. A batch with an assistant-authored member and a user's episode first came out
+  `derived_from=user`, one rung above the batch's floor, and the same batch in another order gave other values.
+- **Changed: the output is built from one rule per `Provenance` field, never from a copy of the first input.**
+  `call_path` and `producer` are absent (the store's consolidation wrote it); `record_kind` is `procedural` if any
+  input is; `basis` is the whole set's minimum (observed ≤ stated); `derived_from` is the lowest-rung influence below
+  SYSTEM (third party, else assistant, else none). The other seven fields are unchanged. A `Provenance` field added
+  later has no default here: the store refuses to build an output until it has a rule.
+- **Not re-labelled:** summaries written before this release keep the values they were written with; a store whose
+  export is held at 15 only by such a summary still exports at 15 while that summary is in it.
+- No trust decision reads any of the five on an episode (episodes route on disclosure, already the whole set's
+  minimum, and on third-party influence, unchanged); the format stamp is the one observable effect.
+- **Who should upgrade:** hosts that run consolidation (`maintain()`) and export stores for readers older than format
+  15, or that use the agent trust tools (`dispute`, `correct` under `direct`).
+
 ## 0.33.0 — 2026-11-18
 
 **A user can look up, correct, dispute, confirm and erase their memory through their agent, and `veracium mcp`

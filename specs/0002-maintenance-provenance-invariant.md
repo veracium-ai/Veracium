@@ -1248,3 +1248,110 @@ not support; v5 asserted it, built it correctly, and failed at delivery.**
 - **The split was correct.** The remedy for lost overview is **not** recombining
   the normative designs but a one-page dependency index — which is the same
   structured record §11 should be generated from.
+
+## Retrospective — the security-hotfix exception, discharged
+
+*Written by research on 2026-12-05 and adopted by dev with the consolidation-provenance fix it reports, on the owner's ruling of 2026-12-01 ("Short re-date + research
+writes it (Recommended)"). PROCESS §3b: a fix for a live user-affecting defect ships first, and the spec goes for
+retrospective external review, with that fact recorded in the spec. This section is the record the carve-out requires,
+and the judgement it asks for. The obligation was due 2026-08-07. It was re-dated twice, each time on the owner's word,
+in `specs/retrospective_debt.py`: to 2026-12-01 on 2026-09-08, and to 2026-12-15 on 2026-12-01.*
+
+**What shipped ahead of review.** `lifecycle.consolidate()` built a consolidated episode's provenance from `cold[0]`
+alone. A mixed batch whose first episode was user- or system-authored therefore came out `author_of_evidence=USER`
+with `derived_from=None`. `third_party_influenced` then read False, and `gate.partition_parts` moved summarised
+third-party text from the UNVERIFIED block into the GROUNDED one, where it may be asserted. The fix landed at `ea2e1ab`
+(2026-07-31 20:13 UTC) and shipped in 0.4.4, with these trailers:
+- `Spec-Exception: security-hotfix`;
+- `Spec-Exception-Reason: live trust-boundary bypass in 0.4.3; advisory to follow`;
+- `Spec-Retrospective-Due: 2026-08-07`.
+
+It computes provenance across the whole set: `author_of_evidence=SYSTEM`, and `derived_from=THIRD_PARTY` if any member
+was third-party-influenced. Its reproducer is kept as `tests/test_consolidation_provenance.py`, five cases, still in
+the tree. The carve-out as written then named no authoriser, and none is quoted in the commit.
+
+**Was the precondition met?** Yes. The defect was live and user-affecting, and it needed no attacker skill: a faithful
+compactor summarising a mixed batch was enough (the commit's own statement, and the reproducer's design). 0.4.4's
+CHANGELOG states the exposure: `maintain()` consolidating at least 8 cold episodes, older than 30 days, of mixed
+authorship, with a trusted episode first in store order. The fix was prospective and contained: one statement in
+`lifecycle.py` plus its tests. Existing consolidated episodes were not re-labelled; that is declared, and left to the
+advisory.
+
+**Was the review retrospective in fact?** In substance, yes; by this spec's own status, no.
+- 0002 was written as this hotfix's retrospective and went to eight external rounds. Its invariant was approved in
+  every one.
+- 0002 never reached `accepted`. The retrospective was deferred in every round, and the spec is `Spec-Status:
+  deferred`. Taken as a pass through this spec, the retrospective review did not complete.
+- **The shipped area was externally reviewed all the same.** 0002's review is where 0.4.7's consolidation fix came
+  from ("Found by external review of `specs/0002`", 0.4.7's CHANGELOG).
+- The derivation was then rebuilt under two specs that are now accepted:
+  - **0010** (crash-safe consolidation) moved it into the store, as `_derive_output_metadata`, computed at the fenced
+    write from the claimed set (X23);
+  - **0021** (scope under maintenance), whose external F1 found it still copying identity from `inputs[0]`.
+- So the code the hotfix touched has been examined by outside review more than once since it shipped. It was examined
+  under the accepted specs named above, not under this one.
+
+**What the reviews found: the fix closed two fields of a class that spanned thirteen.** The defect was never "the
+author field". It was the construction: *copy the first input's provenance, then override some fields*. Each later fix
+added fields to the override:
+
+| fix | fields that had still come from the first input | found by |
+|---|---|---|
+| 0.4.4, `ea2e1ab` (this hotfix) | `author_of_evidence`, `derived_from` | writing specs/0001 |
+| 0.4.7 | `confidence`, `disclosure`, `observed_at` | 0002's external review |
+| 0.4.8, `c83b31b` | `source_type`, `evidence_ref` | 0002's v7 revision (the commit's subject: "two provenance defects"). 0.4.8's CHANGELOG: "the 0.4.4 `cold[0]` defect surviving on two fields the 0.4.7 test never inspected" |
+| 0021 | `origin`, `source_id` | 0021's external F1, "reviewer-executed" |
+| the change that adopts this section | `call_path`, `record_kind`, `basis`, `producer`; and `derived_from` again, for a set with no third-party member | research's probe of `call_path` while writing this section, then dev's sweep of every `Provenance` field |
+
+The construction stayed the same until the change that adopts this section:
+- `_derive_output_metadata` started from `inputs[0].provenance` and overrode eight fields. Four `Provenance` fields
+  were outside that list: `call_path`, `record_kind`, `basis` and `producer`.
+- **`call_path`, measured by research on 2026-12-05.** Two batches of eight cold episodes differed only in the first
+  episode's `call_path`, which is what a dispute audit episode written through an agent tool carries. Dispute audit
+  episodes have the default kind, so they are consolidation candidates. The system-authored output carried
+  `call_path: mcp_direct` where its control carried none.
+- **The other fields, from dev's sweep at `ed6a29dd`** (eight of twelve new field tests failed there):
+  - `record_kind`, `basis` and `producer` also came from the first input. `basis` read `stated` where the set's
+    minimum, under 0037's order observed ≤ stated, is `observed`.
+  - **`derived_from` had a second defect, separate from the one this hotfix fixed.** The hotfix fixed it for a set
+    with a third-party member. With none, the output still took the first input's value. So a batch with an
+    assistant-authored member, in an order that put a user's episode first, came out `derived_from=USER`. Its capped
+    authority was then one rung above the set's floor, and the result changed with the order of the inputs (three
+    distinct provenances over the rotations).
+- **No trust decision reads any of the five, as far as research and dev found.** No local write puts `record_kind`,
+  `basis` or `producer` on an episode, though import admits them. An episode's `derived_from` is read only through
+  `third_party_influenced`, and episodes route on disclosure, which was already the whole-set minimum. The one
+  observable effect is the export's format: portability stamps an export at format 15, which readers below 15 refuse,
+  whenever any episode carries `call_path`. Dev rates the five together LOW.
+- **The count:** with these, the class spans thirteen fields. That is the nine in the first four rows, plus four new
+  ones, with `derived_from` counted once though it had two defects.
+
+**Two observations for the process, neither a finding against the shipped fix.**
+1. **A hotfix closes its instance, not its class, unless it changes the construction.** Every later fix in the table
+   repaired fields and left the copy-then-override in place, so each new `Provenance` field inherits from the first
+   input by default. The structural close builds the output from an explicit list, so that a field nobody has
+   classified fails construction rather than travelling silently. The change that adopts this section makes it.
+   `_derive_output_metadata` now builds a fresh `Provenance` from a table with one rule per field, copies nothing
+   from `inputs[0]`, and raises if the table and `Provenance.model_fields` differ. Each rule is witnessed by a mutant
+   that restores inheritance for its field (dev: 13 of 13 killed, including one that restores the old construction).
+2. **A retrospective bound to a broad audit spec cannot close.** 0002's own text says "a retrospective must be
+   closeable". Attaching this obligation to an eight-round audit of every maintenance operation made it wait on that
+   audit, so it sat four months past its date, behind two deferrals. 0038's retrospective was a one-section record
+   written six days early. That is the shape to require: a hotfix's retrospective is a section about that hotfix, and
+   it is due whatever the host spec's state.
+
+**Judgement.**
+- The carve-out was warranted: the precondition was met, and the defect was a live trust-boundary bypass.
+- The fix was correct for what it named, and it still holds: the reproducer is in the tree, and the derivation it
+  introduced survives in the store.
+- The retrospective review happened in substance, through 0002's rounds and then 0010's and 0021's.
+- It did not close the class. Outside review found the same inheritance on seven more fields across three later
+  fixes. The sweep made while writing this section found four more, and `derived_from`'s other branch. All are fixed
+  in the change that adopts this section, by construction rather than field by field.
+- The obligation this section answers is the record and the judgement, and both are here. Discharged.
+
+Discharges: ea2e1ab
+
+*(The line above is the machine-readable form: `specs/retrospective_debt.py` closes an obligation only on an explicit
+`Discharges: <sha>` line inside a `## Retrospective` section. When this lands, `ea2e1ab`'s entry leaves `DEFERRED` in
+the same commit.)*

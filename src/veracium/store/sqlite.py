@@ -21,6 +21,7 @@ from typing import Optional
 from pydantic import ValidationError
 
 from ..authority import DRAFTED_RULE_VERSIONS, RULE_VERSION, scope_fingerprint
+from ..authority import _RUNGS as _authority_rungs   # the rung order, one object (specs/0042 §4a)
 from .. import redaction as _redaction
 from .. import credentials as _cred
 from ..attestation import declarative_grounding
@@ -451,6 +452,70 @@ def _cred_introduced(doc, prior, path: str = ""):
         if cls is not None:
             return (path, cls)
     return None
+
+
+# ---- a consolidation output's provenance: one rule per field (specs/0010 X23, 0021 W8, 0002's retrospective) ---
+# Each rule takes (inputs, operation_id), where `inputs` is the claimed set as read at the fenced write, and must be a
+# function of the SET: no rule may read `inputs[0]` or depend on order. With no inputs (which the write path cannot
+# reach: a GENERATING operation holds visible inputs), a rule gives the model's own default.
+
+_DISCLOSURE_RANK = {Disclosure.QUARANTINED: 0, Disclosure.USE_ONLY: 1, Disclosure.MENTIONABLE: 2}
+_AUTHOR_BY_RUNG = {_r: EvidenceAuthor(_a) for _a, _r in _authority_rungs.items()}
+
+
+def _default(field):
+    return Provenance.model_fields[field].get_default(call_default_factory=True)
+
+
+def _out_derived_from(inputs, _op):
+    """The N9b floor on the rung order (authority.effective): the output is SYSTEM-authored, so it names as
+    `derived_from` the lowest-rung author among the inputs' (author, derived_from) when that rung is below SYSTEM's,
+    and None otherwise. Any third-party influence gives THIRD_PARTY (the 0.4.4 rule); an assistant-authored or
+    assistant-derived input with no third party gives ASSISTANT. USER or SYSTEM influence cannot lower a SYSTEM
+    record's capped authority, so it is not named."""
+    floor = min([_authority_rungs["system"]]
+                + [_authority_rungs[(e.provenance.derived_from or e.provenance.author_of_evidence).value]
+                   for e in inputs]
+                + [_authority_rungs[e.provenance.author_of_evidence.value] for e in inputs])
+    return None if floor == _authority_rungs["system"] else _AUTHOR_BY_RUNG[floor]
+
+
+def _out_basis(inputs, _op):
+    """specs/0037 §3 (V-BASIS-CAP-ONLY): the whole-set minimum under observed ≤ stated, the rule absorption uses."""
+    from ..graph import _min_basis
+    out = None
+    for e in inputs:
+        out = _min_basis(out, e.provenance.basis)
+    return out
+
+
+_OUTPUT_PROVENANCE_RULES = {
+    # store-authored and store-identified (0.4.4; 0021 §4a/W8: the inherited identity is CLEARED, so membership travels
+    # only through the 0014 ledger: origin=None resolves to the LOCAL singleton at read, source_id=None is not groupable)
+    "author_of_evidence": lambda inputs, op: EvidenceAuthor.SYSTEM,
+    "evidence_ref": lambda inputs, op: op,
+    "origin": lambda inputs, op: None,
+    "source_id": lambda inputs, op: None,
+    # minimum trust across the whole set (X23, N9b): the newest observation, the weakest disclosure, the lowest
+    # confidence, and the lowest-rung influence
+    "observed_at": lambda inputs, op: (max(e.provenance.observed_at for e in inputs) if inputs
+                                       else _default("observed_at")),
+    "disclosure": lambda inputs, op: (min((e.provenance.disclosure for e in inputs), key=lambda d: _DISCLOSURE_RANK[d])
+                                      if inputs else _default("disclosure")),
+    "confidence": lambda inputs, op: (min(e.provenance.confidence for e in inputs) if inputs
+                                      else _default("confidence")),
+    "derived_from": _out_derived_from,
+    # specs/0037's procedural floor (§4a: procedural iff the stamp OR a basis): destroying it would launder a
+    # procedure into recall, so the output is procedural when ANY input is, and its basis is the whole-set minimum
+    "record_kind": lambda inputs, op: ("procedural" if any(e.provenance.procedural for e in inputs) else None),
+    "basis": _out_basis,
+    # write-time facts about the act that wrote THIS record, which is the store's consolidation: neither the host's
+    # record_procedure nor the extractor minted it (0037 v23 §4a-iii), and no agent tool called it (0031 §4f; absence on
+    # a record that is not an audit episode says nothing about a path). Before 0002's retrospective, both came from the
+    # first input, so an agent-written dispute audit episode put `mcp_direct` on a summary and held the export at 15.
+    "producer": lambda inputs, op: None,
+    "call_path": lambda inputs, op: None,
+}
 
 
 class SqliteStore(Store):
@@ -3555,36 +3620,19 @@ class SqliteStore(Store):
         the claimed inputs (specs/0010 §4d/§4d-ii/X23 — mirrors lifecycle's whole-set
         minimum-trust rule). Empty inputs cannot occur on the write path (a GENERATING
         op holds visible inputs), but guard defensively."""
-        _RANK = {Disclosure.QUARANTINED: 0, Disclosure.USE_ONLY: 1,
-                 Disclosure.MENTIONABLE: 2}
-        base = inputs[0].provenance if inputs else Provenance(
-            author_of_evidence=EvidenceAuthor.SYSTEM,
-            evidence_ref=operation_id)
-        influenced = any(e.provenance.third_party_influenced for e in inputs)
-        weakest = (min(inputs, key=lambda e: _RANK[e.provenance.disclosure])
-                   .provenance.disclosure if inputs else base.disclosure)
-        prov = base.model_copy(update={
-            "author_of_evidence": EvidenceAuthor.SYSTEM,
-            "evidence_ref": operation_id,
-            # specs/0021 §4a / W8 (external F1, the IMPLEMENTATION OBLIGATION):
-            # a consolidation output CLEARS the inherited identity. `base` is
-            # `inputs[0].provenance`, so before this the first input's
-            # (origin, source_id) travelled onto every derivative — a mixed
-            # A+B consolidation CLAIMED identity A, which is exactly the
-            # laundering the scope machinery exists to stop. Store-authored
-            # means store-identified: `origin=None` resolves to the LOCAL
-            # singleton at read (0006 I9) and `source_id=None` is not
-            # groupable (I13), so membership can only travel through the
-            # 0014 ledger, never through a copied field.
-            "origin": None,
-            "source_id": None,
-            "derived_from": (EvidenceAuthor.THIRD_PARTY if influenced
-                             else base.derived_from),
-            "disclosure": weakest,
-            "confidence": (min(e.provenance.confidence for e in inputs)
-                           if inputs else base.confidence),
-            "observed_at": (max(e.provenance.observed_at for e in inputs)
-                            if inputs else base.observed_at)})
+        # specs/0002's retrospective (discharging ea2e1ab): the output is BUILT from one rule per
+        # `Provenance` field, never copied from `inputs[0]` and then overridden. That copy-then-override
+        # was the defect of 0.4.4, 0.4.7, 0.4.8 and 0021's F1, each fixing the fields it named while
+        # every other field kept travelling from the first input; the last five (record_kind, basis,
+        # producer, call_path, and derived_from's non-third-party branch) are closed here. A field
+        # with no rule refuses construction, so a field added later cannot inherit by default.
+        missing = set(Provenance.model_fields) ^ set(_OUTPUT_PROVENANCE_RULES)
+        if missing:
+            raise RuntimeError(
+                f"consolidation output provenance: no rule for field(s) {sorted(missing)} — every "
+                f"Provenance field needs one in _OUTPUT_PROVENANCE_RULES (specs/0002 retrospective)")
+        prov = Provenance(**{f: rule(inputs, operation_id)
+                             for f, rule in _OUTPUT_PROVENANCE_RULES.items()})
         dates = sorted(e.date for e in inputs) if inputs else [""]
         return prov, dates[0], dates[-1]
 
