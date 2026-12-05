@@ -265,6 +265,14 @@ def _named_inputs():
     }
 
 
+#: FROZEN at external round 12 (2026-12-05): the reviewer ACCEPTED 0055's implementation (spec v0.5.17, pin 8ac7f144,
+#: package aa59f6de...; specs/evidence/0055/round-12/PROVENANCE.md) on the I1-I20 surface, these I9 limits included. THE
+#: GOVERNING RULE, in the reviewer's words (quoted from the banked verdict, never paraphrased): "Acceptance is on the
+#: existing I1–I20 surface with its declared exceptions. The read-back cost, tuple-walk matter, package-only N2 protocol,
+#: host-report locator amendments, embedding exclusion, digest exceptions, journal residual and deferred §10 questions
+#: remain as previously scoped. Acceptance does not silently discharge them." And: "No design decision, I9 limit or owner
+#: ruling is reopened." So a change to I9_SIZES, I9_RATIO, I9_CEILING_S, I9_FLOOR_S, the quadratic mutant's stride and
+#: cases, or the label cases' 10x limit below REOPENS DESIGN REVIEW (specs/0055 §5); it is not an edit to a constant.
 I9_SIZES = (256 * 1024, 1024 * 1024, 4 * 1024 * 1024)
 I9_RATIO = 6.0
 I9_CEILING_S = 2.0
