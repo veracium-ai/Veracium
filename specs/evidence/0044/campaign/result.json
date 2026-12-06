@@ -4,15 +4,15 @@
   "n": 6,
   "plan_digest": "04e5f78dd66ebabbbc9ff7ddf253736b3535fb7fb682d58e7b666f3fbd841fce",
   "shard_seconds": [
-   276.1,
-   39.4,
-   8.7,
+   272.7,
+   37.6,
+   8.2,
    0,
    0,
    0
   ],
   "unweighted": [],
-  "weights_digest": "c2ee77766b333d160284eb49e0cd38825c5d0386e1981691b4d92f69ea2ad171"
+  "weights_digest": "e17d68e39930fdf247c4e7b3b66e550888e2e582ee6c0e9db22e6edf25966fe8"
  },
  "groups": [
   {
@@ -1819,7 +1819,8 @@
     "passed": 2
    },
    "group": "T12 (the obligation map generator, M1/P1)",
-   "seconds": 276.1
+   "part": "wide",
+   "seconds": 272.7
   },
   {
    "cells": [
@@ -1834,7 +1835,8 @@
     "passed": 13
    },
    "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
-   "seconds": 39.4
+   "part": "wide",
+   "seconds": 37.6
   },
   {
    "cells": [
@@ -1849,12 +1851,13 @@
     "passed": 7
    },
    "group": "R-II r2 V1 (c, d: the held basetemp and the sqlite error names)",
-   "seconds": 8.7
+   "part": "wide",
+   "seconds": 8.2
   }
  ],
  "pin_digest": {
   "core": "3be1a5d405a03dbee350652bea49213fb19ce4b6f39825e1233df7eb48ee3d06",
-  "wide": "2298ae181bba1346ee502677d1ade2d779da7bdddc5f79102195395e00584026"
+  "wide": "89539b7075489a4dcbb40a4d063c7534dc444952dada2bc0065bb8ffb1681eba"
  },
  "rows": [
   {
@@ -13350,6 +13353,17 @@
    "outcome": "KILLED"
   }
  ],
+ "runs": {
+  "core": {
+   "commit": null,
+   "note": "taken before runs were recorded",
+   "started": null
+  },
+  "wide": {
+   "commit": "fbec6cfcbd079d239e0f559f852929fb9106597c",
+   "started": "2026-12-06T10:13:03Z"
+  }
+ },
  "summary": {
   "controls_green": true,
   "groups": 119,

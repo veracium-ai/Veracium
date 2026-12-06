@@ -375,7 +375,7 @@
   "defined": 546,
   "pin_digest": {
    "core": "3be1a5d405a03dbee350652bea49213fb19ce4b6f39825e1233df7eb48ee3d06",
-   "wide": "2298ae181bba1346ee502677d1ade2d779da7bdddc5f79102195395e00584026"
+   "wide": "89539b7075489a4dcbb40a4d063c7534dc444952dada2bc0065bb8ffb1681eba"
   },
   "results": 546,
   "retired": [
@@ -401,7 +401,7 @@
   },
   "tree_digest": {
    "core": "3be1a5d405a03dbee350652bea49213fb19ce4b6f39825e1233df7eb48ee3d06",
-   "wide": "2298ae181bba1346ee502677d1ade2d779da7bdddc5f79102195395e00584026"
+   "wide": "89539b7075489a4dcbb40a4d063c7534dc444952dada2bc0065bb8ffb1681eba"
   }
  },
  "findings_unbound_kills": [],
