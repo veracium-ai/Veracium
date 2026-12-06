@@ -19,6 +19,11 @@ import sys
 import pytest
 
 TESTS = os.path.realpath("tests")
+REPO = os.path.realpath(".")
+# research's read of 7424b67f: core cells load oracles from specs/evidence/ (run_model.py, grounding_model.py,
+# generate_oracle.py) that no pin held; OPENS are recorded repo-wide, so a file a cell reads outside tests/ joins its
+# part's pin. Excluded: git's own files, bytecode, and virtualenvs (installed packages are not the tree under test).
+_SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", ".tox", ".mypy_cache", ".pytest_cache"}
 CUR = ["<collect>"]
 R = collections.defaultdict(lambda: {"reads": set(), "lists": set(), "spawns": set(), "uses": set()})
 
@@ -29,6 +34,21 @@ def _rel(arg):
     except (TypeError, ValueError):
         return None
     return os.path.relpath(p) if (p == TESTS or p.startswith(TESTS + os.sep)) else None
+
+
+def _rel_repo(arg):
+    try:
+        p = os.path.realpath(os.fsdecode(arg))
+    except (TypeError, ValueError):
+        return None
+    if not p.startswith(REPO + os.sep):
+        return None
+    rel = os.path.relpath(p, REPO)
+    # src/veracium is pinned WHOLE in both parts, and its modules are imported once per process, so recording them
+    # charged whichever cell imported first (a -n 4 / -n 6 difference): not recorded
+    if rel.startswith("src" + os.sep + "veracium" + os.sep):
+        return None
+    return None if _SKIP_DIRS & set(rel.split(os.sep)) else rel
 
 
 def _from_import_machinery() -> bool:
@@ -48,8 +68,8 @@ def _from_import_machinery() -> bool:
 def _hook(event, args):
     rec = R[CUR[0].split("::")[0]]
     if event == "open" and args and isinstance(args[0], (str, bytes, os.PathLike)):
-        rel = _rel(args[0])
-        if rel and "__pycache__" not in rel.split(os.sep) and os.path.isfile(rel):
+        rel = _rel_repo(args[0])
+        if rel and os.path.isfile(rel):
             rec["reads"].add(rel)
     elif event in ("os.listdir", "os.scandir") and args and not _from_import_machinery():
         rel = _rel(args[0] if args[0] is not None else ".")

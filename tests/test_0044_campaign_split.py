@@ -147,6 +147,116 @@ def test_a_one_part_merge_refuses_without_a_current_other_part(tmp_path, base_pi
         RC.merge(out, [s])
 
 
+# ---- research's read of 7424b67f: the reads outside tests/ ----------------------------------------------------------
+SPECS_PATH = re.compile(r"(^|[^\w])specs/(evidence/|[\w./-]+\.(py|json|md|txt|sqlite|csv|toml|yaml|yml)\b)")
+
+
+def census_specs_paths(source: str) -> list:
+    """Non-docstring string constants naming a FILE under specs/ (a prose citation like "specs/0028 §2c-i" is not)."""
+    tree = ast.parse(source)
+    docs = {id(n.body[0].value) for n in ast.walk(tree)
+            if isinstance(n, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.body
+            and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant)}
+    return [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)
+            and id(n) not in docs and SPECS_PATH.search(n.value)]
+
+
+def test_no_src_module_reads_under_specs():
+    """The bound, extended with the pin into specs/: reads are observed on unmutated runs, so a mutant must not change
+    which specs/ file is read; src/ names none."""
+    hits = {str(f.relative_to(ROOT)): census_specs_paths(f.read_text(encoding="utf-8"))
+            for f in sorted((ROOT / "src" / "veracium").rglob("*.py"))}
+    assert not {k: v for k, v in hits.items() if v}
+
+
+@pytest.mark.parametrize("planted", ['open("specs/evidence/0044/run_model.py")', 'P = "specs/generated/x.md"',
+                                     'ROOT / "specs/evidence/0045"'])
+def test_the_specs_census_refuses_a_planted_path(planted):
+    assert census_specs_paths(f'"""specs/0028 §2c-i, in a docstring"""\n{planted}\n'), planted
+    assert not census_specs_paths('x = "refused (specs/0055 §4g E1)"\n')
+
+
+LOADERS = {"spec_from_file_location", "import_module", "__import__", "run_path", "SourceFileLoader"}
+
+
+def unresolved_loads(source: str) -> list:
+    """Loader calls whose module/path argument names no literal (research's census for 7424b67f): the argument holds no
+    string constant; no assignment in the module to a name it passes holds one; and, for a parameter of the enclosing
+    function, not every call of that function in the module passes one there. A core cell whose load the static
+    closure cannot see is then visible only at run time, so it is refused unless declared below."""
+    tree = ast.parse(source)
+
+    keys = {id(n.slice) for n in ast.walk(tree) if isinstance(n, ast.Subscript)}   # os.environ["M"] names no module
+
+    def lit(node):
+        return node is not None and any(isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in keys
+                                        for n in ast.walk(node))
+
+    assigned = {}
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.Assign, ast.AnnAssign)) and n.value is not None:
+            for t in (n.targets if isinstance(n, ast.Assign) else [n.target]):
+                for x in ast.walk(t):
+                    if isinstance(x, ast.Name):
+                        assigned.setdefault(x.id, []).append(n.value)
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
+
+    def callers_pass_literals(fn, param):
+        pos = [a.arg for a in fn.args.args].index(param)
+        mine = [c for c in calls if isinstance(c.func, ast.Name) and c.func.id == fn.name]
+        got = [c.args[pos] if pos < len(c.args) else next((k.value for k in c.keywords if k.arg == param), None)
+               for c in mine]
+        return bool(got) and all(lit(g) for g in got)
+
+    out = []
+    for fn in [None] + [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]:
+        body = ast.walk(tree) if fn is None else ast.walk(fn)
+        for n in body:
+            if not isinstance(n, ast.Call):
+                continue
+            name = n.func.attr if isinstance(n.func, ast.Attribute) else getattr(n.func, "id", "")
+            if name not in LOADERS or not n.args:
+                continue
+            arg = n.args[1] if name in ("spec_from_file_location", "SourceFileLoader") and len(n.args) > 1 else n.args[0]
+            names = [x.id for x in ast.walk(arg) if isinstance(x, ast.Name)]
+            ok = (lit(arg) or any(lit(v) for nm in names for v in assigned.get(nm, []))
+                  or (fn is not None and names and all(nm in [a.arg for a in fn.args.args]
+                                                        and callers_pass_literals(fn, nm) for nm in names)))
+            if not ok:
+                out.append((n.lineno, ast.unparse(n)[:100]))
+    # a call inside a function is seen twice (module walk and function walk): it is unresolved only if neither resolves it
+    by_line = {}
+    for ln, txt in out:
+        by_line[ln] = by_line.get(ln, 0) + 1
+    module_only = {ln for ln, k in by_line.items() if k == 1}
+    nested = {n.lineno for f in ast.walk(tree) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))
+              for n in ast.walk(f) if isinstance(n, ast.Call)}
+    return sorted({(ln, txt) for ln, txt in out if by_line[ln] == 2 or (ln in module_only and ln not in nested)})
+
+
+DECLARED_LOADS = {}     # {(cell, line text): reason} -- none today
+
+
+def test_every_core_cell_load_names_a_literal():
+    doc = CC.load()
+    found = {(c, txt): ln for c, v in doc["cells"].items() if v["class"] == "core"
+             for ln, txt in unresolved_loads((ROOT / c).read_text(encoding="utf-8"))}
+    assert set(found) <= set(DECLARED_LOADS), sorted(set(found) - set(DECLARED_LOADS))
+
+
+@pytest.mark.parametrize("src, refused", [
+    ('import importlib.util\nP = "specs/x.py"\nimportlib.util.spec_from_file_location("m", P)\n', False),
+    ('import importlib.util\ndef _load(name, path):\n    return importlib.util.spec_from_file_location(name, path)\n'
+     'A = _load("a", ROOT / "tests" / "a.py")\n', False),
+    ('import importlib.util\ndef _load(name, path):\n    return importlib.util.spec_from_file_location(name, path)\n'
+     'A = _load("a", ROOT / "tests" / "a.py")\nB = _load("b", compute())\n', True),
+    ('import importlib\nimportlib.import_module(os.environ["M"])\n', True),
+    ('import importlib.util\nfor f in files:\n    importlib.util.spec_from_file_location(f.stem, f)\n', True),
+])
+def test_the_load_census_refuses_a_computed_path(src, refused):
+    assert bool(unresolved_loads(src)) is refused, unresolved_loads(src)
+
+
 # ---- the audit plugin itself, on planted cells (research's read of 40ccf6d7) ---------------------------------------
 PLANTED = {
     # research's planted control: parameters from a listing of tests/ at import (collection) time
@@ -160,6 +270,13 @@ PLANTED = {
     "test_planted_import.py": ('import sys, pathlib\nsys.path.insert(0, str(pathlib.Path(__file__).parent))\n'
                                'import helper_mod\ndef test_i():\n    assert helper_mod.X == 1\n'),
     "helper_mod.py": "X = 1\n",
+    # research's read of 7424b67f: an oracle outside tests/, loaded by path; its .pyc is precompiled by _audit
+    "test_planted_oracle.py": ('import importlib.util, pathlib\n'
+                               'P = pathlib.Path(__file__).parents[1] / "oracle" / "model.py"\n'
+                               'def test_o():\n'
+                               '    s = importlib.util.spec_from_file_location("model_o", P)\n'
+                               '    m = importlib.util.module_from_spec(s)\n    s.loader.exec_module(m)\n'
+                               '    assert m.Y == 2\n'),
 }
 
 
@@ -170,9 +287,13 @@ def _audit(tmp_path, cell):
     (tmp_path / "tests").mkdir(exist_ok=True)
     for name, text in PLANTED.items():
         (tmp_path / "tests" / name).write_text(text)
+    (tmp_path / "oracle").mkdir(exist_ok=True)
+    (tmp_path / "oracle" / "model.py").write_text("Y = 2\n")
+    import py_compile
+    py_compile.compile(str(tmp_path / "oracle" / "model.py"))      # a valid .pyc: a load reads it, not the source
     out = tmp_path / "audit"
     out.mkdir(exist_ok=True)
-    env = {**os.environ, "CELL_AUDIT_DIR": str(out), "PYTHONPATH": str(CAMPAIGN)}
+    env = CC.audit_env(str(out), [str(CAMPAIGN)])
     env.pop("PYTEST_XDIST_WORKER", None)
     r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-p", "_cell_audit", "-p", "no:cacheprovider",
                         "-p", "no:randomly", "-p", "no:xdist", f"tests/{cell}"], cwd=tmp_path, env=env,
@@ -192,6 +313,14 @@ def test_the_audit_sees_a_glob_at_test_time():
     import tempfile
     rec = _audit(pathlib.Path(tempfile.mkdtemp()), "test_planted_glob.py")
     assert "tests" in rec.get("lists", []), rec
+
+
+def test_the_audit_records_an_oracle_read_outside_tests_even_with_a_cached_pyc():
+    """Research's read of 7424b67f: opens are recorded repo-wide, and the classifier's empty bytecode cache makes a
+    .pyc-backed load open its source (without it the oracle's load was invisible)."""
+    import tempfile
+    rec = _audit(pathlib.Path(tempfile.mkdtemp()), "test_planted_oracle.py")
+    assert "oracle/model.py" in rec.get("reads", []), rec
 
 
 def test_the_audit_ignores_the_import_machinery_listing():

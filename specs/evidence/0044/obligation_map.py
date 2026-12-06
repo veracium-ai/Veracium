@@ -460,17 +460,34 @@ def _tests_modules():
     return by_mod
 
 
+# The campaign's OWN outputs (written by the merge, classify_cells.py --write and obligation_map.py --write). A wide
+# cell's census reads them, but a pin over what the merge writes could never be current, so neither part holds them.
+CAMPAIGN_OUTPUTS = ("specs/evidence/0044/campaign/result.json", "specs/evidence/0044/campaign/cell_classes.json",
+                    "specs/evidence/0044/obligation_map.json", "specs/evidence/0044/obligation_map.md")
+
+
+def _specs_py() -> set:
+    return {str(p.relative_to(ROOT)) for p in (ROOT / "specs").rglob("*.py") if "__pycache__" not in p.parts}
+
+
 def static_closure(cells) -> set:
-    """The tests/ files the given cell files depend on, read from the syntax tree, transitively: imports, and
-    non-docstring string literals naming a module or its path. (The run-time half is classify_cells.py's oracle.)"""
+    """The files the given cell files depend on, read from the syntax tree, transitively: imports of tests/ modules,
+    non-docstring string literals naming a tests/ module or its path, and (research's read of 7424b67f) a literal naming
+    a .py file under specs/, matched by its path's tail, so `ROOT / "specs" / "evidence" / "0044" / "run_model.py"` and
+    `here / "generate_oracle.py"` both bind (a shared basename binds every such file: over-inclusion is the safe side).
+    A specs/ file so named is pinned but not followed. (The run-time half is classify_cells.py's oracle.)"""
     by_mod = _tests_modules()
+    specs_py = _specs_py()
     pinned, frontier = set(), set(cells)
     while frontier:
         pinned |= frontier
         named = set()
         for rel in frontier:
-            named |= _tests_modules_named(ROOT / rel, by_mod)
-        frontier = named - pinned
+            # only a tests/ file's literals reach specs/: a specs/ module's own loads are observed at run time (repo-wide
+            # opens, empty bytecode cache), and following ITS literals pulled ~200 specs tools into the core pin
+            named |= _tests_modules_named(ROOT / rel, by_mod, specs_py if rel.startswith("tests/") else frozenset())
+        frontier = {x for x in named - pinned if x.startswith("tests/")}
+        pinned |= named
     return pinned
 
 
@@ -479,11 +496,14 @@ def pin_parts(groups) -> dict:
     outcome depends on. A group is WIDE when any of its cells is classified wide by classify_cells.py (it lists a
     directory under tests/ or spawns an unhooked child); every other group is CORE.
       core: every file under src/veracium + pytest config and every conftest.py + the core groups' mutated files + their cells' static closure
-            + every file a core cell was OBSERVED to read, and every tests/ module the workers held;
+            + every file a core cell was OBSERVED to read, anywhere in the repo (research's read of 7424b67f: oracles under
+            specs/evidence/ were in neither part), and every non-cell tests/ module the workers held; the closure
+            follows a tests/ file's literals naming a specs/ .py file;
       wide: every file under src/veracium + pytest config and every conftest.py + the wide groups' mutated files + EVERY file under tests/,
             recursively (the single pin before this split covered tests/*.py only, so tests/longmemeval/ was never
-            bound by a campaign digest).
-    An unrelated test edit now re-runs the wide part only (34 mutants) instead of all 546."""
+            bound by a campaign digest) + every file a wide cell was observed to read.
+    Neither part holds CAMPAIGN_OUTPUTS (what the merge and the map write).
+    An unrelated test edit now re-runs the wide part only (33 mutants) instead of all 546."""
     cc = _classify()
     doc = cc.load()
     wide_cells = {c for c, v in doc["cells"].items() if v["class"] == "wide"}
@@ -495,12 +515,16 @@ def pin_parts(groups) -> dict:
     core_g = [g for g in groups if not set(g[1]) & wide_cells]
     wide_g = [g for g in groups if set(g[1]) & wide_cells]
     core_cells = {c for _g, cs, _m in core_g for c in cs if c.startswith("tests/") and c.endswith(".py")}
-    observed = {x for c in core_cells for x in doc["cells"].get(c, {}).get("reads", [])} | set(doc["collect_reads"])
+    outputs = set(CAMPAIGN_OUTPUTS)
+    observed = ({x for c in core_cells for x in doc["cells"].get(c, {}).get("reads", [])}
+                | set(doc["collect_reads"])) - outputs
     core = src | conf | {m[1] for _g, _c, ms in core_g for m in ms} | static_closure(core_cells | conf & {
         r for r in conf if r.endswith(".py")}) | observed
     every_test = {str(p.relative_to(ROOT)) for p in (ROOT / "tests").rglob("*")
                   if p.is_file() and "__pycache__" not in p.parts}
-    wide = src | conf | {m[1] for _g, _c, ms in wide_g for m in ms} | every_test
+    # research's read of 7424b67f: a wide cell's observed reads outside tests/ (its census reads much of the tree)
+    wide_seen = {x for _g, cs, _m in wide_g for c in cs for x in doc["cells"].get(c, {}).get("reads", [])} - outputs
+    wide = src | conf | {m[1] for _g, _c, ms in wide_g for m in ms} | every_test | wide_seen
     return {"core": sorted(core), "wide": sorted(wide),
             "groups": {"core": [g[0] for g in core_g], "wide": [g[0] for g in wide_g]}}
 
@@ -516,7 +540,7 @@ def pin_files(groups) -> list:
     return sorted(set(parts["core"]) | set(parts["wide"]))
 
 
-def _tests_modules_named(path, by_mod) -> set:
+def _tests_modules_named(path, by_mod, specs_py=frozenset()) -> set:
     """The tests/ files a file depends on: every module it imports (each dotted prefix, so a package brings its
     __init__), or that a non-docstring string literal names by dotted name or by its path under tests/."""
     try:
@@ -537,7 +561,7 @@ def _tests_modules_named(path, by_mod) -> set:
         parts = dotted.removeprefix("tests.").split(".")
         return {".".join(parts[:i]) for i in range(1, len(parts) + 1)}
 
-    names = set()
+    names, spec_hits = set(), set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for a in node.names:
@@ -554,12 +578,15 @@ def _tests_modules_named(path, by_mod) -> set:
                 names |= {".".join(bits[:i]) for i in range(1, len(bits) + 1)} & plain
             if ".py" in node.value or "/" in node.value:
                 names |= {n for n, r in rels.items() if r in node.value}
+            for tok in re.findall(r"[\w.\-/]*\.py(?![\w])", node.value):
+                tok = tok.lstrip("./")
+                spec_hits |= {f for f in specs_py if f == tok or f.endswith("/" + tok)}
     out = set()
     for n in names:
         if isinstance(by_mod.get(n), str):
             out.add(by_mod[n])
         out |= set(by_mod.get(f"#bare:{n}", []))
-    return out
+    return out | spec_hits
 
 
 
