@@ -26,11 +26,13 @@ refuses unless every group ran exactly once, in the shard the plan put it in, un
 """
 from __future__ import annotations
 
+import datetime
 import hashlib
 import importlib.util
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -123,6 +125,12 @@ def run(root: pathlib.Path, out: pathlib.Path, shard: tuple, weights_path=None, 
         RUN = ALL
     labels = [g[0] for g in RUN]
     weights = _weights(weights_path) if weights_path else None
+    # research's read of 16970e2d (addendum 4): each group carries its part, and each shard the commit it ran at and when,
+    # so a merged result shows which part was re-taken where. The export is git-less: the launcher names the commit.
+    commit = os.environ.get("CAMPAIGN_COMMIT", "")
+    assert re.fullmatch(r"[0-9a-f]{40}", commit), "CAMPAIGN_COMMIT must name the exported commit (run_campaign_shards.sh)"
+    part_of = {lab: p for p, labs in _om(root).pin_parts(ALL)["groups"].items() for lab in labs}
+    run_rec = {"commit": commit, "started": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     plan = assign(labels, n, weights)
     GROUPS = [RUN[k] for k in plan[i]]
     assignment = {"method": "weight-lpt" if weights else "modulo", "n": n, "all_groups": labels,
@@ -189,12 +197,13 @@ def run(root: pathlib.Path, out: pathlib.Path, shard: tuple, weights_path=None, 
         after = pytest(cells)
         g["control_after"] = {"exit": after["exit"], "passed": after["passed"]}
         g["seconds"] = round(time.monotonic() - started, 1)   # an observation of this run, never a verdict input
+        g["part"] = part_of[g["group"]]
         if after["exit"] != 0 or after["failed"] or after["errored"]:
             bad += 1
         groups_out.append(g)
     assert _pin(root, ALL) == pin_all, "the tree changed during the campaign"
     out.write_text(json.dumps({"summary": _summary(rows, groups_out), "groups": groups_out, "rows": rows,
-                               "pin_digest": pin, "part": part or "both", "shard": f"{i}/{n}",
+                               "pin_digest": pin, "part": part or "both", "shard": f"{i}/{n}", "run": run_rec,
                                "assignment": assignment},
                               indent=1, sort_keys=True) + "\n")
     print(json.dumps(_summary(rows, groups_out)))
@@ -229,7 +238,11 @@ def merge(out: pathlib.Path, shards) -> int:
     assert ran == sorted(a0["all_groups"]), "every group must run exactly once across the shards"
     rows = [r for p in parts for r in p["rows"]]
     groups = [g for p in parts for g in p["groups"]]
-    pin = json.loads(pins.pop())
+    pin = json.loads(pins.pop(), object_pairs_hook=_strict_pairs)
+    commits = {(p.get("run") or {}).get("commit") for p in parts}
+    assert len(commits) == 1, f"the shards ran at different commits: {sorted(map(str, commits))}"
+    this_run = {"commit": commits.pop(), "started": min(((p.get("run") or {}).get("started") or "") for p in parts) or None}
+    runs = {k: this_run for k in (pin if isinstance(pin, dict) else {})}
     one_part = isinstance(pin, dict) and len(pin) == 1
     if one_part:
         (this,) = pin
@@ -245,10 +258,13 @@ def merge(out: pathlib.Path, shards) -> int:
         groups = [g for g in base["groups"] if g["group"] not in mine] + groups
         rows = [r for r in base["rows"] if r["group"] not in mine] + rows
         pin = {other: base_pin[other], this: pin[this]}
+        runs = {other: (base.get("runs") or {}).get(other) or {"commit": None, "started": None,
+                                                              "note": "taken before runs were recorded"},
+                this: this_run}
     shard_seconds = [round(sum(g["seconds"] for g in p["groups"]), 1)
                      for p in sorted(parts, key=lambda p: int(p["shard"].split("/")[0]))]
     out.write_text(json.dumps({"summary": _summary(rows, groups), "groups": groups, "rows": rows,
-                               "pin_digest": pin,
+                               "pin_digest": pin, "runs": runs,
                                "assignment": {"method": a0["method"], "n": a0["n"], "plan_digest": a0["plan_digest"],
                                               "weights_digest": a0["weights_digest"], "unweighted": a0["unweighted"],
                                               "shard_seconds": shard_seconds}},

@@ -104,10 +104,10 @@ def test_a_wide_cell_is_not_in_the_core_pin_unless_a_core_cell_depends_on_it():
     assert not set(doc["collect_reads"]) & set(doc["cells"])
 
 
-def _shard(groups, pin, part, i=0, n=1):
+def _shard(groups, pin, part, i=0, n=1, run=None):
     labels = [g for g in groups]
     plan = [list(range(len(labels)))]
-    return {"pin_digest": pin, "part": part, "shard": f"{i}/{n}",
+    return {"pin_digest": pin, "part": part, "shard": f"{i}/{n}", "run": run,
             "groups": [{"group": g, "seconds": 1.0, "control_before": {"exit": 0}, "control_after": {"exit": 0}}
                        for g in labels],
             "rows": [{"group": g, "mutant": f"m-{g}", "outcome": "KILLED", "kill_kind": "assertion"} for g in labels],
@@ -132,6 +132,45 @@ def test_a_one_part_merge_keeps_the_other_part(tmp_path):
     assert r["pin_digest"] == {"core": now["core"], "wide": now["wide"]}
     assert sorted((x["group"], x["mutant"], x["outcome"]) for x in r["rows"]) == [("c1", "m-c1", "KILLED"),
                                                                                    ("w1", "w", "KILLED")]
+
+
+def test_a_one_part_merge_records_its_run_and_carries_the_others(tmp_path):
+    """Research's addendum 4 (16970e2d): the result shows which part was re-taken at which commit and when."""
+    now = OM.pin_digests(GROUPS)
+    out = tmp_path / "result.json"
+    core_run = {"commit": "a" * 40, "started": "2026-12-06T09:12:14Z"}
+    out.write_text(json.dumps({"pin_digest": {"core": now["core"], "wide": "OLD"}, "runs": {"core": core_run},
+                               "groups": [], "rows": []}))
+    wide_run = {"commit": "b" * 40, "started": "2026-12-06T09:46:31Z"}
+    s = tmp_path / "s0.json"
+    s.write_text(json.dumps(_shard(["w1"], {"wide": now["wide"]}, "wide", run=wide_run)))
+    assert RC.merge(out, [s]) == 0
+    assert json.loads(out.read_text())["runs"] == {"core": core_run, "wide": wide_run}
+    # a base taken before runs were recorded: the other part says so, it is not invented
+    out.write_text(json.dumps({"pin_digest": {"core": now["core"], "wide": "OLD"}, "groups": [], "rows": []}))
+    assert RC.merge(out, [s]) == 0
+    r = json.loads(out.read_text())["runs"]
+    assert r["wide"] == wide_run and r["core"]["commit"] is None and "before runs were recorded" in r["core"]["note"]
+
+
+def test_shards_at_different_commits_refuse_to_merge(tmp_path):
+    now = OM.pin_digests(GROUPS)
+    out = tmp_path / "result.json"
+    out.write_text(json.dumps({"pin_digest": {"core": now["core"], "wide": "OLD"}, "groups": [], "rows": []}))
+    paths = []
+    for i, (g, c) in enumerate((("w1", "a"), ("w2", "b"))):     # one plan, two shards; only the commit differs
+        d = _shard(["w1", "w2"], {"wide": now["wide"]}, "wide", i, 2, run={"commit": c * 40, "started": "x"})
+        d["groups"] = [x for x in d["groups"] if x["group"] == g]
+        d["rows"] = [x for x in d["rows"] if x["group"] == g]
+        d["assignment"]["planned"] = [g]
+        paths.append(tmp_path / f"s{i}.json")
+        paths[-1].write_text(json.dumps(d))
+    with pytest.raises(AssertionError, match="different commits"):
+        RC.merge(out, paths)
+    same = json.loads(paths[1].read_text())
+    same["run"]["commit"] = "a" * 40
+    paths[1].write_text(json.dumps(same))
+    assert RC.merge(out, paths) == 0                              # the control: one commit merges
 
 
 @pytest.mark.parametrize("base_pin, reason", [("7700", "already holds the wide part"),

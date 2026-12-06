@@ -52,6 +52,16 @@ def _defs():
     return m.GROUPS
 
 
+def _strict_pairs(pairs):
+    """0026's evidence-boundary rule: a duplicate key is a REFUSAL, never last-wins."""
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"duplicate key {k!r}")
+        out[k] = v
+    return out
+
+
 def cell_files(groups) -> list:
     return sorted({c for _g, cs, _m in groups for c in cs if c.startswith("tests/") and c.endswith(".py")})
 
@@ -94,7 +104,8 @@ def _audit_one(cell: str, d: str):
                         "-p", "no:randomly", "-p", "no:xdist", "-rf", cell],
                        cwd=ROOT, env=audit_env(out, [str(HERE), str(ROOT / "src")]), capture_output=True, text=True)
     dump = os.path.join(out, "main.json")
-    return cell, r, (json.load(open(dump)) if os.path.isfile(dump) else None)
+    return cell, r, (json.loads(pathlib.Path(dump).read_text(), object_pairs_hook=_strict_pairs)
+                     if os.path.isfile(dump) else None)
 
 
 def write(workers: int) -> int:
@@ -140,7 +151,7 @@ def write(workers: int) -> int:
 
 
 def load():
-    return json.loads(OUT.read_text())
+    return json.loads(OUT.read_text(), object_pairs_hook=_strict_pairs)
 
 
 def problems() -> list:
