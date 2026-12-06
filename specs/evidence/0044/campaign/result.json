@@ -2,17 +2,17 @@
  "assignment": {
   "method": "weight-lpt",
   "n": 6,
-  "plan_digest": "03c0166f47352ed415f0ac6c194356ed5e384523ba6a27b03a4f617887463394",
+  "plan_digest": "04e5f78dd66ebabbbc9ff7ddf253736b3535fb7fb682d58e7b666f3fbd841fce",
   "shard_seconds": [
-   1966.5,
-   2009.0,
-   2047.3,
-   1920.5,
-   1970.9,
-   1981.3
+   286.7,
+   43.5,
+   9.4,
+   0,
+   0,
+   0
   ],
   "unweighted": [],
-  "weights_digest": "1a39693787cb8974b48529588ff4c7944588b212aa47756bbdd2eae7825c985c"
+  "weights_digest": "d2fb03176152922eae993c23b5a717d3611a7c09dfda801e00102cd6699e714b"
  },
  "groups": [
   {
@@ -278,22 +278,6 @@
    "group": "T8 (INV-O1, O2, O6: the key itself)",
    "part": "core",
    "seconds": 30.1
-  },
-  {
-   "cells": [
-    "tests/test_0044_v1_readonly_db.py"
-   ],
-   "control_after": {
-    "exit": 0,
-    "passed": 7
-   },
-   "control_before": {
-    "exit": 0,
-    "passed": 7
-   },
-   "group": "R-II r2 V1 (c, d: the held basetemp and the sqlite error names)",
-   "part": "wide",
-   "seconds": 12.3
   },
   {
    "cells": [
@@ -773,24 +757,6 @@
   },
   {
    "cells": [
-    "tests/test_0044_t12_obligation_map.py",
-    "--deselect",
-    "tests/test_0044_t12_obligation_map.py::test_the_committed_map_is_what_a_fresh_derivation_produces_and_every_row_is_closed"
-   ],
-   "control_after": {
-    "exit": 0,
-    "passed": 2
-   },
-   "control_before": {
-    "exit": 0,
-    "passed": 2
-   },
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "part": "wide",
-   "seconds": 418.9
-  },
-  {
-   "cells": [
     "tests/test_0018_orchestrator.py::test_attestation_contract"
    ],
    "control_after": {
@@ -1132,22 +1098,6 @@
    "group": "T11b (chronology over H: Q10, R23, R-M1)",
    "part": "core",
    "seconds": 296.4
-  },
-  {
-   "cells": [
-    "tests/test_0044_t12_fixes.py"
-   ],
-   "control_after": {
-    "exit": 0,
-    "passed": 13
-   },
-   "control_before": {
-    "exit": 0,
-    "passed": 13
-   },
-   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
-   "part": "wide",
-   "seconds": 58.1
   },
   {
    "cells": [
@@ -1969,11 +1919,61 @@
    "group": "R-II r2 RII-01 (INV-R18: the wiki bound to the call's own challenge snapshot)",
    "part": "core",
    "seconds": 388.1
+  },
+  {
+   "cells": [
+    "tests/test_0044_t12_obligation_map.py",
+    "--deselect",
+    "tests/test_0044_t12_obligation_map.py::test_the_committed_map_is_what_a_fresh_derivation_produces_and_every_row_is_closed"
+   ],
+   "control_after": {
+    "exit": 0,
+    "passed": 2
+   },
+   "control_before": {
+    "exit": 0,
+    "passed": 2
+   },
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "part": "wide",
+   "seconds": 286.7
+  },
+  {
+   "cells": [
+    "tests/test_0044_t12_fixes.py"
+   ],
+   "control_after": {
+    "exit": 0,
+    "passed": 13
+   },
+   "control_before": {
+    "exit": 0,
+    "passed": 13
+   },
+   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
+   "part": "wide",
+   "seconds": 43.5
+  },
+  {
+   "cells": [
+    "tests/test_0044_v1_readonly_db.py"
+   ],
+   "control_after": {
+    "exit": 0,
+    "passed": 7
+   },
+   "control_before": {
+    "exit": 0,
+    "passed": 7
+   },
+   "group": "R-II r2 V1 (c, d: the held basetemp and the sqlite error names)",
+   "part": "wide",
+   "seconds": 9.4
   }
  ],
  "pin_digest": {
   "core": "feb2a02eef39cff67747b465cfbd8848cc504d3eddafc1035049d58b97584c75",
-  "wide": "bc40aafb967c0549d2c653d46fddc97978dcbbc6826ae1a581b4ce753409f36a"
+  "wide": "27d8c858410786f2842644569d3f54765f02ad2fe47fd9ae498a029b8816f606"
  },
  "rows": [
   {
@@ -3760,38 +3760,6 @@
    "group": "T8 (INV-O1, O2, O6: the key itself)",
    "kill_kind": "assertion",
    "mutant": "\u00a74a: |V| ascending",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_v1_readonly_db.py::test_a_held_basetemp_refuses_a_second_session_by_name": "assertion",
-    "tests/test_0044_v1_readonly_db.py::test_a_second_live_pytest_session_on_one_basetemp_refuses_and_deletes_nothing": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_v1_readonly_db.py::test_a_held_basetemp_refuses_a_second_session_by_name",
-    "tests/test_0044_v1_readonly_db.py::test_a_second_live_pytest_session_on_one_basetemp_refuses_and_deletes_nothing"
-   ],
-   "def_digest": "536a360268513da3035ca9fb05ce6a6f630c47c4caa882b7510ef1bf2745c978",
-   "file": "tests/conftest.py",
-   "group": "R-II r2 V1 (c, d: the held basetemp and the sqlite error names)",
-   "kill_kind": "assertion",
-   "mutant": "V1 (c): an explicit basetemp never held",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_v1_readonly_db.py::test_the_error_names_are_read_from_the_whole_chain": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_v1_readonly_db.py::test_the_error_names_are_read_from_the_whole_chain"
-   ],
-   "def_digest": "705c971459074b7a281cdb3a1a5894a2747a0ebacd361d95d9c9704566957e89",
-   "file": "tests/conftest.py",
-   "group": "R-II r2 V1 (c, d: the held basetemp and the sqlite error names)",
-   "kill_kind": "assertion",
-   "mutant": "V1 (d): only the outermost exception read",
    "outcome": "KILLED"
   },
   {
@@ -7473,336 +7441,6 @@
   {
    "anchor_count": 1,
    "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "d9bd25547d58b892f8bd227ba9d96b87228e71d342a56eb6963b457d4981b528",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "a docstring citation alone closes a row",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "bea0ea13bccb52fde55f76ee1c17edf4d0dade6176443d5413efea817add7702",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "a kill by a node not bound to the row counts",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "ca05d2e0a3cce84b76e7e97f1f3ed1320f4c2c08228309d9463947ec4f0fb5c1",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "a bare id read as the explicit one",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "4dc2e3c44fb996e7cfe3058b3922d6ad3dc510877a6665ba98298e288f585d12",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "the declared renames ignored (a renamed cited test binds nothing)",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "684015a9cb5134dcf964b0148f262fc6a0fc17fcc72d2f9ee946e0a914c7b45a",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "a withdrawn row read as open",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "c3886573722fd7b79fef196185c6c94f98721e135e34300298bd98b06fb04842",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "the campaign pin not compared with the tree",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "358abe6a7dcef78902e29d8acc7b5cf6c0385ed9af1464767012bf9945c8c1f8",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "a defined mutant without a result passes",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "99784b5873129fcc839a6e2cdba347de185d12b40992be984aca724c253ab3ea",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "a red control passes",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "7c841a82698822179322de17e87d0379f64203ac383f57e35388da54ffe21c14",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "a gate quote never checked",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "86d5f895a956796dec591e47b0410a3477ea02b0b4b5efdfc6a8ed5b4ce8affb",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "the DERIVED quote never checked",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "3e49cef8cf8e1dc150f6cf583309ba0e86663fd08580a0222f9315603b8037a2",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "an unknown ANSWERS entry passes",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "7a48e73d0d180d6e5a6279ea9962d10274bf5a9c46f1f1f269dc3f24b3d79ea9",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "P10: an answering mutant killed only by unbound nodes is not a finding",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "8a8f8a84469bef2dba722dcd7103b256e668c46d1c0bea16d140e425b4e81533",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "P10: NOT_ANSWERS ignored (a judged non-answer still answers)",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "3d119c8c02f41dbe23ee1e7175d411fddebd1f797ec85a63cf03fc521061f5bc",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "a group label read as an answer (the rehearsal measured 82 findings so)",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "b017a8f976d86ad982b5cf2f728a4b75a95083938645fa449465cfa158fd4147",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "a document-qualified bare id (\"0008 C11\") not bound outside its own modules",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "7cdc82c0a0b2d140d1ad4ae24924b3979b64fb28a9d477c159a8a1b583fa5a88",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "a result row of another definition cited (the def digest unchecked)",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "1dd684f074af047d2a1435e6eef7a2893b6d7e884c4438ed461bee2f4b0837ec",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "a binding edit whose clause is not the row's passes",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "7df5f4377d114a4853fc88fb0b7a98987fce4be36070b21397b26314e8510c63",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "a binding edit whose asserting line is not in the test passes",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "9c202c40e5edac6a5366bcc46d47c0cfdafec1ecf3c8a108277a45397541baa5",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "a binding edit on a node not bound to its row passes",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "34a73bbf1fc5b0afc3b32a213dcdb5cf881c8e23777eea26cd145decc0278439",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "S2-P2: a pair in both ANSWERS and NOT_ANSWERS passes",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "8d93d6f9dd302a4f1afe52c54a4ead29e7e19778e52142402f5fd0283ef5e220",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "S2-P1: a clause read as the invariant whatever cell it quotes",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
-   ],
-   "def_digest": "0875870ca4cb3ca6b530e6cad090af7a40d042897703db58cedf08bc2850b7cb",
-   "file": "specs/evidence/0044/obligation_map.py",
-   "group": "T12 (the obligation map generator, M1/P1)",
-   "kill_kind": "assertion",
-   "mutant": "P9: a NON_ROW reason never quote-checked",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
     "tests/test_0018_orchestrator.py::test_attestation_contract": "expected-refusal-missing"
    },
    "cells_failed": [
@@ -9870,151 +9508,6 @@
    "group": "T11b (chronology over H: Q10, R23, R-M1)",
    "kill_kind": "assertion",
    "mutant": "D9: the act re-check under the lock removed",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_fixes.py::test_n3_a_row_whose_column_and_json_disagree_refuses_the_v16_step": "expected-refusal-missing"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_fixes.py::test_n3_a_row_whose_column_and_json_disagree_refuses_the_v16_step"
-   ],
-   "def_digest": "9c96198bc5bc1d66e38fa66ff360d1b7c953f523330023c4b859b0ecbb50405b",
-   "file": "src/veracium/store/migration.py",
-   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
-   "kill_kind": "expected-refusal-missing",
-   "mutant": "N3: step 8 selects by the relation column alone (the T5-2 selection)",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_another_users_edge_fails_that_user_and_doctor_warns": "assertion",
-    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_no_edge_at_all_fails_that_user_beside_a_sound_one": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_another_users_edge_fails_that_user_and_doctor_warns",
-    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_no_edge_at_all_fails_that_user_beside_a_sound_one"
-   ],
-   "def_digest": "f777a45ab878203fa1f5f10fbc07f649ec98001c7c8a13e3723ab0799c2685a2",
-   "file": "src/veracium/store/data_migration.py",
-   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
-   "kill_kind": "assertion",
-   "mutant": "F5: the inventory-integrity refusal removed (the user reads migrated)",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_another_users_edge_fails_that_user_and_doctor_warns": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_another_users_edge_fails_that_user_and_doctor_warns"
-   ],
-   "def_digest": "78a404384fc339002a5eb4b0378094c6ee603bae01084eda9040c902c0220aea",
-   "file": "src/veracium/store/data_migration.py",
-   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
-   "kill_kind": "assertion",
-   "mutant": "F5: only a MISSING edge counted (another user's edge admitted)",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_no_edge_at_all_fails_that_user_beside_a_sound_one": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_no_edge_at_all_fails_that_user_beside_a_sound_one"
-   ],
-   "def_digest": "bdf46888fc68ad2f739489d8eafde67270c00f9ad32e3eecf90ac1263a7e3503",
-   "file": "src/veracium/store/data_migration.py",
-   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
-   "kill_kind": "assertion",
-   "mutant": "F5: only ANOTHER user's edge counted (a missing edge admitted)",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_another_users_edge_fails_that_user_and_doctor_warns": "assertion",
-    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_no_edge_at_all_fails_that_user_beside_a_sound_one": "assertion",
-    "tests/test_0044_t12_fixes.py::test_f5_doctors_damaged_row_is_scoped_by_user": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_another_users_edge_fails_that_user_and_doctor_warns",
-    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_no_edge_at_all_fails_that_user_beside_a_sound_one",
-    "tests/test_0044_t12_fixes.py::test_f5_doctors_damaged_row_is_scoped_by_user"
-   ],
-   "def_digest": "69f5c61d0872df9f9fbb82f94ca4dee3d4902c91e89be7a666bbf371102f36af",
-   "file": "src/veracium/doctor.py",
-   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
-   "kill_kind": "assertion",
-   "mutant": "F5 doctor: the damaged-inventory warn removed",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_fixes.py::test_f5_doctors_damaged_row_is_scoped_by_user": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_fixes.py::test_f5_doctors_damaged_row_is_scoped_by_user"
-   ],
-   "def_digest": "a3571ec79b0d80ef056f88dc557b37fb25c2c52b9df199b080be3caa022ca6f8",
-   "file": "src/veracium/doctor.py",
-   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
-   "kill_kind": "assertion",
-   "mutant": "F5 doctor: the damaged-inventory query unscoped by --user",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_fixes.py::test_a_policy_identifier_is_matched_whole_so_a_trailing_newline_refuses[abc def-False]": "expected-refusal-missing",
-    "tests/test_0044_t12_fixes.py::test_a_policy_identifier_is_matched_whole_so_a_trailing_newline_refuses[abc\\n-False]": "expected-refusal-missing",
-    "tests/test_0044_t12_fixes.py::test_a_policy_identifier_is_matched_whole_so_a_trailing_newline_refuses[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-False]": "expected-refusal-missing"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_fixes.py::test_a_policy_identifier_is_matched_whole_so_a_trailing_newline_refuses[abc def-False]",
-    "tests/test_0044_t12_fixes.py::test_a_policy_identifier_is_matched_whole_so_a_trailing_newline_refuses[abc\\n-False]",
-    "tests/test_0044_t12_fixes.py::test_a_policy_identifier_is_matched_whole_so_a_trailing_newline_refuses[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-False]"
-   ],
-   "def_digest": "e86c09719bf10ea4df2e4d849d11699d6ac05b6a39dad28e22ff5393090b0b34",
-   "file": "src/veracium/__init__.py",
-   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
-   "kill_kind": "expected-refusal-missing",
-   "mutant": "side finding: the identifier matched as a prefix",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_fixes.py::test_the_orphan_refusal_names_a_reply_as_a_reply": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_fixes.py::test_the_orphan_refusal_names_a_reply_as_a_reply"
-   ],
-   "def_digest": "b3d305fa886d24c3da4ccb64bb0255e4e3c28fec7146e32c581fde01a2451076",
-   "file": "src/veracium/portability.py",
-   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
-   "kill_kind": "assertion",
-   "mutant": "the act noun read by stripping a letter (replie)",
-   "outcome": "KILLED"
-  },
-  {
-   "anchor_count": 1,
-   "cell_kinds": {
-    "tests/test_0044_t12_fixes.py::test_n2_the_f4_closure_command_reads_above_the_ledger_and_fails_when_the_annotation_drifts": "assertion"
-   },
-   "cells_failed": [
-    "tests/test_0044_t12_fixes.py::test_n2_the_f4_closure_command_reads_above_the_ledger_and_fails_when_the_annotation_drifts"
-   ],
-   "def_digest": "8d603a539a57e573a392213d3a4932f4ccbe12fa86e8f2379c6ce61406bd3da6",
-   "file": "specs/closure_findings.py",
-   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
-   "kill_kind": "assertion",
-   "mutant": "N2: the F4 closure command reads the whole file (its own ledger row)",
    "outcome": "KILLED"
   },
   {
@@ -13467,6 +12960,513 @@
    "kill_kind": "assertion",
    "mutant": "INV-R18: a row evicted after the staleness check is indexed",
    "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "d9bd25547d58b892f8bd227ba9d96b87228e71d342a56eb6963b457d4981b528",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "a docstring citation alone closes a row",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "bea0ea13bccb52fde55f76ee1c17edf4d0dade6176443d5413efea817add7702",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "a kill by a node not bound to the row counts",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "ca05d2e0a3cce84b76e7e97f1f3ed1320f4c2c08228309d9463947ec4f0fb5c1",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "a bare id read as the explicit one",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "4dc2e3c44fb996e7cfe3058b3922d6ad3dc510877a6665ba98298e288f585d12",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "the declared renames ignored (a renamed cited test binds nothing)",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "684015a9cb5134dcf964b0148f262fc6a0fc17fcc72d2f9ee946e0a914c7b45a",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "a withdrawn row read as open",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "c3886573722fd7b79fef196185c6c94f98721e135e34300298bd98b06fb04842",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "the campaign pin not compared with the tree",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "358abe6a7dcef78902e29d8acc7b5cf6c0385ed9af1464767012bf9945c8c1f8",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "a defined mutant without a result passes",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "99784b5873129fcc839a6e2cdba347de185d12b40992be984aca724c253ab3ea",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "a red control passes",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "7c841a82698822179322de17e87d0379f64203ac383f57e35388da54ffe21c14",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "a gate quote never checked",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "86d5f895a956796dec591e47b0410a3477ea02b0b4b5efdfc6a8ed5b4ce8affb",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "the DERIVED quote never checked",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "3e49cef8cf8e1dc150f6cf583309ba0e86663fd08580a0222f9315603b8037a2",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "an unknown ANSWERS entry passes",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "7a48e73d0d180d6e5a6279ea9962d10274bf5a9c46f1f1f269dc3f24b3d79ea9",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "P10: an answering mutant killed only by unbound nodes is not a finding",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "8a8f8a84469bef2dba722dcd7103b256e668c46d1c0bea16d140e425b4e81533",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "P10: NOT_ANSWERS ignored (a judged non-answer still answers)",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "3d119c8c02f41dbe23ee1e7175d411fddebd1f797ec85a63cf03fc521061f5bc",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "a group label read as an answer (the rehearsal measured 82 findings so)",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "b017a8f976d86ad982b5cf2f728a4b75a95083938645fa449465cfa158fd4147",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "a document-qualified bare id (\"0008 C11\") not bound outside its own modules",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "7cdc82c0a0b2d140d1ad4ae24924b3979b64fb28a9d477c159a8a1b583fa5a88",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "a result row of another definition cited (the def digest unchecked)",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "1dd684f074af047d2a1435e6eef7a2893b6d7e884c4438ed461bee2f4b0837ec",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "a binding edit whose clause is not the row's passes",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "7df5f4377d114a4853fc88fb0b7a98987fce4be36070b21397b26314e8510c63",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "a binding edit whose asserting line is not in the test passes",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "9c202c40e5edac6a5366bcc46d47c0cfdafec1ecf3c8a108277a45397541baa5",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "a binding edit on a node not bound to its row passes",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "34a73bbf1fc5b0afc3b32a213dcdb5cf881c8e23777eea26cd145decc0278439",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "S2-P2: a pair in both ANSWERS and NOT_ANSWERS passes",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "8d93d6f9dd302a4f1afe52c54a4ead29e7e19778e52142402f5fd0283ef5e220",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "S2-P1: a clause read as the invariant whatever cell it quotes",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_obligation_map.py::test_the_map_refuses_each_planted_defect"
+   ],
+   "def_digest": "0875870ca4cb3ca6b530e6cad090af7a40d042897703db58cedf08bc2850b7cb",
+   "file": "specs/evidence/0044/obligation_map.py",
+   "group": "T12 (the obligation map generator, M1/P1)",
+   "kill_kind": "assertion",
+   "mutant": "P9: a NON_ROW reason never quote-checked",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_fixes.py::test_n3_a_row_whose_column_and_json_disagree_refuses_the_v16_step": "expected-refusal-missing"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_fixes.py::test_n3_a_row_whose_column_and_json_disagree_refuses_the_v16_step"
+   ],
+   "def_digest": "9c96198bc5bc1d66e38fa66ff360d1b7c953f523330023c4b859b0ecbb50405b",
+   "file": "src/veracium/store/migration.py",
+   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
+   "kill_kind": "expected-refusal-missing",
+   "mutant": "N3: step 8 selects by the relation column alone (the T5-2 selection)",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_another_users_edge_fails_that_user_and_doctor_warns": "assertion",
+    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_no_edge_at_all_fails_that_user_beside_a_sound_one": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_another_users_edge_fails_that_user_and_doctor_warns",
+    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_no_edge_at_all_fails_that_user_beside_a_sound_one"
+   ],
+   "def_digest": "f777a45ab878203fa1f5f10fbc07f649ec98001c7c8a13e3723ab0799c2685a2",
+   "file": "src/veracium/store/data_migration.py",
+   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
+   "kill_kind": "assertion",
+   "mutant": "F5: the inventory-integrity refusal removed (the user reads migrated)",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_another_users_edge_fails_that_user_and_doctor_warns": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_another_users_edge_fails_that_user_and_doctor_warns"
+   ],
+   "def_digest": "78a404384fc339002a5eb4b0378094c6ee603bae01084eda9040c902c0220aea",
+   "file": "src/veracium/store/data_migration.py",
+   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
+   "kill_kind": "assertion",
+   "mutant": "F5: only a MISSING edge counted (another user's edge admitted)",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_no_edge_at_all_fails_that_user_beside_a_sound_one": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_no_edge_at_all_fails_that_user_beside_a_sound_one"
+   ],
+   "def_digest": "bdf46888fc68ad2f739489d8eafde67270c00f9ad32e3eecf90ac1263a7e3503",
+   "file": "src/veracium/store/data_migration.py",
+   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
+   "kill_kind": "assertion",
+   "mutant": "F5: only ANOTHER user's edge counted (a missing edge admitted)",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_another_users_edge_fails_that_user_and_doctor_warns": "assertion",
+    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_no_edge_at_all_fails_that_user_beside_a_sound_one": "assertion",
+    "tests/test_0044_t12_fixes.py::test_f5_doctors_damaged_row_is_scoped_by_user": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_another_users_edge_fails_that_user_and_doctor_warns",
+    "tests/test_0044_t12_fixes.py::test_f5_an_inventory_row_naming_no_edge_at_all_fails_that_user_beside_a_sound_one",
+    "tests/test_0044_t12_fixes.py::test_f5_doctors_damaged_row_is_scoped_by_user"
+   ],
+   "def_digest": "69f5c61d0872df9f9fbb82f94ca4dee3d4902c91e89be7a666bbf371102f36af",
+   "file": "src/veracium/doctor.py",
+   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
+   "kill_kind": "assertion",
+   "mutant": "F5 doctor: the damaged-inventory warn removed",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_fixes.py::test_f5_doctors_damaged_row_is_scoped_by_user": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_fixes.py::test_f5_doctors_damaged_row_is_scoped_by_user"
+   ],
+   "def_digest": "a3571ec79b0d80ef056f88dc557b37fb25c2c52b9df199b080be3caa022ca6f8",
+   "file": "src/veracium/doctor.py",
+   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
+   "kill_kind": "assertion",
+   "mutant": "F5 doctor: the damaged-inventory query unscoped by --user",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_fixes.py::test_a_policy_identifier_is_matched_whole_so_a_trailing_newline_refuses[abc def-False]": "expected-refusal-missing",
+    "tests/test_0044_t12_fixes.py::test_a_policy_identifier_is_matched_whole_so_a_trailing_newline_refuses[abc\\n-False]": "expected-refusal-missing",
+    "tests/test_0044_t12_fixes.py::test_a_policy_identifier_is_matched_whole_so_a_trailing_newline_refuses[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-False]": "expected-refusal-missing"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_fixes.py::test_a_policy_identifier_is_matched_whole_so_a_trailing_newline_refuses[abc def-False]",
+    "tests/test_0044_t12_fixes.py::test_a_policy_identifier_is_matched_whole_so_a_trailing_newline_refuses[abc\\n-False]",
+    "tests/test_0044_t12_fixes.py::test_a_policy_identifier_is_matched_whole_so_a_trailing_newline_refuses[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-False]"
+   ],
+   "def_digest": "e86c09719bf10ea4df2e4d849d11699d6ac05b6a39dad28e22ff5393090b0b34",
+   "file": "src/veracium/__init__.py",
+   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
+   "kill_kind": "expected-refusal-missing",
+   "mutant": "side finding: the identifier matched as a prefix",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_fixes.py::test_the_orphan_refusal_names_a_reply_as_a_reply": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_fixes.py::test_the_orphan_refusal_names_a_reply_as_a_reply"
+   ],
+   "def_digest": "b3d305fa886d24c3da4ccb64bb0255e4e3c28fec7146e32c581fde01a2451076",
+   "file": "src/veracium/portability.py",
+   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
+   "kill_kind": "assertion",
+   "mutant": "the act noun read by stripping a letter (replie)",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_t12_fixes.py::test_n2_the_f4_closure_command_reads_above_the_ledger_and_fails_when_the_annotation_drifts": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_t12_fixes.py::test_n2_the_f4_closure_command_reads_above_the_ledger_and_fails_when_the_annotation_drifts"
+   ],
+   "def_digest": "8d603a539a57e573a392213d3a4932f4ccbe12fa86e8f2379c6ce61406bd3da6",
+   "file": "specs/closure_findings.py",
+   "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
+   "kill_kind": "assertion",
+   "mutant": "N2: the F4 closure command reads the whole file (its own ledger row)",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_v1_readonly_db.py::test_a_held_basetemp_refuses_a_second_session_by_name": "assertion",
+    "tests/test_0044_v1_readonly_db.py::test_a_second_live_pytest_session_on_one_basetemp_refuses_and_deletes_nothing": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_v1_readonly_db.py::test_a_held_basetemp_refuses_a_second_session_by_name",
+    "tests/test_0044_v1_readonly_db.py::test_a_second_live_pytest_session_on_one_basetemp_refuses_and_deletes_nothing"
+   ],
+   "def_digest": "536a360268513da3035ca9fb05ce6a6f630c47c4caa882b7510ef1bf2745c978",
+   "file": "tests/conftest.py",
+   "group": "R-II r2 V1 (c, d: the held basetemp and the sqlite error names)",
+   "kill_kind": "assertion",
+   "mutant": "V1 (c): an explicit basetemp never held",
+   "outcome": "KILLED"
+  },
+  {
+   "anchor_count": 1,
+   "cell_kinds": {
+    "tests/test_0044_v1_readonly_db.py::test_the_error_names_are_read_from_the_whole_chain": "assertion"
+   },
+   "cells_failed": [
+    "tests/test_0044_v1_readonly_db.py::test_the_error_names_are_read_from_the_whole_chain"
+   ],
+   "def_digest": "705c971459074b7a281cdb3a1a5894a2747a0ebacd361d95d9c9704566957e89",
+   "file": "tests/conftest.py",
+   "group": "R-II r2 V1 (c, d: the held basetemp and the sqlite error names)",
+   "kill_kind": "assertion",
+   "mutant": "V1 (d): only the outermost exception read",
+   "outcome": "KILLED"
   }
  ],
  "runs": {
@@ -13475,8 +13475,8 @@
    "started": "2026-12-06T18:31:33Z"
   },
   "wide": {
-   "commit": "36b588ef19a0ea5eca92f20b457af7c49c2a9a9d",
-   "started": "2026-12-06T18:31:33Z"
+   "commit": "346c30028e57fbd26758586395cd41dde3bccb4a",
+   "started": "2026-12-06T20:09:23Z"
   }
  },
  "summary": {
