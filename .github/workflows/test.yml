@@ -1,8 +1,9 @@
 name: tests
 
+# Triggers (SDLC plan B4/B5; Quentin 2026-12-05, ledger a36cb51): CI runs on pull requests and by hand, not on every
+# push to main. A candidate or release commit on main is tested by dispatching this workflow at it
+# (`gh workflow run test.yml --ref main`), and the local whole suite still runs once per candidate.
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
