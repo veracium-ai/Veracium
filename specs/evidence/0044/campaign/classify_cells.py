@@ -103,11 +103,15 @@ def write(workers: int) -> int:
                         "lists": sorted(lists), "spawns": sorted(spawns), "shared_fixtures": used}
     collect = per.get("<collect>", {"reads": set()})
     held = per.get("<modules>", {"reads": set()})          # tests/ modules any worker held at the end (bytecode-loaded)
-    core_reads = sorted({x for c in out_cells.values() if c["class"] == "core" for x in c["reads"]}
-                        | collect["reads"] | held["reads"])
+    # every worker collects (imports) EVERY cell file, so the unattributed sets name all of them: that put each WIDE cell
+    # in the core pin, and an edit to one re-ran the core part too (found 2026-12-06, re-anchoring T12). A cell file is
+    # pinned by its own group; a core cell's dependency on another cell module is its static closure (any module it
+    # names) and its own attributed reads, so the unattributed sets carry non-cell files only.
+    unattributed = (collect["reads"] | held["reads"]) - set(cells)
+    core_reads = sorted({x for c in out_cells.values() if c["class"] == "core" for x in c["reads"]} | unattributed)
     inputs = _inputs(cells, core_reads)
     doc = {"inputs": inputs, "inputs_digest": _digest(inputs), "cells": out_cells,
-           "collect_reads": sorted(collect["reads"] | held["reads"]), "failed_at_classification": failed,
+           "collect_reads": sorted(unattributed), "failed_at_classification": failed,
            "result_line": (r.stdout.strip().splitlines() or [""])[-1]}
     OUT.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n")
     n_wide = sum(1 for c in out_cells.values() if c["class"] == "wide")

@@ -90,6 +90,20 @@ def test_core_cells_read_only_inside_the_core_pin_and_every_wide_group_has_a_wid
     assert {"pyproject.toml", "tests/conftest.py"} <= core and set(doc["collect_reads"]) <= core
 
 
+def test_a_wide_cell_is_not_in_the_core_pin_unless_a_core_cell_depends_on_it():
+    """B3's claim, by its name: an edit to a WIDE cell re-runs the wide part only. A wide cell file is in the core pin only
+    when a core cell names it (its static closure) or was observed reading it; a non-cell file every worker collects
+    is not enough (the unattributed sets named every cell file until 2026-12-06)."""
+    doc = CC.load()
+    core = set(OM.pin_parts(GROUPS)["core"])
+    core_cells = [c for c, v in doc["cells"].items() if v["class"] == "core"]
+    depended = set(OM.static_closure(core_cells)) | {x for c in core_cells for x in doc["cells"][c]["reads"]}
+    wide_cells = {c for c, v in doc["cells"].items() if v["class"] == "wide"}
+    assert wide_cells, "no wide cell to check"
+    assert (core & wide_cells) <= depended, sorted((core & wide_cells) - depended)
+    assert not set(doc["collect_reads"]) & set(doc["cells"])
+
+
 def _shard(groups, pin, part, i=0, n=1):
     labels = [g for g in groups]
     plan = [list(range(len(labels)))]

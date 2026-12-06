@@ -142,6 +142,12 @@ def test_the_map_refuses_each_planted_defect(monkeypatch):
     m = copy.deepcopy(base)
     m["campaign"]["pin_digest"] = "0" * 64
     assert any("re-run the consolidated campaign" in x for x in g.problems(m))
+    # SDLC B3: the pin is two parts, each judged alone; a stale part is refused by name, the other part current
+    for part in ("core", "wide"):
+        m = copy.deepcopy(base)
+        m["campaign"]["pin_digest"] = {**base["campaign"]["tree_digest"], part: "0" * 64}
+        stale = [x for x in g.problems(m) if "re-run the consolidated campaign" in x]
+        assert stale and all(f"campaign's {part} part" in x for x in stale), (part, stale)
     m = copy.deepcopy(base)
     m["campaign"]["results"] -= 1
     assert any("result(s) for" in x for x in g.problems(m))
