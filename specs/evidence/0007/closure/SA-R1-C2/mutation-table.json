@@ -1,5 +1,5 @@
 {
- "body_sha256": "ba26f7416b7f65fceb1426a534fc583eb4f3e12a39e82a340adc0a29713964be",
+ "body_sha256": "14ac2b30258332ce6453e4f18194c8fdd2fb7b198e4afda74c180d1d8ad45e9b",
  "controls": [
   {
    "anchor_counts": [
@@ -52,7 +52,7 @@
     "passed": 5
    }
   },
-  "commit": "f580490d46299b9732c84c19e736c3a48757a61f",
+  "commit": "36b588ef19a0ea5eca92f20b457af7c49c2a9a9d",
   "control_definitions": {
    "NOOP-SA-R1-C2-skip_inventory": "e1dd1d299fffbd36c2f1afd0461d2f07917a6b0ec04b450527a9c69c1d666eff"
   },
@@ -64,7 +64,7 @@
    "specs/evidence/0007/closure_mutants.py": "21bb03f1aa4b3ab4345ba355a7058e91a93360726d40bce863f8652f02e28bfc",
    "specs/evidence/mutation_kinds.py": "46d4802f8ef82e797fa285dab7afde3581db230761c5377c826ce6cdc275c8ad",
    "specs/evidence/mutation_protocol.py": "20af47bfe846aa44b81ee0b52b2c899dc7648664c6a5c0ea8e60ecf2c184f5f4",
-   "specs/skip_inventory.py": "22ec9f76d72f3b64e35652c447f0cb246b8ae952afc5b963e5a20fe16e84d4a6",
+   "specs/skip_inventory.py": "95d56ad589f67e60192f7bfa9d1d4f87297b63bf36f707ff049f9979413d3ceb",
    "tests/test_spec_gate.py": "4813c36e37feb32f2627424b4123a09886551d2c00f5b728bed146f258cebf6b"
   },
   "finding": "SA-R1-C2",
@@ -76,11 +76,7 @@
   "spec": "0007",
   "sqlite": "3.45.1",
   "tracked_changes": [
-   "specs/evidence/0007/closure/SA-R1-01/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-02/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-03/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-C1/mutation-table.json",
-   "specs/evidence/0007/sa/mutation-table.json",
+   "specs/evidence/0031-trust-tools/census/census-tools.txt",
    "specs/evidence/0044/campaign/result.json",
    "specs/evidence/0044/obligation_map.json",
    "specs/evidence/0044/obligation_map.md"
@@ -122,7 +118,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 3.08s",
+   "pytest": "2 failed in 2.89s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded inventory: EMITTED without the five aliases, so a git-less tree and a root host each report a listed skip as unlisted"
@@ -158,7 +154,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 2.91s",
+   "pytest": "2 failed in 2.88s",
    "reason": null,
    "reason_seen": null,
    "what": "the class check removed: every alias is again one host's hand fix, and an unrenderable reason passes"
@@ -173,6 +169,6 @@
   "good": 2,
   "killed": 2,
   "rows": 2,
-  "seconds": 141
+  "seconds": 120
  }
 }
