@@ -578,7 +578,7 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 174,
+   "line": 176,
    "module": "adapters/_surface.py",
    "qualname": "Binding._call"
   },
@@ -2329,28 +2329,28 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1235,
+   "line": 1242,
    "module": "mcp_server.py",
    "qualname": "_main"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1239,
+   "line": 1246,
    "module": "mcp_server.py",
    "qualname": "_main"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1248,
+   "line": 1255,
    "module": "mcp_server.py",
    "qualname": "_main"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1265,
+   "line": 1272,
    "module": "mcp_server.py",
    "qualname": "_main"
   },

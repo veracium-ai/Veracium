@@ -4485,13 +4485,13 @@
   "line": 83,
   "statement": "raise ValueError(\"audit_log: this Memory already has an audit log attached; pass that one, or none\")"
  },
- "adapters/_surface.py:Binding._call:174:RAISE": {
+ "adapters/_surface.py:Binding._call:176:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "adapters/_surface.py:Binding._call:RAISE:1",
-  "line": 174,
+  "line": 176,
   "statement": "raise ValueError(f\"unknown tool {name!r}\")   # unreachable while TOOLS and the branches agree"
  },
  "adapters/_surface.py:Binding.call:114:RAISE": {
@@ -5664,40 +5664,40 @@
   "line": 896,
   "statement": "raise ToolError(UNKNOWN_TOOL_TEXT)"
  },
- "mcp_server.py:_main:1235:RAISE": {
+ "mcp_server.py:_main:1242:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "mcp_server.py:_main:RAISE:1",
-  "line": 1235,
+  "line": 1242,
   "statement": "raise _cred.ProductExit(\"mcp:unknown-argument\")  # specs/0055 §4g E1 (round 7's R7-01): never the argument"
  },
- "mcp_server.py:_main:1239:RAISE": {
+ "mcp_server.py:_main:1246:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "mcp_server.py:_main:RAISE:2",
-  "line": 1239,
+  "line": 1246,
   "statement": "raise _cred.ProductExit(\"mcp:needs-sdk\") from None"
  },
- "mcp_server.py:_main:1248:RAISE": {
+ "mcp_server.py:_main:1255:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "mcp_server.py:_main:RAISE:3",
-  "line": 1248,
+  "line": 1255,
   "statement": "raise SystemExit(1) from None"
  },
- "mcp_server.py:_main:1265:RAISE": {
+ "mcp_server.py:_main:1272:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "mcp_server.py:_main:RAISE:4",
-  "line": 1265,
+  "line": 1272,
   "statement": "raise _cred.ProductExit(\"mcp:capability-invalid\" if cap_bad else \"mcp:erasure-invalid\") from None"
  },
  "mcp_server.py:_served.wrapped:853:RAISE": {
