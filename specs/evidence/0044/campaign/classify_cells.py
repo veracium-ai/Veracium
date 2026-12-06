@@ -17,7 +17,8 @@ THE BOUND (research's read, 2026-12-06). Reads are observed on UNMUTATED runs. A
 not which test files a test reads, ONLY because no src/ module reads under tests/; tests/test_0044_campaign_split.py
 asserts that census, so the bound has a check and not only this sentence.
 
-Collection reads are recorded under "<collect>" (bytecode excluded), and every tests/ module a worker holds at the
+A module's collection is attributed to its own cell, and a shared (non-function-scope) fixture's reads to every cell
+that uses it (research's read of 205207f4). Other collection reads are recorded under "<collect>" (bytecode excluded), and every tests/ module a worker holds at the
 end under "<modules>" (a run-time import is usually loaded from bytecode, so its source is never opened); its listing of tests/ is conftest discovery, which
 the pin covers by naming every conftest.py and the pytest config. A test that FAILS still runs to its assertion, so a
 failing cell is classified, and its failures are recorded; a collection error (pytest exit above 1) refuses."""
@@ -84,16 +85,22 @@ def write(workers: int) -> int:
         per = {}
         for f in glob.glob(os.path.join(d, "*.json")):
             for k, v in json.load(open(f)).items():
-                cur = per.setdefault(k, {"reads": set(), "lists": set(), "spawns": set()})
+                cur = per.setdefault(k, {"reads": set(), "lists": set(), "spawns": set(), "uses": set()})
                 for a in cur:
                     cur[a] |= set(v.get(a, []))
     failed = sorted(l.split(" ", 1)[1].split(" - ")[0] for l in r.stdout.splitlines() if l.startswith("FAILED "))
+    shared = {k[len("<shared:"):-1]: v for k, v in per.items() if k.startswith("<shared:")}
     out_cells = {}
     for c in cells:
-        v = per.get(c, {"reads": set(), "lists": set(), "spawns": set()})
-        wide = bool(v["lists"] or v["spawns"])
-        out_cells[c] = {"class": "wide" if wide else "core", "reads": sorted(v["reads"]),
-                        "lists": sorted(v["lists"]), "spawns": sorted(v["spawns"])}
+        v = per.get(c, {"reads": set(), "lists": set(), "spawns": set(), "uses": set()})
+        reads, lists, spawns = set(v["reads"]), set(v["lists"]), set(v["spawns"])
+        used = sorted(f for f in v["uses"] if f in shared)
+        for f in used:                     # a shared fixture's reads are every using cell's reads
+            reads |= shared[f]["reads"]
+            lists |= {f"{x} (via fixture {f})" for x in shared[f]["lists"]}
+            spawns |= {f"{x} (via fixture {f})" for x in shared[f]["spawns"]}
+        out_cells[c] = {"class": "wide" if (lists or spawns) else "core", "reads": sorted(reads),
+                        "lists": sorted(lists), "spawns": sorted(spawns), "shared_fixtures": used}
     collect = per.get("<collect>", {"reads": set()})
     held = per.get("<modules>", {"reads": set()})          # tests/ modules any worker held at the end (bytecode-loaded)
     core_reads = sorted({x for c in out_cells.values() if c["class"] == "core" for x in c["reads"]}

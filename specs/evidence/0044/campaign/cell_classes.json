@@ -1,93 +1,155 @@
 {
  "cells": {
   "tests/test_0003_t8_contested_order.py": {
-   "class": "core",
-   "lists": [],
+   "class": "wide",
+   "lists": [
+    "tests"
+   ],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0004_wiki_revocation.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0008_ra2_public_registry.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0008_request_registry.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0019_nonuser_refusal.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0029_carrier.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0029_reinstatement_reason.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0030_asof.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0041_notice_binding_hotfix.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0041_notice_state.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0041_ra2_notice_boundaries.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0041_round10_notices.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0041_round13_outputs.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0044_arity.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0044_t11a_portability.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0044_t12_carrier_delta.py": {
@@ -95,6 +157,11 @@
    "lists": [],
    "reads": [
     "tests/test_0041_round10_matrix.py"
+   ],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "delta",
+    "tmp_path_factory"
    ],
    "spawns": []
   },
@@ -363,6 +430,7 @@
     "tests/test_0043_single_edit_matrix.py",
     "tests/test_0044_arity.py",
     "tests/test_0044_campaign_packing.py",
+    "tests/test_0044_campaign_split.py",
     "tests/test_0044_t11a_portability.py",
     "tests/test_0044_t12_carrier_delta.py",
     "tests/test_0044_t12_fixes.py",
@@ -488,6 +556,10 @@
     "tests/test_withdrawn_gate_bites.py",
     "tests/tests_support_0037.py"
    ],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": [
     "bash -c $PY -c \"import pathlib, sys; from veracium.schema import DEFAULT_RELATIONS as D; from veracium.registry import d",
     "git ls-files"
@@ -496,11 +568,96 @@
   "tests/test_0044_t12_obligation_map.py": {
    "class": "wide",
    "lists": [
-    "tests"
+    "tests",
+    "tests/eval",
+    "tests/eval/edge_events",
+    "tests/eval/extraction_speech_act",
+    "tests/eval/extraction_speech_act/oracle",
+    "tests/eval/procedural_describe",
+    "tests/eval/semantic_paraphrase",
+    "tests/longmemeval",
+    "tests/robustness",
+    "tests/robustness/fixtures"
    ],
    "reads": [
     "tests/conftest.py",
+    "tests/eval/edge_events/MANIFEST.json",
+    "tests/eval/edge_events/README.md",
+    "tests/eval/edge_events/corpus_runner.py",
+    "tests/eval/edge_events/test_0029_acceptance_corpus.py",
+    "tests/eval/extraction_speech_act/HELDOUT-LABELLING-RUBRIC-v2.md",
+    "tests/eval/extraction_speech_act/HELDOUT-LABELLING-RUBRIC.md",
+    "tests/eval/extraction_speech_act/MANIFEST.json",
+    "tests/eval/extraction_speech_act/ablation_31_labelled.README.md",
+    "tests/eval/extraction_speech_act/ablation_31_labelled.jsonl",
+    "tests/eval/extraction_speech_act/ablation_draw3_201_300.jsonl",
+    "tests/eval/extraction_speech_act/ablation_draw4_301_400.jsonl",
+    "tests/eval/extraction_speech_act/ablation_heldout_101_200.jsonl",
+    "tests/eval/extraction_speech_act/bare_procedural_66.jsonl",
+    "tests/eval/extraction_speech_act/capture_412.jsonl",
+    "tests/eval/extraction_speech_act/chunk_sentence_census.py",
+    "tests/eval/extraction_speech_act/chunk_sentence_histogram.json",
+    "tests/eval/extraction_speech_act/derive_gloss_reference_REJECTED_DESIGN.py",
+    "tests/eval/extraction_speech_act/derived_glosses_16_REJECTED_DESIGN.jsonl",
+    "tests/eval/extraction_speech_act/derived_glosses_observed_positives.README.md",
+    "tests/eval/extraction_speech_act/derived_glosses_observed_positives.jsonl",
+    "tests/eval/extraction_speech_act/draw3_39_labelled.README.md",
+    "tests/eval/extraction_speech_act/draw3_39_labelled.jsonl",
+    "tests/eval/extraction_speech_act/draw4_120_labelled.README.md",
+    "tests/eval/extraction_speech_act/draw4_120_labelled.jsonl",
+    "tests/eval/extraction_speech_act/draw5_11_labelled.jsonl",
+    "tests/eval/extraction_speech_act/draw5_fullpath.jsonl",
+    "tests/eval/extraction_speech_act/heldout_51_labelled.README.md",
+    "tests/eval/extraction_speech_act/heldout_51_labelled.jsonl",
+    "tests/eval/extraction_speech_act/oracle/0038-oracle-\u00a78-MODEL-LEG-AND-VERDICT.md",
+    "tests/eval/extraction_speech_act/oracle/0038-oracle-\u00a78-human-leg-RESULT.txt",
+    "tests/eval/extraction_speech_act/oracle/0038-oracle-\u00a78-human-leg-v2-RESULT.md",
+    "tests/eval/extraction_speech_act/oracle/MANIFEST.json",
+    "tests/eval/extraction_speech_act/oracle/RUBRIC.md",
+    "tests/eval/extraction_speech_act/oracle/SUPERSEDED-CONCLUSIONS.md",
+    "tests/eval/extraction_speech_act/oracle/VALIDATION_GATE-pseudonymised.md",
+    "tests/eval/extraction_speech_act/oracle/VERB_REGISTRY_FREEZE.md",
+    "tests/eval/extraction_speech_act/oracle/VERB_REGISTRY_FREEZE_v2.md",
+    "tests/eval/extraction_speech_act/oracle/label_oracle.py",
+    "tests/eval/extraction_speech_act/oracle/model_pass_0038.py",
+    "tests/eval/extraction_speech_act/oracle/oracle_labels_human_1.json",
+    "tests/eval/extraction_speech_act/oracle/oracle_labels_v2_human_1.json",
+    "tests/eval/extraction_speech_act/oracle/oracle_model_labels_v2.json",
+    "tests/eval/extraction_speech_act/oracle/oracle_pack_v2_74.json",
+    "tests/eval/extraction_speech_act/oracle/oracle_pack_v2_REPEATS.json",
+    "tests/eval/extraction_speech_act/oracle/score_oracle.py",
+    "tests/eval/extraction_speech_act/oracle/verb_registry.py",
+    "tests/eval/procedural_describe/FROZEN_TEXTS.json",
+    "tests/eval/procedural_describe/MANIFEST.json",
+    "tests/eval/run_eval.py",
+    "tests/eval/scenarios.json",
+    "tests/eval/semantic_paraphrase/build_manifest.py",
+    "tests/eval/semantic_paraphrase/build_vectors.py",
+    "tests/eval/semantic_paraphrase/manifest.json",
+    "tests/eval/semantic_paraphrase/vectors.json",
+    "tests/eval/test_semantic_recall_gate.py",
+    "tests/eval_judge_aspect_corpus.json",
+    "tests/longmemeval/README.md",
+    "tests/longmemeval/adapter.py",
+    "tests/longmemeval/cache.py",
+    "tests/longmemeval/draw_r2.py",
+    "tests/longmemeval/exposure.py",
+    "tests/longmemeval/freeze.py",
+    "tests/longmemeval/judge.sh",
+    "tests/longmemeval/manifest.py",
+    "tests/longmemeval/providers.py",
+    "tests/longmemeval/report.py",
     "tests/longmemeval/run_longmemeval.py",
+    "tests/longmemeval/strictness.py",
+    "tests/longmemeval/test_exposure.py",
+    "tests/longmemeval/test_freeze.py",
+    "tests/longmemeval/test_manifest.py",
+    "tests/longmemeval/test_run_wiring.py",
+    "tests/longmemeval/variance.py",
+    "tests/robustness/adapter.py",
+    "tests/robustness/fixtures/messy.jsonl",
+    "tests/robustness/invariants.py",
+    "tests/robustness/run_robustness.py",
     "tests/single_edit_matrix.py",
     "tests/support_0022_updater.py",
     "tests/support_0055_carrier_sweep.py",
@@ -702,6 +859,7 @@
     "tests/test_0043_single_edit_matrix.py",
     "tests/test_0044_arity.py",
     "tests/test_0044_campaign_packing.py",
+    "tests/test_0044_campaign_split.py",
     "tests/test_0044_t11a_portability.py",
     "tests/test_0044_t12_carrier_delta.py",
     "tests/test_0044_t12_fixes.py",
@@ -827,48 +985,82 @@
     "tests/test_withdrawn_gate_bites.py",
     "tests/tests_support_0037.py"
    ],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "committed",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0044_t12_registry_scenario.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0044_t12_writer_lifetime_matrix.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "matrix",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0044_t5_era.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0044_t6_operation.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0044_t7_stage2_items.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0044_t7_undo.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0044_v1_readonly_db.py": {
    "class": "wide",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": [
     "python -m pytest"
    ]
@@ -877,54 +1069,92 @@
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0047_rii01_wiki_bind.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0047_t10a_reply.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0047_t10b_read.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0047_t11b_portability.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0051_rii02_counted_letters.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_0051_speaker_turns.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_confirm_contract_0008.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_longmemeval.py": {
-   "class": "core",
-   "lists": [],
+   "class": "wide",
+   "lists": [
+    "tests/longmemeval"
+   ],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_migrate_cli.py": {
@@ -933,36 +1163,60 @@
     "tests/longmemeval"
    ],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_rii_r2_01_writer_inventory.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_rii_r3_01_episode_owner.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_rii_r3_kind_closure_by_owner.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_rii_r3_n2_import_owner_conflict.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   },
   "tests/test_rii_r4_reviewer_marker_kind_owner.py": {
    "class": "core",
    "lists": [],
    "reads": [],
+   "shared_fixtures": [
+    "_suite_tempdir",
+    "tmp_path_factory"
+   ],
    "spawns": []
   }
  },
@@ -1019,7 +1273,9 @@
   "tests/test_rii_r3_n2_import_owner_conflict.py",
   "tests/test_rii_r4_reviewer_marker_kind_owner.py"
  ],
- "failed_at_classification": [],
+ "failed_at_classification": [
+  "tests/test_0044_t12_obligation_map.py::test_the_committed_map_is_what_a_fresh_derivation_produces_and_every_row_is_closed"
+ ],
  "inputs": [
   "pyproject.toml",
   "specs/evidence/0044/campaign/_cell_audit.py",
@@ -1078,6 +1334,6 @@
   "tests/test_rii_r3_n2_import_owner_conflict.py",
   "tests/test_rii_r4_reviewer_marker_kind_owner.py"
  ],
- "inputs_digest": "f1aff8bb872b524b3e12bf2d91fc6bf37d969d21834844c45ee498df772f6dc9",
- "result_line": "1326 passed in 72.66s (0:01:12)"
+ "inputs_digest": "8319907445b66318d0396816c9a5d9fd004ba7d413e84d1fffbc60bbff72ad63",
+ "result_line": "1 failed, 1325 passed in 71.38s (0:01:11)"
 }

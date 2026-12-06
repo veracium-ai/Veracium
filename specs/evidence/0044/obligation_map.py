@@ -478,16 +478,19 @@ def pin_parts(groups) -> dict:
     """The campaign's pin in TWO PARTS (SDLC plan B3, 2026-12-06; design agreed with research): which files each part's
     outcome depends on. A group is WIDE when any of its cells is classified wide by classify_cells.py (it lists a
     directory under tests/ or spawns an unhooked child); every other group is CORE.
-      core: src/ + pytest config and every conftest.py + the core groups' mutated files + their cells' static closure
+      core: every file under src/veracium + pytest config and every conftest.py + the core groups' mutated files + their cells' static closure
             + every file a core cell was OBSERVED to read, and every tests/ module the workers held;
-      wide: src/ + pytest config and every conftest.py + the wide groups' mutated files + EVERY file under tests/,
+      wide: every file under src/veracium + pytest config and every conftest.py + the wide groups' mutated files + EVERY file under tests/,
             recursively (the single pin before this split covered tests/*.py only, so tests/longmemeval/ was never
             bound by a campaign digest).
     An unrelated test edit now re-runs the wide part only (34 mutants) instead of all 546."""
     cc = _classify()
     doc = cc.load()
     wide_cells = {c for c, v in doc["cells"].items() if v["class"] == "wide"}
-    src = {str(p.relative_to(ROOT)) for p in (ROOT / "src" / "veracium").rglob("*.py")}
+    # every file under src/veracium, not only *.py: store/schema_version.py reads store/evidence/*.json at run time
+    # (research's read of 205207f4: a pre-existing gap of the single pin too)
+    src = {str(p.relative_to(ROOT)) for p in (ROOT / "src" / "veracium").rglob("*")
+           if p.is_file() and "__pycache__" not in p.parts}
     conf = set(cc.collection_inputs())
     core_g = [g for g in groups if not set(g[1]) & wide_cells]
     wide_g = [g for g in groups if set(g[1]) & wide_cells]

@@ -4,15 +4,23 @@ product; loaded only with `-p _cell_audit` from classify_cells.py's own subproce
 Audit events (sys.addaudithook): `open` of a path under tests/ (bytecode under __pycache__ is excluded: it is derived from
 a source already recorded), `os.listdir`/`os.scandir` of a directory under tests/ (a verdict that depends on which files
 EXIST), and `subprocess.Popen` (a child's reads are invisible to this hook). Reads during collection are recorded under
-"<collect>"; each test's under its file."""
+"<collect>"; each test's under its file.
+
+Research's read of 205207f4 closed two latent gaps here: a module's COLLECTION (its import, its parametrize arguments) is
+attributed to that module's cell file, not to "<collect>", so a module that globs tests/ at import is WIDE; and a
+fixture of session, package, module or class scope is recorded under "<shared:NAME>", whatever cell first set it up,
+with every cell's fixture names recorded so the classifier can give each cell that USES it the fixture's reads, and
+mark it WIDE if the fixture lists or spawns."""
 import collections
 import json
 import os
 import sys
 
+import pytest
+
 TESTS = os.path.realpath("tests")
 CUR = ["<collect>"]
-R = collections.defaultdict(lambda: {"reads": set(), "lists": set(), "spawns": set()})
+R = collections.defaultdict(lambda: {"reads": set(), "lists": set(), "spawns": set(), "uses": set()})
 
 
 def _rel(arg):
@@ -44,6 +52,33 @@ sys.addaudithook(_hook)
 
 def pytest_runtest_setup(item):
     CUR[0] = item.nodeid
+    R[item.nodeid.split("::")[0]]["uses"].update(item.fixturenames)
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_make_collect_report(collector):
+    """A module's collection (import, parametrize arguments) belongs to its cell file."""
+    if isinstance(collector, pytest.Module):
+        prev, CUR[0] = CUR[0], os.path.relpath(str(collector.path))
+        try:
+            yield
+        finally:
+            CUR[0] = prev
+    else:
+        yield
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_fixture_setup(fixturedef, request):
+    """A shared fixture's reads belong to the fixture, and through it to every cell that uses it."""
+    if fixturedef.scope != "function":
+        prev, CUR[0] = CUR[0], f"<shared:{fixturedef.argname}>"
+        try:
+            yield
+        finally:
+            CUR[0] = prev
+    else:
+        yield
 
 
 def pytest_runtest_teardown(item):
