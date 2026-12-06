@@ -426,6 +426,13 @@ def _strict_pairs(pairs):
     return out
 
 
+def _digests_line(pins) -> str:
+    """Each part's digest prefix (a truncated JSON dump cut the second digest mid-string, 2026-12-06)."""
+    if isinstance(pins, dict):
+        return ", ".join(f"{k} `{str(v)[:16]}`" for k, v in sorted(pins.items()))
+    return f"`{str(pins)[:16]}`"
+
+
 def def_digest(group: str, mutant: tuple) -> str:
     """The digest of one definition as it ran: its group label and the (name, file, anchor, replacement) tuple."""
     return hashlib.sha256(json.dumps([group, *mutant], ensure_ascii=False).encode()).hexdigest()
@@ -776,7 +783,7 @@ def render(m: dict) -> str:
     c = m["campaign"]
     L = ["# The PRODUCT obligation map (GENERATED: `specs/evidence/0044/obligation_map.py`; do not edit)", "",
          f"The consolidated campaign: {c['summary']['killed']} of {c['summary']['mutants']} mutants KILLED, "
-         f"{len(c['retired'])} retired with reasons (`campaign/defs.py`); pin digests `{json.dumps(c['pin_digest'], sort_keys=True)[:90]}`.", "",
+         f"{len(c['retired'])} retired with reasons (`campaign/defs.py`); pin digests {_digests_line(c['pin_digest'])}.", "",
          "## The gate, per document (quoted)", ""]
     for d, g in m["gates"].items():
         L.append(f"- **{d}**: {g['quote']}" + (f" — `specs/{g['source']}.md`" if g["source"] else ""))

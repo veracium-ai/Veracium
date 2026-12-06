@@ -15,7 +15,10 @@ mutants CORE.
 
 THE BOUND (research's read, 2026-12-06). Reads are observed on UNMUTATED runs. A mutant changes which src/ branch runs,
 not which test files a test reads, ONLY because no src/ module reads under tests/; tests/test_0044_campaign_split.py
-asserts that census, so the bound has a check and not only this sentence.
+asserts that census, so the bound has a check and not only this sentence. The bound now covers the specs/ oracles a
+cell loads as well (research's read of 74d02acc): their reads are observed on unmutated runs, which holds because src/
+names no specs/ file (the extended census, same test file) and an oracle's file reads do not depend on the src branch a
+mutant takes.
 
 EACH CELL FILE RUNS IN ITS OWN PROCESS (2026-12-06). Under xdist a module a helper caches (a `sys.modules` entry, a
 lazily filled global) was loaded by whichever cell came first in a worker, so per-cell reads depended on scheduling
