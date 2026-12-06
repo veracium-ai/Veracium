@@ -1,10 +1,11 @@
 # Feature spec: the valid-time predicate at the present
 
 Spec-Status: accepted
+Folds: 0031/served-date-removed
 
 | | |
 |---|---|
-| **Version** | **v2** — **ACCEPTED 2026-09-04 by the owner's word** (Quentin, in the dev session: "I accept", covering three items together: this spec's status flip; research's harness manifest re-pin, committed as `53e2d75` (digest `57d85ef2…`); the PROCESS §4a owner-acceptance line). Drafted, co-checked and pushed as `cf61cb5` the same day; the acceptance fold is the commit carrying this cell. |
+| **Version** | **v2.1 — 2026-12-06: 0031's `served-date-removed` fold: two annotations (§2c, §2c-ii). The served `date` is gone, and the window stays host-reachable; no rule changes.** The owner's ruling R362 (0031 v23.13); research's text (veracium-research `a83bb35f`). **Prior:** **v2** — **ACCEPTED 2026-09-04 by the owner's word** (Quentin, in the dev session: "I accept", covering three items together: this spec's status flip; research's harness manifest re-pin, committed as `53e2d75` (digest `57d85ef2…`); the PROCESS §4a owner-acceptance line). Drafted, co-checked and pushed as `cf61cb5` the same day; the acceptance fold is the commit carrying this cell. |
 | | **v1** — drafted 2026-09-04 by dev on Quentin's ruling of the same day (**option (a)**: "a short owner-accepted `valid_from`-predicate spec"), the ruling that resolves the second leg of specs/0031 §5's ordering precondition. The mechanism this spec pins is ALREADY SHIPPED at `d83775d` (the S2 commit, CI 33870294444 test lanes green; the process gate's red and its closure at `34a16b0`/`76a205b` are disclosed in that line's history) — this document exists so that the precondition's letter ("that spec exists, is accepted, and lands") is satisfied by a specification, not by an inference from a changelog. Research co-checks against 0030 §2c/V-NORM-TOTAL, 0028 §4a, 0030 §3/§4e and 0031 §5 before the acceptance word (done 2026-09-04; its edits are in this text). |
 | **Author / session** | dev (veracium-69); mechanism, cells and CHANGELOG entry by dev; the ruling and the acceptance Quentin's; research's harness Tier-7/S2 receipt at `d83775d` is the acceptance instrument (both directions observed live) |
 | **Scope** | one predicate, two records, the present only: `Edge.valid_now`, `Episode.valid_now`, folded into `Edge.assertable` / `Episode.assertable`. No change to the as-of path (0028/0030), to ingest's skew refusal (`MAX_FUTURE_SKEW`), or to the gate's routing (0023 §4a-iv) |
@@ -86,6 +87,11 @@ V-AGREE-AS-OF while both specs still read as consistent.
 | `Episode.date` (ISO date string, possibly with a time part) | required | a date after today → not assertable; the date part decides (`date[:10]`) | — | a future-dated episode is FENCED, never asserted (0023 §4a-iv) | V-EPISODE (`test_episode_valid_now_by_iso_date`) |
 | the wall clock (`utcnow`) | — | — | — | a clock set backwards makes a true fact temporarily non-assertable (fails CLOSED, never open) | stated in §7; V-CLOSED-DEFAULT |
 
+(v2.1, 0031 amendment `served-date-removed`, R362) MCP `remember` no longer takes `date`, so the first row's input
+now reaches `valid_from` only from a host: the library's `date=` and `veracium import`. The row's handling (absent is
+now; non-ISO refused; beyond the skew refused; inside it stored, not assertable until it arrives) is unchanged on
+those paths.
+
 ### 2c-ii. Assertions about reach — REQUIRED
 
 | assertion | command that establishes it | result (2026-09-04) |
@@ -97,6 +103,10 @@ V-AGREE-AS-OF while both specs still read as consistent.
 | the as-of path is NOT in shipped code (so this spec cannot delegate to it) | `grep -rn "assertable_as_of\|facts_valid_at" src/veracium/ \| wc -l` | 0 |
 | `as_utc` has exactly one caller today | `grep -rn "as_utc" src/veracium/` | definition `schema.py:28`; caller `:525` |
 | the cells run | `$PY -m pytest tests/test_s2_valid_from_predicate.py -q -p no:randomly` | 16 passed |
+
+(v2.1) The third row is the 2026-09-04 measurement. Since 0031 v23.13 the window is not agent-reachable through
+`date`, because no served tool takes it (0031 V-NO-DATE-ARG). It stays host-reachable through the library and
+`veracium import`, so the predicate's clauses and checks are unchanged.
 
 ---
 

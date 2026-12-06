@@ -970,7 +970,7 @@ def build_server(mem: Memory, *, default_user: str = "default", capability=None,
     @server.tool()
     @_served
     def remember(text: str, author: Optional[str] = None,
-                 event_type: str = "chat", date: Optional[str] = None,
+                 event_type: str = "chat",
                  derived_from: Optional[str] = None) -> dict:
         """Store an interaction event in the user's long-term memory.
 
@@ -993,15 +993,21 @@ def build_server(mem: Memory, *, default_user: str = "default", capability=None,
         deployment attests first-party capture, the event's author is a third
         party, and "my" is then read as that author's claim, not the user's.
         Store your own reply, if you store it, in a separate call with
-        author="assistant". `date` is the ISO date the event occurred
-        (defaults to today). Credential-shaped text (keys, tokens, passwords)
+        author="assistant". The event is dated by the server when you store
+        it; a date the text mentions stays in the text (an appointment's date
+        is part of what was said, not when it was said). Credential-shaped
+        text (keys, tokens, passwords)
         is withheld before storage; `credentials_withheld` in the result says
         what was."""
         # specs/0006 I1: the source id is HOST-supplied, never model-supplied —
         # it is the deployment's VERACIUM_MCP_SOURCE_ID binding, read once at
         # start with the other environment, and is not a tool argument.
+        # specs/0031 v23.13 (V-NO-DATE-ARG, R362): no `date` either. The event
+        # is dated by the server's clock; a model handed the argument put the
+        # date the text MENTIONS there, with a guessed year (13 of 13 free-roam
+        # runs). Host backfill keeps `date` on the library and on remember_impl.
         return remember_impl(mem, default_user, text, author=author,
-                             event_type=event_type, date=date,
+                             event_type=event_type,
                              derived_from=derived_from, source_id=source_id,
                              capability=cap)
 
@@ -1051,7 +1057,7 @@ def build_server(mem: Memory, *, default_user: str = "default", capability=None,
     def record_procedure(summary: str, basis: str, author: str = "user",
                          derived_from: Optional[str] = None,
                          relation: str = "follows_procedure",
-                         note: Optional[str] = None, date: Optional[str] = None) -> dict:
+                         note: Optional[str] = None) -> dict:
         """Record a PROCEDURE the user follows — a host-declared content kind
         that is never asserted as fact and never enters recall's context.
         `summary` is the gloss-level name of the procedure (the only text
@@ -1061,10 +1067,11 @@ def build_server(mem: Memory, *, default_user: str = "default", capability=None,
         `derived_from` as for `remember`. Refused unless the deployment
         attests first-party capture (VERACIUM_MCP_CAPABILITY=direct). The
         source identity is the deployment's (VERACIUM_MCP_SOURCE_ID), never
-        an argument."""
+        an argument, and the record is dated by the server (specs/0031
+        V-NO-DATE-ARG)."""
         return record_procedure_impl(mem, default_user, summary, basis, author=author,
                                      derived_from=derived_from, relation=relation,
-                                     note=note, date=date,
+                                     note=note,
                                      source_id=source_id,     # the deployment's binding (0006 I1)
                                      capability=cap)
 

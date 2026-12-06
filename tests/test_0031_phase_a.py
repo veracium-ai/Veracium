@@ -538,13 +538,13 @@ def test_tool_schemas_omit_identity_arguments(tmp_path):
     A model-suppliable `user_id` on recall would be a cross-principal READ."""
     tools = {t["name"]: t for t in _reflected(tmp_path)}
     props = {n: set(_schema(t_, "input").get("properties", {})) for n, t_ in tools.items()}
-    assert props["remember"] == {"text", "author", "event_type", "date", "derived_from"}
+    assert props["remember"] == {"text", "author", "event_type", "derived_from"}      # 0031 v23.13: no `date`
     assert props["recall"] == {"query", "token_budget"}
     assert props["answer"] == {"query"}
     assert props["maintain"] == set()
     # 0006 v9 (2026-09-12): the procedural write tool takes the DEPLOYMENT's source
     # binding, never a `source_id` argument — absent BY SCHEMA like `remember`'s
-    assert props["record_procedure"] == {"summary", "basis", "author", "derived_from", "relation", "note", "date"}
+    assert props["record_procedure"] == {"summary", "basis", "author", "derived_from", "relation", "note"}
     for name, t_ in tools.items():
         flat = json.dumps({"in": _schema(t_, "input"), "out": _schema(t_, "output")})
         for forbidden in ("user_id", "proposer", "resolver", "turn_id", "principal"):

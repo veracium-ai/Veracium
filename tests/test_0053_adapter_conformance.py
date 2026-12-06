@@ -213,8 +213,10 @@ def test_the_pydantic_ai_retry_budget_is_the_hosts(oracle):
     from pydantic_ai.exceptions import UnexpectedModelBehavior
     below_floor = ("recall", {"query": "what tools does the user use?", "token_budget": 100})
     ok = ("recall", {"query": "what is the user's diet?"})
-    other_raises = ("remember", {"text": "x", "date": "not-a-date"})
-    other_ok = ("remember", {"text": "USER: note on my work. #fx-W3", "date": "2026-07-03"})
+    # 0053 v0.7: `date` is no longer a served argument (0031 V-NO-DATE-ARG), so an invalid one no longer raises; an
+    # argument of the wrong type still fails the served tool's own validation
+    other_raises = ("remember", {"text": "x", "event_type": 5})
+    other_ok = ("remember", {"text": "USER: note on my work. #fx-W3"})
     mem = F.open_memory(oracle.fresh("pai-retry"))
     try:
         seen, exc = _pai_run(fw, mem, [below_floor, below_floor])
@@ -316,8 +318,8 @@ def test_the_canonicaliser_catches_each_of_its_mutants(cid, tmp_path):
 def test_a_provenance_leaf_declared_as_an_id_is_refused(oracle):
     """§4's fourth canonicaliser mutant: a provenance leaf added to the declared id list is refused by the measured
     lists (it never varies), so it cannot rename a dropped field out of sight."""
-    ids, clocks = C.DECLARED["dated"]
-    bad = dict(C.DECLARED, dated=(ids | {("edges", "json", ("$", "provenance", "author_of_evidence"))}, clocks))
+    ids, clocks = C.DECLARED["undated"]       # 0053 v0.7: every write case is undated (0031 V-NO-DATE-ARG)
+    bad = dict(C.DECLARED, undated=(ids | {("edges", "json", ("$", "provenance", "author_of_evidence"))}, clocks))
     found = C.measured_lists(oracle, bad)
     assert any("author_of_evidence" in f and "never varies" in f for f in found), found
 

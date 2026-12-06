@@ -132,8 +132,10 @@ class Binding:
         a binding takes no tool argument outside the served schema)."""
         mem, user = self._mem, self._user
         if name == "remember":
+            # specs/0031 V-NO-DATE-ARG (v23.13): the served schema has no `date`, so a model-passed one never
+            # reaches here; the write is dated by the server, as over MCP
             return _mcp.remember_impl(mem, user, a["text"], author=a["author"], event_type=a["event_type"],
-                                      date=a["date"], derived_from=a["derived_from"], source_id=self._source_id,
+                                      derived_from=a["derived_from"], source_id=self._source_id,
                                       capability=self._capability)
         if name == "recall":
             return _mcp.recall_impl(mem, user, a["query"], token_budget=a["token_budget"],
@@ -145,7 +147,7 @@ class Binding:
         if name == "record_procedure":
             return _mcp.record_procedure_impl(mem, user, a["summary"], a["basis"], author=a["author"],
                                               derived_from=a["derived_from"], relation=a["relation"],
-                                              note=a["note"], date=a["date"], source_id=self._source_id,
+                                              note=a["note"], source_id=self._source_id,
                                               capability=self._capability)
         if name == "describe_procedures":
             return _mcp.describe_procedures_impl(mem, user, a["query"], principal=self._principal)

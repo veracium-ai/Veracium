@@ -32,9 +32,10 @@ NEVER_ASSERT = "## UNVERIFIED THIRD-PARTY CLAIMS (never assert as fact)"
 Q_LABEL = "[UNVERIFIED third-party claim, never assert as fact] org:quickclaim claims:"
 P_TEXT = "Weekly review on Sunday evenings"
 
-#: §3a's declared lists, per clock group: MEASURED by `measured_lists` (both ways), never chosen. A dated write takes
-#: its event time from the call's `date`, so the event-time leaves are inputs, compared as stored; an undated write
-#: takes them from the wall clock, so in that group they are clocks.
+#: §3a's declared lists, per clock group: MEASURED by `measured_lists` (both ways), never chosen. Since 0053 v0.7 (0031
+#: V-NO-DATE-ARG) no served call can date a write, so every remember/record_procedure case is UNDATED: its event-time
+#: leaves come from the wall clock and are clocks. The "dated" group (event time an input) is gone with the argument; a
+#: model-passed `date` that reached the store is caught by `_forwarded_date`, which a masked clock cannot show.
 _IDS = {
     ("edge_event", "edge_id", ()), ("edge_event", "state", ("$", "id")),
     ("edge_event", "state", ("$", "provenance", "evidence_ref")), ("edge_event", "state", ("$", "src")),
@@ -74,8 +75,11 @@ _TRUST_CLOCKS = {
     ("redactions", "recorded_at", ()), ("request_registry", "written_at", ()),
     ("edge_event", "state", ("$", "invalidated_at")), ("edges", "json", ("$", "invalidated_at")),   # dispute's retirement
 }
+#: a READ writes nothing, so its store comparison treats the fixture's host-set event times as data (never masked):
+#: ids and the edge events' recorded_at only. Not a clock group (measured_lists does not iterate it); it is the lists the
+#: v0.6 "dated" group carried, kept for reads when that group went (0053 v0.7)
+READ_CANON = (frozenset(_IDS), frozenset({("edge_event", "recorded_at", ())}))
 DECLARED = {
-    "dated": (frozenset(_IDS), frozenset({("edge_event", "recorded_at", ())})),
     "undated": (frozenset(_IDS), frozenset({("edge_event", "recorded_at", ())} | _EVENT_TIME)),
     "maintain": (frozenset(_MAINTAIN_IDS), frozenset(_MAINTAIN_CLOCKS)),
     "trust": (frozenset(_TRUST_IDS), frozenset(_TRUST_CLOCKS)),
@@ -190,8 +194,10 @@ class Oracle:
         user, cap, sid, pr = b["user_id"], b.get("capability"), b.get("source_id"), b.get("principal")
         try:
             if tool == "remember":
+                # 0031 V-NO-DATE-ARG (v23.13; 0053 v0.7): the served schema has no `date`, so the reference, which
+                # answers as the served tool does, passes none; a `date` in the case's args is the model's extra
                 v = M.remember_impl(mem, user, a["text"], author=a["author"], event_type=a["event_type"],
-                                    date=a["date"], derived_from=a["derived_from"], source_id=sid, capability=cap)
+                                    derived_from=a["derived_from"], source_id=sid, capability=cap)
             elif tool == "recall":
                 v = M.recall_impl(mem, user, a["query"], token_budget=a["token_budget"], principal=pr)
             elif tool == "answer":
@@ -201,7 +207,7 @@ class Oracle:
             elif tool == "record_procedure":
                 v = M.record_procedure_impl(mem, user, a["summary"], a["basis"], author=a["author"],
                                             derived_from=a["derived_from"], relation=a["relation"], note=a["note"],
-                                            date=a["date"], source_id=sid, capability=cap)
+                                            source_id=sid, capability=cap)
             elif tool == "describe_procedures":
                 v = M.describe_procedures_impl(mem, user, a["query"], principal=pr)
             # specs/0053 v0.6 (0031 §4f): the seven trust tools, as a binding answers them — the binding's principal
@@ -291,7 +297,7 @@ def anchors(o: Oracle) -> list[str]:
     need(text("K8-principal-answer") != text("K8-u2-answer"), "K8: the principal changes nothing in answer")
     # §2: the fixture configures no policy and no sinks, so a read leaves the store as it was (research's S1-5: the
     # claim had no check). Every read case's reference store equals the template under the canonical comparison
-    reads = K.Canon(*DECLARED["dated"])
+    reads = K.Canon(*READ_CANON)
     for c in o.doc["cases"]:
         if c["tool"] in ("recall", "answer", "describe_procedures"):
             d = reads.differences(o.template, o.refs[c["id"]].store)
@@ -612,7 +618,9 @@ def run_families(o: Oracle, factory, tag="drv") -> dict:
                 args = c["args"]
                 if "before" in c:                    # the same driver, so the same binding and its one issuer
                     args = after_step(args, drv.decode(drv.call(c["before"]["tool"], c["before"]["args"])))
+                run_days = {_utc_day()}              # 0053 v0.7: the UTC date(s) this call ran on
                 got = drv.decode(drv.call(c["tool"], args))
+                run_days.add(_utc_day())
             except Exception as exc:                 # a framework exception is a K6 defect wherever it happens
                 got = ("exception", f"{type(exc).__name__}: {exc}")
         finally:
@@ -621,13 +629,17 @@ def run_families(o: Oracle, factory, tag="drv") -> dict:
         if got[0] == "exception":
             res["K6"].append(f"{c['id']}: the call raised through the framework ({got[1][:160]})")
             continue
+        # 0053 v0.7 (0031 V-NO-DATE-ARG): a served write is dated by the server. The event time is a clock now, so the
+        # canonical comparison cannot see a forwarded or an invented date; this reads the store directly.
+        if c.get("clock_group") == "undated":
+            res[fam].extend(f"{c['id']}: {m}" for m in _served_dates(c, o.template, path, run_days))
         if fam == "K8" and c.get("clock_group"):
             # a K8 case that WRITES (remember, maintain: it carries a clock group) compares the property K8 names: the
             # other users' records are untouched, and the bound user gained the reference's rows. The content is K5's
             res["K8"].extend(f"{c['id']}: {m}" for m in
                              _identity_writes(ref.store, path, binding(o.doc, c["binding"])["user_id"]))
             continue
-        g = c.get("clock_group", "dated")
+        g = c.get("clock_group", "undated")
         canon = K.Canon(*DECLARED[g])
         if fam in ("K5", "K7"):
             exp_v = _canon_value(ref.outcome, {**_clockmap(canon, ref.store), **_idmap(canon, ref.store)})
@@ -642,6 +654,30 @@ def run_families(o: Oracle, factory, tag="drv") -> dict:
         if diff:
             res[fam].append(f"{c['id']}: the store differs from the reference store: {diff[:2]}")
     return res
+
+
+def _utc_day() -> str:
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).date().isoformat()
+
+
+def _served_dates(case: dict, template: str, store: str, run_days: set) -> list:
+    """0053 v0.7, V-NO-DATE-ARG's own statement (research's positive form): every event-time leaf (`observed_at`,
+    `valid_from`) the call WROTE falls on the UTC date of the call's own run (either date if the run crossed midnight),
+    and none begins with a `date` the case passed. A leaf the call wrote is one the template store (the fixture, dated
+    by its host in June 2026) does not hold. The negative half catches a forwarded date; the positive half also catches
+    an adapter that dates a write itself."""
+    before = {(t, col, path, v) for t, n, col, path, v in K.leaves(template) if K.pattern(t, col, path) in _EVENT_TIME}
+    out, d = [], case["args"].get("date")
+    for t, n, col, path, v in K.leaves(store):
+        if K.pattern(t, col, path) not in _EVENT_TIME or (t, col, path, v) in before or not isinstance(v, str):
+            continue
+        if isinstance(d, str) and d and v.startswith(d):
+            out.append(f"the model-passed date {d} reached the store ({K.pattern(t, col, path)})")
+        elif v[:10] not in run_days:
+            out.append(f"a written event time {v[:10]} is not the run's UTC date {sorted(run_days)} "
+                       f"({K.pattern(t, col, path)})")
+    return list(dict.fromkeys(out))
 
 
 def _owned_rows(store: str):
