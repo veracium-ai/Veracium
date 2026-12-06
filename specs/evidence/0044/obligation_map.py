@@ -438,10 +438,127 @@ def tree_digest(files) -> str:
     return h.hexdigest()
 
 
+def _classify():
+    return _load(CAMPAIGN / "classify_cells.py", "obligation_classify_cells")
+
+
+def _tests_modules():
+    """Every module under tests/, by dotted name ("conftest", "longmemeval.cache"), plus "#bare:<stem>" for a nested
+    module a test may import by its bare name after putting its directory on sys.path (test_longmemeval.py does)."""
+    tests_dir = ROOT / "tests"
+    by_mod = {}
+    for f in tests_dir.rglob("*.py"):
+        if "__pycache__" in f.parts:
+            continue
+        parts = f.relative_to(tests_dir).with_suffix("").parts
+        name = ".".join(parts[:-1]) if parts[-1] == "__init__" else ".".join(parts)
+        by_mod[name] = str(f.relative_to(ROOT))
+    for f in tests_dir.rglob("*.py"):
+        if "__pycache__" not in f.parts and f.parent != tests_dir and f.stem != "__init__":
+            by_mod.setdefault(f"#bare:{f.stem}", [])
+            by_mod[f"#bare:{f.stem}"].append(str(f.relative_to(ROOT)))
+    return by_mod
+
+
+def static_closure(cells) -> set:
+    """The tests/ files the given cell files depend on, read from the syntax tree, transitively: imports, and
+    non-docstring string literals naming a module or its path. (The run-time half is classify_cells.py's oracle.)"""
+    by_mod = _tests_modules()
+    pinned, frontier = set(), set(cells)
+    while frontier:
+        pinned |= frontier
+        named = set()
+        for rel in frontier:
+            named |= _tests_modules_named(ROOT / rel, by_mod)
+        frontier = named - pinned
+    return pinned
+
+
+def pin_parts(groups) -> dict:
+    """The campaign's pin in TWO PARTS (SDLC plan B3, 2026-12-06; design agreed with research): which files each part's
+    outcome depends on. A group is WIDE when any of its cells is classified wide by classify_cells.py (it lists a
+    directory under tests/ or spawns an unhooked child); every other group is CORE.
+      core: src/ + pytest config and every conftest.py + the core groups' mutated files + their cells' static closure
+            + every file a core cell was OBSERVED to read, and every tests/ module the workers held;
+      wide: src/ + pytest config and every conftest.py + the wide groups' mutated files + EVERY file under tests/,
+            recursively (the single pin before this split covered tests/*.py only, so tests/longmemeval/ was never
+            bound by a campaign digest).
+    An unrelated test edit now re-runs the wide part only (34 mutants) instead of all 546."""
+    cc = _classify()
+    doc = cc.load()
+    wide_cells = {c for c, v in doc["cells"].items() if v["class"] == "wide"}
+    src = {str(p.relative_to(ROOT)) for p in (ROOT / "src" / "veracium").rglob("*.py")}
+    conf = set(cc.collection_inputs())
+    core_g = [g for g in groups if not set(g[1]) & wide_cells]
+    wide_g = [g for g in groups if set(g[1]) & wide_cells]
+    core_cells = {c for _g, cs, _m in core_g for c in cs if c.startswith("tests/") and c.endswith(".py")}
+    observed = {x for c in core_cells for x in doc["cells"].get(c, {}).get("reads", [])} | set(doc["collect_reads"])
+    core = src | conf | {m[1] for _g, _c, ms in core_g for m in ms} | static_closure(core_cells | conf & {
+        r for r in conf if r.endswith(".py")}) | observed
+    every_test = {str(p.relative_to(ROOT)) for p in (ROOT / "tests").rglob("*")
+                  if p.is_file() and "__pycache__" not in p.parts}
+    wide = src | conf | {m[1] for _g, _c, ms in wide_g for m in ms} | every_test
+    return {"core": sorted(core), "wide": sorted(wide),
+            "groups": {"core": [g[0] for g in core_g], "wide": [g[0] for g in wide_g]}}
+
+
+def pin_digests(groups) -> dict:
+    parts = pin_parts(groups)
+    return {k: tree_digest(parts[k]) for k in ("core", "wide")}
+
+
 def pin_files(groups) -> list:
-    src = [str(p.relative_to(ROOT)) for p in (ROOT / "src" / "veracium").rglob("*.py")]
-    tests = [str(p.relative_to(ROOT)) for p in (ROOT / "tests").glob("*.py")]
-    return sorted(set(src + tests + [m[1] for _g, _c, ms in groups for m in ms]))
+    """Both parts' files together (kept for readers that want one list)."""
+    parts = pin_parts(groups)
+    return sorted(set(parts["core"]) | set(parts["wide"]))
+
+
+def _tests_modules_named(path, by_mod) -> set:
+    """The tests/ files a file depends on: every module it imports (each dotted prefix, so a package brings its
+    __init__), or that a non-docstring string literal names by dotted name or by its path under tests/."""
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+    except SyntaxError as bad:
+        raise SystemExit(f"pin_files: {path} does not parse ({bad}); its dependencies cannot be read")
+    docstrings = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.body:
+            first = node.body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+                docstrings.add(id(first.value))
+
+    plain = {n for n in by_mod if not n.startswith("#bare:")}
+    rels = {n: r.removeprefix("tests/") for n, r in by_mod.items() if isinstance(r, str)}
+
+    def prefixes(dotted):
+        parts = dotted.removeprefix("tests.").split(".")
+        return {".".join(parts[:i]) for i in range(1, len(parts) + 1)}
+
+    names = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                names |= prefixes(a.name)
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            names |= prefixes(node.module)
+            names |= {f"{node.module.removeprefix('tests.')}.{a.name}" for a in node.names}
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docstrings:
+            # a module named as a token (not after a dot), or any dotted prefix of one; one pass per string, then set
+            # lookups (the per-module regex this replaces cost ~12 s per pin_parts call over the cells' closure)
+            for tok in re.findall(r"(?<![\w.])[A-Za-z_][\w.]*", node.value):
+                tok = tok.rstrip(".")
+                bits = tok.split(".")
+                names |= {".".join(bits[:i]) for i in range(1, len(bits) + 1)} & plain
+            if ".py" in node.value or "/" in node.value:
+                names |= {n for n, r in rels.items() if r in node.value}
+    out = set()
+    for n in names:
+        if isinstance(by_mod.get(n), str):
+            out.add(by_mod[n])
+        out |= set(by_mod.get(f"#bare:{n}", []))
+    return out
+
+
 
 
 def _load(path, name):
@@ -526,7 +643,7 @@ def derive(defs=None, result=None) -> dict:
     retired = [{**x, "inverse_outcome": outcome.get(x.get("inverse"), {}).get("outcome")} for x in defs.RETIRED]
     return {"rows": out_rows, "gates": {d: {"source": g[0], "quote": g[1]} for d, g in GATES.items()},
             "campaign": {"summary": result["summary"], "pin_digest": result.get("pin_digest"),
-                         "tree_digest": tree_digest(pin_files(defs.GROUPS)),
+                         "tree_digest": pin_digests(defs.GROUPS),
                          "defined": len(answers), "results": len(outcome), "retired": retired},
             "binding_edits": [{"node": n, "text": t, "row": row, "clause": cl,
                                "cell": clause_cell(R[row], cl) if row in R else None,
@@ -557,9 +674,19 @@ def problems(m: dict) -> list:
         if q not in rows().get(k, {}).get("text", ""):
             out.append(f"{k} no longer reads {q!r}: its DERIVED binding is stale")
     c = m["campaign"]
-    if c["pin_digest"] != c["tree_digest"]:
-        out.append(f"the campaign ran at pin digest {str(c['pin_digest'])[:16]}, the tree is {c['tree_digest'][:16]} — "
-                   f"re-run the consolidated campaign")
+    # B3 (2026-12-06): the pin is two parts, and each is judged alone, so a stale part re-runs alone
+    for x in _classify().problems():
+        out.append(f"the campaign's cell classification is stale ({x}) — re-run classify_cells.py --write, then the "
+                   f"part(s) whose pin it moves")
+    pins, tree = c["pin_digest"], c["tree_digest"]
+    if not isinstance(pins, dict) or not isinstance(tree, dict) or set(pins) != {"core", "wide"}:
+        out.append(f"the campaign's pin digest is not one digest per part ({str(pins)[:40]}) — re-run the consolidated "
+                   f"campaign, both parts")
+    else:
+        for part in ("core", "wide"):
+            if pins[part] != tree.get(part):
+                out.append(f"the campaign's {part} part ran at pin digest {str(pins[part])[:16]}, the tree is "
+                           f"{str(tree.get(part))[:16]} — re-run the consolidated campaign's {part} part")
     if c["defined"] != c["results"]:
         out.append(f"the campaign holds {c['results']} result(s) for {c['defined']} defined mutant(s)")
     if not c["summary"].get("controls_green"):
@@ -619,7 +746,7 @@ def render(m: dict) -> str:
     c = m["campaign"]
     L = ["# The PRODUCT obligation map (GENERATED: `specs/evidence/0044/obligation_map.py`; do not edit)", "",
          f"The consolidated campaign: {c['summary']['killed']} of {c['summary']['mutants']} mutants KILLED, "
-         f"{len(c['retired'])} retired with reasons (`campaign/defs.py`); pin digest `{str(c['pin_digest'])[:16]}`.", "",
+         f"{len(c['retired'])} retired with reasons (`campaign/defs.py`); pin digests `{json.dumps(c['pin_digest'], sort_keys=True)[:90]}`.", "",
          "## The gate, per document (quoted)", ""]
     for d, g in m["gates"].items():
         L.append(f"- **{d}**: {g['quote']}" + (f" — `specs/{g['source']}.md`" if g["source"] else ""))

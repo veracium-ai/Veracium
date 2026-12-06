@@ -98,26 +98,39 @@ def plan_digest(labels, plan) -> str:
     return hashlib.sha256(json.dumps([[labels[k] for k in p] for p in plan]).encode()).hexdigest()
 
 
-def _pin(root, groups) -> str:
-    om = _om(root)
-    return om.tree_digest(om.pin_files(groups))
+def _pin(root, groups) -> dict:
+    """{"core": digest, "wide": digest}: the campaign's pin in two parts (B3, 2026-12-06; obligation_map.pin_parts)."""
+    return _om(root).pin_digests(groups)
 
 
-def run(root: pathlib.Path, out: pathlib.Path, shard: tuple, weights_path=None) -> int:
+def _part_labels(root, groups, part) -> list:
+    return _om(root).pin_parts(groups)["groups"][part]
+
+
+def run(root: pathlib.Path, out: pathlib.Path, shard: tuple, weights_path=None, part=None) -> int:
+    """Run shard i/n of the campaign, or of one PART of it (`part` "core" or "wide"; None runs both). A part run
+    records only its own part's pin digest; `merge` then folds it into the existing result beside the other part."""
     assert not (root / ".git").exists(), "run this on a git-less export of the pin"
     MK = _load(root / "specs" / "evidence" / "mutation_kinds.py", "mutation_kinds_campaign")
     ALL = _load(root / "specs" / "evidence" / "0044" / "campaign" / "defs.py", "campaign_defs").GROUPS
     i, n = shard
     assert 0 <= i < n, f"shard {i}/{n}"
-    labels = [g[0] for g in ALL]
+    assert part in (None, "core", "wide"), f"part {part!r}"
+    if part:
+        keep = set(_part_labels(root, ALL, part))
+        RUN = [g for g in ALL if g[0] in keep]
+    else:
+        RUN = ALL
+    labels = [g[0] for g in RUN]
     weights = _weights(weights_path) if weights_path else None
     plan = assign(labels, n, weights)
-    GROUPS = [ALL[k] for k in plan[i]]
+    GROUPS = [RUN[k] for k in plan[i]]
     assignment = {"method": "weight-lpt" if weights else "modulo", "n": n, "all_groups": labels,
                   "plan_digest": plan_digest(labels, plan), "planned": [labels[k] for k in plan[i]],
                   "weights_digest": hashlib.sha256(pathlib.Path(weights_path).read_bytes()).hexdigest() if weights else None,
                   "unweighted": sorted(lab for lab in labels if weights and lab not in weights)}
-    pin = _pin(root, ALL)
+    pin_all = _pin(root, ALL)
+    pin = {k: v for k, v in pin_all.items() if part in (None, k)}
     env = {**os.environ, "PYTHONPATH": str(root / "src"), "TMPDIR": os.environ.get("TMPDIR", "/dev/shm")}
     probe = subprocess.run([sys.executable, "-B", "-c", "import veracium, pathlib, sys; "
                             "assert pathlib.Path(veracium.__file__).resolve().is_relative_to(pathlib.Path(sys.argv[1])), "
@@ -179,9 +192,10 @@ def run(root: pathlib.Path, out: pathlib.Path, shard: tuple, weights_path=None) 
         if after["exit"] != 0 or after["failed"] or after["errored"]:
             bad += 1
         groups_out.append(g)
-    assert _pin(root, ALL) == pin, "the tree changed during the campaign"
+    assert _pin(root, ALL) == pin_all, "the tree changed during the campaign"
     out.write_text(json.dumps({"summary": _summary(rows, groups_out), "groups": groups_out, "rows": rows,
-                               "pin_digest": pin, "shard": f"{i}/{n}", "assignment": assignment},
+                               "pin_digest": pin, "part": part or "both", "shard": f"{i}/{n}",
+                               "assignment": assignment},
                               indent=1, sort_keys=True) + "\n")
     print(json.dumps(_summary(rows, groups_out)))
     return 0 if bad == 0 else 1
@@ -194,8 +208,11 @@ def _summary(rows, groups) -> dict:
 
 
 def merge(out: pathlib.Path, shards) -> int:
+    """Merge shards into `out`. Shards of ONE part (B3) are folded into the existing `out`: that part's groups and rows
+    are replaced, the other part's are kept, and the other part's pin digest is carried only if it still equals this
+    tree's (else refused: both parts must be current for the result to be)."""
     parts = [json.loads(pathlib.Path(s).read_text(), object_pairs_hook=_strict_pairs) for s in shards]
-    pins = {p["pin_digest"] for p in parts}
+    pins = {json.dumps(p["pin_digest"], sort_keys=True) for p in parts}
     assert len(pins) == 1, f"the shards ran at different pins: {sorted(pins)}"
     n = {int(p["shard"].split("/")[1]) for p in parts}
     assert len(n) == 1 and sorted(int(p["shard"].split("/")[0]) for p in parts) == list(range(n.pop())), \
@@ -212,10 +229,26 @@ def merge(out: pathlib.Path, shards) -> int:
     assert ran == sorted(a0["all_groups"]), "every group must run exactly once across the shards"
     rows = [r for p in parts for r in p["rows"]]
     groups = [g for p in parts for g in p["groups"]]
+    pin = json.loads(pins.pop())
+    one_part = isinstance(pin, dict) and len(pin) == 1
+    if one_part:
+        (this,) = pin
+        other = {"core": "wide", "wide": "core"}[this]
+        base = json.loads(out.read_text(), object_pairs_hook=_strict_pairs)
+        base_pin = base.get("pin_digest")
+        assert isinstance(base_pin, dict) and other in base_pin, \
+            f"a {this}-only merge needs a result that already holds the {other} part"
+        root = pathlib.Path(__file__).resolve().parents[4]
+        now = _pin(root, _load(root / "specs" / "evidence" / "0044" / "campaign" / "defs.py", "campaign_defs").GROUPS)
+        assert base_pin[other] == now[other], f"the {other} part is stale too: re-run it before (or with) this one"
+        mine = set(a0["all_groups"])
+        groups = [g for g in base["groups"] if g["group"] not in mine] + groups
+        rows = [r for r in base["rows"] if r["group"] not in mine] + rows
+        pin = {other: base_pin[other], this: pin[this]}
     shard_seconds = [round(sum(g["seconds"] for g in p["groups"]), 1)
                      for p in sorted(parts, key=lambda p: int(p["shard"].split("/")[0]))]
     out.write_text(json.dumps({"summary": _summary(rows, groups), "groups": groups, "rows": rows,
-                               "pin_digest": pins.pop(),
+                               "pin_digest": pin,
                                "assignment": {"method": a0["method"], "n": a0["n"], "plan_digest": a0["plan_digest"],
                                               "weights_digest": a0["weights_digest"], "unweighted": a0["unweighted"],
                                               "shard_seconds": shard_seconds}},
@@ -233,4 +266,5 @@ if __name__ == "__main__":
         s = a[a.index("--shard") + 1]
         sh = tuple(int(x) for x in s.split("/"))
     wp = a[a.index("--weights") + 1] if "--weights" in a else None
-    sys.exit(run(pathlib.Path(a[1]).resolve(), pathlib.Path(a[2]), sh, wp))
+    pt = a[a.index("--part") + 1] if "--part" in a else None
+    sys.exit(run(pathlib.Path(a[1]).resolve(), pathlib.Path(a[2]), sh, wp, pt))
