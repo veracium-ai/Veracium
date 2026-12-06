@@ -1,10 +1,8 @@
 {
  "cells": {
   "tests/test_0003_t8_contested_order.py": {
-   "class": "wide",
-   "lists": [
-    "tests"
-   ],
+   "class": "core",
+   "lists": [],
    "reads": [],
    "shared_fixtures": [
     "_suite_tempdir",
@@ -1146,10 +1144,8 @@
    "spawns": []
   },
   "tests/test_longmemeval.py": {
-   "class": "wide",
-   "lists": [
-    "tests/longmemeval"
-   ],
+   "class": "core",
+   "lists": [],
    "reads": [],
    "shared_fixtures": [
     "_suite_tempdir",
@@ -1158,10 +1154,8 @@
    "spawns": []
   },
   "tests/test_migrate_cli.py": {
-   "class": "wide",
-   "lists": [
-    "tests/longmemeval"
-   ],
+   "class": "core",
+   "lists": [],
    "reads": [],
    "shared_fixtures": [
     "_suite_tempdir",
@@ -1334,6 +1328,6 @@
   "tests/test_rii_r3_n2_import_owner_conflict.py",
   "tests/test_rii_r4_reviewer_marker_kind_owner.py"
  ],
- "inputs_digest": "8319907445b66318d0396816c9a5d9fd004ba7d413e84d1fffbc60bbff72ad63",
- "result_line": "1 failed, 1325 passed in 71.38s (0:01:11)"
+ "inputs_digest": "30fd9dd725c13f78705552f31ec86963ec642065d251238842ef73855a3c222a",
+ "result_line": "1 failed, 1325 passed in 58.32s"
 }

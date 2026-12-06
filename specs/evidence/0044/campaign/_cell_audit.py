@@ -31,13 +31,28 @@ def _rel(arg):
     return os.path.relpath(p) if (p == TESTS or p.startswith(TESTS + os.sep)) else None
 
 
+def _from_import_machinery() -> bool:
+    """True when the event is raised under Python's import system (research's addendum on 09e37064): FileFinder filling
+    its directory cache, or importlib.metadata scanning every sys.path entry (tests/ is on sys.path). Those listings
+    are cached ONCE PER PROCESS, so they charge whichever cell first triggers them in each xdist worker: counting them
+    made the classification depend on scheduling. Import resolution is covered by the static closure and the modules
+    each worker holds, so these listings are not a cell's dependency on directory membership."""
+    f = sys._getframe(2)
+    while f is not None:
+        name = f.f_code.co_filename
+        if "importlib" in name and ("_bootstrap" in name or "metadata" in name) or name.startswith("<frozen importlib"):
+            return True
+        f = f.f_back
+    return False
+
+
 def _hook(event, args):
     rec = R[CUR[0].split("::")[0]]
     if event == "open" and args and isinstance(args[0], (str, bytes, os.PathLike)):
         rel = _rel(args[0])
         if rel and "__pycache__" not in rel.split(os.sep) and os.path.isfile(rel):
             rec["reads"].add(rel)
-    elif event in ("os.listdir", "os.scandir") and args:
+    elif event in ("os.listdir", "os.scandir") and args and not _from_import_machinery():
         rel = _rel(args[0] if args[0] is not None else ".")
         if rel and "__pycache__" not in rel.split(os.sep):
             rec["lists"].add(rel)
