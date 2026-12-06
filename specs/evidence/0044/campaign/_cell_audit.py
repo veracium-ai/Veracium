@@ -37,13 +37,12 @@ def _from_import_machinery() -> bool:
     are cached ONCE PER PROCESS, so they charge whichever cell first triggers them in each xdist worker: counting them
     made the classification depend on scheduling. Import resolution is covered by the static closure and the modules
     each worker holds, so these listings are not a cell's dependency on directory membership."""
+    # research's read of 40ccf6d7: judge only the frame that CALLED os.listdir/os.scandir. Every ancestor is not a
+    # cause: a module's own top-level code runs inside importlib's loader frames, so walking the whole stack ignored a
+    # cell's own import-time listing (its parametrize source), the collection-time case this plugin exists to see.
     f = sys._getframe(2)
-    while f is not None:
-        name = f.f_code.co_filename
-        if "importlib" in name and ("_bootstrap" in name or "metadata" in name) or name.startswith("<frozen importlib"):
-            return True
-        f = f.f_back
-    return False
+    name = f.f_code.co_filename if f is not None else ""
+    return ("importlib" in name and ("_bootstrap" in name or "metadata" in name)) or name.startswith("<frozen importlib")
 
 
 def _hook(event, args):

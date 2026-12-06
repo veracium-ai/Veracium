@@ -131,3 +131,57 @@ def test_a_one_part_merge_refuses_without_a_current_other_part(tmp_path, base_pi
     s.write_text(json.dumps(_shard(["c1"], {"core": now["core"]}, "core")))
     with pytest.raises(AssertionError, match=reason):
         RC.merge(out, [s])
+
+
+# ---- the audit plugin itself, on planted cells (research's read of 40ccf6d7) ---------------------------------------
+PLANTED = {
+    # research's planted control: parameters from a listing of tests/ at import (collection) time
+    "test_planted_collect.py": ('import os\nimport pytest\n'
+                                'FILES = sorted(f for f in os.listdir("tests") if f.endswith(".py"))\n'
+                                '@pytest.mark.parametrize("name", FILES)\n'
+                                'def test_each(name):\n    assert os.path.isfile(os.path.join("tests", name))\n'),
+    # a listing at test time, through glob (its direct caller is glob, not importlib, so it counts)
+    "test_planted_glob.py": 'import glob\ndef test_g():\n    assert glob.glob("tests/*.py")\n',
+    # the control: imports a sibling tests/ module (import machinery lists the directory) and lists nothing itself
+    "test_planted_import.py": ('import sys, pathlib\nsys.path.insert(0, str(pathlib.Path(__file__).parent))\n'
+                               'import helper_mod\ndef test_i():\n    assert helper_mod.X == 1\n'),
+    "helper_mod.py": "X = 1\n",
+}
+
+
+def _audit(tmp_path, cell):
+    import os
+    import subprocess
+    import sys
+    (tmp_path / "tests").mkdir(exist_ok=True)
+    for name, text in PLANTED.items():
+        (tmp_path / "tests" / name).write_text(text)
+    out = tmp_path / "audit"
+    out.mkdir(exist_ok=True)
+    env = {**os.environ, "CELL_AUDIT_DIR": str(out), "PYTHONPATH": str(CAMPAIGN)}
+    env.pop("PYTEST_XDIST_WORKER", None)
+    r = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-p", "_cell_audit", "-p", "no:cacheprovider",
+                        "-p", "no:randomly", "-p", "no:xdist", f"tests/{cell}"], cwd=tmp_path, env=env,
+                       capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    return json.loads((out / "main.json").read_text()).get(f"tests/{cell}", {})
+
+
+def test_the_audit_sees_a_cell_listing_tests_at_import():
+    """Research's planted control: a module that lists tests/ to build its parameters is WIDE (its listing recorded)."""
+    import tempfile
+    rec = _audit(pathlib.Path(tempfile.mkdtemp()), "test_planted_collect.py")
+    assert "tests" in rec.get("lists", []), rec
+
+
+def test_the_audit_sees_a_glob_at_test_time():
+    import tempfile
+    rec = _audit(pathlib.Path(tempfile.mkdtemp()), "test_planted_glob.py")
+    assert "tests" in rec.get("lists", []), rec
+
+
+def test_the_audit_ignores_the_import_machinery_listing():
+    """The control: an import resolves through FileFinder, which lists the directory; that is not the cell's listing."""
+    import tempfile
+    rec = _audit(pathlib.Path(tempfile.mkdtemp()), "test_planted_import.py")
+    assert not rec.get("lists"), rec
