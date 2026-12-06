@@ -60,11 +60,14 @@ def test_the_manifest_declares_the_variable_with_the_boundary():
 
 def test_the_pinned_remember_signature_is_documented_without_user_id():
     """§4b-iii: the docs show the Phase A signature, and no surface still
-    documents `user_id` as a `remember` argument."""
+    documents `user_id` as a `remember` argument; since v23.13 (V-NO-DATE-ARG, R362) no
+    served write documents `date` either."""
     doc = (ROOT / "docs/mcp.md").read_text()
-    assert "`remember(text, author?, event_type?, date?, derived_from?)`" in doc
+    assert "`remember(text, author?, event_type?, derived_from?)`" in doc
     for tool in ("remember", "recall", "answer", "maintain"):
         assert not re.search(tool + r"\([^)]*user_id", doc), tool
+    for tool in ("remember", "record_procedure"):
+        assert not re.search(r"`" + tool + r"\([^)]*\bdate\b", doc), tool
 
 
 def test_the_fact_patterns_match_their_own_canonical_forms():

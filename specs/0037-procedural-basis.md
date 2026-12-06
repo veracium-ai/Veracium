@@ -1302,7 +1302,7 @@ bar) and BEFORE any implementation line.
   corpus edited without its spec line cannot either. At acceptance the
   same digest moves into `## Review closure`.
 
-corpus sha256: 5784f1f34d768fabf3644645c48278b8ad9244903686f2e41c883918a65fb3af
+corpus sha256: dac53f1e98414ac34fa63edba6657fcebd98f397cbe489370fe7b158f02e806c
 
 - **Cells — GENERATED, not enumerated here (round-2 fold, research's
   finding on v11's first draft):** the corpus generates its product cells
