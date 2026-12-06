@@ -1,5 +1,5 @@
 {
- "body_sha256": "d9d9507db1c54618a2160f8adf4fc908f410ea914997456fbc30a697ec71b38f",
+ "body_sha256": "9e568eb941060737e1a2be567bc06ba2623a382fe167e2a5e8241d57b198ffaf",
  "controls": [
   {
    "anchor_counts": [
@@ -46,7 +46,7 @@
     "passed": 3
    }
   },
-  "commit": "f0287eff07687e0e9ac19969a20a38b38fb57e05",
+  "commit": "93ebe4c2ddaffb45d60cf2b4016f2fcfa2866c05",
   "control_definitions": {
    "NOOP-0048-R5-01-test_0048_decay_bounds": "0cfe4e051dd6d08fed6ecbd72e9f10a251045ebf676a8406a4e8b2f19a4cf7fd"
   },
@@ -57,7 +57,7 @@
    "specs/evidence/0048/closure_mutants.py": "f5a07ae5cbc21ad856ff26dc0f33e747f2fa2a7aae03175f4284cfe5ceaf9c95",
    "specs/evidence/mutation_kinds.py": "46d4802f8ef82e797fa285dab7afde3581db230761c5377c826ce6cdc275c8ad",
    "specs/evidence/mutation_protocol.py": "20af47bfe846aa44b81ee0b52b2c899dc7648664c6a5c0ea8e60ecf2c184f5f4",
-   "tests/test_0048_decay_bounds.py": "86121e265346dab139db4aa92c639d347eb79038e7caef2cb83245e90bf0fa4e"
+   "tests/test_0048_decay_bounds.py": "c3e509f649d8f100678df73969f603f0b22ba19c32c5aff8f225eb486c5d54bd"
   },
   "finding": "0048-R5-01",
   "honest_nodes": [
@@ -68,52 +68,16 @@
   "spec": "0048",
   "sqlite": "3.45.1",
   "tracked_changes": [
-   ".github/workflows/test.yml",
-   "CHANGELOG.md",
-   "specs/evidence/0007/closure/SA-R1-01/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-02/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-03/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-C1/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-C2/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-01/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-02/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-03/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-04/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-C1/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R4-01/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R4-02/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R5-C1/mutation-table.json",
-   "specs/evidence/0007/sa/mutation-table.json",
-   "specs/evidence/0013/a_matrix/mutation-table.json",
-   "specs/evidence/0013/mutation-table.json",
-   "specs/evidence/0013/sa10/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-E2-01/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-E2-02/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R1-01/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R1-02/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R1-03/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R1-04/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R1-05/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R1-06/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R2-01/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R2-02/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R2-03/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R3-01/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R3-02/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R3-03/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R4-01/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R4-02/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R4-03/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R4-04/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R5-01/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R5-02/mutation-table.json",
-   "specs/evidence/0018/rungs/implementation/mutation-table.json",
+   "specs/STATUS.md",
+   "specs/evidence/0003/within_episode/mutation-table.json",
+   "specs/evidence/0031-trust-tools/census/census-tools.txt",
    "specs/evidence/0031-trust-tools/implementation/mutation-table.json",
-   "specs/evidence/0031/connection_census.py",
-   "specs/evidence/0042/decision_site_inventory_OUTPUT.json",
-   "specs/evidence/0042/retired_overrides.py",
-   "specs/evidence/0042/reviewed_points.json",
-   "specs/evidence/0042/semantic_review.py",
+   "specs/evidence/0039/answer_shapes_research_transcript.txt",
+   "specs/evidence/0039/answer_shapes_transcript.txt",
+   "specs/evidence/0041/mutation-table.json",
+   "specs/evidence/0044/campaign/result.json",
+   "specs/evidence/0044/obligation_map.json",
+   "specs/evidence/0044/obligation_map.md",
    "specs/evidence/0048/closure/0048-R1-01/mutation-table.json",
    "specs/evidence/0048/closure/0048-R1-02/mutation-table.json",
    "specs/evidence/0048/closure/0048-R1-03/mutation-table.json",
@@ -124,22 +88,14 @@
    "specs/evidence/0048/closure/0048-R3-03/mutation-table.json",
    "specs/evidence/0048/closure/0048-R4-01/mutation-table.json",
    "specs/evidence/0048/closure/0048-R4-02/mutation-table.json",
-   "specs/evidence/0055/implementation_mutants.py",
-   "specs/evidence/0055/reviewer-obligations/DIGESTS.json",
-   "specs/generated/0002-audit-manifest.md",
-   "specs/skip_inventory.py",
-   "src/veracium/cli.py",
-   "src/veracium/credentials.py",
-   "src/veracium/mcp_server.py",
-   "src/veracium/store/release_migration.py",
-   "src/veracium/store/schema_version.py",
-   "src/veracium/why.py",
-   "tests/test_0031_server_reports_itself.py",
-   "tests/test_0042_retired_overrides.py",
-   "tests/test_0048_decay_bounds.py",
-   "tests/test_0055_r6_closure.py",
-   "tests/test_0055_reviewer_obligations.py",
-   "tests/test_why_cli.py"
+   "specs/evidence/0048/closure/0048-R5-01/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R5-02/mutation-table.json",
+   "specs/evidence/0048/implementation/mutation-table.json",
+   "specs/evidence/0055/a5-type-census.json",
+   "specs/evidence/0055/branch-witnesses.json",
+   "specs/evidence/0055/carrier-boundaries.json",
+   "specs/evidence/0055/implementation/mutation-table.json",
+   "specs/evidence/c3-01/mutation-table.json"
   ]
  },
  "rows": [
@@ -174,7 +130,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 13.31s",
+   "pytest": "2 failed in 11.59s",
    "reason": null,
    "reason_seen": null,
    "what": "THE SUPERSEDED IMPLEMENTATION: a receiver spelled `self` is exempted without resolving what it denotes"
@@ -189,6 +145,6 @@
   "good": 1,
   "killed": 1,
   "rows": 1,
-  "seconds": 91
+  "seconds": 88
  }
 }

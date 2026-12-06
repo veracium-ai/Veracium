@@ -1,5 +1,5 @@
 {
- "body_sha256": "e982892595624d1611f7bb9cf6b1993b724674a8eb090a697674b3d93963bdec",
+ "body_sha256": "c4218153394b9cecec537025cf92175731f8e4d1e13859d81d51c4f57dd368c3",
  "controls": [
   {
    "anchor_counts": [
@@ -49,7 +49,7 @@
     "passed": 4
    }
   },
-  "commit": "f0287eff07687e0e9ac19969a20a38b38fb57e05",
+  "commit": "93ebe4c2ddaffb45d60cf2b4016f2fcfa2866c05",
   "control_definitions": {
    "NOOP-0048-R1-03-lifecycle": "d63de9fe82c4dd7688a7f9fc2857b5604e96db18be7c76bea5deb5c64c915402"
   },
@@ -63,7 +63,7 @@
    "specs/evidence/mutation_kinds.py": "46d4802f8ef82e797fa285dab7afde3581db230761c5377c826ce6cdc275c8ad",
    "specs/evidence/mutation_protocol.py": "20af47bfe846aa44b81ee0b52b2c899dc7648664c6a5c0ea8e60ecf2c184f5f4",
    "src/veracium/lifecycle.py": "c9456ed984957d358d678a9797c6be809b08a4168e85e49e4c6bbea5b8d42fc5",
-   "tests/test_0048_decay_bounds.py": "86121e265346dab139db4aa92c639d347eb79038e7caef2cb83245e90bf0fa4e"
+   "tests/test_0048_decay_bounds.py": "c3e509f649d8f100678df73969f603f0b22ba19c32c5aff8f225eb486c5d54bd"
   },
   "finding": "0048-R1-03",
   "honest_nodes": [
@@ -74,70 +74,34 @@
   "spec": "0048",
   "sqlite": "3.45.1",
   "tracked_changes": [
-   ".github/workflows/test.yml",
-   "CHANGELOG.md",
-   "specs/evidence/0007/closure/SA-R1-01/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-02/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-03/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-C1/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-C2/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-01/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-02/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-03/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-04/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-C1/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R4-01/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R4-02/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R5-C1/mutation-table.json",
-   "specs/evidence/0007/sa/mutation-table.json",
-   "specs/evidence/0013/a_matrix/mutation-table.json",
-   "specs/evidence/0013/mutation-table.json",
-   "specs/evidence/0013/sa10/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-E2-01/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-E2-02/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R1-01/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R1-02/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R1-03/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R1-04/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R1-05/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R1-06/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R2-01/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R2-02/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R2-03/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R3-01/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R3-02/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R3-03/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R4-01/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R4-02/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R4-03/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R4-04/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R5-01/mutation-table.json",
-   "specs/evidence/0018/closure/0018-AR-R5-02/mutation-table.json",
-   "specs/evidence/0018/rungs/implementation/mutation-table.json",
+   "specs/STATUS.md",
+   "specs/evidence/0003/within_episode/mutation-table.json",
+   "specs/evidence/0031-trust-tools/census/census-tools.txt",
    "specs/evidence/0031-trust-tools/implementation/mutation-table.json",
-   "specs/evidence/0031/connection_census.py",
-   "specs/evidence/0042/decision_site_inventory_OUTPUT.json",
-   "specs/evidence/0042/retired_overrides.py",
-   "specs/evidence/0042/reviewed_points.json",
-   "specs/evidence/0042/semantic_review.py",
+   "specs/evidence/0039/answer_shapes_research_transcript.txt",
+   "specs/evidence/0039/answer_shapes_transcript.txt",
+   "specs/evidence/0041/mutation-table.json",
+   "specs/evidence/0044/campaign/result.json",
+   "specs/evidence/0044/obligation_map.json",
+   "specs/evidence/0044/obligation_map.md",
    "specs/evidence/0048/closure/0048-R1-01/mutation-table.json",
    "specs/evidence/0048/closure/0048-R1-02/mutation-table.json",
-   "specs/evidence/0055/implementation_mutants.py",
-   "specs/evidence/0055/reviewer-obligations/DIGESTS.json",
-   "specs/generated/0002-audit-manifest.md",
-   "specs/skip_inventory.py",
-   "src/veracium/cli.py",
-   "src/veracium/credentials.py",
-   "src/veracium/mcp_server.py",
-   "src/veracium/store/release_migration.py",
-   "src/veracium/store/schema_version.py",
-   "src/veracium/why.py",
-   "tests/test_0031_server_reports_itself.py",
-   "tests/test_0042_retired_overrides.py",
-   "tests/test_0048_decay_bounds.py",
-   "tests/test_0055_r6_closure.py",
-   "tests/test_0055_reviewer_obligations.py",
-   "tests/test_why_cli.py"
+   "specs/evidence/0048/closure/0048-R1-03/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R2-01/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R2-02/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R3-01/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R3-02/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R3-03/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R4-01/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R4-02/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R5-01/mutation-table.json",
+   "specs/evidence/0048/closure/0048-R5-02/mutation-table.json",
+   "specs/evidence/0048/implementation/mutation-table.json",
+   "specs/evidence/0055/a5-type-census.json",
+   "specs/evidence/0055/branch-witnesses.json",
+   "specs/evidence/0055/carrier-boundaries.json",
+   "specs/evidence/0055/implementation/mutation-table.json",
+   "specs/evidence/c3-01/mutation-table.json"
   ]
  },
  "rows": [
@@ -174,7 +138,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.77s",
+   "pytest": "2 failed in 1.48s",
    "reason": null,
    "reason_seen": null,
    "what": "the validation moved back inside the DECAY branch: the TRANSIENT edge listed first is lapsed before the refusal"
@@ -207,7 +171,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.63s",
+   "pytest": "1 failed in 1.12s",
    "reason": null,
    "reason_seen": null,
    "what": "a ValueError from the transition swallowed (the shipped `except ValueError` shape)"
@@ -222,6 +186,6 @@
   "good": 2,
   "killed": 2,
   "rows": 2,
-  "seconds": 19
+  "seconds": 15
  }
 }
