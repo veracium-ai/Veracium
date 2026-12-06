@@ -61,8 +61,10 @@ def _census_sites(out):
 def test_the_census_states_what_row_8_says(tmp_path):
     """Row 8 is the pin's census, kept as history: five confidence writers in the files it names (the decay site in
     lifecycle.py among them) and seven edge json writers. On this tree the census must give exactly that history
-    MINUS the one site 0048 §4B removes (the decay stamp is now built by `Provenance.model_validate`): four writers, in
-    the named files less lifecycle.py, the same seven edge writers, nothing unresolved. Files and counts, not line
+    MINUS the one site 0048 §4B removes (the decay stamp is now built by `Provenance.model_validate`) AND, since
+    2026-12-05, the consolidation writer in store/sqlite.py that 0002's retrospective removes (the output is built by
+    `Provenance.model_validate` over its computed fields, no longer `model_copy`): three writers, in the named files less
+    lifecycle.py and one store/sqlite.py, the same seven edge writers, nothing unresolved. Files and counts, not line
     numbers. Any other moved writer fails here; a writer of a form the census does not resolve is the tripwire's
     (test_every_tripwire_hit_on_this_tree_is_classified). The live census as a gate is dev's N4c cell."""
     r = _run(tmp_path, "census_0048.py", ROOT)
@@ -73,9 +75,11 @@ def test_the_census_states_what_row_8_says(tmp_path):
                    if not m.startswith("scope_read.py"))
     assert "**five**" in row and "Edge `json` writers at L" in row and len(named) == 5, named
     assert "lifecycle.py" in named, named                       # the history names the site §4B removes
-    assert (n_conf, n_edge, n_unres) == (len(named) - 1, 7, 0), r.stdout
+    assert named.count("store/sqlite.py") >= 1, named           # the history names the consolidation writer's file
+    assert (n_conf, n_edge, n_unres) == (len(named) - 2, 7, 0), r.stdout
     rest = list(named)
     rest.remove("lifecycle.py")
+    rest.remove("store/sqlite.py")                              # 0002's retrospective: the consolidation writer
     assert files == rest, (files, named)
     assert len(re.search(r"Edge `json` writers at (L[\d, ]+)", row).group(1).split(",")) == n_edge
 
