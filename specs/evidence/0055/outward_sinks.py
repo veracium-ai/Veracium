@@ -101,6 +101,9 @@ INDEX = {
     "veracium.cli:_main:print-file:1": (
         "closed-renderer", "tests/test_0055_r6_closure.py::test_the_cli_refusal_prints_the_exact_str_of_a_reason_or_field "
                            "(outward_text, round 6)"),
+    "veracium.cli:_main:print-file:2": (
+        "closed-fields", "tests/test_0055_cli_store_refusals.py::test_a_store_refusal_is_one_closed_line_exit_1 "
+                         "(`_closed_refusal_line`: a closed remedy, or SQLite's code name and a fixed remedy; item 12)"),
     "veracium.cli:_migrate:print-file:1": ("literal", "syntax"),
     "veracium.cli:_migrate:print-file:2": ("literal", "test_the_backup_refusal_names_the_rule_not_the_reference; "
                                                       "R7-01-backup-echo"),

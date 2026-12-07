@@ -1,5 +1,5 @@
 {
- "body_sha256": "af39fe871f9bdd1fa8472b18e1cdd30f9d8164172ed5c5db1476fa51ebc76109",
+ "body_sha256": "2e4b4605b259fc1f7143876c62bc53765097af3ead8487a23389ed71558ddca5",
  "controls": [
   {
    "anchor_counts": [
@@ -70,7 +70,7 @@
     "passed": 4
    }
   },
-  "commit": "f0287eff07687e0e9ac19969a20a38b38fb57e05",
+  "commit": "834f37bad767b17b7687797a6d73d07866497536",
   "control_definitions": {
    "NOOP-0018-AR-R1-03-cli": "1c33a43cf31c55a416b59cd092ba32fda6c29bc9c95ecaaf65d782f5fbb36839",
    "NOOP-0018-AR-R1-03-release_migration": "3853caf7dfe7f42cc23e279449450e5776b80f22ec3971f40f4b381aae801972"
@@ -89,7 +89,7 @@
    "specs/evidence/0018/rungs/manifest.json": "85447f070add0f29716c4946ab08316154a9c96150c005a7046d0d10d074e29e",
    "specs/evidence/mutation_kinds.py": "46d4802f8ef82e797fa285dab7afde3581db230761c5377c826ce6cdc275c8ad",
    "specs/evidence/mutation_protocol.py": "20af47bfe846aa44b81ee0b52b2c899dc7648664c6a5c0ea8e60ecf2c184f5f4",
-   "src/veracium/cli.py": "fa39ae608ad58a9ffb16300c36488d053497098d1dbc644989d11a6ed97ad5ac",
+   "src/veracium/cli.py": "b13f20b601fd7271e0f8440c35ca84141da15ba9369f667f85857c3c4e2aad39",
    "src/veracium/store/release_migration.py": "cd00a4b16a19bc9ecb231725117fe642b229106075fc17db88487fff7fa86182",
    "tests/test_0018_rungs_t3.py": "263d6f2fcec63305fd845165853494623ecb3742578718856cd353c2c13d05c2",
    "tests/test_migrate_cli.py": "c6da9a490687784aa2ace9ffed77ea253b5224a5b7af666ddcf61af30507ecc5"
@@ -103,48 +103,15 @@
   "spec": "0018",
   "sqlite": "3.45.1",
   "tracked_changes": [
-   ".github/workflows/test.yml",
    "CHANGELOG.md",
-   "specs/evidence/0007/closure/SA-R1-01/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-02/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-03/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-C1/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R1-C2/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-01/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-02/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-03/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-04/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R3-C1/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R4-01/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R4-02/mutation-table.json",
-   "specs/evidence/0007/closure/SA-R5-C1/mutation-table.json",
-   "specs/evidence/0007/sa/mutation-table.json",
-   "specs/evidence/0013/a_matrix/mutation-table.json",
-   "specs/evidence/0013/mutation-table.json",
-   "specs/evidence/0013/sa10/mutation-table.json",
    "specs/evidence/0018/closure/0018-AR-R1-01/mutation-table.json",
    "specs/evidence/0018/closure/0018-AR-R1-02/mutation-table.json",
-   "specs/evidence/0031/connection_census.py",
-   "specs/evidence/0042/decision_site_inventory_OUTPUT.json",
-   "specs/evidence/0042/retired_overrides.py",
-   "specs/evidence/0042/reviewed_points.json",
-   "specs/evidence/0042/semantic_review.py",
-   "specs/evidence/0055/implementation_mutants.py",
-   "specs/evidence/0055/reviewer-obligations/DIGESTS.json",
+   "specs/evidence/0055/a5-type-census.json",
+   "specs/evidence/0055/branch-witnesses.json",
+   "specs/evidence/0055/carrier-boundaries.json",
+   "specs/evidence/0055/outward_sinks.py",
    "specs/generated/0002-audit-manifest.md",
-   "specs/skip_inventory.py",
-   "src/veracium/cli.py",
-   "src/veracium/credentials.py",
-   "src/veracium/mcp_server.py",
-   "src/veracium/store/release_migration.py",
-   "src/veracium/store/schema_version.py",
-   "src/veracium/why.py",
-   "tests/test_0031_server_reports_itself.py",
-   "tests/test_0042_retired_overrides.py",
-   "tests/test_0048_decay_bounds.py",
-   "tests/test_0055_r6_closure.py",
-   "tests/test_0055_reviewer_obligations.py",
-   "tests/test_why_cli.py"
+   "src/veracium/cli.py"
   ]
  },
  "rows": [
@@ -177,7 +144,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.77s",
+   "pytest": "1 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "the expectation is checked after the mint is delegated"
@@ -210,7 +177,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.25s",
+   "pytest": "1 failed in 1.84s",
    "reason": null,
    "reason_seen": null,
    "what": "the walk does not bind each rung to the last"
@@ -243,7 +210,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.69s",
+   "pytest": "1 failed in 0.81s",
    "reason": null,
    "reason_seen": null,
    "what": "the binding is put on `migrate_to`, so the last rung is unbound"
@@ -258,6 +225,6 @@
   "good": 3,
   "killed": 3,
   "rows": 3,
-  "seconds": 17
+  "seconds": 21
  }
 }

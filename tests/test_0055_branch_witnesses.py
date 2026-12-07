@@ -76,7 +76,7 @@ def test_every_inventory_row_is_indexed_and_the_summary_counts_the_rows(stored_a
     for inv in B.INVENTORIES:
         n = sum(r["inventory"] == inv for r in stored["rows"])
         assert n == stored["summary"][inv]["rows"] > 0, inv
-    assert "sink-index 60 rows" in B.summary_line(stored)
+    assert "sink-index 61 rows" in B.summary_line(stored)
 
 
 def test_a_row_with_no_discriminating_mutant_says_so_and_names_its_scope(stored_and_fresh):

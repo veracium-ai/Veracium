@@ -1082,13 +1082,6 @@
   {
    "bare": true,
    "kind": "RAISE",
-   "line": 67,
-   "module": "cli.py",
-   "qualname": "_build_llm"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
    "line": 69,
    "module": "cli.py",
    "qualname": "_build_llm"
@@ -1103,42 +1096,62 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 80,
+   "line": 73,
+   "module": "cli.py",
+   "qualname": "_build_llm"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 82,
    "module": "cli.py",
    "qualname": "_no_llm"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 358,
+   "line": 360,
    "module": "cli.py",
    "qualname": "_credentials._no_model"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 601,
+   "line": 603,
    "module": "cli.py",
    "qualname": "_ClosedParser.error"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 607,
+   "line": 609,
    "module": "cli.py",
    "qualname": "_ClosedParser.exit"
   },
   {
+   "bare": true,
+   "kind": "RAISE",
+   "line": 786,
+   "module": "cli.py",
+   "qualname": "_main"
+  },
+  {
+   "kind": "RETURN_NONE",
+   "line": 840,
+   "module": "cli.py",
+   "qualname": "_closed_refusal_line"
+  },
+  {
    "bare": false,
    "kind": "RAISE",
-   "line": 808,
+   "line": 862,
    "module": "cli.py",
    "qualname": "_verb_dispatch"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 843,
+   "line": 897,
    "module": "cli.py",
    "qualname": "<module>"
   },
@@ -8180,9 +8193,9 @@
   "by_kind": {
    "BOOL_RETURN": 124,
    "FILTER_RETURN": 71,
-   "RAISE": 777,
+   "RAISE": 778,
    "RETURN_FALSE": 135,
-   "RETURN_NONE": 126
+   "RETURN_NONE": 127
   },
   "kinds": [
    "RAISE",
@@ -8316,9 +8329,9 @@
    "cli.py": {
     "BOOL_RETURN": 0,
     "FILTER_RETURN": 0,
-    "RAISE": 9,
+    "RAISE": 10,
     "RETURN_FALSE": 0,
-    "RETURN_NONE": 0
+    "RETURN_NONE": 1
    },
    "compile.py": {
     "BOOL_RETURN": 5,
@@ -8629,7 +8642,7 @@
     "RETURN_NONE": 0
    }
   },
-  "total": 1233,
+  "total": 1235,
   "unit": "one AST node of a listed decision kind; identity (module, qualname, line)"
  }
 }

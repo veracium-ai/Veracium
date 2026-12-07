@@ -5556,85 +5556,103 @@
   "line": 167,
   "statement": "raise ValueError(\"mac length\")"
  },
- "cli.py:<module>:843:RAISE": {
+ "cli.py:<module>:897:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:<module>:RAISE:1",
-  "line": 843,
+  "line": 897,
   "statement": "raise SystemExit(main())"
  },
- "cli.py:_ClosedParser.error:601:RAISE": {
+ "cli.py:_ClosedParser.error:603:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_ClosedParser.error:RAISE:1",
-  "line": 601,
+  "line": 603,
   "statement": "raise SystemExit(2)"
  },
- "cli.py:_ClosedParser.exit:607:RAISE": {
+ "cli.py:_ClosedParser.exit:609:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_ClosedParser.exit:RAISE:1",
-  "line": 607,
+  "line": 609,
   "statement": "raise SystemExit(status if type(status) is int else 2)"
- },
- "cli.py:_build_llm:67:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: command-line usage and exit handling",
-  "reviewer": "dev",
-  "class": "cli-usage",
-  "key": "cli.py:_build_llm:RAISE:1",
-  "line": 67,
-  "statement": "raise"
  },
  "cli.py:_build_llm:69:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
-  "key": "cli.py:_build_llm:RAISE:2",
+  "key": "cli.py:_build_llm:RAISE:1",
   "line": 69,
-  "statement": "raise _cred.ProductExit(help_id) from None"
+  "statement": "raise"
  },
  "cli.py:_build_llm:71:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
-  "key": "cli.py:_build_llm:RAISE:3",
+  "key": "cli.py:_build_llm:RAISE:2",
   "line": 71,
+  "statement": "raise _cred.ProductExit(help_id) from None"
+ },
+ "cli.py:_build_llm:73:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: command-line usage and exit handling",
+  "reviewer": "dev",
+  "class": "cli-usage",
+  "key": "cli.py:_build_llm:RAISE:3",
+  "line": 73,
   "statement": "raise _cred.ProductExit(help_id)"
  },
- "cli.py:_credentials._no_model:358:RAISE": {
+ "cli.py:_closed_refusal_line:840:RETURN_NONE": {
+  "decision": "not",
+  "reason": "not an enforcement point: command-line usage and exit handling",
+  "reviewer": "dev",
+  "class": "cli-usage",
+  "key": "cli.py:_closed_refusal_line:RETURN_NONE:1",
+  "line": 840,
+  "statement": "return None"
+ },
+ "cli.py:_credentials._no_model:360:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_credentials._no_model:RAISE:1",
-  "line": 358,
+  "line": 360,
   "statement": "raise RuntimeError(\"the credentials remedy calls no model\")"
  },
- "cli.py:_no_llm:80:RAISE": {
+ "cli.py:_main:786:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: command-line usage and exit handling",
+  "reviewer": "dev",
+  "class": "cli-usage",
+  "key": "cli.py:_main:RAISE:1",
+  "line": 786,
+  "statement": "raise"
+ },
+ "cli.py:_no_llm:82:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_no_llm:RAISE:1",
-  "line": 80,
+  "line": 82,
   "statement": "raise _cred.ProductExit(\"cli:no-llm\")"
  },
- "cli.py:_verb_dispatch:808:RAISE": {
+ "cli.py:_verb_dispatch:862:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_verb_dispatch:RAISE:1",
-  "line": 808,
+  "line": 862,
   "statement": "raise AssertionError(f\"no dispatch for {args.cmd}\")    # unreachable while _VERBS and the branches agree"
  },
  "credentials.py:run_entry:1151:RAISE": {

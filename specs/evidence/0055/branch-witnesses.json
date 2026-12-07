@@ -256,6 +256,19 @@
    "witnesses": []
   },
   {
+   "boundary": "veracium.cli:_main (closed-fields)",
+   "command": "(none: no witness)",
+   "discriminating": [],
+   "input_state": "a value that reaches this display through its carrier, per the row: tests/test_0055_cli_store_refusals.py::test_a_store_refusal_is_one_closed_line_exit_1 (`_closed_refusal_line`: a closed remedy, or SQLite's code name and a fixed remedy; item 12)",
+   "inventory": "sink-index",
+   "key": "veracium.cli:_main:print-file:2",
+   "named_mutants": [],
+   "output_state": "the display is closed-fields: no input-bearing text",
+   "result": "no discriminating mutant",
+   "scope_limit": "a syntactic inventory of the stated sink forms (not a proof about arbitrary indirect calls); a row of kind 'int' or 'closed' prints no input by construction, its witness being the derivation test",
+   "witnesses": []
+  },
+  {
    "boundary": "veracium.cli:_main (closed-renderer)",
    "command": "python -m pytest -q tests/test_0055_r7_closure.py::test_argparse_refusals_print_a_closed_label",
    "discriminating": [
@@ -11571,7 +11584,7 @@
    ]
   }
  ],
- "src_digest": "fc2b786e3683cce6355cd96e9579f325ff11009930efd302242c0cc7d8e0d189",
+ "src_digest": "64217f51b52ccfd7b73f19033d40be699d445c3c9d7f968845e021b20a4df119",
  "summary": {
   "a5-census": {
    "rows": 83,
@@ -11586,9 +11599,9 @@
    "with_mutant": 11
   },
   "sink-index": {
-   "rows": 60,
+   "rows": 61,
    "with_mutant": 38
   }
  },
- "table_body_sha256": "129887466e3fc4930ee389cec1a0850ea652ada5fab43cb4b70fae2793c0006a"
+ "table_body_sha256": "5766926042fb4eb7f65cf454d013af4ce51d16239af70a9dc8cdd3824ba4ba0f"
 }

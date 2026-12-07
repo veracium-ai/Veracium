@@ -37,9 +37,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re as _re
 
 from . import credentials as _cred
 from . import diagnostics, telemetry
+
 
 
 def _status(cfg) -> None:
@@ -775,6 +777,15 @@ def _main(argv) -> int:
             # a refusal of the caller's input or environment: one content-free line, exit 1
             print(f"veracium {args.cmd}: {_cred.outward_text(exc)}", file=sys.stderr)
             return 1
+        except Exception as exc:
+            # a refusal by the store or its file that the operator can act on (an older store's migrate remedy, a path
+            # that cannot be opened, a file that is not a store, a busy store): one closed line, exit 1
+            # (`_closed_refusal_line`); anything else is not recognised there and re-raises as a defect
+            line = _closed_refusal_line(exc)
+            if line is None:
+                raise
+            print(f"veracium {args.cmd}: {line}", file=sys.stderr)
+            return 1
         # anything else is a defect, and still fails loudly AS ITSELF (its type, attributes and traceback), so a crash
         # never reads as a clean refusal; only its message, which may quote the input, is withheld, and the chain it was
         # raised during is suppressed for the same reason: `main`'s boundary (`_cred.entry_exit`), for every kind
@@ -784,6 +795,49 @@ def _main(argv) -> int:
         p.print_help()
         return 0
     return _telemetry_verb(args, t)
+
+
+# The SQLite result codes a store's file can refuse with that the OPERATOR can act on, each with its closed remedy
+# (specs/0055 §4g E1: the reason and what to do, never the path and never SQLite's message, which can name the file).
+# Keyed by the primary code, the low byte, so an extended code (SQLITE_CANTOPEN_ISDIR, SQLITE_BUSY_SNAPSHOT, ...) reads
+# as its family; its name is printed as SQLite gives it.
+_SQLITE_REFUSALS = {
+    3: "the store cannot be opened with the access asked for: check the file's permissions",           # SQLITE_PERM
+    5: "the store is busy: another process holds its write lock; retry when that process is done",     # SQLITE_BUSY
+    6: "the store is locked by another connection; retry when that connection is done",              # SQLITE_LOCKED
+    8: "the store cannot be written: check the permissions of the file and its directory",           # SQLITE_READONLY
+    10: "reading or writing the store's file failed: check the disk",                                  # SQLITE_IOERR
+    11: "the store's file is damaged: run `veracium doctor` on it, or restore a backup",               # SQLITE_CORRUPT
+    13: "the disk holding the store is full",                                                         # SQLITE_FULL
+    14: "the store's file cannot be opened: check that the path exists and is readable",               # SQLITE_CANTOPEN
+    26: "the file is not a store: check the path; if it is the store, run `veracium doctor` on it, or restore a "
+        "backup",                                                                                      # SQLITE_NOTADB
+}
+
+_SQLITE_NAME = _re.compile(r"SQLITE_[A-Z_]+")
+
+
+def _closed_refusal_line(exc: BaseException):
+    """ONE line for a refusal the operator can act on (an older or newer store, a store's file that cannot be opened,
+    is not a store, is damaged or is busy), or `None` for anything else, which is a defect and must still fail as
+    itself (E1's boundary). Built from closed fields only, never from `str(exc)`:
+      - a `StoreVersionError` with a closed reason, and a `PackageConsistencyError` carrying `closed_remedy`: their
+        `credentials.closed_failure_text`, its lines joined (an older store's remedy names `veracium migrate`);
+      - a `sqlite3.Error` whose primary result code is in `_SQLITE_REFUSALS`: its class, SQLite's name for the code and
+        the remedy for it."""
+    import sqlite3
+    from .store.schema_version import StoreVersionError, PackageConsistencyError, REASONS
+    if (type(exc) is StoreVersionError and exc.reason in REASONS) or (
+            isinstance(exc, PackageConsistencyError) and type(exc.closed_remedy) is str):
+        return " ".join(_cred.closed_failure_text(exc).splitlines())
+    code = getattr(exc, "sqlite_errorcode", None)        # absent on an error built by hand, not by SQLite
+    if isinstance(exc, sqlite3.Error) and type(code) is int:
+        remedy = _SQLITE_REFUSALS.get(code & 0xFF)
+        name = getattr(exc, "sqlite_errorname", None)
+        if remedy is not None and type(name) is str and _SQLITE_NAME.fullmatch(name):
+            return (f"{type(exc).__name__} ({name}): {remedy}; its message is withheld from this stream "
+                    f"(specs/0055 §4g E1)")
+    return None
 
 
 def _verb_dispatch(args, d) -> int:
