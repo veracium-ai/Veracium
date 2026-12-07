@@ -1,6 +1,6 @@
 # The PRODUCT obligation map (GENERATED: `specs/evidence/0044/obligation_map.py`; do not edit)
 
-The consolidated campaign: 546 of 546 mutants KILLED, 1 retired with reasons (`campaign/defs.py`); pin digests core `5b2bf41e2bf78ac4`, wide `a3b9203662f402c0`.
+The consolidated campaign: 546 of 546 mutants KILLED, 1 retired with reasons (`campaign/defs.py`); pin digests core `c8f34c47e457f6d8`, wide `556d78c3ee5e537e`.
 
 ## The gate, per document (quoted)
 

@@ -374,8 +374,8 @@
  "campaign": {
   "defined": 546,
   "pin_digest": {
-   "core": "5b2bf41e2bf78ac4a9fb318056a2630e99823eb6ec501fdce3ba4149254a1da7",
-   "wide": "a3b9203662f402c0f3562fc9cfca73c8bd1ed0219f22042086ccc43d9899968d"
+   "core": "c8f34c47e457f6d8ab2e5dafa99e518d11fc0fc05fe0c8ab3cdbe8860ad730d8",
+   "wide": "556d78c3ee5e537e96ea133f0bc9ef40fa2f82d6cd09492c4209ad190bafb3c0"
   },
   "results": 546,
   "retired": [
@@ -400,8 +400,8 @@
    "mutants": 546
   },
   "tree_digest": {
-   "core": "5b2bf41e2bf78ac4a9fb318056a2630e99823eb6ec501fdce3ba4149254a1da7",
-   "wide": "a3b9203662f402c0f3562fc9cfca73c8bd1ed0219f22042086ccc43d9899968d"
+   "core": "c8f34c47e457f6d8ab2e5dafa99e518d11fc0fc05fe0c8ab3cdbe8860ad730d8",
+   "wide": "556d78c3ee5e537e96ea133f0bc9ef40fa2f82d6cd09492c4209ad190bafb3c0"
   }
  },
  "findings_unbound_kills": [],
