@@ -1,5 +1,5 @@
 {
- "body_sha256": "ce5bd483aa8189a30de4e71f9c24b9150f5c9e3a2f57c6b7399457f40050402d",
+ "body_sha256": "92833d58a375342a2c70b864fa280663784a158439a7230a12dbd5ebb14d7071",
  "controls": [
   {
    "anchor_counts": [
@@ -61,7 +61,7 @@
     "passed": 9
    }
   },
-  "commit": "f580490d46299b9732c84c19e736c3a48757a61f",
+  "commit": "99c6b73ced3a5379a587cf65e6e67482513e2ffe",
   "control_definitions": {
    "NOOP-SA-R3-01-sa10_gate": "2f108c8c5252acc1055d23401d2f059447456ea8cc805318b9be162b3fe37401"
   },
@@ -95,10 +95,10 @@
    "specs/evidence/0007/closure/SA-R1-03/mutation-table.json",
    "specs/evidence/0007/closure/SA-R1-C1/mutation-table.json",
    "specs/evidence/0007/closure/SA-R1-C2/mutation-table.json",
-   "specs/evidence/0007/sa/mutation-table.json",
-   "specs/evidence/0044/campaign/result.json",
-   "specs/evidence/0044/obligation_map.json",
-   "specs/evidence/0044/obligation_map.md"
+   "specs/evidence/0031/connection_census.py",
+   "specs/evidence/0048/implementation/mutation-table.json",
+   "specs/evidence/0048/tripwire_0048_classified.tsv",
+   "specs/skip_inventory.py"
   ]
  },
  "rows": [
@@ -133,7 +133,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed, 2 warnings in 1.45s",
+   "pytest": "2 failed, 2 warnings in 1.10s",
    "reason": null,
    "reason_seen": null,
    "what": "the shipped connect: the caller's arguments, factory included, reach sqlite3.connect"
@@ -166,7 +166,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.92s",
+   "pytest": "1 failed in 1.01s",
    "reason": null,
    "reason_seen": null,
    "what": "the shipped seam: every sqlite3 attribute but connect forwarded"
@@ -202,7 +202,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.09s",
+   "pytest": "2 failed in 1.28s",
    "reason": null,
    "reason_seen": null,
    "what": "a settable attribute takes any value, a Python factory included"
@@ -239,7 +239,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.84s",
+   "pytest": "2 failed in 0.57s",
    "reason": null,
    "reason_seen": null,
    "what": "replay re-runs a recorded connect's arguments and a recorded set's value"
@@ -254,6 +254,6 @@
   "good": 4,
   "killed": 4,
   "rows": 4,
-  "seconds": 24
+  "seconds": 25
  }
 }

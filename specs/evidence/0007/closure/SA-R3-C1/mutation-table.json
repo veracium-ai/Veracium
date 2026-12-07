@@ -1,5 +1,5 @@
 {
- "body_sha256": "5be2480653356b4762f9acb56e81e34c74d0f6d972179f70c369ab8e1451c5a9",
+ "body_sha256": "3a7c8d2795d44c23860d09092e950b8353c425000be3a73805c147d28489dc21",
  "controls": [
   {
    "anchor_counts": [
@@ -43,7 +43,7 @@
     "passed": 2
    }
   },
-  "commit": "f580490d46299b9732c84c19e736c3a48757a61f",
+  "commit": "99c6b73ced3a5379a587cf65e6e67482513e2ffe",
   "control_definitions": {
    "NOOP-SA-R3-C1-test_0007_attestation_jobs": "0d9656f659c5488608cc6f0498cb5726c20a9219a9d21505996c6b7396972d2f"
   },
@@ -74,10 +74,10 @@
    "specs/evidence/0007/closure/SA-R3-02/mutation-table.json",
    "specs/evidence/0007/closure/SA-R3-03/mutation-table.json",
    "specs/evidence/0007/closure/SA-R3-04/mutation-table.json",
-   "specs/evidence/0007/sa/mutation-table.json",
-   "specs/evidence/0044/campaign/result.json",
-   "specs/evidence/0044/obligation_map.json",
-   "specs/evidence/0044/obligation_map.md"
+   "specs/evidence/0031/connection_census.py",
+   "specs/evidence/0048/implementation/mutation-table.json",
+   "specs/evidence/0048/tripwire_0048_classified.tsv",
+   "specs/skip_inventory.py"
   ]
  },
  "rows": [
@@ -109,7 +109,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 3.91s",
+   "pytest": "1 failed in 4.74s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded fixture: a synthetic job case takes the host's euid, so on the reviewer's root host it is wrong-job-state instead of the behaviour it tests"
@@ -124,6 +124,6 @@
   "good": 1,
   "killed": 1,
   "rows": 1,
-  "seconds": 31
+  "seconds": 34
  }
 }

@@ -1,5 +1,5 @@
 {
- "body_sha256": "406c0a572091c817cfbe174b6f442f46a9ae6d98a0156f4afb99e3fe9cba16e0",
+ "body_sha256": "6defc9921fe84dd90c8aa5f48aaca1dcadcf0097536773f4e924289a1f547e0e",
  "controls": [
   {
    "anchor_counts": [
@@ -43,7 +43,7 @@
     "passed": 1
    }
   },
-  "commit": "f580490d46299b9732c84c19e736c3a48757a61f",
+  "commit": "99c6b73ced3a5379a587cf65e6e67482513e2ffe",
   "control_definitions": {
    "NOOP-SA-R1-C1-0013-store-migrations": "24a60c8ca7335d44d1f42c823b92255558f67cead2a3c93934945bed8c5b126b"
   },
@@ -67,10 +67,11 @@
    "specs/evidence/0007/closure/SA-R1-01/mutation-table.json",
    "specs/evidence/0007/closure/SA-R1-02/mutation-table.json",
    "specs/evidence/0007/closure/SA-R1-03/mutation-table.json",
-   "specs/evidence/0007/sa/mutation-table.json",
-   "specs/evidence/0044/campaign/result.json",
-   "specs/evidence/0044/obligation_map.json",
-   "specs/evidence/0044/obligation_map.md"
+   "specs/evidence/0007/closure/SA-R1-C1/mutation-table.json",
+   "specs/evidence/0031/connection_census.py",
+   "specs/evidence/0048/implementation/mutation-table.json",
+   "specs/evidence/0048/tripwire_0048_classified.tsv",
+   "specs/skip_inventory.py"
   ]
  },
  "rows": [
@@ -102,7 +103,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.08s",
+   "pytest": "1 failed in 0.12s",
    "reason": null,
    "reason_seen": null,
    "what": "the conflation round 1 named: one census carrying the step table's 432/1,685, its scope unstated, and the 48 PA1 fixtures' own scope and figures gone"
@@ -117,6 +118,6 @@
   "good": 1,
   "killed": 1,
   "rows": 1,
-  "seconds": 2
+  "seconds": 3
  }
 }

@@ -1,5 +1,5 @@
 {
- "body_sha256": "81c806205af03956aa7672d6790df6c921350ac2aec150de732d3e9c026aa731",
+ "body_sha256": "3ab312f0474e0d0d7311a801e081086129af72dfdceaa59551c44430f85a3133",
  "controls": [
   {
    "anchor_counts": [
@@ -52,7 +52,7 @@
     "passed": 5
    }
   },
-  "commit": "f580490d46299b9732c84c19e736c3a48757a61f",
+  "commit": "99c6b73ced3a5379a587cf65e6e67482513e2ffe",
   "control_definitions": {
    "NOOP-SA-R3-02-attestation_job": "35783f075a00f832b18479d6ce4fbfbbd04b700c55c82b001805aea6040ffde9"
   },
@@ -82,10 +82,10 @@
    "specs/evidence/0007/closure/SA-R1-C1/mutation-table.json",
    "specs/evidence/0007/closure/SA-R1-C2/mutation-table.json",
    "specs/evidence/0007/closure/SA-R3-01/mutation-table.json",
-   "specs/evidence/0007/sa/mutation-table.json",
-   "specs/evidence/0044/campaign/result.json",
-   "specs/evidence/0044/obligation_map.json",
-   "specs/evidence/0044/obligation_map.md"
+   "specs/evidence/0031/connection_census.py",
+   "specs/evidence/0048/implementation/mutation-table.json",
+   "specs/evidence/0048/tripwire_0048_classified.tsv",
+   "specs/skip_inventory.py"
   ]
  },
  "rows": [
@@ -120,7 +120,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 17.30s",
+   "pytest": "2 failed in 19.82s",
    "reason": null,
    "reason_seen": null,
    "what": "the superseded rule: the JUnit's modules compared with the rule's, its nodes never compared with the invocation's own collection"
@@ -156,7 +156,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.06s",
+   "pytest": "2 failed in 1.16s",
    "reason": null,
    "reason_seen": null,
    "what": "an inherited PYTEST_ADDOPTS or PYTHONPATH reaches the suite (the reviewer's deselect route)"
@@ -171,6 +171,6 @@
   "good": 2,
   "killed": 2,
   "rows": 2,
-  "seconds": 94
+  "seconds": 112
  }
 }

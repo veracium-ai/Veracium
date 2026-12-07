@@ -111,6 +111,12 @@ INVENTORY = [
                             "schemas and calls remember/record_procedure over MCP and through the adapter binding, so "
                             "each cell skips without the SDK (an autouse fixture, never a module-level skip; the "
                             "pydantic-floor lane). Author line: all PASS with mcp installed"),
+    ("tests/test_0031_served_date.py", "importorskip", "row needs the",
+     "optional-dependency", "the optional langchain and pydantic_ai extras — 0031 v23.14's existing-history cells "
+                            "(SD-R1-01) drive remember and record_procedure through 0053's LangChain and Pydantic AI "
+                            "drivers, so those two routes skip by name without their extra; the MCP and binding routes "
+                            "run. In the adapter-conformance CI job VERACIUM_ADAPTER_ROWS names both rows, so a missing "
+                            "framework is a failure, never a skip. Author line: an extra-absent environment sees 4 SKIP"),
     ("tests/test_0031_trust_tools_mcp.py", "importorskip", "mcp",
      "optional-dependency", "the optional MCP SDK — specs/0031 §4f's seven trust tools on the served server and at "
                             "their *_report/*_impl pairs; each cell builds or reaches the served surface, so each "
