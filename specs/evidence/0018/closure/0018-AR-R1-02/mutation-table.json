@@ -1,5 +1,5 @@
 {
- "body_sha256": "9b2434229552221cebdbaa2db73a95260d5abcac4b741b33dfc5ea4cf2099c07",
+ "body_sha256": "65cc98adcaca74b6ffa4d8bac9619a0eb74163a1e85948fb0ce7adb065445b04",
  "controls": [
   {
    "anchor_counts": [
@@ -70,7 +70,7 @@
     "passed": 4
    }
   },
-  "commit": "834f37bad767b17b7687797a6d73d07866497536",
+  "commit": "c957f950a96d53756ff5cf97ce22df41cb1647ef",
   "control_definitions": {
    "NOOP-0018-AR-R1-02-migration": "f06e9e769f4df581428ac3763df6fdd188a9e422a98c6b25aa38486688f1c150",
    "NOOP-0018-AR-R1-02-sa10_gate": "76db3004598a1fbea61dbebd9863b07cb2f3112ea3181eb3a9caa30aca396c73"
@@ -106,12 +106,18 @@
   "tracked_changes": [
    "CHANGELOG.md",
    "specs/evidence/0018/closure/0018-AR-R1-01/mutation-table.json",
+   "specs/evidence/0031/connection_census.py",
+   "specs/evidence/0048/tripwire_0048_classified.tsv",
    "specs/evidence/0055/a5-type-census.json",
    "specs/evidence/0055/branch-witnesses.json",
    "specs/evidence/0055/carrier-boundaries.json",
-   "specs/evidence/0055/outward_sinks.py",
-   "specs/generated/0002-audit-manifest.md",
-   "src/veracium/cli.py"
+   "specs/evidence/0055/implementation/mutation-table.json",
+   "specs/evidence/0055/implementation_mutants.py",
+   "specs/evidence/c3-01/empty_body_mutants.py",
+   "specs/skip_inventory.py",
+   "src/veracium/cli.py",
+   "src/veracium/mcp_server.py",
+   "tests/test_0055_cli_store_refusals.py"
   ]
  },
  "rows": [
@@ -143,7 +149,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.56s",
+   "pytest": "1 failed in 0.51s",
    "reason": null,
    "reason_seen": null,
    "what": "head equality is widened to every historical constructor, which round 1 ruled out. Here and not in SA10's table because its cell is in T2"
@@ -176,7 +182,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.15s",
+   "pytest": "1 failed in 1.06s",
    "reason": null,
    "reason_seen": null,
    "what": "a `data` entry issues DDL: what the kind rule stops and SA10 alone would admit elsewhere"
@@ -209,7 +215,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.82s",
+   "pytest": "1 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "a rung stamps head"
@@ -225,6 +231,6 @@
   "good": 3,
   "killed": 3,
   "rows": 3,
-  "seconds": 35
+  "seconds": 30
  }
 }

@@ -126,8 +126,8 @@ MUTANTS = [
     ("N4-the-key-hint-restored", "product", M,
      # re-anchored at 0055 round 7 (R7-01): the start failure is now printed to stderr in its closed rendering,
      # then SystemExit(1); the defect is the same hint appended to that line
-     [('print(f"veracium-mcp: failed to start: {_cred.closed_failure_text(e)}\\n(see veracium-mcp --help)",',
-       'print(f"veracium-mcp: failed to start: {_cred.closed_failure_text(e)}\\n(Is ANTHROPIC_API_KEY set? Run veracium-mcp --help.)",')],
+     [('f"{_refusal_lines.closed_refusal_line(e) or _cred.closed_failure_text(e)}\\n(see veracium-mcp --help)",',
+       'f"{_refusal_lines.closed_refusal_line(e) or _cred.closed_failure_text(e)}\\n(Is ANTHROPIC_API_KEY set? Run veracium-mcp --help.)",')],   # re-anchored 2026-12-07 (item 12)
      [START_FAILURE], [HELP], None,
      "the key hint appended to every start failure, the schema refusal included (0031 v22.1's V-START-FAILURE RED)"),
 ]

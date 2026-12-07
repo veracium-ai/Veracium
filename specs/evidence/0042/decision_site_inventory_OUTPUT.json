@@ -1136,22 +1136,16 @@
    "qualname": "_main"
   },
   {
-   "kind": "RETURN_NONE",
-   "line": 840,
-   "module": "cli.py",
-   "qualname": "_closed_refusal_line"
-  },
-  {
    "bare": false,
    "kind": "RAISE",
-   "line": 862,
+   "line": 819,
    "module": "cli.py",
    "qualname": "_verb_dispatch"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 897,
+   "line": 854,
    "module": "cli.py",
    "qualname": "<module>"
   },
@@ -2215,136 +2209,129 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 126,
+   "line": 127,
    "module": "mcp_server.py",
    "qualname": "_closed_set"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 135,
+   "line": 136,
    "module": "mcp_server.py",
    "qualname": "_closed_set"
   },
   {
    "kind": "FILTER_RETURN",
-   "line": 300,
+   "line": 301,
    "module": "mcp_server.py",
    "qualname": "served_result"
   },
   {
    "kind": "RETURN_NONE",
-   "line": 500,
+   "line": 501,
    "module": "mcp_server.py",
    "qualname": "_trust_gates"
   },
   {
    "kind": "RETURN_NONE",
-   "line": 506,
+   "line": 507,
    "module": "mcp_server.py",
    "qualname": "_scope_configuration"
   },
   {
    "kind": "RETURN_NONE",
-   "line": 512,
+   "line": 513,
    "module": "mcp_server.py",
    "qualname": "_scope_configuration"
   },
   {
    "kind": "RETURN_NONE",
-   "line": 519,
+   "line": 520,
    "module": "mcp_server.py",
    "qualname": "_unscoped_target_missing"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 547,
+   "line": 548,
    "module": "mcp_server.py",
    "qualname": "_trust_call"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 570,
+   "line": 571,
    "module": "mcp_server.py",
    "qualname": "find_facts_report"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 584,
+   "line": 585,
    "module": "mcp_server.py",
    "qualname": "correct_fact_report"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 594,
+   "line": 595,
    "module": "mcp_server.py",
    "qualname": "dispute_fact_report"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 602,
+   "line": 603,
    "module": "mcp_server.py",
    "qualname": "dispute_fact_report"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 612,
+   "line": 613,
    "module": "mcp_server.py",
    "qualname": "confirm_fact_report"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 626,
+   "line": 627,
    "module": "mcp_server.py",
    "qualname": "forget_fact_report"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 632,
+   "line": 633,
    "module": "mcp_server.py",
    "qualname": "forget_fact_report"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 815,
+   "line": 816,
    "module": "mcp_server.py",
    "qualname": "_veracium_version"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 853,
+   "line": 857,
    "module": "mcp_server.py",
    "qualname": "_served.wrapped"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 859,
+   "line": 863,
    "module": "mcp_server.py",
    "qualname": "_served.wrapped"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 896,
+   "line": 900,
    "module": "mcp_server.py",
    "qualname": "_close_sdk_unknown_tool.call_tool"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 922,
+   "line": 926,
    "module": "mcp_server.py",
    "qualname": "_close_sdk_request_errors.closed.wrapped"
-  },
-  {
-   "bare": false,
-   "kind": "RAISE",
-   "line": 1242,
-   "module": "mcp_server.py",
-   "qualname": "_main"
   },
   {
    "bare": false,
@@ -2356,14 +2343,21 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1255,
+   "line": 1250,
    "module": "mcp_server.py",
    "qualname": "_main"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1272,
+   "line": 1263,
+   "module": "mcp_server.py",
+   "qualname": "_main"
+  },
+  {
+   "bare": false,
+   "kind": "RAISE",
+   "line": 1280,
    "module": "mcp_server.py",
    "qualname": "_main"
   },
@@ -3410,6 +3404,12 @@
    "line": 250,
    "module": "redaction.py",
    "qualname": "shows_redaction"
+  },
+  {
+   "kind": "RETURN_NONE",
+   "line": 67,
+   "module": "refusal_lines.py",
+   "qualname": "sqlite_refusal_line"
   },
   {
    "bare": false,
@@ -8204,8 +8204,8 @@
    "BOOL_RETURN",
    "FILTER_RETURN"
   ],
-  "modules_scanned": 73,
-  "modules_with_sites": 62,
+  "modules_scanned": 74,
+  "modules_with_sites": 63,
   "per_module": {
    "__init__.py": {
     "BOOL_RETURN": 1,
@@ -8331,7 +8331,7 @@
     "FILTER_RETURN": 0,
     "RAISE": 10,
     "RETURN_FALSE": 0,
-    "RETURN_NONE": 1
+    "RETURN_NONE": 0
    },
    "compile.py": {
     "BOOL_RETURN": 5,
@@ -8493,6 +8493,13 @@
     "RAISE": 1,
     "RETURN_FALSE": 2,
     "RETURN_NONE": 0
+   },
+   "refusal_lines.py": {
+    "BOOL_RETURN": 0,
+    "FILTER_RETURN": 0,
+    "RAISE": 0,
+    "RETURN_FALSE": 0,
+    "RETURN_NONE": 1
    },
    "registry.py": {
     "BOOL_RETURN": 0,

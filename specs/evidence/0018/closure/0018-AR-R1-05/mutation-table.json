@@ -1,5 +1,5 @@
 {
- "body_sha256": "5bbd677ba4cc69b9cd7d1ec97139b700ec50f144c23ee366e734f13381234802",
+ "body_sha256": "675cca40b6280c37ce4b77a9b3865ba601d7b13707e09bd0e649f8e631933ba3",
  "controls": [
   {
    "anchor_counts": [
@@ -46,7 +46,7 @@
     "passed": 3
    }
   },
-  "commit": "834f37bad767b17b7687797a6d73d07866497536",
+  "commit": "c957f950a96d53756ff5cf97ce22df41cb1647ef",
   "control_definitions": {
    "NOOP-0018-AR-R1-05-release_migration": "32f31a4cb8c3d21b1d3f3c1e19517277ce16e90524cdcfde7e841eb6e74265f9"
   },
@@ -81,12 +81,18 @@
    "specs/evidence/0018/closure/0018-AR-R1-02/mutation-table.json",
    "specs/evidence/0018/closure/0018-AR-R1-03/mutation-table.json",
    "specs/evidence/0018/closure/0018-AR-R1-04/mutation-table.json",
+   "specs/evidence/0031/connection_census.py",
+   "specs/evidence/0048/tripwire_0048_classified.tsv",
    "specs/evidence/0055/a5-type-census.json",
    "specs/evidence/0055/branch-witnesses.json",
    "specs/evidence/0055/carrier-boundaries.json",
-   "specs/evidence/0055/outward_sinks.py",
-   "specs/generated/0002-audit-manifest.md",
-   "src/veracium/cli.py"
+   "specs/evidence/0055/implementation/mutation-table.json",
+   "specs/evidence/0055/implementation_mutants.py",
+   "specs/evidence/c3-01/empty_body_mutants.py",
+   "specs/skip_inventory.py",
+   "src/veracium/cli.py",
+   "src/veracium/mcp_server.py",
+   "tests/test_0055_cli_store_refusals.py"
   ]
  },
  "rows": [
@@ -118,7 +124,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.50s",
+   "pytest": "1 failed in 0.49s",
    "reason": null,
    "reason_seen": null,
    "what": "U5 offers a retry with the same build"
@@ -151,7 +157,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.48s",
+   "pytest": "1 failed in 0.47s",
    "reason": null,
    "reason_seen": null,
    "what": "unknown facts with a version offer a rerun"
@@ -184,7 +190,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.50s",
+   "pytest": "1 failed in 0.48s",
    "reason": null,
    "reason_seen": null,
    "what": "the prose promises that a rerun repairs a missing record"
@@ -199,6 +205,6 @@
   "good": 3,
   "killed": 3,
   "rows": 3,
-  "seconds": 11
+  "seconds": 10
  }
 }

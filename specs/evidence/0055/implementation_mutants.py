@@ -137,7 +137,7 @@ MUTANTS = [
      ['tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte'], None,
      "the absorption's rewritten note (composed from the stored note) written unmasked (I16 rule 1)"),
     ('I17-served-formatter-bypassed', 'product', 'src/veracium/mcp_server.py',
-     [('                raise ValueError(_cred.outward_text(exc)) from exc', '                raise')],
+     [('                raise ValueError(_refusal_lines.sqlite_refusal_line(exc) or _cred.outward_text(exc)) from exc', '                raise')],   # re-anchored 2026-12-07 (item 12: the boundary tries the SQLite line first)
      ['tests/test_0055_invariants.py::test_i17_served_and_cli_errors_never_echo_the_argument'],
      ['tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte'], None,
      'an exception escaping a served MCP tool reaches the SDK with its own message (I17 E1)'),
@@ -583,7 +583,7 @@ MUTANTS += [
      ['tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_CAPABILITY]', 'tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium-mcp-VERACIUM_MCP_ERASURE]', 'tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_CAPABILITY]', 'tests/test_0055_r7_closure.py::test_the_mcp_configuration_refusal_names_the_variable_only[veracium mcp-VERACIUM_MCP_ERASURE]'], [_R4 + 'test_a1_the_finder_report_declares_the_pool_key'], None,
      "the MCP entry's configuration refusal prints the raw value again (R7-01)"),
     ('R7-01-mcp-start-raw', 'product', 'src/veracium/mcp_server.py',
-     [('print(f"veracium-mcp: failed to start: {_cred.closed_failure_text(e)}', 'print(f"veracium-mcp: failed to start: {e}')],
+     [('f"{_refusal_lines.closed_refusal_line(e) or _cred.closed_failure_text(e)}', 'f"{e}')],   # re-anchored 2026-12-07 (item 12: the start line also tries refusal_lines)
      ['tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium-mcp]', 'tests/test_0055_r7_closure.py::test_the_mcp_start_failure_prints_no_path[veracium mcp]'], [_R4 + 'test_a1_the_finder_report_declares_the_pool_key'], None,
      "the MCP start failure prints the failure's own text again, which names the store path (R7-01)"),
     ('R7-01-store-diff-any', 'product', 'src/veracium/credentials.py',

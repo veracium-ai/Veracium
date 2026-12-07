@@ -210,8 +210,9 @@ other-object	src/veracium/__init__.py	getattr	add = getattr(llm, "add_usage_list
 other-object	src/veracium/__init__.py	getattr	and getattr(llm, "metering_capability", None) == METERING_CAPABILITY):
 other-object	src/veracium/__init__.py	getattr	local = getattr(self.store, "local_origin", None)
 other-object	src/veracium/__init__.py	getattr	remove = getattr(self.llm, "remove_usage_listener", None)
-other-object	src/veracium/cli.py	getattr	code = getattr(exc, "sqlite_errorcode", None) # absent on an error built by hand, not by SQLite
-other-object	src/veracium/cli.py	getattr	name = getattr(exc, "sqlite_errorname", None)
+other-object	src/veracium/refusal_lines.py	getattr	while isinstance(src, sqlite3.Error) and type(getattr(src, "sqlite_errorcode", None)) is not int and depth < 3:
+other-object	src/veracium/refusal_lines.py	getattr	code = getattr(src, "sqlite_errorcode", None) # absent on an error built by hand, not by SQLite
+other-object	src/veracium/refusal_lines.py	getattr	name = getattr(src, "sqlite_errorname", None)
 other-object	src/veracium/asof/adapter.py	getattr	mn = getattr(m, "min_length", mn)
 other-object	src/veracium/asof/adapter.py	getattr	mx = getattr(m, "max_length", mx)
 other-object	src/veracium/cli.py	getattr	route = getattr(e, "readback_route", "pre-mint")

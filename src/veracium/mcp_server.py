@@ -31,6 +31,7 @@ from . import Memory, MemoryConfig
 from .schema import EvidenceAuthor, EvidenceContext
 from .census import declare_site
 from . import credentials as _cred
+from . import refusal_lines as _refusal_lines
 
 # specs/0042 (tranche 3): the enforcement points of this module, each a declared site the
 # decision is returned THROUGH — consult() brackets the decision, fire() wraps the value
@@ -850,7 +851,10 @@ def _served(fn):
             except _cred.CredentialRefused as exc:
                 return exc.as_refusal()
             except Exception as exc:                     # noqa: BLE001 - re-raised, formatted, chained
-                raise ValueError(_cred.outward_text(exc)) from exc
+                # queue item 12: an SQLite refusal the agent can act on (a busy or locked store says to retry; a
+                # damaged file names `veracium doctor`) is its closed line (`refusal_lines.sqlite_refusal_line`);
+                # anything else, a store-version refusal included, keeps the outward text 0055's served routes pin
+                raise ValueError(_refusal_lines.sqlite_refusal_line(exc) or _cred.outward_text(exc)) from exc
             except BaseExceptionGroup as exc:
                 # round 6's R6-01 at the served routes (research's stage 1): a group holding a BaseException (a
                 # KeyboardInterrupt) is not an Exception and escaped with its children's messages into the traceback the
@@ -1250,7 +1254,11 @@ def _main(argv) -> None:
         # specs/0031 §4a-ii (v22.1, N4): the failure, which for a store refusal carries its remedy (a newer store's
         # names the build it needs). specs/0055 §4g E1 (round 7's R7-01): its CLOSED rendering, never its own text,
         # which names the store's path. Startup reads no provider key, so no start failure is the key's: no key hint.
-        print(f"veracium-mcp: failed to start: {_cred.closed_failure_text(e)}\n(see veracium-mcp --help)",
+        # queue item 12: a store file that cannot be opened, is not a store or is damaged names its remedy
+        # (`refusal_lines`), before the generic closed rendering. Rendered INSIDE the print, so the display-site census
+        # (specs/evidence/class_axes.py, a display call naming the caught exception) still sees this as one.
+        print(f"veracium-mcp: failed to start: "
+              f"{_refusal_lines.closed_refusal_line(e) or _cred.closed_failure_text(e)}\n(see veracium-mcp --help)",
               file=sys.stderr)
         raise SystemExit(1) from None
     # The environment is read ONCE, here, and passed in (specs/0031 §4a; the

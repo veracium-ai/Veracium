@@ -1,5 +1,5 @@
 {
- "body_sha256": "fc0047c93675236ab63ae6312474c957d5748990edb19115c157dce1b2aeb085",
+ "body_sha256": "b6c179650a4ff1336b1be44a53683c79b1b48e1fb61665e5d79b0876a74f56cf",
  "controls": [
   {
    "anchor_counts": [
@@ -43,7 +43,7 @@
     "passed": 2
    }
   },
-  "commit": "834f37bad767b17b7687797a6d73d07866497536",
+  "commit": "c957f950a96d53756ff5cf97ce22df41cb1647ef",
   "control_definitions": {
    "NOOP-0018-AR-R2-01-cli": "d2f10f92950d0566086cd0a2d8e75c668077177c52955b599293800c09a45557"
   },
@@ -61,7 +61,7 @@
    "specs/evidence/0018/rungs/manifest.json": "85447f070add0f29716c4946ab08316154a9c96150c005a7046d0d10d074e29e",
    "specs/evidence/mutation_kinds.py": "46d4802f8ef82e797fa285dab7afde3581db230761c5377c826ce6cdc275c8ad",
    "specs/evidence/mutation_protocol.py": "20af47bfe846aa44b81ee0b52b2c899dc7648664c6a5c0ea8e60ecf2c184f5f4",
-   "src/veracium/cli.py": "b13f20b601fd7271e0f8440c35ca84141da15ba9369f667f85857c3c4e2aad39",
+   "src/veracium/cli.py": "e5cfd0df6b565e92cdedf27deadd0ed51fe237b9063f0931d5ac926e136a9cf6",
    "tests/test_migrate_cli.py": "c6da9a490687784aa2ace9ffed77ea253b5224a5b7af666ddcf61af30507ecc5"
   },
   "finding": "0018-AR-R2-01",
@@ -80,12 +80,18 @@
    "specs/evidence/0018/closure/0018-AR-R1-04/mutation-table.json",
    "specs/evidence/0018/closure/0018-AR-R1-05/mutation-table.json",
    "specs/evidence/0018/closure/0018-AR-R1-06/mutation-table.json",
+   "specs/evidence/0031/connection_census.py",
+   "specs/evidence/0048/tripwire_0048_classified.tsv",
    "specs/evidence/0055/a5-type-census.json",
    "specs/evidence/0055/branch-witnesses.json",
    "specs/evidence/0055/carrier-boundaries.json",
-   "specs/evidence/0055/outward_sinks.py",
-   "specs/generated/0002-audit-manifest.md",
-   "src/veracium/cli.py"
+   "specs/evidence/0055/implementation/mutation-table.json",
+   "specs/evidence/0055/implementation_mutants.py",
+   "specs/evidence/c3-01/empty_body_mutants.py",
+   "specs/skip_inventory.py",
+   "src/veracium/cli.py",
+   "src/veracium/mcp_server.py",
+   "tests/test_0055_cli_store_refusals.py"
   ]
  },
  "rows": [
@@ -117,7 +123,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.01s",
+   "pytest": "1 failed in 0.94s",
    "reason": null,
    "reason_seen": null,
    "what": "a committed error drops out of the count"
@@ -150,7 +156,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.02s",
+   "pytest": "1 failed in 0.94s",
    "reason": null,
    "reason_seen": null,
    "what": "an id enters the count twice"
@@ -183,7 +189,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.04s",
+   "pytest": "1 failed in 1.00s",
    "reason": null,
    "reason_seen": null,
    "what": "a committed error is treated as a success"
@@ -198,6 +204,6 @@
   "good": 3,
   "killed": 3,
   "rows": 3,
-  "seconds": 17
+  "seconds": 16
  }
 }

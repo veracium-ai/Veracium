@@ -559,24 +559,24 @@
   "line": 325,
   "statement": "raise _SITE_SOURCE_ID_REQUIRED.fire(SourceIdRequired("
  },
- "mcp_server.py:_closed_set:126:RAISE": {
+ "mcp_server.py:_closed_set:127:RAISE": {
   "decision": "enforcement",
   "reason": "enforces 0011 §4d (refuse) through site mcp.closed-set.author",
   "reviewer": "dev",
   "site": "mcp.closed-set.author",
   "class": "enforcement",
   "key": "mcp_server.py:_closed_set:RAISE:1",
-  "line": 126,
+  "line": 127,
   "statement": "raise _SITE_CLOSED_SET_AUTHOR.fire(_cred.ArgumentRefused("
  },
- "mcp_server.py:_closed_set:135:RAISE": {
+ "mcp_server.py:_closed_set:136:RAISE": {
   "decision": "enforcement",
   "reason": "enforces 0011 §4d (refuse) through site mcp.closed-set.trust-field",
   "reviewer": "dev",
   "site": "mcp.closed-set.trust-field",
   "class": "enforcement",
   "key": "mcp_server.py:_closed_set:RAISE:2",
-  "line": 135,
+  "line": 136,
   "statement": "raise _SITE_CLOSED_SET_TRUST.fire(_cred.ArgumentRefused("
  },
  "__init__.py:Memory.confirm:2365:RAISE": {
@@ -5556,13 +5556,13 @@
   "line": 167,
   "statement": "raise ValueError(\"mac length\")"
  },
- "cli.py:<module>:897:RAISE": {
+ "cli.py:<module>:854:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:<module>:RAISE:1",
-  "line": 897,
+  "line": 854,
   "statement": "raise SystemExit(main())"
  },
  "cli.py:_ClosedParser.error:603:RAISE": {
@@ -5610,15 +5610,6 @@
   "line": 73,
   "statement": "raise _cred.ProductExit(help_id)"
  },
- "cli.py:_closed_refusal_line:840:RETURN_NONE": {
-  "decision": "not",
-  "reason": "not an enforcement point: command-line usage and exit handling",
-  "reviewer": "dev",
-  "class": "cli-usage",
-  "key": "cli.py:_closed_refusal_line:RETURN_NONE:1",
-  "line": 840,
-  "statement": "return None"
- },
  "cli.py:_credentials._no_model:360:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
@@ -5646,13 +5637,13 @@
   "line": 82,
   "statement": "raise _cred.ProductExit(\"cli:no-llm\")"
  },
- "cli.py:_verb_dispatch:862:RAISE": {
+ "cli.py:_verb_dispatch:819:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_verb_dispatch:RAISE:1",
-  "line": 862,
+  "line": 819,
   "statement": "raise AssertionError(f\"no dispatch for {args.cmd}\")    # unreachable while _VERBS and the branches agree"
  },
  "credentials.py:run_entry:1151:RAISE": {
@@ -5664,94 +5655,94 @@
   "line": 1151,
   "statement": "raise entry_exit(exc) from None"
  },
- "mcp_server.py:_close_sdk_request_errors.closed.wrapped:922:RAISE": {
+ "mcp_server.py:_close_sdk_request_errors.closed.wrapped:926:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "mcp_server.py:_close_sdk_request_errors.closed.wrapped:RAISE:1",
-  "line": 922,
+  "line": 926,
   "statement": "raise McpError(types.ErrorData(code=code, message=REQUEST_REFUSED_TEXT.format(kind=kind))) from None"
  },
- "mcp_server.py:_close_sdk_unknown_tool.call_tool:896:RAISE": {
+ "mcp_server.py:_close_sdk_unknown_tool.call_tool:900:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "mcp_server.py:_close_sdk_unknown_tool.call_tool:RAISE:1",
-  "line": 896,
+  "line": 900,
   "statement": "raise ToolError(UNKNOWN_TOOL_TEXT)"
- },
- "mcp_server.py:_main:1242:RAISE": {
-  "decision": "not",
-  "reason": "not an enforcement point: command-line usage and exit handling",
-  "reviewer": "dev",
-  "class": "cli-usage",
-  "key": "mcp_server.py:_main:RAISE:1",
-  "line": 1242,
-  "statement": "raise _cred.ProductExit(\"mcp:unknown-argument\")  # specs/0055 §4g E1 (round 7's R7-01): never the argument"
  },
  "mcp_server.py:_main:1246:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
-  "key": "mcp_server.py:_main:RAISE:2",
+  "key": "mcp_server.py:_main:RAISE:1",
   "line": 1246,
+  "statement": "raise _cred.ProductExit(\"mcp:unknown-argument\")  # specs/0055 §4g E1 (round 7's R7-01): never the argument"
+ },
+ "mcp_server.py:_main:1250:RAISE": {
+  "decision": "not",
+  "reason": "not an enforcement point: command-line usage and exit handling",
+  "reviewer": "dev",
+  "class": "cli-usage",
+  "key": "mcp_server.py:_main:RAISE:2",
+  "line": 1250,
   "statement": "raise _cred.ProductExit(\"mcp:needs-sdk\") from None"
  },
- "mcp_server.py:_main:1255:RAISE": {
+ "mcp_server.py:_main:1263:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "mcp_server.py:_main:RAISE:3",
-  "line": 1255,
+  "line": 1263,
   "statement": "raise SystemExit(1) from None"
  },
- "mcp_server.py:_main:1272:RAISE": {
+ "mcp_server.py:_main:1280:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "mcp_server.py:_main:RAISE:4",
-  "line": 1272,
+  "line": 1280,
   "statement": "raise _cred.ProductExit(\"mcp:capability-invalid\" if cap_bad else \"mcp:erasure-invalid\") from None"
  },
- "mcp_server.py:_served.wrapped:853:RAISE": {
+ "mcp_server.py:_served.wrapped:857:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "mcp_server.py:_served.wrapped:RAISE:1",
-  "line": 853,
-  "statement": "raise ValueError(_cred.outward_text(exc)) from exc"
+  "line": 857,
+  "statement": "raise ValueError(_refusal_lines.sqlite_refusal_line(exc) or _cred.outward_text(exc)) from exc"
  },
- "mcp_server.py:_served.wrapped:859:RAISE": {
+ "mcp_server.py:_served.wrapped:863:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "mcp_server.py:_served.wrapped:RAISE:2",
-  "line": 859,
+  "line": 863,
   "statement": "raise _cred.withheld_defect(exc) from None"
  },
- "mcp_server.py:_veracium_version:815:BOOL_RETURN": {
+ "mcp_server.py:_veracium_version:816:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "mcp_server.py:_veracium_version:BOOL_RETURN:1",
-  "line": 815,
+  "line": 816,
   "statement": "return installed_version() or SOURCE_TREE_VERSION"
  },
- "mcp_server.py:served_result:300:FILTER_RETURN": {
+ "mcp_server.py:served_result:301:FILTER_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "mcp_server.py:served_result:FILTER_RETURN:1",
-  "line": 300,
+  "line": 301,
   "statement": "return {k: (x if k in keep else walk(x, k)) for k, x in value.items()}"
  },
  "__init__.py:Memory._build_scope_policy:440:RETURN_NONE": {
@@ -6249,103 +6240,103 @@
   "line": 197,
   "statement": "return [(k, pools[k]) for k in order]"
  },
- "mcp_server.py:_scope_configuration:506:RETURN_NONE": {
+ "mcp_server.py:_scope_configuration:507:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "mcp_server.py:_scope_configuration:RETURN_NONE:1",
-  "line": 506,
+  "line": 507,
   "statement": "return None"
  },
- "mcp_server.py:_scope_configuration:512:RETURN_NONE": {
+ "mcp_server.py:_scope_configuration:513:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "mcp_server.py:_scope_configuration:RETURN_NONE:2",
-  "line": 512,
+  "line": 513,
   "statement": "return None"
  },
- "mcp_server.py:_trust_gates:500:RETURN_NONE": {
+ "mcp_server.py:_trust_gates:501:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "mcp_server.py:_trust_gates:RETURN_NONE:1",
-  "line": 500,
+  "line": 501,
   "statement": "return None"
  },
- "mcp_server.py:_unscoped_target_missing:519:RETURN_NONE": {
+ "mcp_server.py:_unscoped_target_missing:520:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "mcp_server.py:_unscoped_target_missing:RETURN_NONE:1",
-  "line": 519,
+  "line": 520,
   "statement": "return None"
  },
- "mcp_server.py:confirm_fact_report:612:BOOL_RETURN": {
+ "mcp_server.py:confirm_fact_report:613:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "mcp_server.py:confirm_fact_report:BOOL_RETURN:1",
-  "line": 612,
+  "line": 613,
   "statement": "return refused"
  },
- "mcp_server.py:correct_fact_report:584:BOOL_RETURN": {
+ "mcp_server.py:correct_fact_report:585:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "mcp_server.py:correct_fact_report:BOOL_RETURN:1",
-  "line": 584,
+  "line": 585,
   "statement": "return refused"
  },
- "mcp_server.py:dispute_fact_report:594:BOOL_RETURN": {
+ "mcp_server.py:dispute_fact_report:595:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "mcp_server.py:dispute_fact_report:BOOL_RETURN:1",
-  "line": 594,
+  "line": 595,
   "statement": "return refused"
  },
- "mcp_server.py:dispute_fact_report:602:BOOL_RETURN": {
+ "mcp_server.py:dispute_fact_report:603:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "mcp_server.py:dispute_fact_report:BOOL_RETURN:2",
-  "line": 602,
+  "line": 603,
   "statement": "return refused"
  },
- "mcp_server.py:find_facts_report:570:BOOL_RETURN": {
+ "mcp_server.py:find_facts_report:571:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "mcp_server.py:find_facts_report:BOOL_RETURN:1",
-  "line": 570,
+  "line": 571,
   "statement": "return refused"
  },
- "mcp_server.py:forget_fact_report:626:BOOL_RETURN": {
+ "mcp_server.py:forget_fact_report:627:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "mcp_server.py:forget_fact_report:BOOL_RETURN:1",
-  "line": 626,
+  "line": 627,
   "statement": "return refused"
  },
- "mcp_server.py:forget_fact_report:632:BOOL_RETURN": {
+ "mcp_server.py:forget_fact_report:633:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "mcp_server.py:forget_fact_report:BOOL_RETURN:2",
-  "line": 632,
+  "line": 633,
   "statement": "return refused"
  },
  "portability.py:_act_ordered:481:RETURN_NONE": {
@@ -7572,13 +7563,13 @@
   "line": 62,
   "statement": "raise EmptyCompletion("
  },
- "mcp_server.py:_trust_call:547:RAISE": {
+ "mcp_server.py:_trust_call:548:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "mcp_server.py:_trust_call:RAISE:1",
-  "line": 547,
+  "line": 548,
   "statement": "raise TrustInternalError(f\"{type(exc).__name__} after a commit in this call\") from exc"
  },
  "schema.py:<module>:757:RAISE": {
@@ -11297,6 +11288,15 @@
   "key": "redaction.py:shows_redaction:BOOL_RETURN:1",
   "line": 250,
   "statement": "return not ((set(would) & set(fields)) - _NOT_RECORD_CARRIERS)"
+ },
+ "refusal_lines.py:sqlite_refusal_line:67:RETURN_NONE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by mcp_server.py:_served, mcp_server.py:_served.wrapped, refusal_lines.py:closed_refusal_line",
+  "reviewer": "dev",
+  "class": "predicate-helper",
+  "key": "refusal_lines.py:sqlite_refusal_line:RETURN_NONE:1",
+  "line": 67,
+  "statement": "return None"
  },
  "schema.py:Edge.active:940:BOOL_RETURN": {
   "decision": "not",

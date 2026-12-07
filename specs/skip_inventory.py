@@ -117,6 +117,12 @@ INVENTORY = [
                             "drivers, so those two routes skip by name without their extra; the MCP and binding routes "
                             "run. In the adapter-conformance CI job VERACIUM_ADAPTER_ROWS names both rows, so a missing "
                             "framework is a failure, never a skip. Author line: an extra-absent environment sees 4 SKIP"),
+    ("tests/test_0055_cli_store_refusals.py", "importorskip", "mcp",
+     "optional-dependency", "the optional MCP SDK — queue item 12's two MCP cells (a served write on a busy store "
+                            "tells the agent to retry; veracium-mcp on a file that is not a store names its remedy) "
+                            "build the served server, so each skips without the SDK (the pydantic-floor lane); the CLI "
+                            "cells run everywhere. Author line: all PASS with mcp installed",
+     "job:runs"),
     ("tests/test_0031_trust_tools_mcp.py", "importorskip", "mcp",
      "optional-dependency", "the optional MCP SDK — specs/0031 §4f's seven trust tools on the served server and at "
                             "their *_report/*_impl pairs; each cell builds or reaches the served surface, so each "

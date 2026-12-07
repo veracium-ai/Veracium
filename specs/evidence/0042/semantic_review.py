@@ -53,6 +53,7 @@ DEFAULT = {
     "lifecycle.py": "argument-check", "llm/anthropic.py": "internal-invariant", "llm/metered.py": "predicate-helper",
     "mcp_server.py": "cli-usage", "portability.py": "control-flow", "proactive.py": "argument-check",
     "procedural_gate.py": "predicate-helper", "procedures.py": "argument-check", "registry.py": "argument-check",
+    "refusal_lines.py": "predicate-helper",  # queue item 12 (0055 §4g E1): the closed refusal line or None — consumed by cli._main, mcp_server._served and the MCP start path, which re-raise on None
     "redaction.py": "predicate-helper",      # 0041 tranche 1: carries_marker / marker_fields — consumed by the upsert and add_episode sites
     "contention.py": "predicate-helper",     # 0044 §4d (T5): is_live_refusal — consumed by recall's contested groups and the compiler's grounded-inputs site
     "attest_v3.py": "predicate-helper",      # 0045 §4a (T9): ATTEST-3, vendored byte-identical — its returns are the predicate's own verdict, consumed by attestation.attestation
@@ -136,18 +137,18 @@ OVERRIDE = {  # (module, line) -> reason class, where the module default is not 
     ("credentials.py", 472): "argument-check",   # 0055 round 5 stage 2 (S2-1): pem_open_before refuses a pos that is not a line start
     ("credentials.py", 1151): "cli-usage",   # specs/0055 round 7: run_entry, the one boundary of both entry points (veracium, veracium-mcp); its raise is the CLI's exit, not the recogniser's predicate
     ("lifecycle.py", 64): "internal-invariant",   # specs/0048 §4D, the owner's "Refuse, name it": a store without the transition refuses (the Store base's refusing-default class)
-    ("mcp_server.py", 500): "control-flow",   # carried: mcp_server.py:_trust_gates:RETURN_NONE:1
-    ("mcp_server.py", 506): "control-flow",   # carried: mcp_server.py:_scope_configuration:RETURN_NONE:1
-    ("mcp_server.py", 512): "control-flow",   # carried: mcp_server.py:_scope_configuration:RETURN_NONE:2
-    ("mcp_server.py", 519): "control-flow",   # carried: mcp_server.py:_unscoped_target_missing:RETURN_NONE:1
-    ("mcp_server.py", 547): "internal-invariant",   # _trust_call: a failure after a commit in the call raises (INV-TT11's phase rule)
-    ("mcp_server.py", 570): "control-flow",   # carried: mcp_server.py:find_facts_report:BOOL_RETURN:1
-    ("mcp_server.py", 584): "control-flow",   # carried: mcp_server.py:correct_fact_report:BOOL_RETURN:1
-    ("mcp_server.py", 594): "control-flow",   # carried: mcp_server.py:dispute_fact_report:BOOL_RETURN:1
-    ("mcp_server.py", 602): "control-flow",   # carried: mcp_server.py:dispute_fact_report:BOOL_RETURN:2
-    ("mcp_server.py", 612): "control-flow",   # carried: mcp_server.py:confirm_fact_report:BOOL_RETURN:1
-    ("mcp_server.py", 626): "control-flow",   # carried: mcp_server.py:forget_fact_report:BOOL_RETURN:1
-    ("mcp_server.py", 632): "control-flow",   # carried: mcp_server.py:forget_fact_report:BOOL_RETURN:2
+    ("mcp_server.py", 501): "control-flow",   # carried: mcp_server.py:_trust_gates:RETURN_NONE:1
+    ("mcp_server.py", 507): "control-flow",   # carried: mcp_server.py:_scope_configuration:RETURN_NONE:1
+    ("mcp_server.py", 513): "control-flow",   # carried: mcp_server.py:_scope_configuration:RETURN_NONE:2
+    ("mcp_server.py", 520): "control-flow",   # carried: mcp_server.py:_unscoped_target_missing:RETURN_NONE:1
+    ("mcp_server.py", 548): "internal-invariant",   # _trust_call: a failure after a commit in the call raises (INV-TT11's phase rule)
+    ("mcp_server.py", 571): "control-flow",   # carried: mcp_server.py:find_facts_report:BOOL_RETURN:1
+    ("mcp_server.py", 585): "control-flow",   # carried: mcp_server.py:correct_fact_report:BOOL_RETURN:1
+    ("mcp_server.py", 595): "control-flow",   # carried: mcp_server.py:dispute_fact_report:BOOL_RETURN:1
+    ("mcp_server.py", 603): "control-flow",   # carried: mcp_server.py:dispute_fact_report:BOOL_RETURN:2
+    ("mcp_server.py", 613): "control-flow",   # carried: mcp_server.py:confirm_fact_report:BOOL_RETURN:1
+    ("mcp_server.py", 627): "control-flow",   # carried: mcp_server.py:forget_fact_report:BOOL_RETURN:1
+    ("mcp_server.py", 633): "control-flow",   # carried: mcp_server.py:forget_fact_report:BOOL_RETURN:2
     ("portability.py", 1059): "argument-check",   # specs/0055 §4h: withhold_credentials refused unless a bool
     ("proactive.py", 258): "control-flow",   # 0012 v18.2 (N3): proactive.py:assemble._framed_line:RETURN_NONE:1, a subject line that cannot fit its cap is dropped (budget plumbing), as _commit_line's
     ("proactive.py", 281): "control-flow",   # 0003/obligations N1–N4 (NEW 1): proactive.py:assemble._commit_line:RETURN_NONE:1, a line that cannot fit its cap is dropped (budget plumbing)
@@ -264,8 +265,8 @@ e("grounding.py", 243, "grounding.ungrounded", "0019", "§4", "downgrade")
 e("ingest.py", 336, "ingest.basis-via-remember", "0037", "§4b", "refuse")
 e("ingest.py", 397, "ingest.instructions-not-a-list", "0039", "§2a", "downgrade")
 e("ingest.py", 325, "ingest.source-id-required", "0006", "§4 rule 9", "refuse")
-e("mcp_server.py", 126, "mcp.closed-set.author", "0011", "§4d", "refuse")
-e("mcp_server.py", 135, "mcp.closed-set.trust-field", "0011", "§4d", "refuse")
+e("mcp_server.py", 127, "mcp.closed-set.author", "0011", "§4d", "refuse")
+e("mcp_server.py", 136, "mcp.closed-set.trust-field", "0011", "§4d", "refuse")
 e("__init__.py", 2365, "memory.confirm.unknown-target", "0008", "§6c INV-Q2", "refuse")
 e("__init__.py", 2653, "memory.correct.inactive-edge", "0011", "§4b", "refuse")
 e("__init__.py", 2673, "memory.correct.procedural", "0037", "§4a-iii", "refuse")
