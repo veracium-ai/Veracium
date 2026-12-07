@@ -251,12 +251,13 @@ jobs:
           pip install -e ".[dev,mcp,langchain,pydantic_ai]" "langchain-core==1.7.6" "pydantic-ai-slim==2.66.0"
       - name: Run the conformance suite, and 0031's trust-tool cells through both framework rows
         # specs/0031 round 3 (TT-R3-04 C): the trust tools' per-surface cells drive both frameworks too; in the shard
-        # lanes their framework rows skip by name, so this job is the one that runs them, with skips refused
+        # lanes their framework rows skip by name, so this job is the one that runs them, with skips refused; 0031
+        # v23.14's existing-history cells (SD-R1-01) drive both frameworks the same way
         env:
           TMPDIR: ${{ runner.temp }}
           VERACIUM_ADAPTER_ROWS: langchain,pydantic_ai
           PYDANTIC_AI_NO_BANNER: "1"
-        run: python -m pytest -q -rs tests/test_0053_adapter_conformance.py tests/test_0031_trust_tools_surfaces.py
+        run: python -m pytest -q -rs tests/test_0053_adapter_conformance.py tests/test_0031_trust_tools_surfaces.py tests/test_0031_served_date.py
 
   reviewer-files:
     # specs/0055 round 7: every external reviewer's obligations file, run unmodified (strategy 10), with the extras its

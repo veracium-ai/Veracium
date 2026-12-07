@@ -119,9 +119,13 @@ them — far more reliable than freehand, and the prompt tells it to keep the
 original wording when a date is neither stated nor on the calendar. But it is
 still an LLM step: treat an absolute date stored in memory as an inference from
 the source — high-confidence when the source stated an explicit date, lower when
-it was relative. Always pass an accurate `date=` per event (the date it actually
-occurred) so the calendar anchors correctly; the default is "today", which is
-wrong for backfilled or dated content.
+it was relative. When a host ingests or backfills history through the library
+(`Memory.remember(date=…)`, or `veracium import`), pass an accurate `date=` per
+event: the date it actually occurred, so the calendar anchors correctly. The
+default is "today", which is wrong for dated content. A served tool (MCP or a
+framework adapter) takes no date. Replaying a transcript through served tools
+records each event as of the day the server stored it, not the transcript's own
+date, so replay dated history through the library or `veracium import` instead.
 
 ## The `ungrounded` flag — extraction fidelity, not truth
 
