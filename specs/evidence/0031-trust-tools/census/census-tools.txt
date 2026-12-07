@@ -1,4 +1,4 @@
-src tree: da0b967b3aebfdd996bd956b7bf67b8b7f44a857
+src tree: a19f8da4118ce0463b3aee6876f9ac92b410c1e4
 write census of the seven trust tools through *_report; 45 cases, each on a fresh store
 find_facts / gate 1 capability none
     refused:attempted_elevation      no writes
