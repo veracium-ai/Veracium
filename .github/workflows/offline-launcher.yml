@@ -1,0 +1,65 @@
+name: offline launcher
+
+# R337 (Quentin 2026-12-05, ledger a36cb51: CI's results replace the local fresh-clone capture for a review candidate).
+# Its first use failed (0031 served-date package, seal 4, research 0af15620): the pytest shards in test.yml run with
+# the MCP extra from a git checkout, so their parametrize ids, module skips and skipped nodes differ from the package's
+# own offline launcher, which a reviewer runs from a git-less tree, and research's seal check compares like with like.
+# Dev then ran the launcher locally (38 min) for the reference. This workflow is that run, in CI: the package's launcher
+# (specs/evidence/offline/run_offline.sh, two-phase) from a `git archive` export of the dispatched commit, on the
+# runtime research's base uses (GitHub's CPython 3.14.7 on Ubuntu 24.04, SQLite 3.45.1), uploading the three §10
+# reference files. Dispatch it at a candidate beside test.yml; a stage downloads the artifact by run id and checks the
+# run's head sha equals the pin. Not part of test.yml: about an hour on a 4-core runner, needed only for packages.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: offline launcher (py3.14.7, two-phase)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14.7"
+      - name: Export the commit as a git-less tree (what a package's tree/ is)
+        run: |
+          mkdir -p "$RUNNER_TEMP/tree" "$RUNNER_TEMP/bt" "$RUNNER_TEMP/out"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/tree"
+          { echo "commit $(git rev-parse HEAD)"; echo "src-tree $(git rev-parse HEAD:src)";
+            echo "python $(python -c 'import sys; print(sys.version.split()[0])')";
+            echo "sqlite $(python -c 'import sqlite3; print(sqlite3.sqlite_version)')";
+            echo "runner-image ${ImageOS:-?} ${ImageVersion:-?}"; echo "cores $(nproc)"; } > "$RUNNER_TEMP/out/pin.txt"
+          cat "$RUNNER_TEMP/out/pin.txt"
+      - name: Run the package's offline launcher
+        # --basetemp on the tree's filesystem: one test hard-links a file of the tree into its tmp_path. TMPDIR too, for
+        # the launcher's own work directory and any nested session.
+        working-directory: ${{ runner.temp }}/tree
+        env:
+          TMPDIR: ${{ runner.temp }}
+          VERACIUM_PYTHON: python
+          VERACIUM_OFFLINE_VENV: ${{ runner.temp }}/venv
+          VERACIUM_OFFLINE_MODE: two-phase
+          VERACIUM_OFFLINE_WORKERS: "4"
+        run: |
+          set -o pipefail
+          bash specs/evidence/offline/run_offline.sh --basetemp="$RUNNER_TEMP/bt" \
+            --junitxml="$RUNNER_TEMP/launcher-junit.xml" 2>&1 | tee "$RUNNER_TEMP/out/launcher.log"
+      - name: The three reference files
+        if: always()
+        run: |
+          test -s "$RUNNER_TEMP/launcher-junit.xml" || { echo "no merged JUnit: the launcher did not finish"; exit 1; }
+          python .github/offline_ref_files.py "$RUNNER_TEMP/launcher-junit.xml" "$RUNNER_TEMP/venv/bin/python" \
+            "$RUNNER_TEMP/out"
+          sha256sum "$RUNNER_TEMP"/out/* | sed "s#$RUNNER_TEMP/out/##" | tee "$RUNNER_TEMP/out/SHA256SUMS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-reference
+          path: ${{ runner.temp }}/out
+          if-no-files-found: error
