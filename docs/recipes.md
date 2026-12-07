@@ -174,7 +174,10 @@ mem.introspect("ida", mode="categories")   # + the facts themselves, grouped,
 ```bash
 veracium recall --user ida                  # session-start briefing (store-only)
 veracium recall --user ida "the deadline"   # query recall (store-only, cached wiki)
-echo "Dentist on 2026-08-14" | veracium remember --user ida -   # needs the provider
+echo "Dentist on 2026-08-14" | veracium remember --user ida -   # needs the provider; stored as an
+                                                                # UNVERIFIED third-party-derived claim: the CLI
+                                                                # declares no evidence context (use the library's
+                                                                # context=EvidenceContext.direct() for the user's own)
 veracium remember --user ida "I moved to Porto" --dry-run   # what WOULD be written; nothing written
 veracium why --user ida --find "dentist"    # find the fact's id (store-only)
 veracium why --user ida e-3f9a1c2b7d6e     # its biography: provenance, journal, lineage

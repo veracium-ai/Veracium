@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+**Documentation: what `veracium remember` stores.**
+- **Corrected:** the Claude Code hooks example (`examples/claude_code_hooks/README.md`) said its prompt capture records the user's own words. It does not. `veracium remember` declares no evidence context, so every CLI write is stored as derived from a third party: an unverified claim that the session briefing omits and query recall lists under "UNVERIFIED THIRD-PARTY CLAIMS". The README and `docs/recipes.md` now say so, and name the library route (`context=EvidenceContext.direct()`) for a host that needs captured prompts recalled as the user's own. No behaviour changed. A CLI option to declare direct context is proposed and not yet decided.
+
 **Served writes are dated by the server** (specs/0031 v23.13, amendment `0031/served-date-removed`).
 - **Changed, BREAKING for MCP and adapter hosts that relied on it: `remember` and `record_procedure` no longer take `date`**, over MCP and through the LangChain and Pydantic AI adapters. A served write is dated by the server's clock; a `date` the agent passes anyway is ignored (the call succeeds; success does not mean the date was used). **Who must act:** an MCP or adapter host whose agent passed `date` to backfill dated history. Date it on the host side instead, with the library's `Memory.remember(date=…)` / `Memory.record_procedure(when=…)` or `veracium import`, which keep it.
 - **Why:** an agent handed the argument put the date a statement *mentions* into it, with a year from its own priors. In the test harness's free-roam lane, all 13 runs of its dentist scenario since 2026-10-29 passed the appointment's date with a guessed year as the event date (2024-11-12 or 2024-12-16, against a clock in late 2026), so the stored observed and valid-from times were about two years back, and the agent later told the user the wrong year. The library API, `remember_impl` and `record_procedure_impl` (for a host calling them directly) are unchanged.
