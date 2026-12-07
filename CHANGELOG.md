@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+**Recall stays fast as a user's memory grows** (queue item 13).
+- **Changed: served recall, the briefing, `find_facts` and `answer` stay close to linear in a user's fact count.** From 1,000 to 3,000 facts, recall time grew about 6× before this change and about 3× after it. Grouping a relation's values for display compared every value with every other (`graph.value_groups`), so on research's scale lane (test harness `ci/run_scale.py`, run here at the previous commit) recall took 0.15 s with 1,000 facts, 0.49 s with 2,000 and 0.90 s with 3,000. Each value is now checked only against values one or two words shorter, the only ones that can match. Measured on the same lane at the same tree: recall 0.055 s / 0.098 s / 0.174 s at 1,000 / 2,000 / 3,000 facts; briefing 0.194 s, `find_facts` 0.283 s and `answer` 0.148 s at 3,000. The groups are unchanged: equal to the previous grouping on 20,000 random buckets, values and order alike.
+- **Not changed yet:** ingest still costs time linear in the user's size (about 1.1 s per 20-fact event at 3,000 facts), because each write's supersession check reads all of the user's facts; that is a separate change.
+
 **Documentation: what `veracium remember` stores.**
 - **Corrected:** the Claude Code hooks example (`examples/claude_code_hooks/README.md`) said its prompt capture records the user's own words. It does not. `veracium remember` declares no evidence context, so every CLI write is stored as derived from a third party: an unverified claim that the session briefing omits and query recall lists under "UNVERIFIED THIRD-PARTY CLAIMS". The README and `docs/recipes.md` now say so, and name the library route (`context=EvidenceContext.direct()`) for a host that needs captured prompts recalled as the user's own. No behaviour changed. A CLI option to declare direct context is proposed and not yet decided.
 

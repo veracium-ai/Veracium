@@ -2037,19 +2037,19 @@
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 1337,
+   "line": 1367,
    "module": "graph.py",
    "qualname": "_kept_by_acts"
   },
   {
    "kind": "FILTER_RETURN",
-   "line": 1412,
+   "line": 1442,
    "module": "graph.py",
    "qualname": "collapse_for_render"
   },
   {
    "kind": "RETURN_NONE",
-   "line": 1426,
+   "line": 1456,
    "module": "graph.py",
    "qualname": "edge_subject_span"
   },

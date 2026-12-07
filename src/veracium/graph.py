@@ -1305,6 +1305,35 @@ def within_episode_order(store, edges: list, relations: dict) -> tuple:
     return ordered, len(contested)
 
 
+def _subsuming_values(vks: list[tuple]) -> dict[tuple, list[tuple]]:
+    """{vk: the values in `vks` that subsume it, in `vks` order}; a vk no value subsumes is absent. Exactly the pairs
+    `_subsumes(o, vk)` holds for, without the all-pairs scan (queue item 13: served recall grew ~n^1.7 in a user's fact
+    count, 85% of it here). `_subsumes` holds only when `o` is 1.._ABSORB_MAX_EXTRA tokens longer, so each `o` is checked
+    against the values that much shorter, by the cheaper of comparing them directly and looking up its own 1..2-token
+    deletions (an ordered subsequence k tokens shorter IS a k-token deletion). Equal to the pairwise result on 20,000
+    random buckets, items and order (2026-12-07); tests/test_graph_value_groups_scale.py holds the equivalence."""
+    vkset = set(vks)
+    by_len: dict[int, list[tuple]] = {}
+    for vk in vks:
+        by_len.setdefault(len(vk), []).append(vk)
+    holders: dict[tuple, list[tuple]] = {}
+    for o in vks:
+        n = len(o)
+        cands = [c for k in range(1, _ABSORB_MAX_EXTRA + 1) for c in by_len.get(n - k, ())]
+        if not cands:
+            continue
+        if len(cands) <= n * (n + 1) // 2:
+            hits = [c for c in cands if _subsumes(o, c)]
+        else:
+            hits, level = [], {o}
+            for _ in range(_ABSORB_MAX_EXTRA):        # level k: every k-token deletion of o
+                level = {t[:i] + t[i + 1:] for t in level for i in range(len(t))}
+                hits.extend(d for d in level if d in vkset)
+        for d in hits:
+            holders.setdefault(d, []).append(o)
+    return holders
+
+
 def value_groups(members: list[Edge]) -> dict:
     """UNIQUE-ANCHOR value grouping over one authority-envelope bucket (0012 §4c /
     I8d/I8e/I8i), shared by the render collapse AND the wiki compiler's group
@@ -1315,13 +1344,14 @@ def value_groups(members: list[Edge]) -> dict:
     for e in members:
         by_vk.setdefault(_value_key(e.object), []).append(e)
     vks = list(by_vk)
-    anchors = [vk for vk in vks
-               if not any(o != vk and _subsumes(o, vk) for o in vks)]
+    holders = _subsuming_values(vks)
+    anchors = [vk for vk in vks if vk not in holders]
+    is_anchor = set(anchors)
     groups: dict[tuple, list[Edge]] = {a: list(by_vk[a]) for a in anchors}
     for vk in vks:
         if vk in groups:
             continue
-        holding = [a for a in anchors if _subsumes(a, vk)]
+        holding = [a for a in holders.get(vk, ()) if a in is_anchor]
         if len(holding) == 1:                        # the only collapsing cell
             groups[holding[0]].extend(by_vk[vk])
         else:                                        # 0 or ≥2 → its own group

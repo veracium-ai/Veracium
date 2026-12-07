@@ -369,24 +369,24 @@
   "line": 298,
   "statement": "return _SITE_ABSORB_UNRESOLVED.fire(False, \"unresolved\")"
  },
- "graph.py:collapse_for_render:1412:FILTER_RETURN": {
+ "graph.py:collapse_for_render:1442:FILTER_RETURN": {
   "decision": "enforcement",
   "reason": "enforces 0012 §4c (withhold) through site graph.collapse-for-render",
   "reviewer": "dev",
   "site": "graph.collapse-for-render",
   "class": "enforcement",
   "key": "graph.py:collapse_for_render:FILTER_RETURN:1",
-  "line": 1412,
+  "line": 1442,
   "statement": "return _SITE_COLLAPSE_FOR_RENDER.fire(([e for e in edges if e.id not in suppressed], info), \"withhold\", declined=bool(suppressed))"
  },
- "graph.py:_kept_by_acts:1337:BOOL_RETURN": {
+ "graph.py:_kept_by_acts:1367:BOOL_RETURN": {
   "decision": "enforcement",
   "reason": "enforces 0047 §4e (collapse never hides a member carrying an act, nor one behind a withheld survivor) (withhold) through site graph.collapse.acted",
   "reviewer": "dev",
   "site": "graph.collapse.acted",
   "class": "enforcement",
   "key": "graph.py:_kept_by_acts:BOOL_RETURN:1",
-  "line": 1337,
+  "line": 1367,
   "statement": "return _SITE_COLLAPSE_ACTED.fire(snap is not None and (m.id in snap.acted or snap.withheld(survivor)"
  },
  "graph.py:plan_correction:386:RAISE": {
@@ -6177,13 +6177,13 @@
   "line": 1267,
   "statement": "return [SupersessionRefusalDraft(prior_edge_id=p.id, incoming_edge_id=incoming.id, relation=incoming.relation,"
  },
- "graph.py:edge_subject_span:1426:RETURN_NONE": {
+ "graph.py:edge_subject_span:1456:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "graph.py:edge_subject_span:RETURN_NONE:1",
-  "line": 1426,
+  "line": 1456,
   "statement": "return None"
  },
  "graph.py:fused_subgraph._order:965:FILTER_RETURN": {
@@ -11084,7 +11084,7 @@
  },
  "graph.py:_subsumes:76:RETURN_FALSE": {
   "decision": "not",
-  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; consumed (by name) by challenge.py:_is_twin [site read.challenge.twin]; and by graph.py:_build_supersession_plan, graph.py:value_groups (no site)",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; consumed (by name) by challenge.py:_is_twin [site read.challenge.twin]; and by graph.py:_build_supersession_plan, graph.py:_subsuming_values (no site)",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "graph.py:_subsumes:RETURN_FALSE:1",
