@@ -1,5 +1,6 @@
 # 0039 answer-shape transcript — RESEARCH's instrument (independent of dev's)
-# generated 2026-09-12 (research's instrument, re-run by dev)  against veracium @ 5a48b66046875149e125301de39a75f1a64d640a
+# generated 2026-09-12 (research's instrument, re-run by dev)  against veracium @ cd5d9f3301afa9007b330b7413773e1ed49444cc
+# RE-PINNED 2026-12-07 (cd5d9f33, after 5a48b660: a trailer-only reword of 5a48b660, which added a Process-Change trailer for its .github/workflows/test.yml line; every tree is identical; both instruments re-run at this tree, bodies byte-identical)
 # RE-PINNED 2026-12-07 (5a48b660, after 36b588ef: queue item 12, the CLI's closed store-refusal lines (cli.py `_closed_refusal_line`), and 0031 v23.14's SD-R1-01 text fold — no served path's answer shape moves; both instruments re-run at this tree, bodies byte-identical)
 # RE-PINNED 2026-12-06 (36b588ef, after 0dbaee84: specs/0031 v23.13, R362 — no served tool takes `date`; a served write is dated by the server; both instruments re-run at this tree, bodies byte-identical)
 # RE-PINNED 2026-12-06 (0dbaee84, after 656b8cf7: specs/0002's retrospective — a consolidation output's provenance is built field by field in store/sqlite.py, never copied from the first input, with record_kind, basis, producer and call_path absent; both instruments re-run at that tree (first committed as 93ebe4c2, whose trailer was reworded before any push into 0dbaee84 with an identical tree), and the body is byte-identical)
