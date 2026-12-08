@@ -55,7 +55,11 @@ stdin came from, so without `--direct` (or `--derived-from`) it declares
 nothing, and the write is stored as **derived from a third party**: kept, but
 never asserted, left out of the session briefing, and listed by query recall
 under "UNVERIFIED THIRD-PARTY CLAIMS (never assert as fact)". Pass `--direct`
-only for text the user themselves wrote or said. If you capture anything else
+only for text the user themselves wrote or said. Anything the user pastes into
+a prompt (a forwarded email, a colleague's message) rides on that declaration
+too: the whole prompt is the user's event, and only the extractor's
+attribution keeps a pasted "the client prefers X" from being stored as the
+user's own fact. If you capture anything else
 (file contents, tool output, web pages), pass `--author third_party` or
 `--derived-from third_party`: content the user didn't author must never become
 an asserted fact.
