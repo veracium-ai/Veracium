@@ -1,5 +1,5 @@
 {
- "body_sha256": "d9744b3e7cda0944ed33c21999be7e3dec95d6f2eb4e878be9f7e55b6c4c50fe",
+ "body_sha256": "5ddc7e12bb245c7ec384bac068d7d7905cc6808256a7018360f68dc03d1f8fbc",
  "controls": [
   {
    "anchor_counts": [
@@ -49,7 +49,7 @@
     "passed": 4
    }
   },
-  "commit": "c957f950a96d53756ff5cf97ce22df41cb1647ef",
+  "commit": "9387169ea109af548504d0aec88493232a4ee7e8",
   "control_definitions": {
    "NOOP-0018-AR-R1-01-release_migration": "2c07b5064d834c82bdb75c52f0ceac40a7660e1e3738729d39375f605918457e"
   },
@@ -80,18 +80,14 @@
   "sqlite": "3.45.1",
   "tracked_changes": [
    "CHANGELOG.md",
+   "docs/recipes.md",
+   "examples/claude_code_hooks/README.md",
+   "examples/claude_code_hooks/capture.sh",
    "specs/evidence/0031/connection_census.py",
-   "specs/evidence/0048/tripwire_0048_classified.tsv",
    "specs/evidence/0055/a5-type-census.json",
    "specs/evidence/0055/branch-witnesses.json",
    "specs/evidence/0055/carrier-boundaries.json",
-   "specs/evidence/0055/implementation/mutation-table.json",
-   "specs/evidence/0055/implementation_mutants.py",
-   "specs/evidence/c3-01/empty_body_mutants.py",
-   "specs/skip_inventory.py",
-   "src/veracium/cli.py",
-   "src/veracium/mcp_server.py",
-   "tests/test_0055_cli_store_refusals.py"
+   "src/veracium/cli.py"
   ]
  },
  "rows": [
@@ -123,7 +119,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.73s",
+   "pytest": "1 failed in 0.67s",
    "reason": null,
    "reason_seen": null,
    "what": "resolving a legacy store stamps it, so a stopped rung has changed it"
@@ -159,7 +155,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.66s",
+   "pytest": "2 failed in 0.70s",
    "reason": null,
    "reason_seen": null,
    "what": "the authority carries the resolution's digest, not the store's own observation"

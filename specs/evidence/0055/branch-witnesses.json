@@ -11584,7 +11584,7 @@
    ]
   }
  ],
- "src_digest": "f208f915cee0c0028f5a25f7bd49131ff58b2fea0078c8da07eb96a3af9b772a",
+ "src_digest": "c95e5ba0ca353dfbab4ba551b82efd09407300aa54fb7a52fc9baa7d6bba75a0",
  "summary": {
   "a5-census": {
    "rows": 83,
@@ -11603,5 +11603,5 @@
    "with_mutant": 38
   }
  },
- "table_body_sha256": "24da2607bfd5e56a0856941cf446b83b9929967e4cd7b53eba13d2e39bafd56e"
+ "table_body_sha256": "1323d4bacfcda1fde3ec7ff936a31e9f015ecc26a7b2565f40ff8c5b2b4f09e3"
 }

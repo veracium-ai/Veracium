@@ -14,5 +14,6 @@ if [ -z "$PROMPT" ] || [[ "$PROMPT" == /* && "$PROMPT" != *" "* ]]; then
 fi
 
 mkdir -p "$(dirname "$DB")"
-printf '%s' "$PROMPT" | nohup veracium remember --user "$USER_ID" --db "$DB" - \
+# --direct: this hook declares the prompt came straight from the user (R390), so it is stored as the user's own.
+printf '%s' "$PROMPT" | nohup veracium remember --user "$USER_ID" --db "$DB" --direct - \
   >/dev/null 2>&1 &

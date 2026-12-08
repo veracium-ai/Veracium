@@ -44,32 +44,28 @@ ambient briefing + write-back, MCP for on-demand recall.
   read and never bills a token.
 
 - **`UserPromptSubmit` → `capture.sh`** — reads the hook's JSON from stdin,
-  extracts the prompt, and pipes it to `veracium remember --user ... -` **in a
+  extracts the prompt, and pipes it to `veracium remember --user ... --direct -` **in a
   detached background process**, so the ~seconds of LLM extraction never block
   the conversation. The hook itself returns immediately.
 
-Provenance note — read this before relying on the capture. `capture.sh` records
-what *the user typed*, but `veracium remember` cannot know where its stdin came
-from, so it declares no evidence context, and a write without one is stored as
-**derived from a third party**. Today every captured prompt is therefore an
-*unverified* claim: the session briefing (`briefing.sh`) does not list it, and
-query recall shows it under "UNVERIFIED THIRD-PARTY CLAIMS (never assert as
-fact)". Checked 2026-12-07 at `7cfb7194`: "I moved to Porto" written this way
-was absent from the briefing and listed as unverified on a query; the same
-write made through the library with `context=EvidenceContext.direct()` shows
-as the user's own fact. A CLI option to declare direct context is proposed and
-not yet decided; until then, a host that needs captured prompts recalled as the
-user's own should call `Memory.remember(..., context=EvidenceContext.direct())`
-from Python. If you capture anything else (file contents, tool output, web
-pages), pass `--author third_party` or `--derived-from third_party`: content
-the user didn't author must never become an asserted fact.
+Provenance note. `capture.sh` records what *the user typed*, so it passes
+`--direct`: the hook declares the prompt came straight from the user, and its
+facts are stored as the user's own. `veracium remember` cannot know where its
+stdin came from, so without `--direct` (or `--derived-from`) it declares
+nothing, and the write is stored as **derived from a third party**: kept, but
+never asserted, left out of the session briefing, and listed by query recall
+under "UNVERIFIED THIRD-PARTY CLAIMS (never assert as fact)". Pass `--direct`
+only for text the user themselves wrote or said. If you capture anything else
+(file contents, tool output, web pages), pass `--author third_party` or
+`--derived-from third_party`: content the user didn't author must never become
+an asserted fact.
 
 ## Try it
 
 ```bash
 ./briefing.sh                 # empty at first
-echo "The dentist appointment is on 2026-08-14" | \
-  veracium remember --user "$USER" --db ~/.veracium/claude-code.db -
-./briefing.sh                 # see the provenance note: a CLI write is stored as unverified
+echo "The dentist appointment is next Tuesday" | \
+  veracium remember --user "$USER" --db ~/.veracium/claude-code.db --direct -
+./briefing.sh                 # now shows the dated commitment
 veracium introspect --user "$USER" --db ~/.veracium/claude-code.db
 ```

@@ -1110,42 +1110,42 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 360,
+   "line": 361,
    "module": "cli.py",
    "qualname": "_credentials._no_model"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 603,
+   "line": 604,
    "module": "cli.py",
    "qualname": "_ClosedParser.error"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 609,
+   "line": 610,
    "module": "cli.py",
    "qualname": "_ClosedParser.exit"
   },
   {
    "bare": true,
    "kind": "RAISE",
-   "line": 786,
+   "line": 796,
    "module": "cli.py",
    "qualname": "_main"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 819,
+   "line": 829,
    "module": "cli.py",
    "qualname": "_verb_dispatch"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 854,
+   "line": 864,
    "module": "cli.py",
    "qualname": "<module>"
   },

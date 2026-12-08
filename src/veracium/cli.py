@@ -207,14 +207,15 @@ def _memory_verbs(args) -> int:
         if not text.strip():
             print("nothing to remember (empty input)")
             return 1
-        from .schema import EvidenceAuthor
+        from .schema import EvidenceAuthor, EvidenceContext
         llm = _build_llm("cli:provider-help:remember")
+        context = EvidenceContext.direct() if args.direct else None      # R390; None is 0011 §4d's floor
         if args.dry_run:
             from . import dryrun as _dr
             dr = _dr.run(args.db, llm, args.user, text, author=EvidenceAuthor(args.author),
                          event_type=args.event_type, date=args.date,
                          derived_from=(EvidenceAuthor(args.derived_from) if args.derived_from else None),
-                         source_id=args.source_id)
+                         source_id=args.source_id, context=context)
             if args.json:
                 print(json.dumps(_dr.to_json(dr), indent=2, default=str))
             else:
@@ -229,7 +230,7 @@ def _memory_verbs(args) -> int:
                              event_type=args.event_type, date=args.date,
                              derived_from=(EvidenceAuthor(args.derived_from)
                                            if args.derived_from else None),
-                             source_id=args.source_id)
+                             source_id=args.source_id, context=context)
             print(f"remembered: {r['facts']} facts, {r['quarantined']} quarantined "
                   f"claims for '{args.user}'")
             return 0
@@ -715,8 +716,17 @@ def _main(argv) -> int:
                     help="who authored the evidence (third_party quarantines its claims)")
     rm.add_argument("--event-type", default="chat", help="event type (chat, email, document, ...)")
     rm.add_argument("--date", default=None, help="ISO date the event occurred (default: today)")
-    rm.add_argument("--derived-from", default=None, choices=["user", "third_party", "system", "assistant"],
-                    help="lowest-trust party whose content the event embeds (caps trust)")
+    # specs/0011 §4d: with neither option the CLI declares nothing about the content's source, and the write floors to
+    # derived(third_party): stored, but never asserted and left out of the briefing. R390 (2026-12-07): --direct is the
+    # host's explicit declaration that the event came straight from the user (EvidenceContext.direct()); off by default,
+    # because the CLI cannot know where stdin came from. Exclusive with --derived-from (two declarations of one fact).
+    rm_src = rm.add_mutually_exclusive_group()
+    rm_src.add_argument("--derived-from", default=None, choices=["user", "third_party", "system", "assistant"],
+                        help="lowest-trust party whose content the event embeds (caps trust)")
+    rm_src.add_argument("--direct", action="store_true",
+                        help="declare that the event came straight from the user (they typed or said it), so its "
+                             "facts are stored as the user's own; without this or --derived-from, a CLI write is "
+                             "stored as derived from a third party: kept, but never asserted and not in the briefing")
     rm.add_argument("--source-id", default=None,
                     help="the host's opaque id for the source this event came from (specs/0006: "
                          "a mailbox, a connector, a device); required for third-party content "

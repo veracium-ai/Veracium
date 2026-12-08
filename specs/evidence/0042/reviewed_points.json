@@ -5556,31 +5556,31 @@
   "line": 167,
   "statement": "raise ValueError(\"mac length\")"
  },
- "cli.py:<module>:854:RAISE": {
+ "cli.py:<module>:864:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:<module>:RAISE:1",
-  "line": 854,
+  "line": 864,
   "statement": "raise SystemExit(main())"
  },
- "cli.py:_ClosedParser.error:603:RAISE": {
+ "cli.py:_ClosedParser.error:604:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_ClosedParser.error:RAISE:1",
-  "line": 603,
+  "line": 604,
   "statement": "raise SystemExit(2)"
  },
- "cli.py:_ClosedParser.exit:609:RAISE": {
+ "cli.py:_ClosedParser.exit:610:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_ClosedParser.exit:RAISE:1",
-  "line": 609,
+  "line": 610,
   "statement": "raise SystemExit(status if type(status) is int else 2)"
  },
  "cli.py:_build_llm:69:RAISE": {
@@ -5610,22 +5610,22 @@
   "line": 73,
   "statement": "raise _cred.ProductExit(help_id)"
  },
- "cli.py:_credentials._no_model:360:RAISE": {
+ "cli.py:_credentials._no_model:361:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_credentials._no_model:RAISE:1",
-  "line": 360,
+  "line": 361,
   "statement": "raise RuntimeError(\"the credentials remedy calls no model\")"
  },
- "cli.py:_main:786:RAISE": {
+ "cli.py:_main:796:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_main:RAISE:1",
-  "line": 786,
+  "line": 796,
   "statement": "raise"
  },
  "cli.py:_no_llm:82:RAISE": {
@@ -5637,13 +5637,13 @@
   "line": 82,
   "statement": "raise _cred.ProductExit(\"cli:no-llm\")"
  },
- "cli.py:_verb_dispatch:819:RAISE": {
+ "cli.py:_verb_dispatch:829:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: command-line usage and exit handling",
   "reviewer": "dev",
   "class": "cli-usage",
   "key": "cli.py:_verb_dispatch:RAISE:1",
-  "line": 819,
+  "line": 829,
   "statement": "raise AssertionError(f\"no dispatch for {args.cmd}\")    # unreachable while _VERBS and the branches agree"
  },
  "credentials.py:run_entry:1151:RAISE": {
