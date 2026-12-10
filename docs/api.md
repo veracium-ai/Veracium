@@ -901,7 +901,7 @@ New writes no longer store credential-shaped text: keys, tokens, private keys, c
 - **Import.** A plain import withholds free text and refuses a record whose identifier carries a shape (and the records linking to it). A `restore=True` import that carries a shape refuses whole (`portability.CredentialImportRefused`) unless `withhold_credentials=True` is passed and only free text carries one.
 - **What earlier versions stored.** `veracium credentials scan --db PATH` reports credential-shaped text at rest by carrier class; `veracium credentials redact --db PATH --yes` removes what 0041 redaction can, scans again, and exits nonzero while a residual remains (provenance identifiers are kept by 0041; `forget` removes a user's rows). `veracium doctor` runs the same scan as `credentials_at_rest`.
 - **The operator's counts.** With an `AuditLog` attached (`Memory(audit=…)`, the MCP server's `VERACIUM_AUDIT_LOG`, an adapter's `audit_log=`), each withholding and refusal is one content-free line, `credential_withheld` or `credential_refused`, with the surface, operation, field, class counts, source and rule-set version.
-- **Not covered.** A `recall` or `answer` query (not stored; it still reaches the answer model and the embedder); a described, encoded, spaced, unlabelled or foreign-language credential; a credential used as a `user_id`.
+- **Not covered.** A `recall` or `answer` query (not stored; it still reaches the answer model and the embedder); a described, encoded, spaced, unlabelled or foreign-language credential; a credential or its label split by an invisible character that Unicode does not class as a format character, such as a variation selector; a credential used as a `user_id`.
 
 ## `EvidenceAuthor`
 

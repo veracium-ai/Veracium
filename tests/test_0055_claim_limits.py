@@ -1,5 +1,6 @@
-"""specs/0055 §8's two stated limits, held by behaviour: round 1's R1-08 (queries are not screened, and the release claim
-must say so beside itself) and round 2's R2-04 (the host's audit log keeps D3's source digest after `forget_user`).
+"""specs/0055 §8's stated limits, held by behaviour: round 1's R1-08 (queries are not screened, and the release claim
+must say so beside itself) and round 2's R2-04 (the host's audit log keeps D3's source digest after `forget_user`); and v0.5.19's, an
+undrawn character that Unicode does not class as a format character hides a key or a label.
 
 Each test runs the limit itself, then reads the public statements that must carry it: a limit that stopped being true, or
 a statement that stopped saying it, is red. Written for the review ledger (2026-12-10); the statements date from v0.4."""
@@ -8,6 +9,8 @@ from __future__ import annotations
 import importlib.util
 import pathlib
 import sys
+
+import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -64,3 +67,18 @@ def test_forgetting_a_user_removes_the_rows_and_not_the_audit_logs_digest_and_th
     assert digest in after and T.V.DBURL not in after                         # the host's log keeps the digest, never the value
     claim = _statement("CHANGELOG.md", "**New memory writes no longer store credential-shaped text.**")
     assert "Forgetting a user removes the user's rows from the store. It does not remove the host's audit log" in claim
+
+
+@pytest.mark.parametrize("ch, caught", [("​", True), ("­", True), ("️", False), ("͏", False), ("ㅤ", False)],
+                         ids=["U+200B", "U+00AD", "U+FE0F", "U+034F", "U+3164"])
+def test_an_undrawn_character_outside_cf_hides_a_key_and_a_label_never_a_value_and_the_claim_says_so(ch, caught):
+    """§4a's limit (v0.5.19, research's finding of 2026-12-10). RED when the screen changes its view of these characters
+    (then the text must change with it), or when the public list drops the limit."""
+    from veracium import credentials
+    key = T.V.AWS_ID
+    found = lambda text: bool(credentials.mask(text)[1])
+    assert found("key " + key[:8] + ch + key[8:]) is caught
+    assert found("pass" + ch + "word: hunter2") is caught
+    assert found("password: hun" + ch + "ter2")                                # inside the value it is still withheld
+    assert "split by an invisible character that Unicode does not class as a format character" \
+        in _statement("docs/api.md", "**Not covered.**")

@@ -69,6 +69,8 @@ def mapped_view(mapping: dict, table: dict) -> dict:
     rows' own named cells. Nothing is re-run and nothing is added: outcome, goodness, cells and digests are the table's."""
     if set(mapping) != {"spec", "table", "findings"} or mapping["spec"] != table.get("header", {}).get("spec"):
         raise ValueError("a finding-map holds exactly spec, table and findings, and its spec is its table's")
+    if not table["header"].get("digests"):
+        raise ValueError("the table binds no file by digest, so nothing would ever call it stale")
     by_id = {r["id"]: r for r in table["rows"]}
     if len(by_id) != len(table["rows"]):
         raise ValueError("the table repeats a mutant id")
@@ -79,6 +81,10 @@ def mapped_view(mapping: dict, table: dict) -> dict:
         bad = [i for i in ids if by_id[i].get("good") is not True or by_id[i].get("outcome") != "KILLED"]
         if bad:
             raise ValueError(f"{fid}: mapped mutants are not GOOD and KILLED: {bad}")
+        hollow = [i for i in ids if not by_id[i].get("named_cells")
+                  or not set(by_id[i]["named_cells"]) <= set(by_id[i].get("cells_failed") or [])]
+        if hollow:
+            raise ValueError(f"{fid}: mapped mutants are called KILLED, but not every named cell failed: {hollow}")
         rows += [{**by_id[i], "finding": fid} for i in ids]
         cells[fid] = sorted({c for i in ids for c in by_id[i]["named_cells"]})
     return {"header": {**table["header"], "cells": cells}, "rows": rows}
@@ -315,9 +321,12 @@ def test_controls_the_rule_refuses_and_passes_where_it_should(tmp_path):
 def test_controls_a_finding_map_adds_no_proof_the_table_does_not_hold(tmp_path):
     """The map is an index, so each way it could claim more than its table refuses, and a good one proves exactly its rows."""
     f = tmp_path / "src.py"; f.write_text("x = 1\n")
-    rows = [{"id": "m1", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": A},
+    rows = [{"id": "m1", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": A, "cells_failed": A},
+            {"id": "m4", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": A, "cells_failed": []},
+            {"id": "m5", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": [], "cells_failed": A},
             {"id": "m2", "finding": "implementation", "outcome": "SURVIVED", "good": False, "named_cells": A},
-            {"id": "m3", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": ["tests/test_x.py::test_b"]}]
+            {"id": "m3", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": ["tests/test_x.py::test_b"],
+             "cells_failed": ["tests/test_x.py::test_b"]}]
     table = {"header": {"spec": "0099", "finding": "implementation", "cells": {}, "digests":
              {"src.py": hashlib.sha256(b"x = 1\n").hexdigest()}}, "rows": rows}
     good = {"spec": "0099", "table": "mutation-table.json", "findings": {"R1": ["m1"]}}
@@ -325,13 +334,17 @@ def test_controls_a_finding_map_adds_no_proof_the_table_does_not_hold(tmp_path):
               "no mutant": {**good, "findings": {"R1": []}}, "an unknown mutant": {**good, "findings": {"R1": ["m9"]}},
               "a repeated mutant": {**good, "findings": {"R1": ["m1", "m1"]}},
               "a mutant that survived": {**good, "findings": {"R1": ["m1", "m2"]}},
-              "a bare string": {**good, "findings": {"R1": "m1"}}}
+              "a bare string": {**good, "findings": {"R1": "m1"}},
+              "a kill with no failed cell": {**good, "findings": {"R1": ["m4"]}},
+              "a kill that names no cell": {**good, "findings": {"R1": ["m5"]}}}
     for name, mapping in refuse.items():
         with pytest.raises(ValueError):
             mapped_view(mapping, table)
             pytest.fail(name)
     with pytest.raises(ValueError):
         mapped_view(good, {**table, "rows": rows + [rows[0]]})
+    with pytest.raises(ValueError):
+        mapped_view(good, {**table, "header": {**table["header"], "digests": {}}})
     view = [(pathlib.Path("x/finding-map.json"), mapped_view(good, table))]
     reviews = [_review("0099", "2026-10-11", ["R1", "R2"])]
     run = lambda row, v=view: closure_mutant_problems([row], reviews, v, CODE, root=tmp_path)[0]

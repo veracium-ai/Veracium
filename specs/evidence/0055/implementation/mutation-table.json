@@ -1,5 +1,5 @@
 {
- "body_sha256": "515ff513b3f586dd79dd81a4f4a46ba573c81398de047af5323b48f86474e0de",
+ "body_sha256": "70f0ac0c8f8552a3610fe636dab50c82f0abe3582bf58282f27809d70044c5a8",
  "controls": [
   {
    "anchor_counts": [
@@ -1136,6 +1136,35 @@
    "cells_errored": [],
    "cells_failed": [],
    "cells_passed": [
+    "tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[labelled]",
+    "tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[structural]",
+    "tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[labelled]",
+    "tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[structural]"
+   ],
+   "definition_sha256": "3f47dfe6da5b0a851a1449e4d2ca9d52d7caf24fbe6c39dc2f828a328fdabe42",
+   "expected": "SURVIVED",
+   "file": "src/veracium/lifecycle.py",
+   "good": true,
+   "id": "NOOP-lifecycle",
+   "import": "ok",
+   "kill_kind": null,
+   "named_cells": [
+    "tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[labelled]",
+    "tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[structural]",
+    "tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[labelled]",
+    "tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[structural]"
+   ],
+   "outcome": "SURVIVED",
+   "what": "a comment edit in src/veracium/lifecycle.py: its mutants' cells must all pass"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {},
+   "cells_errored": [],
+   "cells_failed": [],
+   "cells_passed": [
     "tests/test_0055_r5_closure.py::test_a_host_record_return_carries_the_raw_id_and_no_log_line_does[redact]"
    ],
    "definition_sha256": "1d75e805c9a80dec1d098a2c36e11fbcfb0597ee6574d07084293663eed5e7a2",
@@ -1583,6 +1612,8 @@
     "tests/test_0055_invariants.py::test_i14_preview_then_confirm_completes_and_a_pasted_token_is_withheld",
     "tests/test_0055_invariants.py::test_i15_the_discarded_raise_count_reaches_the_audit_log",
     "tests/test_0055_invariants.py::test_i16_composed_text_is_withheld_and_transitions_over_legacy_records_succeed",
+    "tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[labelled]",
+    "tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[structural]",
     "tests/test_0055_invariants.py::test_i17_served_and_cli_errors_never_echo_the_argument",
     "tests/test_0055_invariants.py::test_i18_redact_removes_what_0041_can_and_reports_the_residual",
     "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[edge-reupsert]",
@@ -1614,6 +1645,8 @@
     "tests/test_0055_invariants.py::test_i4_an_identifier_with_a_shape_refuses_whole_and_writes_nothing[remember.source_id]",
     "tests/test_0055_invariants.py::test_i4_an_identifier_with_a_shape_refuses_whole_and_writes_nothing[reply.correlation_id]",
     "tests/test_0055_invariants.py::test_i6_plain_import_withholds_and_restore_refuses_unless_flagged",
+    "tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[labelled]",
+    "tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[structural]",
     "tests/test_0055_invariants.py::test_i7_no_legacy_credential_reaches_a_model_or_a_tool_result",
     "tests/test_0055_invariants.py::test_i8_every_sink_holds_only_field_names_class_names_and_exact_counts",
     "tests/test_0055_r10_closure.py::test_each_damaged_row_or_record_is_refused_for_its_own_reason[ceiling_raised]",
@@ -1986,17 +2019,17 @@
   },
   "clean": {
    "first": {
-    "of": 493,
+    "of": 497,
     "ok": true,
-    "passed": 493
+    "passed": 497
    },
    "last": {
-    "of": 493,
+    "of": 497,
     "ok": true,
-    "passed": 493
+    "passed": 497
    }
   },
-  "commit": "4a92266b040d6f122fa8166a2f87f7e408a0b23e",
+  "commit": "fb4e9947916a3743ebf0f6c35599ab5a382b84f4",
   "control_definitions": {
    "CTRL-unrelated-TypeError": "4bc52fe175fdb83190ec0e33c03fc45e592cba38e3c4e5be1692e62954ccfc48",
    "NOOP-__init__": "0baf7d8e9eff50415d0c0a50fe77eee88cf57901e26f866767f55ff4f1230701",
@@ -2012,6 +2045,7 @@
    "NOOP-i9_label_evidence": "8e74acfafe274731381f03aefde8ffe051b8fbfc00762346019d0aec45e64257",
    "NOOP-ingest": "440c7d201a358abc155c29dd97c49642ceaba458b924f07244db74dbcc7d16de",
    "NOOP-introspect": "d689c0441de3c1733208db1d666619404a29d5a10a67bcbbb8c029aac71cf383",
+   "NOOP-lifecycle": "3f47dfe6da5b0a851a1449e4d2ca9d52d7caf24fbe6c39dc2f828a328fdabe42",
    "NOOP-mcp_server": "96b241ff963337f887251e12c9c2493091619af88106607be3f21e5e9a45784d",
    "NOOP-portability": "959dabbf4dd425a993e265bd85c72164d5f2df97f8ec568c696a21eaeae3c4fd",
    "NOOP-proactive": "5b360372b561ea0dced96d7d22258c79fb63c053dfe6e2e256573bc9901c7eb0",
@@ -2032,6 +2066,7 @@
    "I13-guard-on-present": "f0e58b542b446348d74b4aa7bd9857503c5e751fed248d9d74f569e519c58afb",
    "I15-discarded-count-not-recorded": "80588f49f1fd8a626ced87cf3d33bdff508381f89f3415eb341f60566af611e3",
    "I16-absorption-note-unmasked": "87b0ce95fb4f4df3633e9828b89f19df3715f0b26393a844910312fcab4c057f",
+   "I16-consolidation-summary-unmasked": "02646f2bc3b686097afbfa0dcdff87c61bc8c9a85bb8fcc2289fd377b73e07dc",
    "I16-correction-episode-unmasked": "93fafb14d672f378103c20b6dd0c2202b64db25939f96ca2b9d7a42a8d82f14f",
    "I16-dispute-episode-unmasked": "2d796c2e6b063a40e6b32d75b72886a95345d3a5935c84c55bfb0acf1ef5414c",
    "I16-outcome-episode-unmasked": "2322bc48b3a6ddebf550ceb8e2de3e128331cb10959c75bec564c17185ef91dc",
@@ -2050,6 +2085,7 @@
    "I4-identifier-not-refused": "803f12136459a8c870b39742500c84bbe8da00f84e91d11c7708e4d6a177bb59",
    "I5-model-output-screen-removed": "47566290875c45a357e3888659b37c7367716511fc2beae9188aa9987694adda",
    "I6-restore-masks-without-the-flag": "ae77501ff7e812196e1b7da56d8431e592e3cc1e67ba01f5cb869ec41afa7e8f",
+   "I7-consolidation-listing-unmasked": "9781b7abd3d31e1d071c0ce3febb3e928f7a41206dbc174037f1ffac1ad73a8c",
    "I7-embedder-sees-raw-text": "8e72cece1c073a45839f43afbfb9dbfd59d2dbb3c31c558abc562ca705fd2139",
    "I7-proactive-path-unmasked": "44fd379e6a9e669a47041a06a76dec0ff863bf3e8cd44d5c9f487a06527887b9",
    "I8-formatter-echoes-the-message": "8ff0f7b1b4591866c556eef7592e64f9d9afa02f8c02ae7fdaf7bdada2f028af",
@@ -2228,7 +2264,7 @@
    "specs/evidence/0055/i9_from_ci.py": "e7cef5de65b375cface636fc5eeb642dff0b6c909fd2ab9e86ac5a264cb9bb19",
    "specs/evidence/0055/i9_label_evidence.json": "57868d2de378694d48c5eebc6892135b905a9da5ebfe815554310ac437413e0d",
    "specs/evidence/0055/i9_label_evidence.py": "0ae0561a6237ce93673eb6598805775c5b36f2f9c3f3b407bdd2d14d20a5e593",
-   "specs/evidence/0055/implementation_mutants.py": "b5aa27db043d5fd9dfdd1de2111fa3c7b9588b6431fd4b027c8cb22ee8a7acd5",
+   "specs/evidence/0055/implementation_mutants.py": "db8ef2cb00c299f3ebf83a087ad6e4ad5b948c28dd5cbf61e9fdc07e63d67e85",
    "specs/evidence/0055/vectors.py": "a773cb2cc8f5f9a0ef01c8a8b872e3097b77cf49efe247ee749ec084b4af41d7",
    "specs/evidence/mutation_kinds.py": "46d4802f8ef82e797fa285dab7afde3581db230761c5377c826ce6cdc275c8ad",
    "specs/evidence/mutation_protocol.py": "20af47bfe846aa44b81ee0b52b2c899dc7648664c6a5c0ea8e60ecf2c184f5f4",
@@ -2242,6 +2278,7 @@
    "src/veracium/graph.py": "17104cd15df2e63523224a2a0080b530e1a5c1873f2c105060b3a9d2b196e9af",
    "src/veracium/ingest.py": "48ab98e9b6c08313f2196f0cfa45936ecfb6e36bb81b7a6edd19137612b34d2a",
    "src/veracium/introspect.py": "a7307fbd1992ebae5fc0ea74554ff3b613b822c9b43156058de83a1455ce71fd",
+   "src/veracium/lifecycle.py": "c9456ed984957d358d678a9797c6be809b08a4168e85e49e4c6bbea5b8d42fc5",
    "src/veracium/mcp_server.py": "5499f4f3b5541b16d9218ffea61cc370707b3dddc13d660b2fe675ff796ad5f4",
    "src/veracium/portability.py": "90f8fa23dd2366361a0b6938b677bf6beca18fa5090fdc3c0efb359028e93eec",
    "src/veracium/proactive.py": "c0acf48b4db357664b33165dd2e368b83bd3aeec660c2f1badbf0117d5fd40e2",
@@ -2252,7 +2289,7 @@
    "tests/support_0055_i19.py": "8734fe687a7b70d91c05170912d341e089f00629a932dadedd0cec151ca97cae",
    "tests/test_0055_branch_witnesses.py": "94739a902c8190afab28726e4709289db2a79c812983ec58b60ae4d456c1e4f8",
    "tests/test_0055_i19_digest_sweep.py": "70abba89eb18ee40985905e31e30dfa64b7aca882f4a7d3b66b180023258415a",
-   "tests/test_0055_invariants.py": "f4c053ec2414caedc00934a08e48f2ed27aa182165e7e535a1779391dea10ef1",
+   "tests/test_0055_invariants.py": "7a669d81497eeead5d940e8c0201f1572a87beec25e34cd8eab473a13e00b027",
    "tests/test_0055_r10_closure.py": "87ef54b193d2023c320de2a7bfbabf836e991c202eefe7ab6efb06b405e2a62c",
    "tests/test_0055_r11_closure.py": "7b0b0e36dfdf8339a55419ed654316d15fe33e958f833a7ce33e787e95ea1242",
    "tests/test_0055_r4_closure.py": "796c14467ff8fa8ebf81c54eaf56146e038e4b298948239a0a5f2d48bece90bb",
@@ -2314,7 +2351,9 @@
   "sqlite": "3.45.1",
   "tracked_changes": [
    "specs/evidence/0055/implementation/finding-map.json",
-   "specs/evidence/0055/implementation_mutants.py"
+   "specs/evidence/0055/implementation_mutants.py",
+   "tests/test_0055_invariants.py",
+   "tests/test_closure_mutants.py"
   ]
  },
  "rows": [
@@ -2373,7 +2412,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "10 failed in 1.04s",
+   "pytest": "10 failed in 1.06s",
    "reason": null,
    "reason_seen": null,
    "what": "mask() makes one pass and returns, inert or not (I3: a single-pass mask, C5/C6) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2415,7 +2454,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 0.63s",
+   "pytest": "4 failed in 0.61s",
    "reason": null,
    "reason_seen": null,
    "what": "the bound's fallback returns the partly masked text instead of withholding the value (I3, D4) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2463,7 +2502,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 0.80s",
+   "pytest": "6 failed in 0.77s",
    "reason": null,
    "reason_seen": null,
    "what": "the labelled rule's stop list removed, so a stop word after a label is withheld (I2, K6)"
@@ -2568,7 +2607,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "25 failed in 4.14s",
+   "pytest": "25 failed in 4.20s",
    "reason": null,
    "reason_seen": null,
    "what": "an identifier argument with a shape passes the ingress screen instead of refusing the call (I4) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2640,7 +2679,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.80s",
+   "pytest": "1 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "a restore whose free text carries shapes masks it without withhold_credentials=True (I6)"
@@ -2673,7 +2712,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.65s",
+   "pytest": "1 failed in 0.64s",
    "reason": null,
    "reason_seen": null,
    "what": "the no-query (proactive) read path left unmasked (I7: one read path left unmasked)"
@@ -2706,7 +2745,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.98s",
+   "pytest": "1 failed in 1.10s",
    "reason": null,
    "reason_seen": null,
    "what": "the one outward formatter returns the exception's own message, which may echo the input (I8, I17)"
@@ -2748,7 +2787,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.24s",
+   "pytest": "4 failed in 1.89s",
    "reason": null,
    "reason_seen": null,
    "what": "answer_len/answer_sha16 (and the provider-error digest) over the raw provider text (I12, I19 row P)"
@@ -2829,7 +2868,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "17 failed in 4.53s",
+   "pytest": "17 failed in 6.60s",
    "reason": null,
    "reason_seen": null,
    "what": "the store guard screens every PRESENT string, not the introduced ones (I13: dispute of a legacy row fails) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2862,7 +2901,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.98s",
+   "pytest": "1 failed in 1.46s",
    "reason": null,
    "reason_seen": null,
    "what": "remember_impl strips provenance_raises_discarded without recording it to the AuditLog (I15)"
@@ -2895,7 +2934,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.84s",
+   "pytest": "1 failed in 1.36s",
    "reason": null,
    "reason_seen": null,
    "what": "the absorption's rewritten note (composed from the stored note) written unmasked (I16 rule 1)"
@@ -2928,7 +2967,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.02s",
+   "pytest": "1 failed in 1.20s",
    "reason": null,
    "reason_seen": null,
    "what": "an exception escaping a served MCP tool reaches the SDK with its own message (I17 E1)"
@@ -2961,7 +3000,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.03s",
+   "pytest": "1 failed in 1.14s",
    "reason": null,
    "reason_seen": null,
    "what": "the served argument models echo input_value= in validation errors (I17 E2)"
@@ -2994,7 +3033,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.76s",
+   "pytest": "1 failed in 1.16s",
    "reason": null,
    "reason_seen": null,
    "what": "`veracium credentials redact` trusts the 0041 receipt instead of re-scanning (I18)"
@@ -3087,7 +3126,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "21 failed in 4.30s",
+   "pytest": "21 failed in 6.02s",
    "reason": null,
    "reason_seen": null,
    "what": "content_digest over raw legacy text (I19, census F row 13 / map rows 28-31; W4)"
@@ -3123,7 +3162,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.86s",
+   "pytest": "2 failed in 1.12s",
    "reason": null,
    "reason_seen": null,
    "what": "embedded_text, the embedder's input, over raw legacy text (I7, the embedder egress)"
@@ -3156,7 +3195,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.75s",
+   "pytest": "1 failed in 0.91s",
    "reason": null,
    "reason_seen": null,
    "what": "dispute composes its episode from the stored record unmasked: the legacy value reappears in a new row (I16 rule 1, R1-01)"
@@ -3189,7 +3228,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.78s",
+   "pytest": "1 failed in 1.02s",
    "reason": null,
    "reason_seen": null,
    "what": "record_outcome composes its episode from the stored record unmasked: the legacy value reappears in a new row (I16 rule 1, R1-01)"
@@ -3222,10 +3261,82 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.78s",
+   "pytest": "1 failed in 1.04s",
    "reason": null,
    "reason_seen": null,
    "what": "correct composes its episode from the stored record unmasked: the legacy value reappears in a new row (I16 rule 1, R1-01)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[labelled]": "assertion",
+    "tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[structural]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[labelled]",
+    "tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[structural]"
+   ],
+   "definition_sha256": "02646f2bc3b686097afbfa0dcdff87c61bc8c9a85bb8fcc2289fd377b73e07dc",
+   "file": "src/veracium/lifecycle.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "I16-consolidation-summary-unmasked",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[labelled]",
+    "tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[structural]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 1.31s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "consolidation stores the model's draft summary unmasked: a legacy value the model repeats reappears in the new episode (I16, R1-01)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[labelled]": "assertion",
+    "tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[structural]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[labelled]",
+    "tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[structural]"
+   ],
+   "definition_sha256": "9781b7abd3d31e1d071c0ce3febb3e928f7a41206dbc174037f1ffac1ad73a8c",
+   "file": "src/veracium/lifecycle.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "I7-consolidation-listing-unmasked",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[labelled]",
+    "tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[structural]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 0.78s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "consolidation lists the stored summaries unmasked in its prompt: a legacy value goes to the provider (I7, R1-01)"
   },
   {
    "anchor_counts": [
@@ -3258,7 +3369,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.02s",
+   "pytest": "2 failed in 1.01s",
    "reason": null,
    "reason_seen": null,
    "what": "correct copies the prior's note into the plan unmasked, so plan_correction hashes it (I19, W5) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -3291,7 +3402,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.73s",
+   "pytest": "1 failed in 0.66s",
    "reason": null,
    "reason_seen": null,
    "what": "revoke_source's reason check moved after the identity digest (I19, D3's order)"
@@ -3357,7 +3468,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.67s",
+   "pytest": "1 failed in 0.70s",
    "reason": null,
    "reason_seen": null,
    "what": "the served record_procedure drops the report the twin returns (I20)"
@@ -3390,7 +3501,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.66s",
+   "pytest": "1 failed in 0.63s",
    "reason": null,
    "reason_seen": null,
    "what": "the store's upsert refusal quotes a stored invalidation reason unmasked (I19-F6, fixed at v0.5.5; measured: exactly this cell fails, by assertion)"
@@ -3517,7 +3628,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "26 failed in 2.44s",
+   "pytest": "26 failed in 2.42s",
    "reason": null,
    "reason_seen": null,
    "what": "v0.5.6's structural patterns, the superseded implementation: a regular-expression word boundary, so a token glued by `_` or written against CJK text is stored (I1, \u00a74a's token boundary, G1-G18) [measured: 1 more cell(s) fail by a crash, not named]"
@@ -3637,7 +3748,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "30 failed in 6.85s",
+   "pytest": "30 failed in 7.41s",
    "reason": null,
    "reason_seen": null,
    "what": "_cred_ingress admits a non-str identifier or free text again (round 4's R4-01: the isinstance(str) gate)"
@@ -3673,7 +3784,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.73s",
+   "pytest": "2 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "ensure_wiki returns a FRESH cached body unmasked again (round 4's R4-02) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -3706,7 +3817,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.64s",
+   "pytest": "1 failed in 0.66s",
    "reason": null,
    "reason_seen": null,
    "what": "RenderReceipt.admit carries the stored id raw again (round 4's R4-03 and S2: find_facts, recall, proactive) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -3775,7 +3886,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.99s",
+   "pytest": "1 failed in 1.17s",
    "reason": null,
    "reason_seen": null,
    "what": "the served forget_fact receipt names surviving records by raw id again (dev's sweep, R4-03's class)"
@@ -3820,7 +3931,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.18s",
+   "pytest": "5 failed in 1.39s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder's removable text is the superseded fixed lists (round 4's R4-04: invalidation_reason, kind and retired_reason read as residual, so the remedy never targets them)"
@@ -3862,7 +3973,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.64s",
+   "pytest": "4 failed in 1.05s",
    "reason": null,
    "reason_seen": null,
    "what": "a record field no class names is dropped again, not reported (round 4's R4-04: fail closed)"
@@ -3898,7 +4009,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.21s",
+   "pytest": "2 failed in 0.71s",
    "reason": null,
    "reason_seen": null,
    "what": "a current record whose JSON does not parse is skipped again (research's S1)"
@@ -3931,7 +4042,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.05s",
+   "pytest": "1 failed in 0.81s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder reads only the round-3 side tables again (research's S1: supersession_refusals.relation, source_revocations.reason and every other per-user column unread)"
@@ -3967,7 +4078,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.38s",
+   "pytest": "2 failed in 0.84s",
    "reason": null,
    "reason_seen": null,
    "what": "a defect with its own formatter is re-raised as itself after the args rewrite (round 4's R4-05)"
@@ -4000,7 +4111,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.00s",
+   "pytest": "1 failed in 0.57s",
    "reason": null,
    "reason_seen": null,
    "what": "a validation location prints a caller's dict key again (research's S3)"
@@ -4042,7 +4153,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.12s",
+   "pytest": "4 failed in 0.70s",
    "reason": null,
    "reason_seen": null,
    "what": "the log tail is cut to the cap BEFORE it is screened again (round 4's R4-06)"
@@ -4075,7 +4186,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.00s",
+   "pytest": "1 failed in 0.65s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder's report no longer names maintain()'s pool_key destination (round 4's A1)"
@@ -4117,7 +4228,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 2.10s",
+   "pytest": "4 failed in 1.23s",
    "reason": null,
    "reason_seen": null,
    "what": "D3's screen reads only a str again: a bytes origin or source_id passes it to `_bounded`, whose message quotes it (round 5: R4-01's class one call down, found by the A5 census's exception-text cell)"
@@ -4160,7 +4271,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.55s",
+   "pytest": "4 failed in 0.93s",
    "reason": null,
    "reason_seen": null,
    "what": "recall's episode lines print the stored date unmasked again (round 5, the carrier table's `record:episode:current:date`) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -4205,7 +4316,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.72s",
+   "pytest": "5 failed in 1.10s",
    "reason": null,
    "reason_seen": null,
    "what": "the wiki compile's episode line prints the stored date unmasked again (round 5; reached by the DATED form only: a bare token sorts as a future date and the episode is not assertable)"
@@ -4244,7 +4355,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.68s",
+   "pytest": "3 failed in 0.96s",
    "reason": null,
    "reason_seen": null,
    "what": "mask_deep leaves dict keys as they are again (round 5: `veracium why` printed a legacy `outcome_counts` key)"
@@ -4277,7 +4388,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.18s",
+   "pytest": "1 failed in 0.79s",
    "reason": null,
    "reason_seen": null,
    "what": "why.find masks only its id and fact again (round 5: `why --find --json` printed `invalidation_reason`)"
@@ -4316,7 +4427,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.41s",
+   "pytest": "3 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "journal text of an already-redacted record is reported removable again (round 5: `act` redacted nothing and the token stayed)"
@@ -4352,7 +4463,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.61s",
+   "pytest": "2 failed in 1.00s",
    "reason": null,
    "reason_seen": null,
    "what": "_cred_ingress screens a str subclass by its data but hands the object on again (round 5's R5-06)"
@@ -4385,7 +4496,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.28s",
+   "pytest": "1 failed in 0.88s",
    "reason": null,
    "reason_seen": null,
    "what": "remember passes the unconverted event_type to ingest again, whose fallback summary formats it (R5-06's branch)"
@@ -4418,7 +4529,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.25s",
+   "pytest": "1 failed in 0.84s",
    "reason": null,
    "reason_seen": null,
    "what": "D3's callee screen returns origin and source_id unconverted again (R5-06, the callee's step)"
@@ -4457,7 +4568,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 2.02s",
+   "pytest": "3 failed in 1.22s",
    "reason": null,
    "reason_seen": null,
    "what": "the import screen reads mapping VALUES only again: a shaped key passes admission (round 5's R5-01)"
@@ -4493,7 +4604,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.24s",
+   "pytest": "2 failed in 0.74s",
    "reason": null,
    "reason_seen": null,
    "what": "the store guard reads mapping VALUES only again: a new shaped key passes it (round 5's R5-01)"
@@ -4526,7 +4637,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.43s",
+   "pytest": "1 failed in 0.91s",
    "reason": null,
    "reason_seen": null,
    "what": "the import screen's label prints a caller's key again (round 5's R5-02)"
@@ -4565,7 +4676,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.24s",
+   "pytest": "3 failed in 0.76s",
    "reason": null,
    "reason_seen": null,
    "what": "the store guard's refusal label prints a stored key again (R5-02 in the recursive guard)"
@@ -4625,7 +4736,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "10 failed in 2.84s",
+   "pytest": "10 failed in 1.68s",
    "reason": null,
    "reason_seen": null,
    "what": "a served result keeps a shaped record id raw again (round 5's R5-03)"
@@ -4676,7 +4787,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "7 failed in 1.54s",
+   "pytest": "7 failed in 1.04s",
    "reason": null,
    "reason_seen": null,
    "what": "a served result keeps shaped stored text raw again (R5-03: dispute's relation)"
@@ -4709,7 +4820,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.62s",
+   "pytest": "1 failed in 0.99s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window sends from its first full line again: a white-space-joined match is cut from its label (R5-04)"
@@ -4742,7 +4853,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.27s",
+   "pytest": "1 failed in 0.84s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window ignores a PEM block open at its start again (round 5's R5-04)"
@@ -4775,7 +4886,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.16s",
+   "pytest": "1 failed in 0.76s",
    "reason": null,
    "reason_seen": null,
    "what": "mask_from keeps the cursor inside a span that crosses the send point again (R5-04)"
@@ -4811,7 +4922,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.37s",
+   "pytest": "2 failed in 1.22s",
    "reason": null,
    "reason_seen": null,
    "what": "the replacement exception keeps the notes and cause its constructor added again (round 5's R5-05)"
@@ -4850,7 +4961,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.65s",
+   "pytest": "3 failed in 1.44s",
    "reason": null,
    "reason_seen": null,
    "what": "introspect's report carries stored relations and reasons raw again (dev's library audit: the CLI printed them)"
@@ -4883,7 +4994,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.30s",
+   "pytest": "1 failed in 1.17s",
    "reason": null,
    "reason_seen": null,
    "what": "the library dispute result carries the stored relation raw again (research's addition 2)"
@@ -4929,7 +5040,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.99s",
+   "pytest": "5 failed in 2.09s",
    "reason": null,
    "reason_seen": null,
    "what": "confirm_fact_impl and dispute_fact_impl return unprojected again (R5-03, the decorator)"
@@ -4974,7 +5085,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.93s",
+   "pytest": "5 failed in 2.75s",
    "reason": null,
    "reason_seen": null,
    "what": "forget_everything_preview's minted token is masked like a stored shape (the declared exception lost)"
@@ -5007,7 +5118,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.85s",
+   "pytest": "1 failed in 1.26s",
    "reason": null,
    "reason_seen": null,
    "what": "confirm writes an unscreened str-subclass edge_id's name into the record again (R5-06's unscreened sibling)"
@@ -5040,7 +5151,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.85s",
+   "pytest": "1 failed in 1.18s",
    "reason": null,
    "reason_seen": null,
    "what": "dispute writes an unscreened str-subclass edge_id's name into the record again (R5-06's unscreened sibling)"
@@ -5073,7 +5184,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.87s",
+   "pytest": "1 failed in 1.24s",
    "reason": null,
    "reason_seen": null,
    "what": "correct derives evidence_ref from a str-subclass edge_id's name again (R5-06's unscreened sibling)"
@@ -5106,7 +5217,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.88s",
+   "pytest": "1 failed in 1.24s",
    "reason": null,
    "reason_seen": null,
    "what": "answer puts a str-subclass query's name in the gate's prompt again (R5-06's unscreened sibling)"
@@ -5139,7 +5250,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.70s",
+   "pytest": "1 failed in 0.99s",
    "reason": null,
    "reason_seen": null,
    "what": "_formats_as judges only the rendering's first line, so an exception that still carries notes passes (R5-05: an undeletable __notes__; round 6 moved the judgement onto the rendering)"
@@ -5172,7 +5283,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.89s",
+   "pytest": "1 failed in 1.37s",
    "reason": null,
    "reason_seen": null,
    "what": "the CLI's recall verb prints the host-record Recall's raw record ids (the census's outward check, CLI half)"
@@ -5205,7 +5316,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.25s",
+   "pytest": "1 failed in 1.46s",
    "reason": null,
    "reason_seen": null,
    "what": "a host-record method gains a caller outside Memory that no projection or masked print screens (the surface half)"
@@ -5238,7 +5349,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.77s",
+   "pytest": "1 failed in 1.07s",
    "reason": null,
    "reason_seen": null,
    "what": "edges_since returns nothing: the census's positive control (the host's own read carries the record) reaches no record"
@@ -5274,7 +5385,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.90s",
+   "pytest": "2 failed in 1.15s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window's PEM state is judged at its cut again, inside a line (S2-1; the line-start refusal then sends nothing)"
@@ -5307,7 +5418,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.71s",
+   "pytest": "1 failed in 1.10s",
    "reason": null,
    "reason_seen": null,
    "what": "pem_open_before answers at a position inside a line, where a marker can be cut in two (S2-1's mechanism)"
@@ -5343,7 +5454,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.85s",
+   "pytest": "2 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "the read-back carries a fixed 4096-byte overlap across a chunk edge again (round 5's form): a longer marker is cut"
@@ -5379,7 +5490,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.02s",
+   "pytest": "2 failed in 1.01s",
    "reason": null,
    "reason_seen": null,
    "what": "the chain bound counts blank lines (research's chain-blank-lines-count: a many-line run ends the context early)"
@@ -5415,7 +5526,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.43s",
+   "pytest": "2 failed in 2.05s",
    "reason": null,
    "reason_seen": null,
    "what": "the chain bound judges a line raw, so an invisible-only line counts (research's chain-invisible-lines-count)"
@@ -5451,7 +5562,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.12s",
+   "pytest": "2 failed in 1.60s",
    "reason": null,
    "reason_seen": null,
    "what": "exact converts Enum members only; a plain str subclass that formats as the token passes (research's exact-only-enum)"
@@ -5484,7 +5595,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.72s",
+   "pytest": "1 failed in 0.84s",
    "reason": null,
    "reason_seen": null,
    "what": "_formats_as accepts str() plus notes again (round 5's rule): the renderer's suggestion line prints a name from obj"
@@ -5517,7 +5628,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.64s",
+   "pytest": "1 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld validation error keeps an undeclared title (R6-01's Pydantic title)"
@@ -5550,7 +5661,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.62s",
+   "pytest": "1 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld validation error copies a custom error code (R6-01's PydanticCustomError code)"
@@ -5589,7 +5700,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.11s",
+   "pytest": "3 failed in 1.56s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text prints a custom error code again (R6-01, both served routes)"
@@ -5628,7 +5739,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.09s",
+   "pytest": "3 failed in 1.53s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text admits a reason by its spelling again, not by membership of the declared set (R6-01's generic reason)"
@@ -5664,7 +5775,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.03s",
+   "pytest": "2 failed in 1.38s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text prints an undeclared field name again"
@@ -5697,7 +5808,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.64s",
+   "pytest": "1 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld group is rebuilt through the original's derive, keeping its message (R6-01's group children)"
@@ -5730,7 +5841,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.62s",
+   "pytest": "1 failed in 0.83s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld group keeps its children as they are (R6-01: the child is the display)"
@@ -5769,7 +5880,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.69s",
+   "pytest": "3 failed in 0.87s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check on the withheld object passes everything (R6-01: the check, not only the builders)"
@@ -5802,7 +5913,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.65s",
+   "pytest": "1 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "the CLI catches Exception only again: a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children (round 7: anchored at the one entry boundary)"
@@ -5835,7 +5946,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.91s",
+   "pytest": "1 failed in 0.86s",
    "reason": null,
    "reason_seen": null,
    "what": "served_result labels a value under the ORIGINAL key again (the reviewer's helper-level observation)"
@@ -5871,7 +5982,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.33s",
+   "pytest": "2 failed in 1.50s",
    "reason": null,
    "reason_seen": null,
    "what": "mcp_server._served catches Exception only again (its group clause made unreachable): a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children"
@@ -5907,7 +6018,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.16s",
+   "pytest": "2 failed in 1.51s",
    "reason": null,
    "reason_seen": null,
    "what": "Binding.call catches Exception only again (its group clause made unreachable): a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children"
@@ -5943,7 +6054,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.94s",
+   "pytest": "2 failed in 1.09s",
    "reason": null,
    "reason_seen": null,
    "what": "the REPLACEMENT alone is not settled (research's addition 5: R5-05's row removed settling everywhere)"
@@ -5985,7 +6096,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.65s",
+   "pytest": "4 failed in 1.98s",
    "reason": null,
    "reason_seen": null,
    "what": "the window's start keeps no chain context: only the byte-placed every-cut test reaches a cut inside a chain (R6-02A)"
@@ -6081,7 +6192,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "22 failed in 2.63s",
+   "pytest": "22 failed in 3.42s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text judges and prints the OBJECT again: a str subclass formatting as other text, or claiming membership by __eq__/__hash__, prints its own text (research's S2-B)"
@@ -6145,7 +6256,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "11 failed in 2.03s",
+   "pytest": "11 failed in 2.25s",
    "reason": null,
    "reason_seen": null,
    "what": "the conversion moved after the membership test: a subclass whose __eq__/__hash__ claim membership passes, then prints its data (research's S2-B: the order matters)"
@@ -6184,7 +6295,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.80s",
+   "pytest": "3 failed in 0.87s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check on a group does not recurse into its children (research's safe-group-children-unchecked; the cases now built settled)"
@@ -6217,7 +6328,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.62s",
+   "pytest": "1 failed in 0.85s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check accepts a group SUBCLASS whose str() is the built-in's (research's safe-group-subclass-ok, pinned alone by _DeriveGroup)"
@@ -6250,7 +6361,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.96s",
+   "pytest": "1 failed in 0.83s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check on a validation error allows an input value (research's safe-pydantic-input-ok)"
@@ -6283,7 +6394,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.78s",
+   "pytest": "1 failed in 0.81s",
    "reason": null,
    "reason_seen": null,
    "what": "a nested group is replaced whole by the content-free defect, never rebuilt: fails safe, so only the exact shape shows it (research's group-depth-1)"
@@ -6325,7 +6436,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.56s",
+   "pytest": "4 failed in 1.63s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text omits a closed vocabulary's allowed values (E1's acceptance half; research's outward-allowed-dropped)"
@@ -6412,7 +6523,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "19 failed in 3.50s",
+   "pytest": "19 failed in 3.10s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text prints no reason at all: a declared reason goes silent (E1's acceptance half; research's outward-reason-dropped)"
@@ -6445,7 +6556,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.78s",
+   "pytest": "1 failed in 0.84s",
    "reason": null,
    "reason_seen": null,
    "what": "the CLI no longer catches a bare KeyboardInterrupt, which escapes as raised with its message (research's cli-keyboardinterrupt-uncaught; round 7: anchored at the one entry boundary, which replaced the verb dispatch's kind list)"
@@ -6490,7 +6601,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 2.29s",
+   "pytest": "5 failed in 2.09s",
    "reason": null,
    "reason_seen": null,
    "what": "log_tail's window doubles: the product's cut moves and the chain lies whole inside it; the witness now reads the product's cut (research's window-2mib)"
@@ -6535,7 +6646,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 3.51s",
+   "pytest": "5 failed in 4.06s",
    "reason": null,
    "reason_seen": null,
    "what": "log_tail's window starts 4096 bytes earlier than the formula the test places the file by (research's start-earlier-4k)"
@@ -6583,7 +6694,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 1.10s",
+   "pytest": "6 failed in 1.18s",
    "reason": null,
    "reason_seen": null,
    "what": "the closed parser prints argparse's own message again, which quotes the caller's token (R7-01)"
@@ -6631,7 +6742,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 1.13s",
+   "pytest": "6 failed in 1.05s",
    "reason": null,
    "reason_seen": null,
    "what": "the root parser is argparse's own again, and with it every subparser (argparse's default parser_class is type(self))"
@@ -6670,7 +6781,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.22s",
+   "pytest": "3 failed in 0.95s",
    "reason": null,
    "reason_seen": null,
    "what": "the verbs' subparsers are argparse's own: a subcommand's refusal quotes the token (research's stage-1 addition 1)"
@@ -6704,7 +6815,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.91s",
+   "pytest": "1 failed in 0.96s",
    "reason": null,
    "reason_seen": null,
    "what": "the backup refusal quotes the reference again (R7-01)"
@@ -6743,7 +6854,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.80s",
+   "pytest": "3 failed in 1.71s",
    "reason": null,
    "reason_seen": null,
    "what": "_migrate_walk prints the write error's own message again, which names the store path (R7-01)"
@@ -6812,7 +6923,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 15.35s",
+   "pytest": "2 failed in 11.73s",
    "reason": null,
    "reason_seen": null,
    "what": "the migrate verb prints 0018's diagnostic as built, naming the caller's path (dev's sweep beside R7-01)"
@@ -6845,7 +6956,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 14.68s",
+   "pytest": "1 failed in 9.40s",
    "reason": null,
    "reason_seen": null,
    "what": "why's miss names the id and user the operator passed again (research's ruling on R7-01's class)"
@@ -6878,7 +6989,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 15.09s",
+   "pytest": "1 failed in 9.33s",
    "reason": null,
    "reason_seen": null,
    "what": "why --find's miss quotes the operator's text again (research's ruling on R7-01's class)"
@@ -6911,7 +7022,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 13.57s",
+   "pytest": "1 failed in 9.21s",
    "reason": null,
    "reason_seen": null,
    "what": "why --json's miss carries the id and user the operator passed again"
@@ -6944,7 +7055,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.85s",
+   "pytest": "1 failed in 1.09s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry's argument refusal quotes the argument again (R7-01)"
@@ -6986,7 +7097,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 7.18s",
+   "pytest": "4 failed in 4.43s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry's configuration refusal prints the raw value again (R7-01)"
@@ -7022,7 +7133,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 4.40s",
+   "pytest": "2 failed in 2.70s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP start failure prints the failure's own text again, which names the store path (R7-01)"
@@ -7058,7 +7169,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 6.75s",
+   "pytest": "2 failed in 4.39s",
    "reason": null,
    "reason_seen": null,
    "what": "every store refusal's diff is printed, the shape reasons' too, which name the store's own objects"
@@ -7097,7 +7208,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 4.78s",
+   "pytest": "3 failed in 2.97s",
    "reason": null,
    "reason_seen": null,
    "what": "the closed log handler prints another package's message (the MCP SDK's echo protocol input)"
@@ -7130,7 +7241,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 3.32s",
+   "pytest": "1 failed in 1.97s",
    "reason": null,
    "reason_seen": null,
    "what": "a veracium log line prints its text arguments (a store path, a user id)"
@@ -7163,7 +7274,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.11s",
+   "pytest": "1 failed in 1.83s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry leaves logging to FastMCP's own handler, which prints the SDK's protocol-input lines"
@@ -7196,7 +7307,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.10s",
+   "pytest": "1 failed in 1.86s",
    "reason": null,
    "reason_seen": null,
    "what": "the SDK answers an unknown tool with its name again (dev's stdio probe)"
@@ -7229,7 +7340,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.10s",
+   "pytest": "1 failed in 1.80s",
    "reason": null,
    "reason_seen": null,
    "what": "the SDK answers an unknown prompt or resource with the request's text again (the stdio witness)"
@@ -7262,7 +7373,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.33s",
+   "pytest": "1 failed in 1.16s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default unraisable display, which prints the exception's or warning's own text"
@@ -7295,7 +7406,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.39s",
+   "pytest": "1 failed in 1.21s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default thread display, which prints the exception's or warning's own text"
@@ -7328,7 +7439,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.35s",
+   "pytest": "1 failed in 1.15s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default showwarning display, which prints the exception's or warning's own text"
@@ -7364,7 +7475,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 2.10s",
+   "pytest": "2 failed in 1.79s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default lastresort display, which prints the exception's or warning's own text"
@@ -7412,7 +7523,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 2.68s",
+   "pytest": "6 failed in 2.30s",
    "reason": null,
    "reason_seen": null,
    "what": "an entry passes a SystemExit whatever its code: the interpreter prints a text code (R7-02)"
@@ -7475,7 +7586,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "11 failed in 2.80s",
+   "pytest": "11 failed in 2.45s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry boundary catches round 6's list of kinds again: SystemExit, GeneratorExit, a direct BaseException and a user subclass escape (R7-02)"
@@ -7511,7 +7622,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.19s",
+   "pytest": "2 failed in 1.08s",
    "reason": null,
    "reason_seen": null,
    "what": "withheld_defect replaces a SystemExit's args only, leaving its code (the reviewer's helper case)"
@@ -7577,7 +7688,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.64s",
+   "pytest": "1 failed in 0.62s",
    "reason": null,
    "reason_seen": null,
    "what": "a ProductExit passes by its id alone, whatever its code now holds (research's addition 2: by the raising site)"
@@ -7610,7 +7721,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.64s",
+   "pytest": "1 failed in 0.63s",
    "reason": null,
    "reason_seen": null,
    "what": "the content-free replacement of a termination is an ordinary RuntimeError, which a caller's `except Exception` takes"
@@ -7646,7 +7757,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.67s",
+   "pytest": "2 failed in 0.65s",
    "reason": null,
    "reason_seen": null,
    "what": "research's stage-2 formats-as-prefix-any, its exact replacement: classed equivalent at round 6, KILLED here (R7-03)"
@@ -7679,7 +7790,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.82s",
+   "pytest": "1 failed in 0.76s",
    "reason": null,
    "reason_seen": null,
    "what": "the census's related-record plant loses its shape: the related episode is still planted and still named in redact's surviving_derived, but its id is ordinary, so the host-record witness for redact (R6-02C: a receipt naming a related record the caller did not pass) must go red"
@@ -7745,7 +7856,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "12 failed in 6.39s",
+   "pytest": "12 failed in 5.78s",
    "reason": null,
    "reason_seen": null,
    "what": "the boundary's setup runs before its try again (round 7's shape): a fault installing a hook, or in the entry's setup, leaves through the interpreter's own display with its message (R8-01)"
@@ -7781,7 +7892,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.21s",
+   "pytest": "2 failed in 1.08s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry configures its log handler before the boundary again: a failure there prints its message (research's stage-1 addition 1 to R8-01)"
@@ -7814,7 +7925,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.30s",
+   "pytest": "1 failed in 1.15s",
    "reason": null,
    "reason_seen": null,
    "what": "the warning hook writes another package's warning text as given, through its `(file or sys.stderr).write` (the sink the reviewer's answer 0 found underived; its index row's bypass)"
@@ -7847,7 +7958,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.45s",
+   "pytest": "1 failed in 0.42s",
    "reason": null,
    "reason_seen": null,
    "what": "the reviewer-file judgment accepts an expected case failing by any exception, not only its assertion (R8-02)"
@@ -7880,7 +7991,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.48s",
+   "pytest": "1 failed in 0.44s",
    "reason": null,
    "reason_seen": null,
    "what": "the judgment accepts an expected case failing by an assertion other than the recorded one (research's anchor rule for R8-02)"
@@ -7913,7 +8024,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.46s",
+   "pytest": "1 failed in 0.43s",
    "reason": null,
    "reason_seen": null,
    "what": "the judgment lets another case skip without naming it (the round-7 wrapper's final-line regex broke on one)"
@@ -7949,7 +8060,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.72s",
+   "pytest": "2 failed in 1.66s",
    "reason": null,
    "reason_seen": null,
    "what": "the driver drops nudge-range replies from the stdout a content assertion reads (R9-01's defect)"
@@ -7982,7 +8093,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.67s",
+   "pytest": "1 failed in 0.64s",
    "reason": null,
    "reason_seen": null,
    "what": "the parsed view excludes an open id range, not the ids issued (R9-01: an unsolicited high id vanishes)"
@@ -8018,7 +8129,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.57s",
+   "pytest": "2 failed in 0.53s",
    "reason": null,
    "reason_seen": null,
    "what": "the record's reader takes NaN and Infinity as floats (R9-02)"
@@ -8054,7 +8165,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.56s",
+   "pytest": "2 failed in 0.53s",
    "reason": null,
    "reason_seen": null,
    "what": "the summary figure is not reconciled with its row's measurements (R9-02's contradictory record)"
@@ -8087,7 +8198,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.52s",
+   "pytest": "1 failed in 0.49s",
    "reason": null,
    "reason_seen": null,
    "what": "a row's stored ratio is not reconciled with its own CPU measurements (R9-02)"
@@ -8120,7 +8231,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.52s",
+   "pytest": "1 failed in 0.49s",
    "reason": null,
    "reason_seen": null,
    "what": "two rows for one label case are accepted (R9-02: refuse absent or duplicate rows)"
@@ -8291,7 +8402,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.14s",
+   "pytest": "2 failed in 0.13s",
    "reason": null,
    "reason_seen": null,
    "what": "a row's wall medians are not checked to be three finite positive measurements ([-1, -1, -1]: R10-01)"
@@ -8429,7 +8540,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.25s",
+   "pytest": "1 failed in 0.23s",
    "reason": null,
    "reason_seen": null,
    "what": "the two-argument form reads a pinned-source tarball of ANOTHER commit as the pin's definition"
@@ -8468,7 +8579,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 2.46s",
+   "pytest": "3 failed in 2.20s",
    "reason": null,
    "reason_seen": null,
    "what": "a selector is checked by its function name, so `...[close` reads live (R10-02's defect)"
@@ -8501,7 +8612,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.30s",
+   "pytest": "1 failed in 2.14s",
    "reason": null,
    "reason_seen": null,
    "what": "a witnessed row's command with no node argument is accepted (research: a bare pytest runs the whole suite)"
@@ -8534,7 +8645,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.25s",
+   "pytest": "1 failed in 2.07s",
    "reason": null,
    "reason_seen": null,
    "what": "a row with no witness may publish a command (the 15 sink rows' bare `python -m pytest -q`)"
@@ -8567,7 +8678,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.34s",
+   "pytest": "1 failed in 2.06s",
    "reason": null,
    "reason_seen": null,
    "what": "a mutant's kill on a node outside the row's witnesses is credited to the row (research's sibling-prefix class)"
@@ -8600,7 +8711,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.40s",
+   "pytest": "1 failed in 2.21s",
    "reason": null,
    "reason_seen": null,
    "what": "the derivation attributes kills by the `[name` prefix, so `forget` takes `forget_everything_confirm`'s (research)"
@@ -8636,7 +8747,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.43s",
+   "pytest": "2 failed in 1.11s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase that exits 3 after clean JUnit reads GREEN (R10-03's defect)"
@@ -8669,7 +8780,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.19s",
+   "pytest": "1 failed in 0.15s",
    "reason": null,
    "reason_seen": null,
    "what": "a result with no process record (a bare set of JUnit failures) is judged (R10-03)"
@@ -8702,7 +8813,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.24s",
+   "pytest": "1 failed in 1.63s",
    "reason": null,
    "reason_seen": null,
    "what": "an earlier run's p1.xml is read as this run's when phase 1 writes none (research's stage-1 control)"
@@ -8735,7 +8846,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.19s",
+   "pytest": "1 failed in 0.15s",
    "reason": null,
    "reason_seen": null,
    "what": "an expected node failing for a cause other than its overdue obligation reads GREEN (R10-03's cause criterion)"
@@ -8768,7 +8879,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.20s",
+   "pytest": "1 failed in 0.15s",
    "reason": null,
    "reason_seen": null,
    "what": "the obligation identity is matched inside a longer hex string (research: match it as a token)"
@@ -8801,7 +8912,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.18s",
+   "pytest": "1 failed in 0.15s",
    "reason": null,
    "reason_seen": null,
    "what": "a partial run whose JUnit does not account for the collection reads as the whole suite (R10-03)"
@@ -8837,7 +8948,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.18s",
+   "pytest": "2 failed in 0.17s",
    "reason": null,
    "reason_seen": null,
    "what": "an overdue obligation reported beside another deadline problem reads GREEN (research's nit 1)"
@@ -8870,7 +8981,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.16s",
+   "pytest": "1 failed in 0.15s",
    "reason": null,
    "reason_seen": null,
    "what": "the judge refuses other problems, but the lane's main never hands them over"
@@ -8906,7 +9017,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.19s",
+   "pytest": "2 failed in 0.18s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase record with `\"exit\": false` passes as exit 0 (research's nit 2)"
@@ -8942,7 +9053,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.19s",
+   "pytest": "2 failed in 0.17s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase record's case and failure counts are trusted whatever their type (nit 2's class, recursed)"
@@ -8978,7 +9089,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.30s",
+   "pytest": "2 failed in 0.17s",
    "reason": null,
    "reason_seen": null,
    "what": "a collection that exited 2 (or reports `false`) is reconciled as if it completed (nit 2's class, recursed)"
@@ -9011,7 +9122,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.17s",
+   "pytest": "1 failed in 0.15s",
    "reason": null,
    "reason_seen": null,
    "what": "a failure set the phase records do not account for (a count claimed, a failure in no phase) is judged"
@@ -9047,7 +9158,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.64s",
+   "pytest": "2 failed in 0.56s",
    "reason": null,
    "reason_seen": null,
    "what": "a PIN read inside a hex digest or a version string, bordered by letters (research's digit-only boundary)"
@@ -9083,7 +9194,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.85s",
+   "pytest": "2 failed in 0.58s",
    "reason": null,
    "reason_seen": null,
    "what": "a PIN read anywhere it occurs, a timestamp's fraction included (the chance collision af2659ce met)"
@@ -9128,7 +9239,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.83s",
+   "pytest": "5 failed in 1.60s",
    "reason": null,
    "reason_seen": null,
    "what": "the checker keeps an I9 testcase's last occurrence: a later clean duplicate erases a failure (R11-01's defect)"
@@ -9167,7 +9278,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 2.15s",
+   "pytest": "3 failed in 1.52s",
    "reason": null,
    "reason_seen": null,
    "what": "the manifest's exit compared with `!= 0`, so `false` and `0.0` read as a clean job (R11-02's defect)"
@@ -9200,7 +9311,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.14s",
+   "pytest": "1 failed in 0.13s",
    "reason": null,
    "reason_seen": null,
    "what": "a row's sizes as floats equal the pin's ints (research's stage-1 probe)"
@@ -9233,7 +9344,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.14s",
+   "pytest": "1 failed in 0.13s",
    "reason": null,
    "reason_seen": null,
    "what": "a row's limit written as another number type passes as the pin's (research's stage-1 probe)"
@@ -9269,7 +9380,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.15s",
+   "pytest": "2 failed in 0.16s",
    "reason": null,
    "reason_seen": null,
    "what": "the record's constants compared by value alone: `6` stands for the pin's `6.0` (R11-02's class, recursed)"
@@ -9305,7 +9416,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.15s",
+   "pytest": "2 failed in 0.14s",
    "reason": null,
    "reason_seen": null,
    "what": "a row's case need not be a string (a list crashed the checker; an int reads as an extra case)"
@@ -9344,7 +9455,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.15s",
+   "pytest": "3 failed in 0.14s",
    "reason": null,
    "reason_seen": null,
    "what": "the lane folds a repeated node into one entry, so a second cause hides behind the first (R11-01's class)"
@@ -9413,7 +9524,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.15s",
+   "pytest": "2 failed in 0.14s",
    "reason": null,
    "reason_seen": null,
    "what": "read_junit reports the repeat, but the judge never refuses it"
@@ -9449,7 +9560,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.14s",
+   "pytest": "2 failed in 0.13s",
    "reason": null,
    "reason_seen": null,
    "what": "the stored gate reads a failed call followed by a passed call as passed (research's stage-1 item 4)"
@@ -9488,7 +9599,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.19s",
+   "pytest": "3 failed in 1.05s",
    "reason": null,
    "reason_seen": null,
    "what": "the gate judges a rerun by its later record: a crash then the expected assertion reads as the assertion, and a failure beside the expected skip reads as the skip (research's stage 2, a427800a)"
@@ -9521,7 +9632,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.94s",
+   "pytest": "1 failed in 1.63s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase's JUnit file is read but its sha256 is never recorded, so the verdict cannot name the bytes it judged"
@@ -9560,7 +9671,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.84s",
+   "pytest": "3 failed in 1.65s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase record's junit_sha256 is trusted whatever it is (null beside a JUnit file, a number, uppercase hex), by process_problems and by verify_run, which share the rule"
@@ -9599,7 +9710,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 5.65s",
+   "pytest": "3 failed in 4.65s",
    "reason": null,
    "reason_seen": null,
    "what": "verify_run checks a phase file exists but never hashes it: an edited or swapped p1.xml reads as the verdict's"
@@ -9674,7 +9785,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 3.50s",
+   "pytest": "4 failed in 3.20s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase id of true or 1.0 passes as phase 1, since both compare equal to it (research's stage 1)"
@@ -9713,7 +9824,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 5.28s",
+   "pytest": "3 failed in 4.67s",
    "reason": null,
    "reason_seen": null,
    "what": "verify_run binds each record to its file but never the verdict's phase set: a dropped or doubled record verifies"
@@ -9746,7 +9857,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.91s",
+   "pytest": "1 failed in 1.71s",
    "reason": null,
    "reason_seen": null,
    "what": "verify_run reads the records without process_problems' typing rules (two readers, research's stage 1)"
@@ -9782,7 +9893,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 3.50s",
+   "pytest": "2 failed in 3.08s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase file in the run directory that no record names (a p3.xml, or one the verdict never read) is accepted"
@@ -9815,7 +9926,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.24s",
+   "pytest": "1 failed in 1.07s",
    "reason": null,
    "reason_seen": null,
    "what": "the digest and the judgment read the file twice, so the recorded identity holds only if nothing wrote between"
@@ -9848,7 +9959,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.47s",
+   "pytest": "1 failed in 0.42s",
    "reason": null,
    "reason_seen": null,
    "what": "the gate accepts round 10's expected skip for any reason, not its recorded one"
@@ -9857,13 +9968,13 @@
  "summary": {
   "by_kind": {
    "fixture": 59,
-   "product": 135
+   "product": 137
   },
-  "controls": 26,
-  "controls_good": 26,
-  "good": 194,
-  "killed": 194,
-  "rows": 194,
-  "seconds": 1188
+  "controls": 27,
+  "controls_good": 27,
+  "good": 196,
+  "killed": 196,
+  "rows": 196,
+  "seconds": 1092
  }
 }

@@ -5,7 +5,9 @@
   "0055-R1-01": [
    "I16-dispute-episode-unmasked",
    "I16-outcome-episode-unmasked",
-   "I16-correction-episode-unmasked"
+   "I16-correction-episode-unmasked",
+   "I16-consolidation-summary-unmasked",
+   "I7-consolidation-listing-unmasked"
   ],
   "0055-R1-02": [
    "R4-03-receipt-raw-id",

@@ -54,7 +54,9 @@ MUTATED = ("src/veracium/credentials.py", "src/veracium/__init__.py", "src/verac
            # round 5's RETURN (dev's library audit: introspect's report)
            "src/veracium/introspect.py",
            # round 6's RETURN (research's stage-1 BLOCKING item: the adapter binding's group catch)
-           "src/veracium/adapters/_surface.py")
+           "src/veracium/adapters/_surface.py",
+           # the review ledger (research's F1): consolidation, the composing writer no row touched
+           "src/veracium/lifecycle.py")
 # round 8 (round 7's promise to the reviewer, README and package_mutants_0055.py: "the R6-02C row joins the committed table
 # after the pin"; Quentin 2026-11-30: "Keep both in round 8"): one FIXTURE row, whose file is a cell file already digested
 FIXTURE_MUTATED = ("tests/test_0055_r5_closure.py",
@@ -181,6 +183,17 @@ MUTANTS = [
      ['tests/test_0055_invariants.py::test_i16_composed_text_is_withheld_and_transitions_over_legacy_records_succeed'],
      ['tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte'], None,
      "correct composes its episode from the stored record unmasked: the legacy value reappears in a new row (I16 rule 1, R1-01)"),
+    # the same defect at consolidation, the composing writer no row touched (research's read of d2c044f4, F1)
+    ('I16-consolidation-summary-unmasked', 'product', 'src/veracium/lifecycle.py',
+     [('        text, rep = _cred.mask(str(r["summary"]))', '        text, rep = str(r["summary"]), {}')],
+     ['tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[labelled]', 'tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[structural]'],
+     ['tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte'], None,
+     "consolidation stores the model's draft summary unmasked: a legacy value the model repeats reappears in the new episode (I16, R1-01)"),
+    ('I7-consolidation-listing-unmasked', 'product', 'src/veracium/lifecycle.py',
+     [('{_cred.mask(e.summary)[0]}" for e in cold)', '{e.summary}" for e in cold)')],
+     ['tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[labelled]', 'tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[structural]'],
+     ['tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte'], None,
+     "consolidation lists the stored summaries unmasked in its prompt: a legacy value goes to the provider (I7, R1-01)"),
     ('I19-correct-hashes-the-raw-note', 'product', 'src/veracium/__init__.py',
      [('                copied_note, nrep = _cred.mask(edge.note) if edge.note else (edge.note, {})', '                copied_note, nrep = (edge.note, {})')],
      ['tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r1:incoming_edge.agreement.markers-[correct]:correct_markers]', 'tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r1:incoming_edge.note-[correct]:run]'],
@@ -1080,6 +1093,7 @@ def _cells_of(rel):
 
 _NOOP_ANCHORS = {
     "src/veracium/credentials.py": "def outward_text(",
+    "src/veracium/lifecycle.py": "def _recover(store, user_id: str) -> int:",
     "src/veracium/__init__.py": "    def _cred_withheld(self, user_id: str, op: str, report: dict, *, source: str) -> None:",
     "src/veracium/ingest.py": "def _len_sha16(",
     "src/veracium/portability.py": "def _credential_screen(",

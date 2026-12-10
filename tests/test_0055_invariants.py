@@ -737,6 +737,57 @@ def test_i16_composed_text_is_withheld_and_transitions_over_legacy_records_succe
     mem.close()
 
 
+def _consolidate_over_legacy(tmp_path, shaped):
+    """Eight old episodes, three holding a legacy value in their summary, and a provider that copies what it is shown into
+    the summary it writes (the most exposing answer a model can give). Returns (prompts, new summaries, result)."""
+    prompts = []
+
+    def model(p, *, system=None, role="compile", json_schema=None):
+        if role == "distill":
+            return json.dumps({"triples": [], "episode": "a plain note", "instructions": []})
+        prompts.append(p)
+        return json.dumps({"records": [{"date": "2026-01-05", "summary": "old notes: " + shaped}]})
+
+    mem = _mem(tmp_path, llm=model)
+    for day in range(1, 9):
+        mem.remember("u", f"note {day}", date=f"2026-01-0{day}", context=EvidenceContext.direct())
+    con = sqlite3.connect(str(tmp_path / "m.db"))
+    try:
+        rows = con.execute("SELECT id, json FROM episodes ORDER BY id").fetchall()
+        for eid, doc in rows[:3]:
+            con.execute("UPDATE episodes SET json=? WHERE id=?", (json.dumps({**json.loads(doc), "summary": shaped}), eid))
+        con.commit()
+    finally:
+        con.close()
+    result = mem.maintain("u")
+    old = {eid for eid, _doc in rows}
+    written = [e.summary for e in mem.store.episodes("u") if e.id not in old]
+    mem.close()
+    assert len(prompts) == 1 and len(written) == 1, (len(prompts), written, result)        # consolidation ran, once
+    return prompts[0], written[0], result
+
+
+@pytest.mark.parametrize("value, shaped, cls", [("hunter2", "password: hunter2", "labelled_password"),
+                                                (V.AWS_ID, "key " + V.AWS_ID, "aws_access_key_id")], ids=["labelled", "structural"])
+def test_i16_consolidation_writes_no_legacy_value_into_its_new_episode(tmp_path, value, shaped, cls):
+    """I16 at the fifth composing writer (round 1's R1-01, "other operations"; research's read, 2026-12-10): the summary a
+    model writes from old episodes is screened before it is stored, and the host is told. RED against: the draft summary
+    stored as the model returned it."""
+    _prompt, written, result = _consolidate_over_legacy(tmp_path, shaped)
+    assert value not in written and written.startswith("old notes: ")
+    told = [p["credentials_withheld"] for p in result["consolidation"]["pools"].values() if p.get("credentials_withheld")]
+    assert told == [{"summary": {cls: 1}}], result
+
+
+@pytest.mark.parametrize("value, shaped", [("hunter2", "password: hunter2"), (V.AWS_ID, "key " + V.AWS_ID)],
+                         ids=["labelled", "structural"])
+def test_i7_consolidation_sends_no_legacy_value_to_the_provider(tmp_path, value, shaped):
+    """I7's provider egress at consolidation: the old summaries listed in its prompt are masked, and the ordinary ones are
+    still there. RED against: the listing built from the stored summaries as they are."""
+    prompt, _written, _result = _consolidate_over_legacy(tmp_path, shaped)
+    assert value not in prompt and prompt.count("a plain note") == 5
+
+
 # ---- I17: outward paths never echo caller input; reports name a shaped id by ordinal -----------------------------
 
 CANARY = "ZZCANARY-7731"
