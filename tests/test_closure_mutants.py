@@ -1,7 +1,9 @@
-"""Every CODE finding closed from the rule's adoption on is killed by its own cited closure cells — the owner's standing
-check.
+"""Every PRODUCT finding closed from the rule's adoption on is killed by its own cited closure cells — the owner's
+standing check.
 
-The owner, 2026-10-10: "make it a standard check", then, on its scope, "Code fixes only". Its evidence: 0043's
+The owner, 2026-10-10: "make it a standard check", then, on its scope, "Code fixes only". NARROWED by the owner
+2026-12-05 to PRODUCT fixes (src/): a fix to evidence tooling, a spec gate or CI needs its closure row and no
+per-finding mutant; the row is still reported. The rule's evidence: 0043's
 mechanism mutation table (specs/evidence/0043/mutation-table.json) found that 4 of that spec's 10 implementation-round
 closure rows cited cells that PASSED but did not kill the finding's defect as its verdict described it; other existing
 tests did. A closure row whose evidence cannot fail when the defect returns is a claim, not evidence.
@@ -9,17 +11,18 @@ tests did. A closure row whose evidence cannot fail when the defect returns is a
 THE RULE. A closure row in specs/closure_findings.py is SUBJECT when
   (1) its finding was RAISED by a verdict dated on or after RULE_DATE — the raising verdict's date in specs/reviews.py,
       keyed by (spec, finding id), because ids such as F1 recur across specs; and
-  (2) it is a CODE fix — decided by the FIX, never by the evidence (citing a grep instead of a test must not escape the
-      rule): a commit the row cites, in its fix text or its evidence, touches a non-test .py (src/, specs/evidence/,
-      or a specs/*.py gate). A subject-by-date row that cites no resolvable commit REFUSES: it cannot be classified.
-      STATED LIMIT: the classifier sees only the commits a row CITES, so a code fix whose row cites only a non-code
-      commit (the spec fold, say) is classed non-code. The report LISTS it; it does not make it impossible.
+  (2) it is a PRODUCT fix — decided by the FIX, never by the evidence (citing a grep instead of a test must not escape
+      the rule): a commit the row cites, in its fix text or its evidence, touches a .py under src/, or the fix text itself
+      names one. One such file is enough, whatever else the commit touches. A subject-by-date row that cites no resolvable commit REFUSES: it
+      cannot be classified. STATED LIMIT: the classifier sees only the commits a row CITES, so a product fix whose row
+      cites only another commit and names no src/ file is classed as not a product fix (0007's SA-R1-01 and SA-R1-02:
+      design findings, each citing its design fold). The report LISTS it; it does not make it impossible.
 A subject row needs a row in a mutation table that DECLARES its spec (header "spec"; the directory is location only),
 for (spec, id), GOOD and KILLED, by EXACTLY the cells the closure row cites now, in a table that is CURRENT: every
 digest its header records equals the bytes on disk.
 
-Outside the rule BY PROPERTY, computed, never listed: findings raised before RULE_DATE, and non-code fixes. Non-code
-rows under the date, and any non-node evidence a subject row also cites (a script, a grep — not proven by the table),
+Outside the rule BY PROPERTY, computed, never listed: findings raised before RULE_DATE, and fixes that touch no
+product code. Such rows under the date, and any non-node evidence a subject row also cites (a script, a grep — not proven by the table),
 are REPORTED as a warning in the suite's summary, never silently dropped.
 
 What a spec needs when its first subject finding closes: a campaign writing a table in this schema (header "spec",
@@ -99,9 +102,12 @@ def git_classifier(root: pathlib.Path):
     return files
 
 
-def _is_code(path):
-    """Any non-test .py: src/, specs/evidence/, AND the top-level specs/*.py gates (a gate's own code is code)."""
-    return path.endswith(".py") and not path.startswith("tests/")
+def _is_product(path):
+    """A .py under src/. Evidence tooling, the specs/*.py gates and tests are not the product (the owner, 2026-12-05)."""
+    return path.startswith("src/") and path.endswith(".py")
+
+
+_NAMED_PRODUCT = re.compile(r"(?<![\w/.-])src/[\w/-]+\.py\b")       # a src/ path in prose, never `x/src/y.py`
 
 
 def closure_mutant_problems(closures, reviews, mutation_tables, touched, root=ROOT, rule_date=RULE_DATE):
@@ -123,10 +129,10 @@ def closure_mutant_problems(closures, reviews, mutation_tables, touched, root=RO
         files = touched(fix + " " + evidence)
         if not files:
             problems.append(f"{spec} {fid}: closed under the {rule_date} rule but cites no resolvable fix commit — "
-                            f"cite it (fix text or `git show <sha>` evidence) so the rule can tell a code fix")
+                            f"cite it (fix text or `git show <sha>` evidence) so the rule can tell a product fix")
             continue
-        if not any(_is_code(p) for p in files):
-            report.append(f"{spec} {fid}: EXEMPT, a non-code fix (the commits it cites touch no non-test .py)")
+        if not any(_is_product(p) for p in files) and not _NAMED_PRODUCT.search(fix):
+            report.append(f"{spec} {fid}: EXEMPT, not a product fix (no commit it cites touches a .py under src/, and its text names none)")
             continue
         toks = _tokens(evidence)
         cited = [t for t in toks if "::" in t]
@@ -137,7 +143,7 @@ def closure_mutant_problems(closures, reviews, mutation_tables, touched, root=RO
         mine = [(p, t, r) for p, t in mutation_tables if t.get("header", {}).get("spec") == spec
                 for r in t.get("rows", []) if r.get("finding") == fid]
         if not mine:
-            problems.append(f"{spec} {fid}: a CODE fix closed under the {rule_date} rule with NO mechanism mutant in a "
+            problems.append(f"{spec} {fid}: a PRODUCT fix closed under the {rule_date} rule with NO mechanism mutant in a "
                             f"mutation table declaring spec {spec}")
             continue
         ok = []
@@ -164,12 +170,12 @@ def _real():
             _load(ROOT / "specs" / "reviews.py", "cm_rv").REVIEWS)
 
 
-def test_every_code_finding_closed_under_the_rule_is_killed_by_its_own_cited_cells():
+def test_every_product_finding_closed_under_the_rule_is_killed_by_its_own_cited_cells():
     closures, reviews = _real()
     dated = {(r["spec"], f): r["date"] for r in reviews for f in r.get("raised", [])}
     subject_by_date = [r for r in closures if dated.get((r[0], r[3]), "") >= RULE_DATE]
     if subject_by_date and not _is_checkout():
-        pytest.skip("rows are subject by date, and telling a code fix needs the git history of their fix commits")
+        pytest.skip("rows are subject by date, and telling a product fix needs the git history of their fix commits")
     problems, report = closure_mutant_problems(closures, reviews, tables(ROOT), git_classifier(ROOT))
     for line in report:
         warnings.warn(f"closure-mutant rule: {line}", UserWarning)
@@ -218,15 +224,15 @@ def test_controls_the_rule_refuses_and_passes_where_it_should(tmp_path):
     cases = {
         "pre-rule, no table: outside the rule": (
             [_row("0099", "R1", A)], [_review("0099", before, ["R1"])], [], CODE, None),
-        "post-rule NON-code fix, no table: exempt, and reported": (
+        "post-rule fix outside the product, no table: exempt, and reported": (
             [_row("0099", "R1", A)], [_review("0099", after, ["R1"])], [], PROSE, None),
-        "post-rule code fix citing no resolvable commit": (
+        "post-rule product fix citing no resolvable commit": (
             [_row("0099", "R1", A)], [_review("0099", after, ["R1"])], [], lambda text: set(), "no resolvable fix commit"),
-        "post-rule code fix, no table": (
+        "post-rule product fix, no table": (
             [_row("0099", "R1", A)], [_review("0099", after, ["R1"])], [], CODE, "NO mechanism mutant"),
-        "post-rule code fix, GOOD and killed by the cited cells, current": (
+        "post-rule product fix, GOOD and killed by the cited cells, current": (
             [_row("0099", "R1", A)], [_review("0099", after, ["R1"])], [(P, _table("0099", "R1", A, digests=digest))], CODE, None),
-        "...a code fix citing a GREP instead of a test cannot escape": (
+        "...a product fix citing a GREP instead of a test cannot escape": (
             [("0099", "external", 1, "R1", "d", "round 2 (abc1234)", "grep -q x specs/0099-x.md")],
             [_review("0099", after, ["R1"])], [], CODE, "NO mechanism mutant"),
         "the mutant SURVIVED": (
@@ -249,31 +255,49 @@ def test_controls_the_rule_refuses_and_passes_where_it_should(tmp_path):
             assert problems == [], (name, problems)
         else:
             assert problems and all(want in p for p in problems), (name, problems)
-    gate_code = lambda text: {"specs/check_x.py"}                       # a top-level specs/*.py gate is code
-    problems, _ = closure_mutant_problems([_row("0099", "R1", A)], [_review("0099", after, ["R1"])], [], gate_code, root=tmp_path)
-    assert problems and "NO mechanism mutant" in problems[0]
+    # not the product, each alone: a gate, evidence tooling, a test, CI, src/ data, a src look-alike outside src/
+    for path in ("specs/check_x.py", "specs/evidence/0099/run.py", "tests/test_x.py", ".github/x.py",
+                 "src/veracium/store/evidence/x.json", "specs/evidence/0099/src/veracium/x.py"):
+        problems, report = closure_mutant_problems([_row("0099", "R1", A)], [_review("0099", after, ["R1"])], [],
+                                                   lambda text, path=path: {path}, root=tmp_path)
+        assert problems == [] and report and "EXEMPT, not a product fix" in report[0], (path, problems, report)
+        problems, _ = closure_mutant_problems([_row("0099", "R1", A)], [_review("0099", after, ["R1"])], [],
+                                              lambda text, path=path: {path, "src/veracium/x.py"}, root=tmp_path)
+        assert problems and "NO mechanism mutant" in problems[0], path          # beside product code it never exempts
+    # a fix text that NAMES a src/ file is a product fix though its commit touches only prose; a look-alike path is not
+    for named, subject in (("src/veracium/x.py", True), ("specs/evidence/0099/src/x.py", False), ("src/veracium/x.json", False)):
+        problems, _ = closure_mutant_problems([_row("0099", "R1", A, fix=f"round 2 (abc1234): built in {named}.")],
+                                              [_review("0099", after, ["R1"])], [], PROSE, root=tmp_path)
+        assert bool(problems) is subject, (named, problems)
     commented = ("0099", "external", 1, "R1", "d", "round 2 (abc1234)", "$PY -m pytest tests/test_x.py  # tests/test_x.py::test_a")
     problems, _ = closure_mutant_problems([commented], [_review("0099", after, ["R1"])],
                                           [(P, _table("0099", "R1", A, digests=digest))], CODE, root=tmp_path)
     assert problems and "(0 cited)" in problems[0]                      # a node named only in a comment is not cited
     _, report = closure_mutant_problems([_row("0099", "R1", A)], [_review("0099", after, ["R1"])], [], PROSE, root=tmp_path)
-    assert report and "EXEMPT, a non-code fix" in report[0]
+    assert report and "EXEMPT, not a product fix" in report[0]
     _, report = closure_mutant_problems([_row("0099", "R1", A, extra=" && $PY specs/check_x.py")], [_review("0099", after, ["R1"])],
                                         [(P, _table("0099", "R1", A, digests=digest))], CODE, root=tmp_path)
     assert report and "specs/check_x.py" in report[0]                     # non-node evidence is SAID, not dropped
 
 
-def test_control_the_rule_date_moved_back_makes_0043s_rows_subject_and_its_table_satisfies_them():
-    """0043's ten implementation-round findings predate the rule and are code fixes. Moved back to cover them, the rule
-    must PASS on the committed table (the worked example meets its own standard), and REFUSE 0043's earlier findings,
-    which have no mutants — on real rows and the real git history."""
+def test_control_the_rule_on_real_rows_and_the_real_git_history():
+    """The classifier on the repository's own record, both ways: 0048's product findings refuse without their tables and
+    pass with them; 0043's ten implementation-round findings were fixed in evidence tooling only, so the narrowed rule
+    (the owner, 2026-12-05) asks no mutant of them even with the date moved back, and says so."""
     if not _is_checkout():
-        pytest.skip("telling a code fix needs the git history of the fix commits")
+        pytest.skip("telling a product fix needs the git history of the fix commits")
     closures, reviews = _real()
+    touched = git_classifier(ROOT)
+    rows = [r for r in closures if r[0] == "0048"]
+    tooling = {"0048-R1-04", "0048-R1-05", "0048-R2-01"}
+    product = {r[3] for r in rows} - tooling
+    assert len(product) >= 10
+    problems, report = closure_mutant_problems(rows, reviews, [], touched)
+    assert {p.split(":")[0].split()[1] for p in problems} == product and all("NO mechanism mutant" in p for p in problems)
+    assert {x.split(":")[0].split()[1] for x in report if "EXEMPT" in x} == tooling
+    problems, _ = closure_mutant_problems(rows, reviews, tables(ROOT), touched)
+    assert problems == []
     rows = [r for r in closures if r[0] == "0043" and r[2] >= 5]
     assert len(rows) == 10
-    problems, report = closure_mutant_problems(rows, reviews, tables(ROOT), git_classifier(ROOT), rule_date="2026-10-01")
-    assert problems == [] and not [x for x in report if "EXEMPT" in x], (problems, report)
-    older = [r for r in closures if r[0] == "0043" and r[2] < 5]
-    problems, _ = closure_mutant_problems(older, reviews, tables(ROOT), git_classifier(ROOT), rule_date="2026-09-01")
-    assert problems
+    problems, report = closure_mutant_problems(rows, reviews, [], touched, rule_date="2026-10-01")
+    assert problems == [] and len([x for x in report if "EXEMPT, not a product fix" in x]) == 10, (problems, report)
