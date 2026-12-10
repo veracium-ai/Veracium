@@ -60,10 +60,42 @@ def _strict_pairs(pairs):
     return out
 
 
+def _strict(path):
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_strict_pairs)
+
+
+def mapped_view(mapping: dict, table: dict) -> dict:
+    """The table read BY FINDING: the rows a finding-map names, re-tagged, and each finding's cells as the union of those
+    rows' own named cells. Nothing is re-run and nothing is added: outcome, goodness, cells and digests are the table's."""
+    if set(mapping) != {"spec", "table", "findings"} or mapping["spec"] != table.get("header", {}).get("spec"):
+        raise ValueError("a finding-map holds exactly spec, table and findings, and its spec is its table's")
+    by_id = {r["id"]: r for r in table["rows"]}
+    if len(by_id) != len(table["rows"]):
+        raise ValueError("the table repeats a mutant id")
+    rows, cells = [], {}
+    for fid, ids in mapping["findings"].items():
+        if not isinstance(ids, list) or not ids or len(set(ids)) != len(ids) or not set(ids) <= set(by_id):
+            raise ValueError(f"{fid}: its mutants are not a non-empty list of distinct ids of the table")
+        bad = [i for i in ids if by_id[i].get("good") is not True or by_id[i].get("outcome") != "KILLED"]
+        if bad:
+            raise ValueError(f"{fid}: mapped mutants are not GOOD and KILLED: {bad}")
+        rows += [{**by_id[i], "finding": fid} for i in ids]
+        cells[fid] = sorted({c for i in ids for c in by_id[i]["named_cells"]})
+    return {"header": {**table["header"], "cells": cells}, "rows": rows}
+
+
 def tables(root: pathlib.Path) -> list:
-    """(path, parsed table) for every mutation table under specs/evidence."""
-    return [(p, json.loads(p.read_text(encoding="utf-8"), object_pairs_hook=_strict_pairs))
-            for p in sorted((root / "specs" / "evidence").rglob("mutation-table.json"))]
+    """(path, parsed table) for every mutation table under specs/evidence, and, for a table with a `finding-map.json`
+    beside it, its view by finding: one campaign then proves many closures, with no second table to re-run at every
+    change to the same src/ files (0055's map, 2026-12-10)."""
+    evidence = root / "specs" / "evidence"
+    out = [(p, _strict(p)) for p in sorted(evidence.rglob("mutation-table.json"))]
+    for m in sorted(evidence.rglob("finding-map.json")):
+        mapping = _strict(m)
+        if mapping.get("table") != "mutation-table.json":
+            raise ValueError(f"{m}: names no table beside it")
+        out.append((m, mapped_view(mapping, _strict(m.parent / "mutation-table.json"))))
+    return out
 
 
 def stale_digests(root: pathlib.Path, table: dict) -> list:
@@ -278,6 +310,36 @@ def test_controls_the_rule_refuses_and_passes_where_it_should(tmp_path):
     _, report = closure_mutant_problems([_row("0099", "R1", A, extra=" && $PY specs/check_x.py")], [_review("0099", after, ["R1"])],
                                         [(P, _table("0099", "R1", A, digests=digest))], CODE, root=tmp_path)
     assert report and "specs/check_x.py" in report[0]                     # non-node evidence is SAID, not dropped
+
+
+def test_controls_a_finding_map_adds_no_proof_the_table_does_not_hold(tmp_path):
+    """The map is an index, so each way it could claim more than its table refuses, and a good one proves exactly its rows."""
+    f = tmp_path / "src.py"; f.write_text("x = 1\n")
+    rows = [{"id": "m1", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": A},
+            {"id": "m2", "finding": "implementation", "outcome": "SURVIVED", "good": False, "named_cells": A},
+            {"id": "m3", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": ["tests/test_x.py::test_b"]}]
+    table = {"header": {"spec": "0099", "finding": "implementation", "cells": {}, "digests":
+             {"src.py": hashlib.sha256(b"x = 1\n").hexdigest()}}, "rows": rows}
+    good = {"spec": "0099", "table": "mutation-table.json", "findings": {"R1": ["m1"]}}
+    refuse = {"another spec": {**good, "spec": "0098"}, "an extra key": {**good, "note": "x"},
+              "no mutant": {**good, "findings": {"R1": []}}, "an unknown mutant": {**good, "findings": {"R1": ["m9"]}},
+              "a repeated mutant": {**good, "findings": {"R1": ["m1", "m1"]}},
+              "a mutant that survived": {**good, "findings": {"R1": ["m1", "m2"]}},
+              "a bare string": {**good, "findings": {"R1": "m1"}}}
+    for name, mapping in refuse.items():
+        with pytest.raises(ValueError):
+            mapped_view(mapping, table)
+            pytest.fail(name)
+    with pytest.raises(ValueError):
+        mapped_view(good, {**table, "rows": rows + [rows[0]]})
+    view = [(pathlib.Path("x/finding-map.json"), mapped_view(good, table))]
+    reviews = [_review("0099", "2026-10-11", ["R1", "R2"])]
+    run = lambda row, v=view: closure_mutant_problems([row], reviews, v, CODE, root=tmp_path)[0]
+    assert run(_row("0099", "R1", A)) == []
+    assert "NO mechanism mutant" in run(_row("0099", "R2", A))[0]                           # an unmapped finding gains nothing
+    assert "not GOOD" in run(_row("0099", "R1", A + ["tests/test_x.py::test_b"]))[0]        # m3's cell is not m1's
+    f.write_text("x = 2\n")
+    assert "STALE" in run(_row("0099", "R1", A))[0]                                         # the table's own digests decide
 
 
 def test_control_the_rule_on_real_rows_and_the_real_git_history():

@@ -1,0 +1,109 @@
+{
+ "spec": "0055",
+ "table": "mutation-table.json",
+ "findings": {
+  "0055-R4-01": [
+   "R4-01-no-type-gate"
+  ],
+  "0055-R4-02": [
+   "R4-02-cache-unmasked"
+  ],
+  "0055-R4-03": [
+   "R4-03-receipt-raw-id",
+   "R4-03-import-refusal-raw-id",
+   "R4-03-served-receipt-raw-id"
+  ],
+  "0055-R4-04": [
+   "R4-04-old-text-lists",
+   "R4-04-unclassified-dropped"
+  ],
+  "0055-R4-05": [
+   "R4-05-args-rewrite-only"
+  ],
+  "0055-R4-06": [
+   "R4-06-cut-before-screen"
+  ],
+  "0055-R4-A1": [
+   "A1-pool-key-undeclared"
+  ],
+  "0055-R5-01": [
+   "R5-01-import-keys-unread",
+   "R5-01-guard-keys-unread"
+  ],
+  "0055-R5-02": [
+   "R5-02-import-label-raw",
+   "R5-02-guard-label-raw"
+  ],
+  "0055-R5-03": [
+   "R5-03-record-id-raw",
+   "R5-03-stored-text-raw",
+   "R5-03-introspect-unmasked",
+   "R5-03-library-dispute-relation-raw",
+   "R5-03-trust-impls-undecorated"
+  ],
+  "0055-R5-04": [
+   "R5-04-no-chain-context",
+   "R5-04-no-pem-state",
+   "R5-04-crossing-span-kept"
+  ],
+  "0055-R5-05": [
+   "R5-05-replacement-unsettled",
+   "R5-05-notes-unjudged"
+  ],
+  "0055-R5-06": [
+   "R5-06-no-canonical-form",
+   "R5-06-remember-keeps-the-object",
+   "R5-06-d3-keeps-the-object",
+   "R5-06-confirm-edge-id-unconverted",
+   "R5-06-dispute-edge-id-unconverted",
+   "R5-06-correct-edge-id-unconverted",
+   "R5-06-answer-query-unconverted"
+  ],
+  "0055-R6-01": [
+   "R6-01-render-check-str-only",
+   "R6-01-title-kept",
+   "R6-01-error-type-kept",
+   "R6-01-outward-type-kept",
+   "R6-01-reason-by-spelling",
+   "R6-01-field-verbatim",
+   "R6-01-group-via-derive",
+   "R6-01-children-unwithheld",
+   "R6-01-final-check-removed",
+   "R6-01-cli-catches-exception-only"
+  ],
+  "0055-R6-02": [
+   "R6-02B-replacement-unsettled",
+   "R6-02A-chain-context-dropped",
+   "R6-02C-related-plant-unshaped"
+  ],
+  "0055-R7-01": [
+   "R7-01-parser-echo",
+   "R7-01-backup-echo",
+   "R7-01-write-error-raw",
+   "R7-01-package-escape-raw",
+   "R7-01-mcp-unknown-arg-echo",
+   "R7-01-mcp-config-echo",
+   "R7-01-mcp-start-raw"
+  ],
+  "0055-R7-02": [
+   "R7-02-entry-text-code",
+   "R7-02-entry-kind-list",
+   "R7-02-withheld-systemexit-args",
+   "R7-02-exit-display-unchecked",
+   "R7-02-product-exit-code-unchecked",
+   "R7-02-fallback-runtimeerror"
+  ],
+  "0055-R7-03": [
+   "R7-03-formats-as-prefix-any"
+  ],
+  "0055-R8-01": [
+   "R8-01-setup-outside-boundary",
+   "R8-01-mcp-logging-outside-boundary"
+  ],
+  "0055-R8-02": [
+   "R8-02-judgment-any-failure-type",
+   "R8-02-judgment-any-assertion",
+   "R8-02-judgment-skip-accepted"
+  ]
+ }
+}
