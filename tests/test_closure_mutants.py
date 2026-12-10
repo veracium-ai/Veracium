@@ -85,6 +85,9 @@ def mapped_view(mapping: dict, table: dict) -> dict:
                   or not set(by_id[i]["named_cells"]) <= set(by_id[i].get("cells_failed") or [])]
         if hollow:
             raise ValueError(f"{fid}: mapped mutants are called KILLED, but not every named cell failed: {hollow}")
+        loose = [i for i in ids if by_id[i].get("file") not in table["header"]["digests"]]
+        if loose:
+            raise ValueError(f"{fid}: the table digests leave out the file these mutants edit: {loose}")
         rows += [{**by_id[i], "finding": fid} for i in ids]
         cells[fid] = sorted({c for i in ids for c in by_id[i]["named_cells"]})
     return {"header": {**table["header"], "cells": cells}, "rows": rows}
@@ -251,7 +254,7 @@ def _review(spec, date, raised):
 
 def _table(spec, fid, cells, outcome="KILLED", good=True, digests=None):
     return {"header": {"spec": spec, "cells": {fid: cells}, "digests": digests or {}},
-            "rows": [{"id": "m1", "finding": fid, "outcome": outcome, "good": good}]}
+            "rows": [{"id": "m1", "file": "src.py", "finding": fid, "outcome": outcome, "good": good}]}
 
 
 def test_controls_the_rule_refuses_and_passes_where_it_should(tmp_path):
@@ -321,11 +324,12 @@ def test_controls_the_rule_refuses_and_passes_where_it_should(tmp_path):
 def test_controls_a_finding_map_adds_no_proof_the_table_does_not_hold(tmp_path):
     """The map is an index, so each way it could claim more than its table refuses, and a good one proves exactly its rows."""
     f = tmp_path / "src.py"; f.write_text("x = 1\n")
-    rows = [{"id": "m1", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": A, "cells_failed": A},
-            {"id": "m4", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": A, "cells_failed": []},
-            {"id": "m5", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": [], "cells_failed": A},
-            {"id": "m2", "finding": "implementation", "outcome": "SURVIVED", "good": False, "named_cells": A},
-            {"id": "m3", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": ["tests/test_x.py::test_b"],
+    rows = [{"id": "m1", "file": "src.py", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": A, "cells_failed": A},
+            {"id": "m4", "file": "src.py", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": A, "cells_failed": []},
+            {"id": "m6", "file": "other.py", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": A, "cells_failed": A},
+            {"id": "m5", "file": "src.py", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": [], "cells_failed": A},
+            {"id": "m2", "file": "src.py", "finding": "implementation", "outcome": "SURVIVED", "good": False, "named_cells": A},
+            {"id": "m3", "file": "src.py", "finding": "implementation", "outcome": "KILLED", "good": True, "named_cells": ["tests/test_x.py::test_b"],
              "cells_failed": ["tests/test_x.py::test_b"]}]
     table = {"header": {"spec": "0099", "finding": "implementation", "cells": {}, "digests":
              {"src.py": hashlib.sha256(b"x = 1\n").hexdigest()}}, "rows": rows}
@@ -336,7 +340,8 @@ def test_controls_a_finding_map_adds_no_proof_the_table_does_not_hold(tmp_path):
               "a mutant that survived": {**good, "findings": {"R1": ["m1", "m2"]}},
               "a bare string": {**good, "findings": {"R1": "m1"}},
               "a kill with no failed cell": {**good, "findings": {"R1": ["m4"]}},
-              "a kill that names no cell": {**good, "findings": {"R1": ["m5"]}}}
+              "a kill that names no cell": {**good, "findings": {"R1": ["m5"]}},
+              "a mutated file the digests leave out": {**good, "findings": {"R1": ["m6"]}}}
     for name, mapping in refuse.items():
         with pytest.raises(ValueError):
             mapped_view(mapping, table)

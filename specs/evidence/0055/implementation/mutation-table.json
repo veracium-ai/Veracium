@@ -1,5 +1,5 @@
 {
- "body_sha256": "70f0ac0c8f8552a3610fe636dab50c82f0abe3582bf58282f27809d70044c5a8",
+ "body_sha256": "18452e3fd7cdff73ef7e6cae508c408046aa85fcf740c6efbfbfb3ca34545324",
  "controls": [
   {
    "anchor_counts": [
@@ -357,6 +357,7 @@
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r6:contributor.provenance.source_id:run]",
     "tests/test_0055_invariants.py::test_i16_composed_text_is_withheld_and_transitions_over_legacy_records_succeed",
     "tests/test_0055_invariants.py::test_i19_revoke_source_refuses_an_unknown_shape_before_any_digest",
+    "tests/test_0055_invariants.py::test_i1_no_secret_byte_survives_any_free_text_field[remember]",
     "tests/test_0055_invariants.py::test_i20_record_procedure_keeps_its_str_and_the_twin_reports",
     "tests/test_0055_invariants.py::test_i4_an_identifier_with_a_shape_refuses_whole_and_writes_nothing[confirm.correlation_id]",
     "tests/test_0055_invariants.py::test_i4_an_identifier_with_a_shape_refuses_whole_and_writes_nothing[confirm.source_id]",
@@ -374,6 +375,13 @@
     "tests/test_0055_invariants.py::test_i4_an_identifier_with_a_shape_refuses_whole_and_writes_nothing[remember.evidence_ref]",
     "tests/test_0055_invariants.py::test_i4_an_identifier_with_a_shape_refuses_whole_and_writes_nothing[remember.source_id]",
     "tests/test_0055_invariants.py::test_i4_an_identifier_with_a_shape_refuses_whole_and_writes_nothing[reply.correlation_id]",
+    "tests/test_0055_mask_sites.py::test_a_contested_line_masks_its_heading_and_its_members[member]",
+    "tests/test_0055_mask_sites.py::test_a_contested_line_masks_its_heading_and_its_members[subject]",
+    "tests/test_0055_mask_sites.py::test_a_contested_lines_relation_is_masked",
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[assertable-date]",
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[assertable-summary]",
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[fenced-date]",
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[fenced-summary]",
     "tests/test_0055_r4_closure.py::test_r4_01_a_non_str_value_is_admitted_no_further_than_a_str[confirm.correlation_id]",
     "tests/test_0055_r4_closure.py::test_r4_01_a_non_str_value_is_admitted_no_further_than_a_str[confirm.source_id]",
     "tests/test_0055_r4_closure.py::test_r4_01_a_non_str_value_is_admitted_no_further_than_a_str[correct.actor]",
@@ -424,7 +432,7 @@
     "tests/test_0055_r5_closure.py::test_r5_06_d3_returns_exact_strs",
     "tests/test_0055_r5_closure.py::test_r5_06_remember_fallback_summary_uses_the_screened_event_type"
    ],
-   "definition_sha256": "0baf7d8e9eff50415d0c0a50fe77eee88cf57901e26f866767f55ff4f1230701",
+   "definition_sha256": "cc06df2525a86ff57a2c18bfdf5c957f6a64d4984bca93e98eeb504ab5219f2e",
    "expected": "SURVIVED",
    "file": "src/veracium/__init__.py",
    "good": true,
@@ -443,6 +451,7 @@
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r6:contributor.provenance.source_id:run]",
     "tests/test_0055_invariants.py::test_i16_composed_text_is_withheld_and_transitions_over_legacy_records_succeed",
     "tests/test_0055_invariants.py::test_i19_revoke_source_refuses_an_unknown_shape_before_any_digest",
+    "tests/test_0055_invariants.py::test_i1_no_secret_byte_survives_any_free_text_field[remember]",
     "tests/test_0055_invariants.py::test_i20_record_procedure_keeps_its_str_and_the_twin_reports",
     "tests/test_0055_invariants.py::test_i4_an_identifier_with_a_shape_refuses_whole_and_writes_nothing[confirm.correlation_id]",
     "tests/test_0055_invariants.py::test_i4_an_identifier_with_a_shape_refuses_whole_and_writes_nothing[confirm.source_id]",
@@ -460,6 +469,13 @@
     "tests/test_0055_invariants.py::test_i4_an_identifier_with_a_shape_refuses_whole_and_writes_nothing[remember.evidence_ref]",
     "tests/test_0055_invariants.py::test_i4_an_identifier_with_a_shape_refuses_whole_and_writes_nothing[remember.source_id]",
     "tests/test_0055_invariants.py::test_i4_an_identifier_with_a_shape_refuses_whole_and_writes_nothing[reply.correlation_id]",
+    "tests/test_0055_mask_sites.py::test_a_contested_line_masks_its_heading_and_its_members[member]",
+    "tests/test_0055_mask_sites.py::test_a_contested_line_masks_its_heading_and_its_members[subject]",
+    "tests/test_0055_mask_sites.py::test_a_contested_lines_relation_is_masked",
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[assertable-date]",
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[assertable-summary]",
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[fenced-date]",
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[fenced-summary]",
     "tests/test_0055_r4_closure.py::test_r4_01_a_non_str_value_is_admitted_no_further_than_a_str[confirm.correlation_id]",
     "tests/test_0055_r4_closure.py::test_r4_01_a_non_str_value_is_admitted_no_further_than_a_str[confirm.source_id]",
     "tests/test_0055_r4_closure.py::test_r4_01_a_non_str_value_is_admitted_no_further_than_a_str[correct.actor]",
@@ -527,9 +543,10 @@
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[rP:the-provider-s-answer--its-retry-answer--and-the-provide:provider-answer]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[rP:the-provider-s-answer--its-retry-answer--and-the-provide:provider-error]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[rP:the-provider-s-answer--its-retry-answer--and-the-provide:provider-retry]",
-    "tests/test_0055_invariants.py::test_i19_the_diagnostics_digest_is_over_masked_provider_text"
+    "tests/test_0055_invariants.py::test_i19_the_diagnostics_digest_is_over_masked_provider_text",
+    "tests/test_0055_mask_sites.py::test_the_episode_the_model_wrote_is_masked_where_stored_and_returned"
    ],
-   "definition_sha256": "440c7d201a358abc155c29dd97c49642ceaba458b924f07244db74dbcc7d16de",
+   "definition_sha256": "b4fe863868555f8427c2d917bfc85a535e8f32b1475c9810cf044aa409214c47",
    "expected": "SURVIVED",
    "file": "src/veracium/ingest.py",
    "good": true,
@@ -543,7 +560,8 @@
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[rP:the-provider-s-answer--its-retry-answer--and-the-provide:provider-answer]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[rP:the-provider-s-answer--its-retry-answer--and-the-provide:provider-error]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[rP:the-provider-s-answer--its-retry-answer--and-the-provide:provider-retry]",
-    "tests/test_0055_invariants.py::test_i19_the_diagnostics_digest_is_over_masked_provider_text"
+    "tests/test_0055_invariants.py::test_i19_the_diagnostics_digest_is_over_masked_provider_text",
+    "tests/test_0055_mask_sites.py::test_the_episode_the_model_wrote_is_masked_where_stored_and_returned"
    ],
    "outcome": "SURVIVED",
    "what": "a comment edit in src/veracium/ingest.py: its mutants' cells must all pass"
@@ -557,6 +575,7 @@
    "cells_failed": [],
    "cells_passed": [
     "tests/test_0055_invariants.py::test_i6_plain_import_withholds_and_restore_refuses_unless_flagged",
+    "tests/test_0055_mask_sites.py::test_a_plain_import_stores_no_shaped_free_text_and_says_so",
     "tests/test_0055_r4_closure.py::test_r4_03_early_import_refusals_use_the_locator[duplicate-import-shaped]",
     "tests/test_0055_r4_closure.py::test_r4_03_early_import_refusals_use_the_locator[procedural-import-shaped]",
     "tests/test_0055_r5_closure.py::test_r5_01_a_shaped_key_in_every_dict_field_is_refused_at_import[plain-Edge-outcome_counts]",
@@ -564,7 +583,7 @@
     "tests/test_0055_r5_closure.py::test_r5_01_a_shaped_key_in_every_dict_field_is_refused_at_import[restore_withhold-Edge-outcome_counts]",
     "tests/test_0055_r5_closure.py::test_r5_02_an_ordinary_unknown_key_is_labelled_key_too"
    ],
-   "definition_sha256": "959dabbf4dd425a993e265bd85c72164d5f2df97f8ec568c696a21eaeae3c4fd",
+   "definition_sha256": "547e052836a8fb8fb93ca4d1ab0010b7d13c101cc8907e288ae5cba12a53ba81",
    "expected": "SURVIVED",
    "file": "src/veracium/portability.py",
    "good": true,
@@ -573,6 +592,7 @@
    "kill_kind": null,
    "named_cells": [
     "tests/test_0055_invariants.py::test_i6_plain_import_withholds_and_restore_refuses_unless_flagged",
+    "tests/test_0055_mask_sites.py::test_a_plain_import_stores_no_shaped_free_text_and_says_so",
     "tests/test_0055_r4_closure.py::test_r4_03_early_import_refusals_use_the_locator[duplicate-import-shaped]",
     "tests/test_0055_r4_closure.py::test_r4_03_early_import_refusals_use_the_locator[procedural-import-shaped]",
     "tests/test_0055_r5_closure.py::test_r5_01_a_shaped_key_in_every_dict_field_is_refused_at_import[plain-Edge-outcome_counts]",
@@ -591,9 +611,10 @@
    "cells_errored": [],
    "cells_failed": [],
    "cells_passed": [
-    "tests/test_0055_invariants.py::test_i7_no_legacy_credential_reaches_a_model_or_a_tool_result"
+    "tests/test_0055_invariants.py::test_i7_no_legacy_credential_reaches_a_model_or_a_tool_result",
+    "tests/test_0055_mask_sites.py::test_the_briefing_masks_a_recent_episode"
    ],
-   "definition_sha256": "5b360372b561ea0dced96d7d22258c79fb63c053dfe6e2e256573bc9901c7eb0",
+   "definition_sha256": "b18c2c61d14cf6e1b08c33cbcf5822bf98982b6d8a593cc6fb2ca4006b256ff0",
    "expected": "SURVIVED",
    "file": "src/veracium/proactive.py",
    "good": true,
@@ -601,7 +622,8 @@
    "import": "ok",
    "kill_kind": null,
    "named_cells": [
-    "tests/test_0055_invariants.py::test_i7_no_legacy_credential_reaches_a_model_or_a_tool_result"
+    "tests/test_0055_invariants.py::test_i7_no_legacy_credential_reaches_a_model_or_a_tool_result",
+    "tests/test_0055_mask_sites.py::test_the_briefing_masks_a_recent_episode"
    ],
    "outcome": "SURVIVED",
    "what": "a comment edit in src/veracium/proactive.py: its mutants' cells must all pass"
@@ -631,7 +653,14 @@
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r6:resolve_origin-contributor.provenance.origin--local:extra-6-origin-sourceless]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r7:contributor.provenance.evidence_ref:run]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r7:resolve_origin-contributor.provenance.origin--local:run]",
+    "tests/test_0055_invariants.py::test_i16_composed_text_is_withheld_and_transitions_over_legacy_records_succeed",
     "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[edge-reupsert]",
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[episode-kind]",
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[episode-retired]",
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[journal-reason]",
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[edge-reason]",
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[episode-kind]",
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[episode-retired]",
     "tests/test_0055_r4_closure.py::test_r4_04_a_shape_in_any_column_of_any_per_user_side_table_is_found",
     "tests/test_0055_r4_closure.py::test_r4_04_a_shape_in_any_field_of_a_record_or_its_journal_is_found[current-edge]",
     "tests/test_0055_r4_closure.py::test_r4_04_a_shape_in_any_field_of_a_record_or_its_journal_is_found[current-episode]",
@@ -648,7 +677,7 @@
     "tests/test_0055_r5_closure.py::test_r5_02_a_label_prints_a_declared_name_or_key[relation]",
     "tests/test_0055_r5_closure.py::test_r5_02_a_label_prints_a_declared_name_or_key[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]"
    ],
-   "definition_sha256": "a69e6481be154bf5d0dde6d56ecb748f15ec826282ac6adea527313c9f55e719",
+   "definition_sha256": "1b11299090189e391db9fe89433f786896ad86edf57eb52f5805b1665779fd0a",
    "expected": "SURVIVED",
    "file": "src/veracium/store/sqlite.py",
    "good": true,
@@ -673,7 +702,14 @@
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r6:resolve_origin-contributor.provenance.origin--local:extra-6-origin-sourceless]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r7:contributor.provenance.evidence_ref:run]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r7:resolve_origin-contributor.provenance.origin--local:run]",
+    "tests/test_0055_invariants.py::test_i16_composed_text_is_withheld_and_transitions_over_legacy_records_succeed",
     "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[edge-reupsert]",
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[episode-kind]",
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[episode-retired]",
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[journal-reason]",
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[edge-reason]",
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[episode-kind]",
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[episode-retired]",
     "tests/test_0055_r4_closure.py::test_r4_04_a_shape_in_any_column_of_any_per_user_side_table_is_found",
     "tests/test_0055_r4_closure.py::test_r4_04_a_shape_in_any_field_of_a_record_or_its_journal_is_found[current-edge]",
     "tests/test_0055_r4_closure.py::test_r4_04_a_shape_in_any_field_of_a_record_or_its_journal_is_found[current-episode]",
@@ -790,9 +826,10 @@
    "cells_errored": [],
    "cells_failed": [],
    "cells_passed": [
-    "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r1:prior_upserts[].note-[remember--procedure--absorption-on:run]"
+    "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r1:prior_upserts[].note-[remember--procedure--absorption-on:run]",
+    "tests/test_0055_mask_sites.py::test_each_renderer_masks_at_its_own_function"
    ],
-   "definition_sha256": "0f3002a0b260502227c8005b03b76095f2b15ceedbc5e5fc37a3b73969edf3f4",
+   "definition_sha256": "c95698803b4bbf6bde4cfa64aadedc9201634df5b429f72ae3a3b6471b59bcf3",
    "expected": "SURVIVED",
    "file": "src/veracium/graph.py",
    "good": true,
@@ -800,7 +837,8 @@
    "import": "ok",
    "kill_kind": null,
    "named_cells": [
-    "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r1:prior_upserts[].note-[remember--procedure--absorption-on:run]"
+    "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r1:prior_upserts[].note-[remember--procedure--absorption-on:run]",
+    "tests/test_0055_mask_sites.py::test_each_renderer_masks_at_its_own_function"
    ],
    "outcome": "SURVIVED",
    "what": "a comment edit in src/veracium/graph.py: its mutants' cells must all pass"
@@ -931,6 +969,8 @@
    "cells_errored": [],
    "cells_failed": [],
    "cells_passed": [
+    "tests/test_0055_mask_sites.py::test_the_compile_prompt_masks_an_episode[summary]",
+    "tests/test_0055_mask_sites.py::test_the_compiled_wiki_masks_what_the_model_wrote",
     "tests/test_0055_r4_closure.py::test_r4_02_a_fresh_cached_body_is_masked_on_every_served_read[library-legacy-shaped]",
     "tests/test_0055_r4_closure.py::test_r4_02_the_provider_free_reader_of_a_fresh_cache_is_masked[legacy-shaped]",
     "tests/test_0055_r4_closure.py::test_r5_a_legacy_episode_date_reaches_no_model_and_no_result[answer-dated]",
@@ -939,7 +979,7 @@
     "tests/test_0055_r4_closure.py::test_r5_a_legacy_episode_date_reaches_no_model_and_no_result[recall-dated]",
     "tests/test_0055_r4_closure.py::test_r5_a_legacy_episode_date_reaches_no_model_and_no_result[wiki-compile-dated]"
    ],
-   "definition_sha256": "1ebb730fb06489350d915b5b503f4da91e95a43bc00e33d059361ee3df03d291",
+   "definition_sha256": "f3ac93d8ff27a8d3f3f5f95817d8b3520de74a1068f24396d31853c5297ab6a2",
    "expected": "SURVIVED",
    "file": "src/veracium/compile.py",
    "good": true,
@@ -947,6 +987,8 @@
    "import": "ok",
    "kill_kind": null,
    "named_cells": [
+    "tests/test_0055_mask_sites.py::test_the_compile_prompt_masks_an_episode[summary]",
+    "tests/test_0055_mask_sites.py::test_the_compiled_wiki_masks_what_the_model_wrote",
     "tests/test_0055_r4_closure.py::test_r4_02_a_fresh_cached_body_is_masked_on_every_served_read[library-legacy-shaped]",
     "tests/test_0055_r4_closure.py::test_r4_02_the_provider_free_reader_of_a_fresh_cache_is_masked[legacy-shaped]",
     "tests/test_0055_r4_closure.py::test_r5_a_legacy_episode_date_reaches_no_model_and_no_result[answer-dated]",
@@ -989,6 +1031,8 @@
    "cells_errored": [],
    "cells_failed": [],
    "cells_passed": [
+    "tests/test_0055_invariants.py::test_i17_the_diagnostics_log_is_masked",
+    "tests/test_0055_mask_sites.py::test_the_diagnostics_log_masks_a_degradation_and_a_short_tail",
     "tests/test_0055_r4_closure.py::test_r4_06_a_cut_never_sends_the_unscreened_rest_of_a_value[labelled-value]",
     "tests/test_0055_r4_closure.py::test_r4_06_a_cut_never_sends_the_unscreened_rest_of_a_value[structural-body]",
     "tests/test_0055_r4_closure.py::test_r4_06_a_cut_never_sends_the_unscreened_rest_of_a_value[structural-prefix]",
@@ -1003,7 +1047,7 @@
     "tests/test_0055_r5_closure.py::test_s2_1_a_window_starting_anywhere_in_a_begin_line_withholds_the_body[1]",
     "tests/test_0055_r5_closure.py::test_s2_1_a_window_starting_anywhere_in_an_end_line_sends_what_follows[1]"
    ],
-   "definition_sha256": "5484c6d4eea7dba73c993c9df2ee59faeb121196816f8e43ceece7d3994c4144",
+   "definition_sha256": "b4092d66f0ddbca7770afb9eb80ea78a1404c024916bcc6deea63846ebbfc5dc",
    "expected": "SURVIVED",
    "file": "src/veracium/diagnostics.py",
    "good": true,
@@ -1011,6 +1055,8 @@
    "import": "ok",
    "kill_kind": null,
    "named_cells": [
+    "tests/test_0055_invariants.py::test_i17_the_diagnostics_log_is_masked",
+    "tests/test_0055_mask_sites.py::test_the_diagnostics_log_masks_a_degradation_and_a_short_tail",
     "tests/test_0055_r4_closure.py::test_r4_06_a_cut_never_sends_the_unscreened_rest_of_a_value[labelled-value]",
     "tests/test_0055_r4_closure.py::test_r4_06_a_cut_never_sends_the_unscreened_rest_of_a_value[structural-body]",
     "tests/test_0055_r4_closure.py::test_r4_06_a_cut_never_sends_the_unscreened_rest_of_a_value[structural-prefix]",
@@ -1059,10 +1105,22 @@
    "cells_errored": [],
    "cells_failed": [],
    "cells_passed": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[absorbed]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[absorbed_into]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[confirmations]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[edge]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[events]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[notes]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[outcomes]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[predecessor]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[receipt]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[refusals]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[replies]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[successors]",
     "tests/test_0055_r4_closure.py::test_r5_why_prints_no_legacy_dict_key_and_no_unmasked_find_field[find-json]",
     "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout"
    ],
-   "definition_sha256": "3687f437aa3efada7ea756651bc3830b11eadf5ac6ec92228e3f1eb9df0a507e",
+   "definition_sha256": "5a4a49af0184f72332e74c9b3fff3d4d5f59629d29234d0e3ceb08a02f5ead3a",
    "expected": "SURVIVED",
    "file": "src/veracium/why.py",
    "good": true,
@@ -1070,6 +1128,18 @@
    "import": "ok",
    "kill_kind": null,
    "named_cells": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[absorbed]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[absorbed_into]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[confirmations]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[edge]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[events]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[notes]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[outcomes]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[predecessor]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[receipt]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[refusals]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[replies]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[successors]",
     "tests/test_0055_r4_closure.py::test_r5_why_prints_no_legacy_dict_key_and_no_unmasked_find_field[find-json]",
     "tests/test_0055_r7_closure.py::test_the_cli_sweep_echoes_no_argument_on_stderr_and_only_declared_results_on_stdout"
    ],
@@ -1156,6 +1226,75 @@
    ],
    "outcome": "SURVIVED",
    "what": "a comment edit in src/veracium/lifecycle.py: its mutants' cells must all pass"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {},
+   "cells_errored": [],
+   "cells_failed": [],
+   "cells_passed": [
+    "tests/test_0055_mask_sites.py::test_each_renderer_masks_at_its_own_function"
+   ],
+   "definition_sha256": "aa6dc0abc44f859cf0bd0419e1e11d43d5487c7b82051d6b503345aa6be4ca89",
+   "expected": "SURVIVED",
+   "file": "src/veracium/asof/resolve.py",
+   "good": true,
+   "id": "NOOP-resolve",
+   "import": "ok",
+   "kill_kind": null,
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_each_renderer_masks_at_its_own_function"
+   ],
+   "outcome": "SURVIVED",
+   "what": "a comment edit in src/veracium/asof/resolve.py: its mutants' cells must all pass"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {},
+   "cells_errored": [],
+   "cells_failed": [],
+   "cells_passed": [
+    "tests/test_0055_mask_sites.py::test_a_line_is_masked_before_it_is_cut"
+   ],
+   "definition_sha256": "8cb5428227d97c7b01fe164d63bd4dfdafba354ef2dd4823c5cd7c58a59c0fb2",
+   "expected": "SURVIVED",
+   "file": "src/veracium/budgets.py",
+   "good": true,
+   "id": "NOOP-budgets",
+   "import": "ok",
+   "kill_kind": null,
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_a_line_is_masked_before_it_is_cut"
+   ],
+   "outcome": "SURVIVED",
+   "what": "a comment edit in src/veracium/budgets.py: its mutants' cells must all pass"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {},
+   "cells_errored": [],
+   "cells_failed": [],
+   "cells_passed": [
+    "tests/test_0055_mask_sites.py::test_describe_procedures_masks_the_summary_and_the_attribution"
+   ],
+   "definition_sha256": "b2254d66b7f342574b6fcb8d1f0798ff33576babcd135c223a4c4812756264eb",
+   "expected": "SURVIVED",
+   "file": "src/veracium/procedures.py",
+   "good": true,
+   "id": "NOOP-procedures",
+   "import": "ok",
+   "kill_kind": null,
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_describe_procedures_masks_the_summary_and_the_attribution"
+   ],
+   "outcome": "SURVIVED",
+   "what": "a comment edit in src/veracium/procedures.py: its mutants' cells must all pass"
   },
   {
    "anchor_counts": [
@@ -1615,8 +1754,12 @@
     "tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[labelled]",
     "tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode[structural]",
     "tests/test_0055_invariants.py::test_i17_served_and_cli_errors_never_echo_the_argument",
+    "tests/test_0055_invariants.py::test_i17_the_diagnostics_log_is_masked",
     "tests/test_0055_invariants.py::test_i18_redact_removes_what_0041_can_and_reports_the_residual",
     "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[edge-reupsert]",
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[episode-kind]",
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[episode-retired]",
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[journal-reason]",
     "tests/test_0055_invariants.py::test_i19_revoke_source_refuses_an_unknown_shape_before_any_digest",
     "tests/test_0055_invariants.py::test_i19_the_diagnostics_digest_is_over_masked_provider_text",
     "tests/test_0055_invariants.py::test_i19_the_embedding_digest_and_input_are_masked",
@@ -1649,6 +1792,37 @@
     "tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider[structural]",
     "tests/test_0055_invariants.py::test_i7_no_legacy_credential_reaches_a_model_or_a_tool_result",
     "tests/test_0055_invariants.py::test_i8_every_sink_holds_only_field_names_class_names_and_exact_counts",
+    "tests/test_0055_mask_sites.py::test_a_contested_line_masks_its_heading_and_its_members[member]",
+    "tests/test_0055_mask_sites.py::test_a_contested_line_masks_its_heading_and_its_members[subject]",
+    "tests/test_0055_mask_sites.py::test_a_contested_lines_relation_is_masked",
+    "tests/test_0055_mask_sites.py::test_a_line_is_masked_before_it_is_cut",
+    "tests/test_0055_mask_sites.py::test_a_plain_import_stores_no_shaped_free_text_and_says_so",
+    "tests/test_0055_mask_sites.py::test_describe_procedures_masks_the_summary_and_the_attribution",
+    "tests/test_0055_mask_sites.py::test_each_renderer_masks_at_its_own_function",
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[assertable-date]",
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[assertable-summary]",
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[fenced-date]",
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[fenced-summary]",
+    "tests/test_0055_mask_sites.py::test_the_briefing_masks_a_recent_episode",
+    "tests/test_0055_mask_sites.py::test_the_compile_prompt_masks_an_episode[summary]",
+    "tests/test_0055_mask_sites.py::test_the_compiled_wiki_masks_what_the_model_wrote",
+    "tests/test_0055_mask_sites.py::test_the_diagnostics_log_masks_a_degradation_and_a_short_tail",
+    "tests/test_0055_mask_sites.py::test_the_episode_the_model_wrote_is_masked_where_stored_and_returned",
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[edge-reason]",
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[episode-kind]",
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[episode-retired]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[absorbed]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[absorbed_into]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[confirmations]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[edge]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[events]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[notes]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[outcomes]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[predecessor]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[receipt]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[refusals]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[replies]",
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[successors]",
     "tests/test_0055_r10_closure.py::test_each_damaged_row_or_record_is_refused_for_its_own_reason[ceiling_raised]",
     "tests/test_0055_r10_closure.py::test_each_damaged_row_or_record_is_refused_for_its_own_reason[duplicate_case]",
     "tests/test_0055_r10_closure.py::test_each_damaged_row_or_record_is_refused_for_its_own_reason[extra_case]",
@@ -2019,45 +2193,48 @@
   },
   "clean": {
    "first": {
-    "of": 497,
+    "of": 532,
     "ok": true,
-    "passed": 497
+    "passed": 532
    },
    "last": {
-    "of": 497,
+    "of": 532,
     "ok": true,
-    "passed": 497
+    "passed": 532
    }
   },
-  "commit": "fb4e9947916a3743ebf0f6c35599ab5a382b84f4",
+  "commit": "486294cb5841b4a5397f0f64dba4dc1e2ee941f9",
   "control_definitions": {
    "CTRL-unrelated-TypeError": "4bc52fe175fdb83190ec0e33c03fc45e592cba38e3c4e5be1692e62954ccfc48",
-   "NOOP-__init__": "0baf7d8e9eff50415d0c0a50fe77eee88cf57901e26f866767f55ff4f1230701",
+   "NOOP-__init__": "cc06df2525a86ff57a2c18bfdf5c957f6a64d4984bca93e98eeb504ab5219f2e",
    "NOOP-_surface": "3326f106585a115b3ef6689210c5dea0775667a7cd2dfc190068e5f961f2e0ec",
    "NOOP-branch_witnesses": "3eab4fe54835f8ac2a705ebdb0dbbe12cbc288ad860f11f797c4bc285bdc302a",
+   "NOOP-budgets": "8cb5428227d97c7b01fe164d63bd4dfdafba354ef2dd4823c5cd7c58a59c0fb2",
    "NOOP-cli": "ede7c6d509685a2db1de200bd7460ad9f62eb4df4d8c58b43e40aa92caa8b0e2",
-   "NOOP-compile": "1ebb730fb06489350d915b5b503f4da91e95a43bc00e33d059361ee3df03d291",
+   "NOOP-compile": "f3ac93d8ff27a8d3f3f5f95817d8b3520de74a1068f24396d31853c5297ab6a2",
    "NOOP-credential_finder": "bea7ced18273b53eb3af17b790a4f479802c5081753f58b56332c80a481e6c4e",
    "NOOP-credentials": "8abe64754bd79d3150fa71429b9f48ace7a846b7e73242747a04cd50b07cc71a",
-   "NOOP-diagnostics": "5484c6d4eea7dba73c993c9df2ee59faeb121196816f8e43ceece7d3994c4144",
-   "NOOP-graph": "0f3002a0b260502227c8005b03b76095f2b15ceedbc5e5fc37a3b73969edf3f4",
+   "NOOP-diagnostics": "b4092d66f0ddbca7770afb9eb80ea78a1404c024916bcc6deea63846ebbfc5dc",
+   "NOOP-graph": "c95698803b4bbf6bde4cfa64aadedc9201634df5b429f72ae3a3b6471b59bcf3",
    "NOOP-i9_from_ci": "9a8f25a9c58eec9d759bc9e66fc8836cf04c91527c607d09f2f4c38763e05a9d",
    "NOOP-i9_label_evidence": "8e74acfafe274731381f03aefde8ffe051b8fbfc00762346019d0aec45e64257",
-   "NOOP-ingest": "440c7d201a358abc155c29dd97c49642ceaba458b924f07244db74dbcc7d16de",
+   "NOOP-ingest": "b4fe863868555f8427c2d917bfc85a535e8f32b1475c9810cf044aa409214c47",
    "NOOP-introspect": "d689c0441de3c1733208db1d666619404a29d5a10a67bcbbb8c029aac71cf383",
    "NOOP-lifecycle": "3f47dfe6da5b0a851a1449e4d2ca9d52d7caf24fbe6c39dc2f828a328fdabe42",
    "NOOP-mcp_server": "96b241ff963337f887251e12c9c2493091619af88106607be3f21e5e9a45784d",
-   "NOOP-portability": "959dabbf4dd425a993e265bd85c72164d5f2df97f8ec568c696a21eaeae3c4fd",
-   "NOOP-proactive": "5b360372b561ea0dced96d7d22258c79fb63c053dfe6e2e256573bc9901c7eb0",
+   "NOOP-portability": "547e052836a8fb8fb93ca4d1ab0010b7d13c101cc8907e288ae5cba12a53ba81",
+   "NOOP-proactive": "b18c2c61d14cf6e1b08c33cbcf5822bf98982b6d8a593cc6fb2ca4006b256ff0",
+   "NOOP-procedures": "b2254d66b7f342574b6fcb8d1f0798ff33576babcd135c223a4c4812756264eb",
+   "NOOP-resolve": "aa6dc0abc44f859cf0bd0419e1e11d43d5487c7b82051d6b503345aa6be4ca89",
    "NOOP-semantic": "37f606ac9feda6c09de11c617eaf2829764701dc237a2d21e9ddeca517a0abce",
    "NOOP-shifted_clock": "841e2825cde07a8caea3cdfbc0903d0b72a017df9ac393d3db200aed313d25c9",
-   "NOOP-sqlite": "a69e6481be154bf5d0dde6d56ecb748f15ec826282ac6adea527313c9f55e719",
+   "NOOP-sqlite": "1b11299090189e391db9fe89433f786896ad86edf57eb52f5805b1665779fd0a",
    "NOOP-test_0055_invariants": "e2f9b05ed60e224bb57806a90d67ac52de4761a570929c3ca82946adde9ae1ec",
    "NOOP-test_0055_r5_closure": "1d75e805c9a80dec1d098a2c36e11fbcfb0597ee6574d07084293663eed5e7a2",
    "NOOP-test_0055_r7_closure": "99dd49d909428c06c1ea29370d675e64b4b08270dca74c0f4a5d39f16b19d6e5",
    "NOOP-test_0055_reviewer_obligations": "b39024d833504f6c127103412a38b9e3102956b68393932de59a343adb6e0c21",
    "NOOP-trust_tools": "be12cd561afe27965a4c83a6eacee75fd3042fc80a1c9cc446aa83e26c0884c0",
-   "NOOP-why": "3687f437aa3efada7ea756651bc3830b11eadf5ac6ec92228e3f1eb9df0a507e"
+   "NOOP-why": "5a4a49af0184f72332e74c9b3fff3d4d5f59629d29234d0e3ceb08a02f5ead3a"
   },
   "definitions": {
    "A1-pool-key-undeclared": "24e740977043f9b4e5d911e17698df330322ae0a3573f1663b620fabb9c3fa51",
@@ -2089,6 +2266,49 @@
    "I7-embedder-sees-raw-text": "8e72cece1c073a45839f43afbfb9dbfd59d2dbb3c31c558abc562ca705fd2139",
    "I7-proactive-path-unmasked": "44fd379e6a9e669a47041a06a76dec0ff863bf3e8cd44d5c9f487a06527887b9",
    "I8-formatter-echoes-the-message": "8ff0f7b1b4591866c556eef7592e64f9d9afa02f8c02ae7fdaf7bdada2f028af",
+   "M-asof-line": "c9a2fc3f5d91a4ab850a68bb130cafd696b611b945b17a2af42d63da233cc8e7",
+   "M-briefing-episode": "58c09f7d727b877d552d1c3bbc8a3bb082b4854dd4ad8cb4295783ab77d81b7a",
+   "M-compile-prompt-summary": "1f0221d0b54b4afe86d2604d2b44f0f20c1ddd2f6e6b8d549b810f2d8e9d7b45",
+   "M-compiled-body": "b60d7bd64316b85214e8fb4484e3d6a4606ae9c2c462de19d394fb2c49b00c45",
+   "M-contested-heading-relation": "aaca4bc36dbec581d3e725d3cc22af8be1f5a201a4f07f0a9573f3282b6f0af3",
+   "M-contested-heading-subject": "c11c57c0791f4aaafb9e7c374776cc83fc7b87896ad7b674340d10f87cec2ba6",
+   "M-contested-member": "70a8d13851dcab486fe2ff1401a98ff6c4c6646dc65a195d04507c3cf0e3ccac",
+   "M-diagnostics-degrade": "cf05e4452d3825e18582f76633d2167c69d4ca52a6899565fe1d0eb3a6d1affe",
+   "M-diagnostics-error": "dbd8bb3b58a1827960355a058d7cb84f289f6315ab5e5c21e303a5946138e723",
+   "M-diagnostics-tail-long": "28fd649fc279c2b4c58eb33e4a25466f70b99398ca253de285638773a4f9656b",
+   "M-diagnostics-tail-short": "25b1bcea8178d2771c999894e51d2421d7ace0f283b563fdab8a8cd95df9aa13",
+   "M-import-commit-edge-reason": "80ae26a34ed6ee38488240c77c742440d0b9273d5fedc827ccd610d2097234c6",
+   "M-import-commit-episode-kind": "95f6c2657019c7f4b5fe17a0284bd22a8fbf7a430fe2065a192a27147a29e826",
+   "M-import-commit-episode-retired": "833295fc6231751c8279dbd7c4858b4d7706183be5414692f958e422cbcf63f2",
+   "M-import-free-text": "a60f1773049a2d0b336246f8d166cb34275a2ffc755a5f918f1e2c89fd1ede20",
+   "M-ingress-caller-text": "386b99922783e580e1187cd5667906ed5abe8a9b54024dfdc600f15e96a03ef5",
+   "M-mask-before-clamp": "bb413575876a60e141e053e70e52d14a1f672a222adae0caf0659558a7e938ec",
+   "M-model-episode": "a966e6aa41615d978fb7c7c55feb71596a2b129f05e2ca6ac07ad943675060c6",
+   "M-procedure-attribution": "bb7a857944e1c8e5e5e87c685435590b863ee59152f1838a2641be3660ae00fe",
+   "M-procedure-summary": "e8b47c67ed9401ba8164c38a500b58da81aa8842cbb64d38a2197dc387c194d1",
+   "M-recall-episode-date-assertable": "1a6a75137da421bde1536312befc90223bcdb329246d27e0bd6a402a520d9fbe",
+   "M-recall-episode-date-fenced": "3887cb3992eb406568f530dda704bb981c4ec476140f309ef8c4ffc9a1ad9970",
+   "M-recall-episode-summary-assertable": "79e7566dbddc9135d0bc95994e8079ebdf937293c6de1570fbe8d19cc0e1911c",
+   "M-recall-episode-summary-fenced": "881a7f5e7449969aa744c58a837803ab7f7396ed5d2ebf52437381e7dba4bf67",
+   "M-render-edges": "b0bd2b80ab6b4a08fac59bcc040b777265f667c8d9698c7295f85f763942e081",
+   "M-served-key": "af08b32ce6963e5851ea1eb0a9d3554c84a5c253b16dc83b87097a71ebad6327",
+   "M-store-confirm-episode": "ac1123787494c564e2ba269ecfb211b5b4a565cf34f8d5f14d405f097cba0d7f",
+   "M-store-episode-kind": "289340d34e850cb343e4eb60b352ecb278a4c2de673d52a1b72e71cc4a594473",
+   "M-store-episode-retired": "3f6a1e344cff68ab51cc3606d4e0307a5dadc2c02a46643ed7ed63d5406b7a93",
+   "M-store-journal-reason": "c22a567dc97408520df197ed9b027c6dcf2fda355f3202ee72fe7639fe6f425e",
+   "M-subject-span": "03311d8cf80f03dd320e93a5cad1f6aa1ed6a43b79def648926da846d86a15c5",
+   "M-why-absorbed": "221d46f54fa1ba6ffe6217dc5268e77fd855c3cccac24661864b7584be82715a",
+   "M-why-absorbed_into": "02ffd53ba75d5ccdecd69d6a95c58c9617bcfdaac9e42767403da482836c1248",
+   "M-why-confirmations": "a6ca0c686ae6e8e2381b86ea2ec02b18d5f17c9ef655d38f9540711bdf2e23d5",
+   "M-why-edge": "2f8a110e56bc977e5c0f944ac96ea66f0ea444a568f96bfa1b08c23ca791e9bc",
+   "M-why-events": "7e4a29b57d53fdaa3c2eb46454c8e24c763a2d47d9228a1ac8a189d50a16181f",
+   "M-why-notes": "227628d68b88483d58eb91ffd339986718b2bc533bf0092d53e76bcc5f76f84a",
+   "M-why-outcomes": "2146a44a86b4896615dcad5230163175c60f1fe33d8fb3760b48f8588f6a1d5a",
+   "M-why-predecessor": "16a86e91134ef72090600a753a1bbb99c8c6c89bb5a716853d21377c0e4ce942",
+   "M-why-receipt": "3b6ce67525c75bf44eb2fda802fca9299c472eb8506653929fd68974547a2ab3",
+   "M-why-refusals": "adb6d67ae22f1aaf66d915608c0de8ac172ca52be079c4408512a8b5f95b5772",
+   "M-why-replies": "0a2ea8d3993ec9e0ba1c2f38581b643a249823cec9af23f9223a202e9aa7ae74",
+   "M-why-successors": "d04ddbbd58c0abb25ddf5e6cb894bdf16f4ab48a5f8b6fa4afc73dfb0eb6cdd2",
    "R10-01-ci-ceiling-unchecked": "96c0f152e205bb07221a7e4b1f3cb469d4ced1b774071ba21b575a5b81048a98",
    "R10-01-ci-constants-unchecked": "21513db275ac67510bd7624651678d36306dddf99f4f442741a744b1377e3150",
    "R10-01-ci-duplicate-row-accepted": "54a7964d978d1e361e8da2b415dcfaa695c8ab3aaa15c43829461fe1220ad04e",
@@ -2264,12 +2484,14 @@
    "specs/evidence/0055/i9_from_ci.py": "e7cef5de65b375cface636fc5eeb642dff0b6c909fd2ab9e86ac5a264cb9bb19",
    "specs/evidence/0055/i9_label_evidence.json": "57868d2de378694d48c5eebc6892135b905a9da5ebfe815554310ac437413e0d",
    "specs/evidence/0055/i9_label_evidence.py": "0ae0561a6237ce93673eb6598805775c5b36f2f9c3f3b407bdd2d14d20a5e593",
-   "specs/evidence/0055/implementation_mutants.py": "db8ef2cb00c299f3ebf83a087ad6e4ad5b948c28dd5cbf61e9fdc07e63d67e85",
+   "specs/evidence/0055/implementation_mutants.py": "59b1f6ec9f9e76adabb2cfb824e6e3ff1f90c78ae724fe96988f11bd7ae447ba",
    "specs/evidence/0055/vectors.py": "a773cb2cc8f5f9a0ef01c8a8b872e3097b77cf49efe247ee749ec084b4af41d7",
    "specs/evidence/mutation_kinds.py": "46d4802f8ef82e797fa285dab7afde3581db230761c5377c826ce6cdc275c8ad",
    "specs/evidence/mutation_protocol.py": "20af47bfe846aa44b81ee0b52b2c899dc7648664c6a5c0ea8e60ecf2c184f5f4",
    "src/veracium/__init__.py": "34b2f74dd1b25c472aadec09234fea462fded60d03213c066746e74716fb37a3",
    "src/veracium/adapters/_surface.py": "0c2918da9c4f9798eb17497d5ecfaf0834bc075d118db67145d3f179a30feaa0",
+   "src/veracium/asof/resolve.py": "fdd1000107f21f819ca00a281db25080931be824f8591f55226ee0017df4e4a1",
+   "src/veracium/budgets.py": "0210ea49f9958c74c54fe15954f425eabd4b2450daa68b8e817395efdf5bbc34",
    "src/veracium/cli.py": "d564158570315d8b20aa3db792e3c695321e710e95516b4d1c22a8f14f72c0b7",
    "src/veracium/compile.py": "5167e3cdf499c50486db803827870a7420a528c9273a31bf9ead708f34dae465",
    "src/veracium/credential_finder.py": "bcb5ed255e30f65edfa4ad532c306ac98723bf8f994aba009cb27b18323f311c",
@@ -2282,6 +2504,7 @@
    "src/veracium/mcp_server.py": "5499f4f3b5541b16d9218ffea61cc370707b3dddc13d660b2fe675ff796ad5f4",
    "src/veracium/portability.py": "90f8fa23dd2366361a0b6938b677bf6beca18fa5090fdc3c0efb359028e93eec",
    "src/veracium/proactive.py": "c0acf48b4db357664b33165dd2e368b83bd3aeec660c2f1badbf0117d5fd40e2",
+   "src/veracium/procedures.py": "c552553899900b120eef890841cc9321b5bbb18ac808a76c2ea32c4b8f89d538",
    "src/veracium/semantic.py": "8dec10f2ce279e035d5d52bd2cf290267917a6799056133cc8bca8de5cc33da4",
    "src/veracium/store/sqlite.py": "eede38244430f528ca15fa624effd544ebc5f5001c7964ee14d64542bdc91fb3",
    "src/veracium/trust_tools.py": "0d1ce3d5742fb4d7def4f6d41c0a0496074d7c830cf97f46bcdf19150321ec37",
@@ -2290,6 +2513,7 @@
    "tests/test_0055_branch_witnesses.py": "94739a902c8190afab28726e4709289db2a79c812983ec58b60ae4d456c1e4f8",
    "tests/test_0055_i19_digest_sweep.py": "70abba89eb18ee40985905e31e30dfa64b7aca882f4a7d3b66b180023258415a",
    "tests/test_0055_invariants.py": "7a669d81497eeead5d940e8c0201f1572a87beec25e34cd8eab473a13e00b027",
+   "tests/test_0055_mask_sites.py": "b1f9ec3a0446d1a56c1387e4e2213b3fcf27bdaa85f0e2926e871b3891c39d83",
    "tests/test_0055_r10_closure.py": "87ef54b193d2023c320de2a7bfbabf836e991c202eefe7ab6efb06b405e2a62c",
    "tests/test_0055_r11_closure.py": "7b0b0e36dfdf8339a55419ed654316d15fe33e958f833a7ce33e787e95ea1242",
    "tests/test_0055_r4_closure.py": "796c14467ff8fa8ebf81c54eaf56146e038e4b298948239a0a5f2d48bece90bb",
@@ -2352,7 +2576,6 @@
   "tracked_changes": [
    "specs/evidence/0055/implementation/finding-map.json",
    "specs/evidence/0055/implementation_mutants.py",
-   "tests/test_0055_invariants.py",
    "tests/test_closure_mutants.py"
   ]
  },
@@ -2412,7 +2635,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "10 failed in 1.06s",
+   "pytest": "10 failed in 1.42s",
    "reason": null,
    "reason_seen": null,
    "what": "mask() makes one pass and returns, inert or not (I3: a single-pass mask, C5/C6) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2454,7 +2677,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 0.61s",
+   "pytest": "4 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "the bound's fallback returns the partly masked text instead of withholding the value (I3, D4) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2502,7 +2725,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 0.77s",
+   "pytest": "6 failed in 0.98s",
    "reason": null,
    "reason_seen": null,
    "what": "the labelled rule's stop list removed, so a stop word after a label is withheld (I2, K6)"
@@ -2607,7 +2830,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "25 failed in 4.20s",
+   "pytest": "25 failed in 5.89s",
    "reason": null,
    "reason_seen": null,
    "what": "an identifier argument with a shape passes the ingress screen instead of refusing the call (I4) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2646,7 +2869,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.36s",
+   "pytest": "3 failed in 2.03s",
    "reason": null,
    "reason_seen": null,
    "what": "the extractor's triples are written without the model-output screen (I5) [measured: 1 more cell(s) fail by a crash, not named]"
@@ -2679,7 +2902,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.82s",
+   "pytest": "1 failed in 1.05s",
    "reason": null,
    "reason_seen": null,
    "what": "a restore whose free text carries shapes masks it without withhold_credentials=True (I6)"
@@ -2712,7 +2935,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.64s",
+   "pytest": "1 failed in 1.05s",
    "reason": null,
    "reason_seen": null,
    "what": "the no-query (proactive) read path left unmasked (I7: one read path left unmasked)"
@@ -2745,7 +2968,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.10s",
+   "pytest": "1 failed in 1.39s",
    "reason": null,
    "reason_seen": null,
    "what": "the one outward formatter returns the exception's own message, which may echo the input (I8, I17)"
@@ -2787,7 +3010,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.89s",
+   "pytest": "4 failed in 1.98s",
    "reason": null,
    "reason_seen": null,
    "what": "answer_len/answer_sha16 (and the provider-error digest) over the raw provider text (I12, I19 row P)"
@@ -2868,7 +3091,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "17 failed in 6.60s",
+   "pytest": "17 failed in 6.16s",
    "reason": null,
    "reason_seen": null,
    "what": "the store guard screens every PRESENT string, not the introduced ones (I13: dispute of a legacy row fails) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2901,7 +3124,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.46s",
+   "pytest": "1 failed in 1.22s",
    "reason": null,
    "reason_seen": null,
    "what": "remember_impl strips provenance_raises_discarded without recording it to the AuditLog (I15)"
@@ -2934,7 +3157,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.36s",
+   "pytest": "1 failed in 1.14s",
    "reason": null,
    "reason_seen": null,
    "what": "the absorption's rewritten note (composed from the stored note) written unmasked (I16 rule 1)"
@@ -2967,7 +3190,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.20s",
+   "pytest": "1 failed in 1.60s",
    "reason": null,
    "reason_seen": null,
    "what": "an exception escaping a served MCP tool reaches the SDK with its own message (I17 E1)"
@@ -3000,7 +3223,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.14s",
+   "pytest": "1 failed in 1.59s",
    "reason": null,
    "reason_seen": null,
    "what": "the served argument models echo input_value= in validation errors (I17 E2)"
@@ -3033,7 +3256,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.16s",
+   "pytest": "1 failed in 1.09s",
    "reason": null,
    "reason_seen": null,
    "what": "`veracium credentials redact` trusts the 0041 receipt instead of re-scanning (I18)"
@@ -3126,7 +3349,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "21 failed in 6.02s",
+   "pytest": "21 failed in 5.19s",
    "reason": null,
    "reason_seen": null,
    "what": "content_digest over raw legacy text (I19, census F row 13 / map rows 28-31; W4)"
@@ -3162,7 +3385,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.12s",
+   "pytest": "2 failed in 0.88s",
    "reason": null,
    "reason_seen": null,
    "what": "embedded_text, the embedder's input, over raw legacy text (I7, the embedder egress)"
@@ -3195,7 +3418,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.91s",
+   "pytest": "1 failed in 0.88s",
    "reason": null,
    "reason_seen": null,
    "what": "dispute composes its episode from the stored record unmasked: the legacy value reappears in a new row (I16 rule 1, R1-01)"
@@ -3228,7 +3451,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.02s",
+   "pytest": "1 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "record_outcome composes its episode from the stored record unmasked: the legacy value reappears in a new row (I16 rule 1, R1-01)"
@@ -3261,7 +3484,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.04s",
+   "pytest": "1 failed in 0.81s",
    "reason": null,
    "reason_seen": null,
    "what": "correct composes its episode from the stored record unmasked: the legacy value reappears in a new row (I16 rule 1, R1-01)"
@@ -3297,7 +3520,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.31s",
+   "pytest": "2 failed in 0.97s",
    "reason": null,
    "reason_seen": null,
    "what": "consolidation stores the model's draft summary unmasked: a legacy value the model repeats reappears in the new episode (I16, R1-01)"
@@ -3333,7 +3556,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.78s",
+   "pytest": "2 failed in 0.94s",
    "reason": null,
    "reason_seen": null,
    "what": "consolidation lists the stored summaries unmasked in its prompt: a legacy value goes to the provider (I7, R1-01)"
@@ -3369,7 +3592,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.01s",
+   "pytest": "2 failed in 1.34s",
    "reason": null,
    "reason_seen": null,
    "what": "correct copies the prior's note into the plan unmasked, so plan_correction hashes it (I19, W5) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -3402,7 +3625,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.66s",
+   "pytest": "1 failed in 0.72s",
    "reason": null,
    "reason_seen": null,
    "what": "revoke_source's reason check moved after the identity digest (I19, D3's order)"
@@ -3435,7 +3658,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.65s",
+   "pytest": "1 failed in 0.85s",
    "reason": null,
    "reason_seen": null,
    "what": "D3 accepts an unknown credential-shaped source and digests it (I19: an unknown shape refuses first)"
@@ -3468,7 +3691,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.70s",
+   "pytest": "1 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "the served record_procedure drops the report the twin returns (I20)"
@@ -3501,7 +3724,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.63s",
+   "pytest": "1 failed in 0.84s",
    "reason": null,
    "reason_seen": null,
    "what": "the store's upsert refusal quotes a stored invalidation reason unmasked (I19-F6, fixed at v0.5.5; measured: exactly this cell fails, by assertion)"
@@ -3628,10 +3851,1429 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "26 failed in 2.42s",
+   "pytest": "26 failed in 3.24s",
    "reason": null,
    "reason_seen": null,
    "what": "v0.5.6's structural patterns, the superseded implementation: a regular-expression word boundary, so a token glued by `_` or written against CJK text is stored (I1, \u00a74a's token boundary, G1-G18) [measured: 1 more cell(s) fail by a crash, not named]"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_invariants.py::test_i1_no_secret_byte_survives_any_free_text_field[remember]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_invariants.py::test_i1_no_secret_byte_survives_any_free_text_field[remember]"
+   ],
+   "definition_sha256": "386b99922783e580e1187cd5667906ed5abe8a9b54024dfdc600f15e96a03ef5",
+   "file": "src/veracium/__init__.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-ingress-caller-text",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_invariants.py::test_i1_no_secret_byte_survives_any_free_text_field[remember]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.86s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a caller's free text is stored unmasked (I1)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_a_contested_line_masks_its_heading_and_its_members[subject]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_a_contested_line_masks_its_heading_and_its_members[subject]"
+   ],
+   "definition_sha256": "c11c57c0791f4aaafb9e7c374776cc83fc7b87896ad7b674340d10f87cec2ba6",
+   "file": "src/veracium/__init__.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-contested-heading-subject",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_a_contested_line_masks_its_heading_and_its_members[subject]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.99s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a contested line's subject unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_a_contested_lines_relation_is_masked": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_a_contested_lines_relation_is_masked"
+   ],
+   "definition_sha256": "aaca4bc36dbec581d3e725d3cc22af8be1f5a201a4f07f0a9573f3282b6f0af3",
+   "file": "src/veracium/__init__.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-contested-heading-relation",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_a_contested_lines_relation_is_masked"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.70s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a contested line's relation unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_a_contested_line_masks_its_heading_and_its_members[member]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_a_contested_line_masks_its_heading_and_its_members[member]"
+   ],
+   "definition_sha256": "70a8d13851dcab486fe2ff1401a98ff6c4c6646dc65a195d04507c3cf0e3ccac",
+   "file": "src/veracium/__init__.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-contested-member",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_a_contested_line_masks_its_heading_and_its_members[member]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.76s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a contested member's value unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[assertable-summary]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[assertable-summary]"
+   ],
+   "definition_sha256": "79e7566dbddc9135d0bc95994e8079ebdf937293c6de1570fbe8d19cc0e1911c",
+   "file": "src/veracium/__init__.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-recall-episode-summary-assertable",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[assertable-summary]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.86s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "recall's grounded episode lines carry the stored summary unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[fenced-summary]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[fenced-summary]"
+   ],
+   "definition_sha256": "881a7f5e7449969aa744c58a837803ab7f7396ed5d2ebf52437381e7dba4bf67",
+   "file": "src/veracium/__init__.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-recall-episode-summary-fenced",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[fenced-summary]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.91s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "recall's fenced episode lines carry the stored summary unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[assertable-date]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[assertable-date]"
+   ],
+   "definition_sha256": "1a6a75137da421bde1536312befc90223bcdb329246d27e0bd6a402a520d9fbe",
+   "file": "src/veracium/__init__.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-recall-episode-date-assertable",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[assertable-date]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.78s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "recall's grounded episode lines carry a legacy date unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[fenced-date]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[fenced-date]"
+   ],
+   "definition_sha256": "3887cb3992eb406568f530dda704bb981c4ec476140f309ef8c4ffc9a1ad9970",
+   "file": "src/veracium/__init__.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-recall-episode-date-fenced",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_recall_masks_an_episodes_summary_and_date_in_both_sections[fenced-date]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.79s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "recall's fenced episode lines carry a legacy date unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_each_renderer_masks_at_its_own_function": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_each_renderer_masks_at_its_own_function"
+   ],
+   "definition_sha256": "c9a2fc3f5d91a4ab850a68bb130cafd696b611b945b17a2af42d63da233cc8e7",
+   "file": "src/veracium/asof/resolve.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-asof-line",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_each_renderer_masks_at_its_own_function"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.61s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the as-of line renders the stored edge unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_a_line_is_masked_before_it_is_cut": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_a_line_is_masked_before_it_is_cut"
+   ],
+   "definition_sha256": "bb413575876a60e141e053e70e52d14a1f672a222adae0caf0659558a7e938ec",
+   "file": "src/veracium/budgets.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-mask-before-clamp",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_a_line_is_masked_before_it_is_cut"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.67s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a line is cut before it is masked, so a fragment of a key survives (I7, I8)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_the_compile_prompt_masks_an_episode[summary]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_the_compile_prompt_masks_an_episode[summary]"
+   ],
+   "definition_sha256": "1f0221d0b54b4afe86d2604d2b44f0f20c1ddd2f6e6b8d549b810f2d8e9d7b45",
+   "file": "src/veracium/compile.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-compile-prompt-summary",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_the_compile_prompt_masks_an_episode[summary]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.69s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the compile prompt lists a stored summary unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_the_compiled_wiki_masks_what_the_model_wrote": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_the_compiled_wiki_masks_what_the_model_wrote"
+   ],
+   "definition_sha256": "b60d7bd64316b85214e8fb4484e3d6a4606ae9c2c462de19d394fb2c49b00c45",
+   "file": "src/veracium/compile.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-compiled-body",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_the_compiled_wiki_masks_what_the_model_wrote"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.86s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the model's wiki body is stored and served unmasked (I5)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_invariants.py::test_i17_the_diagnostics_log_is_masked": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_invariants.py::test_i17_the_diagnostics_log_is_masked"
+   ],
+   "definition_sha256": "dbd8bb3b58a1827960355a058d7cb84f289f6315ab5e5c21e303a5946138e723",
+   "file": "src/veracium/diagnostics.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-diagnostics-error",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_invariants.py::test_i17_the_diagnostics_log_is_masked"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.74s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "an error's traceback is logged unmasked (I17)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_the_diagnostics_log_masks_a_degradation_and_a_short_tail": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_the_diagnostics_log_masks_a_degradation_and_a_short_tail"
+   ],
+   "definition_sha256": "cf05e4452d3825e18582f76633d2167c69d4ca52a6899565fe1d0eb3a6d1affe",
+   "file": "src/veracium/diagnostics.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-diagnostics-degrade",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_the_diagnostics_log_masks_a_degradation_and_a_short_tail"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.74s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a degradation line is logged unmasked (I17)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r5_closure.py::test_r5_04_a_pem_block_with_no_end_longer_than_the_window_is_withheld": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r5_closure.py::test_r5_04_a_pem_block_with_no_end_longer_than_the_window_is_withheld"
+   ],
+   "definition_sha256": "28fd649fc279c2b4c58eb33e4a25466f70b99398ca253de285638773a4f9656b",
+   "file": "src/veracium/diagnostics.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-diagnostics-tail-long",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r5_closure.py::test_r5_04_a_pem_block_with_no_end_longer_than_the_window_is_withheld"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.98s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a long log's tail is sent unmasked (I17)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_the_diagnostics_log_masks_a_degradation_and_a_short_tail": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_the_diagnostics_log_masks_a_degradation_and_a_short_tail"
+   ],
+   "definition_sha256": "25b1bcea8178d2771c999894e51d2421d7ace0f283b563fdab8a8cd95df9aa13",
+   "file": "src/veracium/diagnostics.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-diagnostics-tail-short",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_the_diagnostics_log_masks_a_degradation_and_a_short_tail"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.68s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a short log's tail is sent unmasked (I17)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_each_renderer_masks_at_its_own_function": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_each_renderer_masks_at_its_own_function"
+   ],
+   "definition_sha256": "03311d8cf80f03dd320e93a5cad1f6aa1ed6a43b79def648926da846d86a15c5",
+   "file": "src/veracium/graph.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-subject-span",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_each_renderer_masks_at_its_own_function"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.57s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a receipt names the stored subject unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_each_renderer_masks_at_its_own_function": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_each_renderer_masks_at_its_own_function"
+   ],
+   "definition_sha256": "b0bd2b80ab6b4a08fac59bcc040b777265f667c8d9698c7295f85f763942e081",
+   "file": "src/veracium/graph.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-render-edges",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_each_renderer_masks_at_its_own_function"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.58s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the edge renderer prints the stored edge unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_the_episode_the_model_wrote_is_masked_where_stored_and_returned": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_the_episode_the_model_wrote_is_masked_where_stored_and_returned"
+   ],
+   "definition_sha256": "a966e6aa41615d978fb7c7c55feb71596a2b129f05e2ca6ac07ad943675060c6",
+   "file": "src/veracium/ingest.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-model-episode",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_the_episode_the_model_wrote_is_masked_where_stored_and_returned"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.64s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the model's episode is stored and returned unmasked (I5)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_r5_closure.py::test_r5_03_a_shaped_record_id_is_an_ordinal_and_stored_text_is_masked[confirmed]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_r5_closure.py::test_r5_03_a_shaped_record_id_is_an_ordinal_and_stored_text_is_masked[confirmed]"
+   ],
+   "definition_sha256": "af08b32ce6963e5851ea1eb0a9d3554c84a5c253b16dc83b87097a71ebad6327",
+   "file": "src/veracium/mcp_server.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-served-key",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_r5_closure.py::test_r5_03_a_shaped_record_id_is_an_ordinal_and_stored_text_is_masked[confirmed]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.96s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a served result's key unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_a_plain_import_stores_no_shaped_free_text_and_says_so": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_a_plain_import_stores_no_shaped_free_text_and_says_so"
+   ],
+   "definition_sha256": "a60f1773049a2d0b336246f8d166cb34275a2ffc755a5f918f1e2c89fd1ede20",
+   "file": "src/veracium/portability.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-import-free-text",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_a_plain_import_stores_no_shaped_free_text_and_says_so"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.93s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "an imported record's free text is stored unmasked (I6)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_the_briefing_masks_a_recent_episode": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_the_briefing_masks_a_recent_episode"
+   ],
+   "definition_sha256": "58c09f7d727b877d552d1c3bbc8a3bb082b4854dd4ad8cb4295783ab77d81b7a",
+   "file": "src/veracium/proactive.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-briefing-episode",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_the_briefing_masks_a_recent_episode"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.75s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the briefing prints a recent episode unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_describe_procedures_masks_the_summary_and_the_attribution": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_describe_procedures_masks_the_summary_and_the_attribution"
+   ],
+   "definition_sha256": "e8b47c67ed9401ba8164c38a500b58da81aa8842cbb64d38a2197dc387c194d1",
+   "file": "src/veracium/procedures.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-procedure-summary",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_describe_procedures_masks_the_summary_and_the_attribution"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.93s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a procedure's summary is served unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_describe_procedures_masks_the_summary_and_the_attribution": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_describe_procedures_masks_the_summary_and_the_attribution"
+   ],
+   "definition_sha256": "bb7a857944e1c8e5e5e87c685435590b863ee59152f1838a2641be3660ae00fe",
+   "file": "src/veracium/procedures.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-procedure-attribution",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_describe_procedures_masks_the_summary_and_the_attribution"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.70s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a procedure's attribution is served unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[journal-reason]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[journal-reason]"
+   ],
+   "definition_sha256": "c22a567dc97408520df197ed9b027c6dcf2fda355f3202ee72fe7639fe6f425e",
+   "file": "src/veracium/store/sqlite.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-store-journal-reason",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[journal-reason]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.86s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a journal refusal quotes the reason unmasked (I19-F6)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[episode-retired]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[episode-retired]"
+   ],
+   "definition_sha256": "3f6a1e344cff68ab51cc3606d4e0307a5dadc2c02a46643ed7ed63d5406b7a93",
+   "file": "src/veracium/store/sqlite.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-store-episode-retired",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[episode-retired]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.70s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "an episode refusal quotes its retired reason unmasked (I19-F6)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[episode-kind]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[episode-kind]"
+   ],
+   "definition_sha256": "289340d34e850cb343e4eb60b352ecb278a4c2de673d52a1b72e71cc4a594473",
+   "file": "src/veracium/store/sqlite.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-store-episode-kind",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_invariants.py::test_i19_f6_a_store_refusal_masks_the_value_it_quotes[episode-kind]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.76s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "an episode refusal quotes its kind unmasked (I19-F6)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[edge-reason]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[edge-reason]"
+   ],
+   "definition_sha256": "80ae26a34ed6ee38488240c77c742440d0b9273d5fedc827ccd610d2097234c6",
+   "file": "src/veracium/store/sqlite.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-import-commit-edge-reason",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[edge-reason]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.89s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the import commit's refusal quotes the edge reason unmasked (I19-F6)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[episode-retired]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[episode-retired]"
+   ],
+   "definition_sha256": "833295fc6231751c8279dbd7c4858b4d7706183be5414692f958e422cbcf63f2",
+   "file": "src/veracium/store/sqlite.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-import-commit-episode-retired",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[episode-retired]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.78s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the import commit's refusal quotes the episode retired unmasked (I19-F6)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[episode-kind]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[episode-kind]"
+   ],
+   "definition_sha256": "95f6c2657019c7f4b5fe17a0284bd22a8fbf7a430fe2065a192a27147a29e826",
+   "file": "src/veracium/store/sqlite.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-import-commit-episode-kind",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_the_import_commit_masks_the_value_its_refusal_quotes[episode-kind]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.89s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the import commit's refusal quotes the episode kind unmasked (I19-F6)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[edge]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[edge]"
+   ],
+   "definition_sha256": "2f8a110e56bc977e5c0f944ac96ea66f0ea444a568f96bfa1b08c23ca791e9bc",
+   "file": "src/veracium/why.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-why-edge",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[edge]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.62s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why prints its edge section unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[events]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[events]"
+   ],
+   "definition_sha256": "7e4a29b57d53fdaa3c2eb46454c8e24c763a2d47d9228a1ac8a189d50a16181f",
+   "file": "src/veracium/why.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-why-events",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[events]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.61s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why prints its events section unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[confirmations]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[confirmations]"
+   ],
+   "definition_sha256": "a6ca0c686ae6e8e2381b86ea2ec02b18d5f17c9ef655d38f9540711bdf2e23d5",
+   "file": "src/veracium/why.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-why-confirmations",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[confirmations]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.55s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why prints its confirmations section unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[outcomes]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[outcomes]"
+   ],
+   "definition_sha256": "2146a44a86b4896615dcad5230163175c60f1fe33d8fb3760b48f8588f6a1d5a",
+   "file": "src/veracium/why.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-why-outcomes",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[outcomes]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.62s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why prints its outcomes section unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[predecessor]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[predecessor]"
+   ],
+   "definition_sha256": "16a86e91134ef72090600a753a1bbb99c8c6c89bb5a716853d21377c0e4ce942",
+   "file": "src/veracium/why.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-why-predecessor",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[predecessor]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.60s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why prints its predecessor section unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[successors]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[successors]"
+   ],
+   "definition_sha256": "d04ddbbd58c0abb25ddf5e6cb894bdf16f4ab48a5f8b6fa4afc73dfb0eb6cdd2",
+   "file": "src/veracium/why.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-why-successors",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[successors]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.57s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why prints its successors section unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[absorbed]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[absorbed]"
+   ],
+   "definition_sha256": "221d46f54fa1ba6ffe6217dc5268e77fd855c3cccac24661864b7584be82715a",
+   "file": "src/veracium/why.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-why-absorbed",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[absorbed]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.61s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why prints its absorbed section unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[absorbed_into]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[absorbed_into]"
+   ],
+   "definition_sha256": "02ffd53ba75d5ccdecd69d6a95c58c9617bcfdaac9e42767403da482836c1248",
+   "file": "src/veracium/why.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-why-absorbed_into",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[absorbed_into]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.60s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why prints its absorbed_into section unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[refusals]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[refusals]"
+   ],
+   "definition_sha256": "adb6d67ae22f1aaf66d915608c0de8ac172ca52be079c4408512a8b5f95b5772",
+   "file": "src/veracium/why.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-why-refusals",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[refusals]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.62s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why prints its refusals section unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[receipt]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[receipt]"
+   ],
+   "definition_sha256": "3b6ce67525c75bf44eb2fda802fca9299c472eb8506653929fd68974547a2ab3",
+   "file": "src/veracium/why.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-why-receipt",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[receipt]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.64s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why prints its receipt section unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[notes]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[notes]"
+   ],
+   "definition_sha256": "227628d68b88483d58eb91ffd339986718b2bc533bf0092d53e76bcc5f76f84a",
+   "file": "src/veracium/why.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-why-notes",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[notes]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.57s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why prints its notes section unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[replies]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[replies]"
+   ],
+   "definition_sha256": "0a2ea8d3993ec9e0ba1c2f38581b643a249823cec9af23f9223a202e9aa7ae74",
+   "file": "src/veracium/why.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-why-replies",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_mask_sites.py::test_why_masks_every_section_of_a_biography[replies]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.67s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "why prints its replies section unmasked (I7)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_invariants.py::test_i16_composed_text_is_withheld_and_transitions_over_legacy_records_succeed": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_invariants.py::test_i16_composed_text_is_withheld_and_transitions_over_legacy_records_succeed"
+   ],
+   "definition_sha256": "ac1123787494c564e2ba269ecfb211b5b4a565cf34f8d5f14d405f097cba0d7f",
+   "file": "src/veracium/store/sqlite.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "M-store-confirm-episode",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_invariants.py::test_i16_composed_text_is_withheld_and_transitions_over_legacy_records_succeed"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.77s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "confirm composes its episode from the stored record unmasked (I16, R1-01)"
   },
   {
    "anchor_counts": [
@@ -3748,7 +5390,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "30 failed in 7.41s",
+   "pytest": "30 failed in 9.26s",
    "reason": null,
    "reason_seen": null,
    "what": "_cred_ingress admits a non-str identifier or free text again (round 4's R4-01: the isinstance(str) gate)"
@@ -3784,7 +5426,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.75s",
+   "pytest": "2 failed in 1.03s",
    "reason": null,
    "reason_seen": null,
    "what": "ensure_wiki returns a FRESH cached body unmasked again (round 4's R4-02) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -3817,7 +5459,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.66s",
+   "pytest": "1 failed in 1.00s",
    "reason": null,
    "reason_seen": null,
    "what": "RenderReceipt.admit carries the stored id raw again (round 4's R4-03 and S2: find_facts, recall, proactive) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -3853,7 +5495,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.92s",
+   "pytest": "2 failed in 1.23s",
    "reason": null,
    "reason_seen": null,
    "what": "import's procedural refusals carry their raw ids again (round 4's R4-03, the pass before the screen)"
@@ -3886,7 +5528,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.17s",
+   "pytest": "1 failed in 1.29s",
    "reason": null,
    "reason_seen": null,
    "what": "the served forget_fact receipt names surviving records by raw id again (dev's sweep, R4-03's class)"
@@ -3931,7 +5573,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.39s",
+   "pytest": "5 failed in 1.54s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder's removable text is the superseded fixed lists (round 4's R4-04: invalidation_reason, kind and retired_reason read as residual, so the remedy never targets them)"
@@ -3973,7 +5615,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.05s",
+   "pytest": "4 failed in 1.17s",
    "reason": null,
    "reason_seen": null,
    "what": "a record field no class names is dropped again, not reported (round 4's R4-04: fail closed)"
@@ -4009,7 +5651,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.71s",
+   "pytest": "2 failed in 0.95s",
    "reason": null,
    "reason_seen": null,
    "what": "a current record whose JSON does not parse is skipped again (research's S1)"
@@ -4042,7 +5684,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.81s",
+   "pytest": "1 failed in 0.87s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder reads only the round-3 side tables again (research's S1: supersession_refusals.relation, source_revocations.reason and every other per-user column unread)"
@@ -4078,7 +5720,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.84s",
+   "pytest": "2 failed in 1.05s",
    "reason": null,
    "reason_seen": null,
    "what": "a defect with its own formatter is re-raised as itself after the args rewrite (round 4's R4-05)"
@@ -4111,7 +5753,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.57s",
+   "pytest": "1 failed in 0.66s",
    "reason": null,
    "reason_seen": null,
    "what": "a validation location prints a caller's dict key again (research's S3)"
@@ -4153,7 +5795,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 0.70s",
+   "pytest": "4 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "the log tail is cut to the cap BEFORE it is screened again (round 4's R4-06)"
@@ -4186,7 +5828,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.65s",
+   "pytest": "1 failed in 0.72s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder's report no longer names maintain()'s pool_key destination (round 4's A1)"
@@ -4228,7 +5870,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.23s",
+   "pytest": "4 failed in 1.44s",
    "reason": null,
    "reason_seen": null,
    "what": "D3's screen reads only a str again: a bytes origin or source_id passes it to `_bounded`, whose message quotes it (round 5: R4-01's class one call down, found by the A5 census's exception-text cell)"
@@ -4271,7 +5913,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 0.93s",
+   "pytest": "4 failed in 1.17s",
    "reason": null,
    "reason_seen": null,
    "what": "recall's episode lines print the stored date unmasked again (round 5, the carrier table's `record:episode:current:date`) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -4316,7 +5958,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.10s",
+   "pytest": "5 failed in 1.31s",
    "reason": null,
    "reason_seen": null,
    "what": "the wiki compile's episode line prints the stored date unmasked again (round 5; reached by the DATED form only: a bare token sorts as a future date and the episode is not assertable)"
@@ -4355,7 +5997,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.96s",
+   "pytest": "3 failed in 1.35s",
    "reason": null,
    "reason_seen": null,
    "what": "mask_deep leaves dict keys as they are again (round 5: `veracium why` printed a legacy `outcome_counts` key)"
@@ -4388,7 +6030,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.79s",
+   "pytest": "1 failed in 1.04s",
    "reason": null,
    "reason_seen": null,
    "what": "why.find masks only its id and fact again (round 5: `why --find --json` printed `invalidation_reason`)"
@@ -4427,7 +6069,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.82s",
+   "pytest": "3 failed in 1.07s",
    "reason": null,
    "reason_seen": null,
    "what": "journal text of an already-redacted record is reported removable again (round 5: `act` redacted nothing and the token stayed)"
@@ -4463,7 +6105,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.00s",
+   "pytest": "2 failed in 1.42s",
    "reason": null,
    "reason_seen": null,
    "what": "_cred_ingress screens a str subclass by its data but hands the object on again (round 5's R5-06)"
@@ -4496,7 +6138,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.88s",
+   "pytest": "1 failed in 0.97s",
    "reason": null,
    "reason_seen": null,
    "what": "remember passes the unconverted event_type to ingest again, whose fallback summary formats it (R5-06's branch)"
@@ -4529,7 +6171,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.84s",
+   "pytest": "1 failed in 1.01s",
    "reason": null,
    "reason_seen": null,
    "what": "D3's callee screen returns origin and source_id unconverted again (R5-06, the callee's step)"
@@ -4568,7 +6210,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.22s",
+   "pytest": "3 failed in 1.59s",
    "reason": null,
    "reason_seen": null,
    "what": "the import screen reads mapping VALUES only again: a shaped key passes admission (round 5's R5-01)"
@@ -4604,7 +6246,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.74s",
+   "pytest": "2 failed in 1.00s",
    "reason": null,
    "reason_seen": null,
    "what": "the store guard reads mapping VALUES only again: a new shaped key passes it (round 5's R5-01)"
@@ -4637,7 +6279,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.91s",
+   "pytest": "1 failed in 1.10s",
    "reason": null,
    "reason_seen": null,
    "what": "the import screen's label prints a caller's key again (round 5's R5-02)"
@@ -4676,7 +6318,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.76s",
+   "pytest": "3 failed in 0.95s",
    "reason": null,
    "reason_seen": null,
    "what": "the store guard's refusal label prints a stored key again (R5-02 in the recursive guard)"
@@ -4736,7 +6378,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "10 failed in 1.68s",
+   "pytest": "10 failed in 2.22s",
    "reason": null,
    "reason_seen": null,
    "what": "a served result keeps a shaped record id raw again (round 5's R5-03)"
@@ -4787,7 +6429,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "7 failed in 1.04s",
+   "pytest": "7 failed in 1.10s",
    "reason": null,
    "reason_seen": null,
    "what": "a served result keeps shaped stored text raw again (R5-03: dispute's relation)"
@@ -4820,7 +6462,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.99s",
+   "pytest": "1 failed in 1.17s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window sends from its first full line again: a white-space-joined match is cut from its label (R5-04)"
@@ -4853,7 +6495,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.84s",
+   "pytest": "1 failed in 0.92s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window ignores a PEM block open at its start again (round 5's R5-04)"
@@ -4886,7 +6528,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.76s",
+   "pytest": "1 failed in 0.85s",
    "reason": null,
    "reason_seen": null,
    "what": "mask_from keeps the cursor inside a span that crosses the send point again (R5-04)"
@@ -4922,7 +6564,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.22s",
+   "pytest": "2 failed in 1.12s",
    "reason": null,
    "reason_seen": null,
    "what": "the replacement exception keeps the notes and cause its constructor added again (round 5's R5-05)"
@@ -4961,7 +6603,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.44s",
+   "pytest": "3 failed in 1.46s",
    "reason": null,
    "reason_seen": null,
    "what": "introspect's report carries stored relations and reasons raw again (dev's library audit: the CLI printed them)"
@@ -4994,7 +6636,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.17s",
+   "pytest": "1 failed in 0.99s",
    "reason": null,
    "reason_seen": null,
    "what": "the library dispute result carries the stored relation raw again (research's addition 2)"
@@ -5040,7 +6682,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 2.09s",
+   "pytest": "5 failed in 2.00s",
    "reason": null,
    "reason_seen": null,
    "what": "confirm_fact_impl and dispute_fact_impl return unprojected again (R5-03, the decorator)"
@@ -5085,7 +6727,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 2.75s",
+   "pytest": "5 failed in 2.22s",
    "reason": null,
    "reason_seen": null,
    "what": "forget_everything_preview's minted token is masked like a stored shape (the declared exception lost)"
@@ -5118,7 +6760,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.26s",
+   "pytest": "1 failed in 0.96s",
    "reason": null,
    "reason_seen": null,
    "what": "confirm writes an unscreened str-subclass edge_id's name into the record again (R5-06's unscreened sibling)"
@@ -5151,7 +6793,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.18s",
+   "pytest": "1 failed in 1.08s",
    "reason": null,
    "reason_seen": null,
    "what": "dispute writes an unscreened str-subclass edge_id's name into the record again (R5-06's unscreened sibling)"
@@ -5184,7 +6826,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.24s",
+   "pytest": "1 failed in 1.04s",
    "reason": null,
    "reason_seen": null,
    "what": "correct derives evidence_ref from a str-subclass edge_id's name again (R5-06's unscreened sibling)"
@@ -5217,7 +6859,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.24s",
+   "pytest": "1 failed in 1.05s",
    "reason": null,
    "reason_seen": null,
    "what": "answer puts a str-subclass query's name in the gate's prompt again (R5-06's unscreened sibling)"
@@ -5250,7 +6892,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.99s",
+   "pytest": "1 failed in 1.07s",
    "reason": null,
    "reason_seen": null,
    "what": "_formats_as judges only the rendering's first line, so an exception that still carries notes passes (R5-05: an undeletable __notes__; round 6 moved the judgement onto the rendering)"
@@ -5283,7 +6925,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.37s",
+   "pytest": "1 failed in 1.03s",
    "reason": null,
    "reason_seen": null,
    "what": "the CLI's recall verb prints the host-record Recall's raw record ids (the census's outward check, CLI half)"
@@ -5316,7 +6958,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.46s",
+   "pytest": "1 failed in 1.69s",
    "reason": null,
    "reason_seen": null,
    "what": "a host-record method gains a caller outside Memory that no projection or masked print screens (the surface half)"
@@ -5349,7 +6991,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.07s",
+   "pytest": "1 failed in 0.90s",
    "reason": null,
    "reason_seen": null,
    "what": "edges_since returns nothing: the census's positive control (the host's own read carries the record) reaches no record"
@@ -5385,7 +7027,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.15s",
+   "pytest": "2 failed in 1.01s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window's PEM state is judged at its cut again, inside a line (S2-1; the line-start refusal then sends nothing)"
@@ -5418,7 +7060,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.10s",
+   "pytest": "1 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "pem_open_before answers at a position inside a line, where a marker can be cut in two (S2-1's mechanism)"
@@ -5454,7 +7096,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.82s",
+   "pytest": "2 failed in 1.02s",
    "reason": null,
    "reason_seen": null,
    "what": "the read-back carries a fixed 4096-byte overlap across a chunk edge again (round 5's form): a longer marker is cut"
@@ -5490,7 +7132,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.01s",
+   "pytest": "2 failed in 1.23s",
    "reason": null,
    "reason_seen": null,
    "what": "the chain bound counts blank lines (research's chain-blank-lines-count: a many-line run ends the context early)"
@@ -5526,7 +7168,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 2.05s",
+   "pytest": "2 failed in 1.66s",
    "reason": null,
    "reason_seen": null,
    "what": "the chain bound judges a line raw, so an invisible-only line counts (research's chain-invisible-lines-count)"
@@ -5562,7 +7204,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.60s",
+   "pytest": "2 failed in 1.34s",
    "reason": null,
    "reason_seen": null,
    "what": "exact converts Enum members only; a plain str subclass that formats as the token passes (research's exact-only-enum)"
@@ -5595,7 +7237,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.84s",
+   "pytest": "1 failed in 0.67s",
    "reason": null,
    "reason_seen": null,
    "what": "_formats_as accepts str() plus notes again (round 5's rule): the renderer's suggestion line prints a name from obj"
@@ -5628,7 +7270,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.80s",
+   "pytest": "1 failed in 0.61s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld validation error keeps an undeclared title (R6-01's Pydantic title)"
@@ -5661,7 +7303,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.82s",
+   "pytest": "1 failed in 0.66s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld validation error copies a custom error code (R6-01's PydanticCustomError code)"
@@ -5700,7 +7342,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.56s",
+   "pytest": "3 failed in 1.21s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text prints a custom error code again (R6-01, both served routes)"
@@ -5739,7 +7381,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.53s",
+   "pytest": "3 failed in 1.27s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text admits a reason by its spelling again, not by membership of the declared set (R6-01's generic reason)"
@@ -5775,7 +7417,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.38s",
+   "pytest": "2 failed in 1.25s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text prints an undeclared field name again"
@@ -5808,7 +7450,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.82s",
+   "pytest": "1 failed in 0.66s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld group is rebuilt through the original's derive, keeping its message (R6-01's group children)"
@@ -5841,7 +7483,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.83s",
+   "pytest": "1 failed in 0.74s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld group keeps its children as they are (R6-01: the child is the display)"
@@ -5880,7 +7522,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.87s",
+   "pytest": "3 failed in 0.78s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check on the withheld object passes everything (R6-01: the check, not only the builders)"
@@ -5913,7 +7555,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.82s",
+   "pytest": "1 failed in 0.70s",
    "reason": null,
    "reason_seen": null,
    "what": "the CLI catches Exception only again: a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children (round 7: anchored at the one entry boundary)"
@@ -5946,7 +7588,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.86s",
+   "pytest": "1 failed in 0.64s",
    "reason": null,
    "reason_seen": null,
    "what": "served_result labels a value under the ORIGINAL key again (the reviewer's helper-level observation)"
@@ -5982,7 +7624,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.50s",
+   "pytest": "2 failed in 1.24s",
    "reason": null,
    "reason_seen": null,
    "what": "mcp_server._served catches Exception only again (its group clause made unreachable): a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children"
@@ -6018,7 +7660,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.51s",
+   "pytest": "2 failed in 1.21s",
    "reason": null,
    "reason_seen": null,
    "what": "Binding.call catches Exception only again (its group clause made unreachable): a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children"
@@ -6054,7 +7696,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.09s",
+   "pytest": "2 failed in 0.88s",
    "reason": null,
    "reason_seen": null,
    "what": "the REPLACEMENT alone is not settled (research's addition 5: R5-05's row removed settling everywhere)"
@@ -6096,7 +7738,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.98s",
+   "pytest": "4 failed in 1.74s",
    "reason": null,
    "reason_seen": null,
    "what": "the window's start keeps no chain context: only the byte-placed every-cut test reaches a cut inside a chain (R6-02A)"
@@ -6192,7 +7834,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "22 failed in 3.42s",
+   "pytest": "22 failed in 2.79s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text judges and prints the OBJECT again: a str subclass formatting as other text, or claiming membership by __eq__/__hash__, prints its own text (research's S2-B)"
@@ -6256,7 +7898,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "11 failed in 2.25s",
+   "pytest": "11 failed in 1.91s",
    "reason": null,
    "reason_seen": null,
    "what": "the conversion moved after the membership test: a subclass whose __eq__/__hash__ claim membership passes, then prints its data (research's S2-B: the order matters)"
@@ -6295,7 +7937,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.87s",
+   "pytest": "3 failed in 0.72s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check on a group does not recurse into its children (research's safe-group-children-unchecked; the cases now built settled)"
@@ -6328,7 +7970,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.85s",
+   "pytest": "1 failed in 0.61s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check accepts a group SUBCLASS whose str() is the built-in's (research's safe-group-subclass-ok, pinned alone by _DeriveGroup)"
@@ -6361,7 +8003,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.83s",
+   "pytest": "1 failed in 0.71s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check on a validation error allows an input value (research's safe-pydantic-input-ok)"
@@ -6394,7 +8036,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.81s",
+   "pytest": "1 failed in 0.68s",
    "reason": null,
    "reason_seen": null,
    "what": "a nested group is replaced whole by the content-free defect, never rebuilt: fails safe, so only the exact shape shows it (research's group-depth-1)"
@@ -6436,7 +8078,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.63s",
+   "pytest": "4 failed in 1.30s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text omits a closed vocabulary's allowed values (E1's acceptance half; research's outward-allowed-dropped)"
@@ -6523,7 +8165,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "19 failed in 3.10s",
+   "pytest": "19 failed in 2.96s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text prints no reason at all: a declared reason goes silent (E1's acceptance half; research's outward-reason-dropped)"
@@ -6556,7 +8198,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.84s",
+   "pytest": "1 failed in 0.70s",
    "reason": null,
    "reason_seen": null,
    "what": "the CLI no longer catches a bare KeyboardInterrupt, which escapes as raised with its message (research's cli-keyboardinterrupt-uncaught; round 7: anchored at the one entry boundary, which replaced the verb dispatch's kind list)"
@@ -6601,7 +8243,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 2.09s",
+   "pytest": "5 failed in 1.51s",
    "reason": null,
    "reason_seen": null,
    "what": "log_tail's window doubles: the product's cut moves and the chain lies whole inside it; the witness now reads the product's cut (research's window-2mib)"
@@ -6646,7 +8288,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 4.06s",
+   "pytest": "5 failed in 3.12s",
    "reason": null,
    "reason_seen": null,
    "what": "log_tail's window starts 4096 bytes earlier than the formula the test places the file by (research's start-earlier-4k)"
@@ -6694,7 +8336,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 1.18s",
+   "pytest": "6 failed in 0.96s",
    "reason": null,
    "reason_seen": null,
    "what": "the closed parser prints argparse's own message again, which quotes the caller's token (R7-01)"
@@ -6742,7 +8384,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 1.05s",
+   "pytest": "6 failed in 0.94s",
    "reason": null,
    "reason_seen": null,
    "what": "the root parser is argparse's own again, and with it every subparser (argparse's default parser_class is type(self))"
@@ -6781,7 +8423,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.95s",
+   "pytest": "3 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "the verbs' subparsers are argparse's own: a subcommand's refusal quotes the token (research's stage-1 addition 1)"
@@ -6815,7 +8457,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.96s",
+   "pytest": "1 failed in 0.78s",
    "reason": null,
    "reason_seen": null,
    "what": "the backup refusal quotes the reference again (R7-01)"
@@ -6854,7 +8496,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.71s",
+   "pytest": "3 failed in 1.50s",
    "reason": null,
    "reason_seen": null,
    "what": "_migrate_walk prints the write error's own message again, which names the store path (R7-01)"
@@ -6887,7 +8529,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.95s",
+   "pytest": "1 failed in 0.66s",
    "reason": null,
    "reason_seen": null,
    "what": "the package escape prints the exception's own message again (dev's sweep beside R7-01)"
@@ -6923,7 +8565,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 11.73s",
+   "pytest": "2 failed in 12.24s",
    "reason": null,
    "reason_seen": null,
    "what": "the migrate verb prints 0018's diagnostic as built, naming the caller's path (dev's sweep beside R7-01)"
@@ -6956,7 +8598,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 9.40s",
+   "pytest": "1 failed in 11.77s",
    "reason": null,
    "reason_seen": null,
    "what": "why's miss names the id and user the operator passed again (research's ruling on R7-01's class)"
@@ -6989,7 +8631,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 9.33s",
+   "pytest": "1 failed in 12.02s",
    "reason": null,
    "reason_seen": null,
    "what": "why --find's miss quotes the operator's text again (research's ruling on R7-01's class)"
@@ -7022,7 +8664,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 9.21s",
+   "pytest": "1 failed in 11.39s",
    "reason": null,
    "reason_seen": null,
    "what": "why --json's miss carries the id and user the operator passed again"
@@ -7055,7 +8697,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.09s",
+   "pytest": "1 failed in 1.38s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry's argument refusal quotes the argument again (R7-01)"
@@ -7097,7 +8739,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 4.43s",
+   "pytest": "4 failed in 5.59s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry's configuration refusal prints the raw value again (R7-01)"
@@ -7133,7 +8775,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 2.70s",
+   "pytest": "2 failed in 3.06s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP start failure prints the failure's own text again, which names the store path (R7-01)"
@@ -7169,7 +8811,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 4.39s",
+   "pytest": "2 failed in 5.58s",
    "reason": null,
    "reason_seen": null,
    "what": "every store refusal's diff is printed, the shape reasons' too, which name the store's own objects"
@@ -7208,7 +8850,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 2.97s",
+   "pytest": "3 failed in 3.81s",
    "reason": null,
    "reason_seen": null,
    "what": "the closed log handler prints another package's message (the MCP SDK's echo protocol input)"
@@ -7241,7 +8883,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.97s",
+   "pytest": "1 failed in 2.61s",
    "reason": null,
    "reason_seen": null,
    "what": "a veracium log line prints its text arguments (a store path, a user id)"
@@ -7274,7 +8916,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.83s",
+   "pytest": "1 failed in 2.37s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry leaves logging to FastMCP's own handler, which prints the SDK's protocol-input lines"
@@ -7307,7 +8949,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.86s",
+   "pytest": "1 failed in 2.38s",
    "reason": null,
    "reason_seen": null,
    "what": "the SDK answers an unknown tool with its name again (dev's stdio probe)"
@@ -7340,7 +8982,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.80s",
+   "pytest": "1 failed in 2.44s",
    "reason": null,
    "reason_seen": null,
    "what": "the SDK answers an unknown prompt or resource with the request's text again (the stdio witness)"
@@ -7373,7 +9015,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.16s",
+   "pytest": "1 failed in 1.64s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default unraisable display, which prints the exception's or warning's own text"
@@ -7406,7 +9048,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.21s",
+   "pytest": "1 failed in 1.40s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default thread display, which prints the exception's or warning's own text"
@@ -7439,7 +9081,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.15s",
+   "pytest": "1 failed in 1.51s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default showwarning display, which prints the exception's or warning's own text"
@@ -7475,7 +9117,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.79s",
+   "pytest": "2 failed in 2.29s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default lastresort display, which prints the exception's or warning's own text"
@@ -7523,7 +9165,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 2.30s",
+   "pytest": "6 failed in 2.89s",
    "reason": null,
    "reason_seen": null,
    "what": "an entry passes a SystemExit whatever its code: the interpreter prints a text code (R7-02)"
@@ -7586,7 +9228,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "11 failed in 2.45s",
+   "pytest": "11 failed in 3.22s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry boundary catches round 6's list of kinds again: SystemExit, GeneratorExit, a direct BaseException and a user subclass escape (R7-02)"
@@ -7622,7 +9264,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.08s",
+   "pytest": "2 failed in 1.49s",
    "reason": null,
    "reason_seen": null,
    "what": "withheld_defect replaces a SystemExit's args only, leaving its code (the reviewer's helper case)"
@@ -7655,7 +9297,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.64s",
+   "pytest": "1 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check does not read a SystemExit's code (the table's interpreter row)"
@@ -7688,7 +9330,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.62s",
+   "pytest": "1 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "a ProductExit passes by its id alone, whatever its code now holds (research's addition 2: by the raising site)"
@@ -7721,7 +9363,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.63s",
+   "pytest": "1 failed in 0.88s",
    "reason": null,
    "reason_seen": null,
    "what": "the content-free replacement of a termination is an ordinary RuntimeError, which a caller's `except Exception` takes"
@@ -7757,7 +9399,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.65s",
+   "pytest": "2 failed in 0.84s",
    "reason": null,
    "reason_seen": null,
    "what": "research's stage-2 formats-as-prefix-any, its exact replacement: classed equivalent at round 6, KILLED here (R7-03)"
@@ -7790,7 +9432,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.76s",
+   "pytest": "1 failed in 0.90s",
    "reason": null,
    "reason_seen": null,
    "what": "the census's related-record plant loses its shape: the related episode is still planted and still named in redact's surviving_derived, but its id is ordinary, so the host-record witness for redact (R6-02C: a receipt naming a related record the caller did not pass) must go red"
@@ -7856,7 +9498,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "12 failed in 5.78s",
+   "pytest": "12 failed in 7.86s",
    "reason": null,
    "reason_seen": null,
    "what": "the boundary's setup runs before its try again (round 7's shape): a fault installing a hook, or in the entry's setup, leaves through the interpreter's own display with its message (R8-01)"
@@ -7892,7 +9534,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.08s",
+   "pytest": "2 failed in 1.74s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry configures its log handler before the boundary again: a failure there prints its message (research's stage-1 addition 1 to R8-01)"
@@ -7925,7 +9567,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.15s",
+   "pytest": "1 failed in 1.72s",
    "reason": null,
    "reason_seen": null,
    "what": "the warning hook writes another package's warning text as given, through its `(file or sys.stderr).write` (the sink the reviewer's answer 0 found underived; its index row's bypass)"
@@ -7958,7 +9600,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.42s",
+   "pytest": "1 failed in 0.70s",
    "reason": null,
    "reason_seen": null,
    "what": "the reviewer-file judgment accepts an expected case failing by any exception, not only its assertion (R8-02)"
@@ -7991,7 +9633,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.44s",
+   "pytest": "1 failed in 0.53s",
    "reason": null,
    "reason_seen": null,
    "what": "the judgment accepts an expected case failing by an assertion other than the recorded one (research's anchor rule for R8-02)"
@@ -8024,7 +9666,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.43s",
+   "pytest": "1 failed in 0.66s",
    "reason": null,
    "reason_seen": null,
    "what": "the judgment lets another case skip without naming it (the round-7 wrapper's final-line regex broke on one)"
@@ -8060,7 +9702,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.66s",
+   "pytest": "2 failed in 1.86s",
    "reason": null,
    "reason_seen": null,
    "what": "the driver drops nudge-range replies from the stdout a content assertion reads (R9-01's defect)"
@@ -8093,7 +9735,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.64s",
+   "pytest": "1 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "the parsed view excludes an open id range, not the ids issued (R9-01: an unsolicited high id vanishes)"
@@ -8129,7 +9771,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.53s",
+   "pytest": "2 failed in 0.78s",
    "reason": null,
    "reason_seen": null,
    "what": "the record's reader takes NaN and Infinity as floats (R9-02)"
@@ -8165,7 +9807,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.53s",
+   "pytest": "2 failed in 0.66s",
    "reason": null,
    "reason_seen": null,
    "what": "the summary figure is not reconciled with its row's measurements (R9-02's contradictory record)"
@@ -8198,7 +9840,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.49s",
+   "pytest": "1 failed in 0.77s",
    "reason": null,
    "reason_seen": null,
    "what": "a row's stored ratio is not reconciled with its own CPU measurements (R9-02)"
@@ -8231,7 +9873,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.49s",
+   "pytest": "1 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "two rows for one label case are accepted (R9-02: refuse absent or duplicate rows)"
@@ -8264,7 +9906,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.12s",
+   "pytest": "1 failed in 0.15s",
    "reason": null,
    "reason_seen": null,
    "what": "a lane with a named case's row missing reads OK (R10-01, the reviewer's first record)"
@@ -8297,7 +9939,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.12s",
+   "pytest": "1 failed in 0.15s",
    "reason": null,
    "reason_seen": null,
    "what": "a lane with one case's row duplicated reads OK (R10-01)"
@@ -8333,7 +9975,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.14s",
+   "pytest": "2 failed in 0.17s",
    "reason": null,
    "reason_seen": null,
    "what": "a row for a case the pin does not name is accepted, so the case set is not bound to the pin (research's stage 1)"
@@ -8366,7 +10008,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.12s",
+   "pytest": "1 failed in 0.14s",
    "reason": null,
    "reason_seen": null,
    "what": "a row measured at other sizes ([1, 2, 3]) reads OK (R10-01)"
@@ -8402,7 +10044,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.13s",
+   "pytest": "2 failed in 0.18s",
    "reason": null,
    "reason_seen": null,
    "what": "a row's wall medians are not checked to be three finite positive measurements ([-1, -1, -1]: R10-01)"
@@ -8441,7 +10083,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.15s",
+   "pytest": "3 failed in 0.17s",
    "reason": null,
    "reason_seen": null,
    "what": "the record's floor and wall ceiling are not held to the pin's, so a raised floor exempts cases (research's stage 1)"
@@ -8474,7 +10116,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.12s",
+   "pytest": "1 failed in 0.20s",
    "reason": null,
    "reason_seen": null,
    "what": "the named runner's 1 MiB wall ceiling is printed but not checked (research's stage 1: 'never checked')"
@@ -8507,7 +10149,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.12s",
+   "pytest": "1 failed in 0.14s",
    "reason": null,
    "reason_seen": null,
    "what": "the JUnit is bound as a substring of the manifest's files map, under any key (research's stage 1)"
@@ -8540,7 +10182,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.23s",
+   "pytest": "1 failed in 0.34s",
    "reason": null,
    "reason_seen": null,
    "what": "the two-argument form reads a pinned-source tarball of ANOTHER commit as the pin's definition"
@@ -8579,7 +10221,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 2.20s",
+   "pytest": "3 failed in 2.92s",
    "reason": null,
    "reason_seen": null,
    "what": "a selector is checked by its function name, so `...[close` reads live (R10-02's defect)"
@@ -8612,7 +10254,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.14s",
+   "pytest": "1 failed in 3.17s",
    "reason": null,
    "reason_seen": null,
    "what": "a witnessed row's command with no node argument is accepted (research: a bare pytest runs the whole suite)"
@@ -8645,7 +10287,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.07s",
+   "pytest": "1 failed in 3.43s",
    "reason": null,
    "reason_seen": null,
    "what": "a row with no witness may publish a command (the 15 sink rows' bare `python -m pytest -q`)"
@@ -8678,7 +10320,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.06s",
+   "pytest": "1 failed in 3.60s",
    "reason": null,
    "reason_seen": null,
    "what": "a mutant's kill on a node outside the row's witnesses is credited to the row (research's sibling-prefix class)"
@@ -8711,7 +10353,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.21s",
+   "pytest": "1 failed in 3.69s",
    "reason": null,
    "reason_seen": null,
    "what": "the derivation attributes kills by the `[name` prefix, so `forget` takes `forget_everything_confirm`'s (research)"
@@ -8747,7 +10389,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.11s",
+   "pytest": "2 failed in 1.85s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase that exits 3 after clean JUnit reads GREEN (R10-03's defect)"
@@ -8780,7 +10422,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.15s",
+   "pytest": "1 failed in 0.29s",
    "reason": null,
    "reason_seen": null,
    "what": "a result with no process record (a bare set of JUnit failures) is judged (R10-03)"
@@ -8813,7 +10455,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.63s",
+   "pytest": "1 failed in 2.76s",
    "reason": null,
    "reason_seen": null,
    "what": "an earlier run's p1.xml is read as this run's when phase 1 writes none (research's stage-1 control)"
@@ -8846,7 +10488,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.15s",
+   "pytest": "1 failed in 0.21s",
    "reason": null,
    "reason_seen": null,
    "what": "an expected node failing for a cause other than its overdue obligation reads GREEN (R10-03's cause criterion)"
@@ -8879,7 +10521,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.15s",
+   "pytest": "1 failed in 0.24s",
    "reason": null,
    "reason_seen": null,
    "what": "the obligation identity is matched inside a longer hex string (research: match it as a token)"
@@ -8912,7 +10554,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.15s",
+   "pytest": "1 failed in 0.26s",
    "reason": null,
    "reason_seen": null,
    "what": "a partial run whose JUnit does not account for the collection reads as the whole suite (R10-03)"
@@ -8948,7 +10590,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.17s",
+   "pytest": "2 failed in 0.35s",
    "reason": null,
    "reason_seen": null,
    "what": "an overdue obligation reported beside another deadline problem reads GREEN (research's nit 1)"
@@ -8981,7 +10623,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.15s",
+   "pytest": "1 failed in 0.28s",
    "reason": null,
    "reason_seen": null,
    "what": "the judge refuses other problems, but the lane's main never hands them over"
@@ -9017,7 +10659,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.18s",
+   "pytest": "2 failed in 0.23s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase record with `\"exit\": false` passes as exit 0 (research's nit 2)"
@@ -9053,7 +10695,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.17s",
+   "pytest": "2 failed in 0.31s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase record's case and failure counts are trusted whatever their type (nit 2's class, recursed)"
@@ -9089,7 +10731,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.17s",
+   "pytest": "2 failed in 0.31s",
    "reason": null,
    "reason_seen": null,
    "what": "a collection that exited 2 (or reports `false`) is reconciled as if it completed (nit 2's class, recursed)"
@@ -9122,7 +10764,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.15s",
+   "pytest": "1 failed in 0.28s",
    "reason": null,
    "reason_seen": null,
    "what": "a failure set the phase records do not account for (a count claimed, a failure in no phase) is judged"
@@ -9158,7 +10800,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.56s",
+   "pytest": "2 failed in 0.81s",
    "reason": null,
    "reason_seen": null,
    "what": "a PIN read inside a hex digest or a version string, bordered by letters (research's digit-only boundary)"
@@ -9194,7 +10836,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.58s",
+   "pytest": "2 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "a PIN read anywhere it occurs, a timestamp's fraction included (the chance collision af2659ce met)"
@@ -9239,7 +10881,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.60s",
+   "pytest": "5 failed in 2.15s",
    "reason": null,
    "reason_seen": null,
    "what": "the checker keeps an I9 testcase's last occurrence: a later clean duplicate erases a failure (R11-01's defect)"
@@ -9278,7 +10920,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.52s",
+   "pytest": "3 failed in 1.94s",
    "reason": null,
    "reason_seen": null,
    "what": "the manifest's exit compared with `!= 0`, so `false` and `0.0` read as a clean job (R11-02's defect)"
@@ -9311,7 +10953,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.13s",
+   "pytest": "1 failed in 0.20s",
    "reason": null,
    "reason_seen": null,
    "what": "a row's sizes as floats equal the pin's ints (research's stage-1 probe)"
@@ -9344,7 +10986,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.13s",
+   "pytest": "1 failed in 0.14s",
    "reason": null,
    "reason_seen": null,
    "what": "a row's limit written as another number type passes as the pin's (research's stage-1 probe)"
@@ -9380,7 +11022,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.16s",
+   "pytest": "2 failed in 0.25s",
    "reason": null,
    "reason_seen": null,
    "what": "the record's constants compared by value alone: `6` stands for the pin's `6.0` (R11-02's class, recursed)"
@@ -9416,7 +11058,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.14s",
+   "pytest": "2 failed in 0.19s",
    "reason": null,
    "reason_seen": null,
    "what": "a row's case need not be a string (a list crashed the checker; an int reads as an extra case)"
@@ -9455,7 +11097,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.14s",
+   "pytest": "3 failed in 0.15s",
    "reason": null,
    "reason_seen": null,
    "what": "the lane folds a repeated node into one entry, so a second cause hides behind the first (R11-01's class)"
@@ -9524,7 +11166,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.14s",
+   "pytest": "2 failed in 0.19s",
    "reason": null,
    "reason_seen": null,
    "what": "read_junit reports the repeat, but the judge never refuses it"
@@ -9560,7 +11202,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.13s",
+   "pytest": "2 failed in 0.17s",
    "reason": null,
    "reason_seen": null,
    "what": "the stored gate reads a failed call followed by a passed call as passed (research's stage-1 item 4)"
@@ -9599,7 +11241,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.05s",
+   "pytest": "3 failed in 1.59s",
    "reason": null,
    "reason_seen": null,
    "what": "the gate judges a rerun by its later record: a crash then the expected assertion reads as the assertion, and a failure beside the expected skip reads as the skip (research's stage 2, a427800a)"
@@ -9632,7 +11274,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.63s",
+   "pytest": "1 failed in 2.40s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase's JUnit file is read but its sha256 is never recorded, so the verdict cannot name the bytes it judged"
@@ -9671,7 +11313,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.65s",
+   "pytest": "3 failed in 2.59s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase record's junit_sha256 is trusted whatever it is (null beside a JUnit file, a number, uppercase hex), by process_problems and by verify_run, which share the rule"
@@ -9710,7 +11352,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 4.65s",
+   "pytest": "3 failed in 7.33s",
    "reason": null,
    "reason_seen": null,
    "what": "verify_run checks a phase file exists but never hashes it: an edited or swapped p1.xml reads as the verdict's"
@@ -9743,7 +11385,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.16s",
+   "pytest": "1 failed in 0.26s",
    "reason": null,
    "reason_seen": null,
    "what": "main re-reads its run directory but its verdict stays green and it exits 0 whatever the files are (research's stage-1 mark: a green verdict beside a non-zero exit; the verdict now carries the result, and the exit reads it)"
@@ -9785,7 +11427,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 3.20s",
+   "pytest": "4 failed in 4.70s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase id of true or 1.0 passes as phase 1, since both compare equal to it (research's stage 1)"
@@ -9824,7 +11466,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 4.67s",
+   "pytest": "3 failed in 6.72s",
    "reason": null,
    "reason_seen": null,
    "what": "verify_run binds each record to its file but never the verdict's phase set: a dropped or doubled record verifies"
@@ -9857,7 +11499,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.71s",
+   "pytest": "1 failed in 2.41s",
    "reason": null,
    "reason_seen": null,
    "what": "verify_run reads the records without process_problems' typing rules (two readers, research's stage 1)"
@@ -9893,7 +11535,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 3.08s",
+   "pytest": "2 failed in 4.74s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase file in the run directory that no record names (a p3.xml, or one the verdict never read) is accepted"
@@ -9926,7 +11568,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.07s",
+   "pytest": "1 failed in 1.76s",
    "reason": null,
    "reason_seen": null,
    "what": "the digest and the judgment read the file twice, so the recorded identity holds only if nothing wrote between"
@@ -9959,7 +11601,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.42s",
+   "pytest": "1 failed in 0.58s",
    "reason": null,
    "reason_seen": null,
    "what": "the gate accepts round 10's expected skip for any reason, not its recorded one"
@@ -9968,13 +11610,13 @@
  "summary": {
   "by_kind": {
    "fixture": 59,
-   "product": 137
+   "product": 180
   },
-  "controls": 27,
-  "controls_good": 27,
-  "good": 196,
-  "killed": 196,
-  "rows": 196,
-  "seconds": 1092
+  "controls": 30,
+  "controls_good": 30,
+  "good": 239,
+  "killed": 239,
+  "rows": 239,
+  "seconds": 1538
  }
 }

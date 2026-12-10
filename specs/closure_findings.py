@@ -4935,7 +4935,7 @@ CLOSURES = [
     # 0055, rounds 1-11 (2026-12-10). Product findings cite exactly the cells of their mutants in
     # specs/evidence/0055/implementation/finding-map.json; the others are closed in design text, evidence tooling or CI.
     ('0055', 'external', 1, '0055-R1-01',
-     'High. Dispute, record_outcome and other operations, consolidation among them, copy a stored legacy value into a new episode, past all four screens.',
+     'High. Dispute, record_outcome and other operations copy a stored legacy value into a new episode, past all four screens.',
      'text composed from stored records is screened before it is written, and consolidation masks what it lists to the provider and what the provider returns (§4c-ii rule 1, §4c, §4e, I16, I7; built at fd045ce0).',
      "$PY -m pytest tests/test_0055_invariants.py::test_i16_composed_text_is_withheld_and_transitions_over_legacy_records_succeed tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode'[labelled]' tests/test_0055_invariants.py::test_i16_consolidation_writes_no_legacy_value_into_its_new_episode'[structural]' tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider'[labelled]' tests/test_0055_invariants.py::test_i7_consolidation_sends_no_legacy_value_to_the_provider'[structural]' -q -p no:randomly"),
     ('0055', 'external', 1, '0055-R1-02',
