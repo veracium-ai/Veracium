@@ -80,13 +80,13 @@ RESERVATIONS: list[dict] = [
         "gate": "ten owner decisions gate any drafting there (one partly taken: "
                 "procedure-shaped records categorically outside 0035 v1's effect "
                 "vocabulary)",
-        "review_by": "2027-01-04",   # set by research, the banker, 2026-09-06 —
-                                     # replacing dev's provisional 30-day date, which
-                                     # would have fired mid-stage-one and trained
-                                     # readers to ignore it
+        "review_by": "2027-06-30",   # RENEWED by research, the banker, 2026-12-10 (was 2027-01-04): the HARNESS
+                                     # stage has begun, so the old review_when had fired; self-learning is next but
+                                     # not started, the numbers stay load-bearing (`0035 Requires: 0033 AND 0034`),
+                                     # and no ruling abandoning or reordering the sequence was found
         "review_when": "self-learning is THIRD in the owner-approved sequence "
-                       "procedural → harness → self-learning; review when the HARNESS "
-                       "stage begins (the arc becomes next and its numbers are wanted), "
+                       "procedural → harness → self-learning; review when Harness is "
+                       "first released (the arc becomes next and its numbers are wanted), "
                        "or if the owner abandons or reorders the sequence, or by "
                        "review_by — whichever is first",
         "released": None,

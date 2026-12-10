@@ -2,6 +2,36 @@
  "spec": "0055",
  "table": "mutation-table.json",
  "findings": {
+  "0055-R1-01": [
+   "I16-dispute-episode-unmasked",
+   "I16-outcome-episode-unmasked",
+   "I16-correction-episode-unmasked"
+  ],
+  "0055-R1-02": [
+   "R4-03-receipt-raw-id",
+   "R4-03-import-refusal-raw-id",
+   "I8-formatter-echoes-the-message"
+  ],
+  "0055-R1-03": [
+   "I18-second-scan-trusted"
+  ],
+  "0055-R1-04": [
+   "I3-single-pass-mask"
+  ],
+  "0055-R1-05": [
+   "I20-twin-omitted-on-the-served-surface"
+  ],
+  "0055-R1-07": [
+   "I19-unknown-shape-digested",
+   "I19-reason-after-the-digest"
+  ],
+  "0055-R2-01": [
+   "I3-fallback-keeps-the-text"
+  ],
+  "0055-R2-02": [
+   "I19-content-digest-unmasked",
+   "I19-correct-hashes-the-raw-note"
+  ],
   "0055-R4-01": [
    "R4-01-no-type-gate"
   ],

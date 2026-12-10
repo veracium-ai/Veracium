@@ -207,7 +207,7 @@ def test_every_product_finding_closed_under_the_rule_is_killed_by_its_own_cited_
     dated = {(r["spec"], f): r["date"] for r in reviews for f in r.get("raised", [])}
     subject_by_date = [r for r in closures if dated.get((r[0], r[3]), "") >= RULE_DATE]
     if subject_by_date and not _is_checkout():
-        pytest.skip("rows are subject by date, and telling a product fix needs the git history of their fix commits")
+        pytest.skip("rows are subject by date, and telling a code fix needs the git history of their fix commits")
     problems, report = closure_mutant_problems(closures, reviews, tables(ROOT), git_classifier(ROOT))
     for line in report:
         warnings.warn(f"closure-mutant rule: {line}", UserWarning)
@@ -347,7 +347,7 @@ def test_control_the_rule_on_real_rows_and_the_real_git_history():
     pass with them; 0043's ten implementation-round findings were fixed in evidence tooling only, so the narrowed rule
     (the owner, 2026-12-05) asks no mutant of them even with the date moved back, and says so."""
     if not _is_checkout():
-        pytest.skip("telling a product fix needs the git history of the fix commits")
+        pytest.skip("telling a code fix needs the git history of the fix commits")     # the inventoried words (specs/skip_inventory.py)
     closures, reviews = _real()
     touched = git_classifier(ROOT)
     rows = [r for r in closures if r[0] == "0048"]

@@ -4,7 +4,7 @@
 
 # Spec status
 
-**49 specs · 46 accepted · 467 external review
+**49 specs · 46 accepted · 479 external review
 rounds · 0 blocking questions open.**
 
 **Only `accepted` authorises implementation** (`PROCESS.md` §4a), and external
@@ -60,14 +60,14 @@ is the number that decides what can be built.
 | **0051** | speaker turns inside a user event — the assistant's first person is not the user's | `accepted` | 2026-11-02 | 0 | 0 | 0 | 0 | 0 | — |
 | **0053** | Feature spec 0053: adapter conformance suite — a framework adapter is intact when the library, as the oracle, agrees with it | `accepted` | 2026-12-07 | 0 | 0 | 9 | 0 | 0 | — |
 | **0054** | Feature spec 0054: the container image, a published release artifact for hosts without Python 3.14 | `accepted` | 2026-11-26 | 0 | 0 | 0 | 0 | 0 | — |
-| **0055** | credential-shaped text is never stored | `accepted` | 2026-12-05 | 0 | 0 | 0 | 0 | 0 | — |
+| **0055** | credential-shaped text is never stored | `accepted` | 2026-12-10 | 0 | 12 | 0 | 0 | 0 | — |
 | **0056** | source anchors — a memory knows when the file it came from changed | `draft` | 2026-11-23 | 0 | 0 | 12 | 0 | 0 | — |
 
 **Review archives** — the exact package sent for each round, with a sha256 per
 archive — are indexed in `specs/archives/INDEX.md`.
 
-**Per-finding closure ledger — 678 findings across the
-17 tracked specs** (0001, 0007, 0022, 0023, 0024, 0025, 0028, 0030, 0031, 0037, 0038, 0039, 0041, 0048, 0042, 0043, 0018), derived from
+**Per-finding closure ledger — 719 findings across the
+18 tracked specs** (0001, 0007, 0022, 0023, 0024, 0025, 0028, 0030, 0031, 0037, 0038, 0039, 0041, 0048, 0042, 0043, 0018, 0055), derived from
 `specs/closure_findings.py` and validated against `specs/reviews.py` by
 `specs/render_closure.py --check`. This total is rendered HERE ONLY (owner's
 ruling, 2026-09-08): each tracked spec's `## Review closure` block carries its
@@ -75,7 +75,7 @@ own count and rows, never the cross-spec total, so a spec joining the set or
 closing a finding rewrites no other spec's text.
 
 **Rounds recorded outside the ledger** — so a `0` in *ext* is not read as
-"never reviewed": **0027** — accepted at external round 9 per its own header; those rounds predate `specs/reviews.py` and are recorded in the spec; **0029** — its rounds are housed in **0030**'s ledger (one ledger for the joint review stream; each row names its target); **0032** — owner-accepted with no external round, per its own header (PROCESS §4a's second path); **0049** — accepted at external round 1 per its own header; those rounds predate `specs/reviews.py` and are recorded in the spec; **0051** — accepted, and its own header records its external review as owed (no round of it is in `specs/reviews.py`); **0053** — no rounds in `specs/reviews.py` and no round named in its header (owner-accepted under PROCESS §4a's second path, or a gap); **0054** — no rounds in `specs/reviews.py` and no round named in its header (owner-accepted under PROCESS §4a's second path, or a gap); **0055** — accepted at external round 3 per its own header; those rounds predate `specs/reviews.py` and are recorded in the spec.
+"never reviewed": **0027** — accepted at external round 9 per its own header; those rounds predate `specs/reviews.py` and are recorded in the spec; **0029** — its rounds are housed in **0030**'s ledger (one ledger for the joint review stream; each row names its target); **0032** — owner-accepted with no external round, per its own header (PROCESS §4a's second path); **0049** — accepted at external round 1 per its own header; those rounds predate `specs/reviews.py` and are recorded in the spec; **0051** — accepted, and its own header records its external review as owed (no round of it is in `specs/reviews.py`); **0053** — no rounds in `specs/reviews.py` and no round named in its header (owner-accepted under PROCESS §4a's second path, or a gap); **0054** — no rounds in `specs/reviews.py` and no round named in its header (owner-accepted under PROCESS §4a's second path, or a gap).
 A `draft` spec under the hand-assembled seal shows `0` here until acceptance:
 that protocol writes its `specs/reviews.py` rows and one closure row per
 finding AT the acceptance fold (0037, 0038, 0039), and until then the spec's
