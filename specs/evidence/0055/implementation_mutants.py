@@ -82,6 +82,8 @@ DIGESTED = MUTATED + CELL_FILES + ("tests/support_0055_i19.py", "specs/evidence/
                                    "specs/evidence/0055/vectors.py", "specs/evidence/mutation_protocol.py",
                                    "specs/evidence/0055/i9_from_ci.py", "specs/evidence/0055/branch_witnesses.py",
                                    ".github/shifted_clock.py",
+                                   # its field walk is what one of F2's cells enumerates stored positions with
+                                   "specs/evidence/0055/carrier_boundaries.py",
                                    _protocol.KINDS, SELF)
 
 # (id, kind, file, [(anchor, replacement)], named cells, honest nodes, reason, what)

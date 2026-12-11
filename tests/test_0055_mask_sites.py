@@ -16,7 +16,7 @@ import json
 import pathlib
 import sqlite3
 import sys
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from types import SimpleNamespace as NS
 
 import pytest
@@ -378,7 +378,7 @@ def test_recall_masks_an_episodes_summary_and_date_in_both_sections(tmp_path, au
 
 def test_the_briefing_masks_a_recent_episode(tmp_path):
     mem = _mem(tmp_path)
-    mem.store.add_episode(Episode(id="ep1", user_id="u", date=date.today().isoformat(), summary="plain", provenance=_prov("ep1")))
+    mem.store.add_episode(Episode(id="ep1", user_id="u", date=datetime.now(timezone.utc).date().isoformat(), summary="plain", provenance=_prov("ep1")))
     _plant(tmp_path, "episodes", "ep1", summary="note " + KEY)
     text = mem.recall("u").context
     mem.close()
