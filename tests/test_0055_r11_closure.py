@@ -212,6 +212,58 @@ def test_a_manifest_that_is_not_a_strict_json_object_is_record_invalid(tmp_path,
     assert "record-invalid" in _judged(C, D, lane)
 
 
+def _no_manifest(lane):
+    (lane / "manifest.json").unlink()
+
+
+def _no_junit(lane):
+    (lane / "junit.xml").unlink()
+
+
+def _rebound(lane, data):
+    """The JUnit replaced by `data`, with the manifest bound to it: only the bytes' own fault is left."""
+    (lane / "junit.xml").write_bytes(data)
+    m = json.loads((lane / "manifest.json").read_text(encoding="utf-8"))
+    m["files"]["junit.xml"] = hashlib.sha256(data).hexdigest()
+    (lane / "manifest.json").write_text(json.dumps(m), encoding="utf-8")
+
+
+UNREADABLE = {
+    "no manifest": (_no_manifest, {"lane-unreadable", "junit-not-bound", "commit", "job-exit"}),
+    "no junit": (_no_junit, {"lane-unreadable", "junit-not-bound"}),
+    "neither": (lambda lane: (_no_manifest(lane), _no_junit(lane)), {"lane-unreadable", "junit-not-bound", "commit", "job-exit"}),
+    "a junit cut short": (lambda lane: _rebound(lane, (lane / "junit.xml").read_bytes()[:-20]), {"lane-unreadable"}),
+    "an empty junit": (lambda lane: _rebound(lane, b""), {"lane-unreadable"}),
+    "a junit in an unknown encoding": (lambda lane: _rebound(lane, b"<?xml version='1.0' encoding='klingon'?><a/>"), {"lane-unreadable"}),
+    "a manifest that is a directory": (lambda lane: (_no_manifest(lane), (lane / "manifest.json").mkdir()),
+                                       {"lane-unreadable", "junit-not-bound", "commit", "job-exit"}),
+}
+
+
+@pytest.mark.parametrize("how", sorted(UNREADABLE))
+def test_a_lane_whose_files_cannot_be_read_is_refused_by_name_and_the_next_one_is_reported(tmp_path, C, D, capsys, how):
+    """m12-009 and m12-012: a missing manifest or a JUnit cut short raised, so the lane had no reason and the lanes after
+    it no report. Each is a problem with its reason, and the valid lane after it is still read."""
+    damage, want = UNREADABLE[how]
+    bad, good = _lane(tmp_path, D, _record(D)), _lane(tmp_path, D, _record(D))
+    damage(bad)
+    assert _judged(C, D, bad) == want
+    definition = tmp_path / "definition.py"
+    definition.write_text(SOURCE, encoding="utf-8")
+    assert C.main([PIN, str(definition), str(bad), str(good)]) == 1
+    out = capsys.readouterr().out
+    assert f"== {bad.name}:" in out and "PROBLEM lane-unreadable: " in out and f"== {good.name}:" in out
+    assert out[out.index(f"== {good.name}:"):].splitlines()[0].endswith("; OK")
+
+
+def test_the_junit_hashed_is_the_junit_parsed(tmp_path, C, D, monkeypatch):
+    """m12-010 and m12-011: the file was read twice, once to hash it and once to parse it. It is read once."""
+    lane, reads, real = _lane(tmp_path, D, _record(D)), [], pathlib.Path.read_bytes
+    monkeypatch.setattr(pathlib.Path, "read_bytes", lambda self: (reads.append(self.name), real(self))[1])
+    monkeypatch.setattr(C.ET, "parse", lambda *a, **k: pytest.fail("the JUnit was opened a second time"))
+    assert C.lane_problems(PIN, D, lane)[0] == [] and reads == ["junit.xml"]
+
+
 def test_every_reason_the_checker_prints_is_declared(C):
     assert "test-duplicate" in C.REASONS and len(C.REASONS) == len(set(C.REASONS))
 

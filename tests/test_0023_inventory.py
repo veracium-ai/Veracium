@@ -15,7 +15,7 @@ from veracium.store import revocation as rv
 
 U = "u"
 AT = "2026-08-21T00:00:00Z"
-SRC = pathlib.Path("src/veracium")
+SRC = pathlib.Path(__file__).resolve().parents[1] / "src/veracium"    # not the cwd: from elsewhere the sweep read nothing (m12-014)
 
 
 def _ep(disclosure=Disclosure.MENTIONABLE, summary="s", source=None):
@@ -216,7 +216,9 @@ def test_episode_text_consumers_are_exhaustive():
     a consumer that never had one. Two legitimate dispositions exist
     (assertable-routed, explicit non-assertability use); a file with neither
     fails."""
-    undispositioned = _episode_text_consumers() - _DISPOSITIONED
+    found = _episode_text_consumers()
+    assert {"gate.py", "compile.py", "store"} <= found, f"the sweep read {sorted(found)}: it is not looking at src/veracium"
+    undispositioned = found - _DISPOSITIONED
     assert not undispositioned, (
         f"episode-text consumers with NO disposition: "
         f"{sorted(undispositioned)} — route through Episode.assertable or "

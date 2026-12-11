@@ -332,12 +332,17 @@ _ERRORING_FIXTURE = ("@pytest.fixture(autouse=True)\n"
                      "def broken(request):\n"
                      "    if 'expected_failure' in request.node.name:\n"
                      "        raise RuntimeError('setup')\n")
-# A rerun, made real: each item's whole protocol runs twice, as a rerun plugin would, so the recorder sees two records
-# for each of its phases. Nothing installed here reruns (stage 2: no rerun plugin), so the control supplies one.
-_RERUN = """import pytest
+# A rerun, made real: ONE item's whole protocol runs twice, as a rerun plugin would, so the recorder sees two records
+# for each of its phases. Nothing installed here reruns (stage 2: no rerun plugin), so the control supplies one. Only the
+# case the control is about is rerun: while every item was, the always-passing case's own repeat gave the reason, and the
+# control passed with its edit removed (m12-017).
+def _rerun(function):
+    return f"""import pytest
 from _pytest.runner import runtestprotocol
 @pytest.hookimpl(tryfirst=True)
 def pytest_runtest_protocol(item, nextitem):
+    if item.originalname != {function!r}:
+        return None
     item.ihook.pytest_runtest_logstart(nodeid=item.nodeid, location=item.location)
     runtestprotocol(item, nextitem=None, log=True)
     runtestprotocol(item, nextitem=nextitem, log=True)
@@ -345,6 +350,9 @@ def pytest_runtest_protocol(item, nextitem):
     return True
 """
 
+
+_EXPECTED_FN = _EXPECTED.split("::")[1].split("[")[0]
+_SKIP_FN = "test_the_case_that_skips"
 _FORGED = {
     # what is forged: (keyword edits to the synthetic file, the reason the judgment must give)
     "expected-raises-a-non-assertion": ({"expected_body": "    raise RuntimeError('not an assertion')\n"},
@@ -358,18 +366,18 @@ _FORGED = {
     "an-expected-skip-for-another-reason": ({"skip_body": "    pytest.skip('a different reason')\n"},
                                             "expected a skip ('the recorded'), got skipped"),
     "an-expected-skip-that-runs": ({"skip_body": "    assert True\n"}, "expected a skip ('the recorded'), got passed"),
-    # round 11's stage 2: a case run twice (a rerun, made real by _RERUN's protocol hook) is refused whatever its two
+    # round 11's stage 2: a case run twice (a rerun, made real by _rerun's protocol hook) is refused whatever its two
     # outcomes, in both orders: a crash then the expected assertion, the reverse, and a failure beside the expected skip
-    "a-rerun-crash-then-the-assertion": ({"conftest": _RERUN, "prelude": "_N = [0]\n", "expected_body": (
+    "a-rerun-crash-then-the-assertion": ({"conftest": _rerun(_EXPECTED_FN), "prelude": "_N = [0]\n", "expected_body": (
         "    _N[0] += 1\n    if _N[0] == 1:\n        raise TypeError('the first run crashed')\n    assert value == 'w'\n")},
         "phase was recorded 2 times"),
-    "a-rerun-the-assertion-then-a-crash": ({"conftest": _RERUN, "prelude": "_N = [0]\n", "expected_body": (
+    "a-rerun-the-assertion-then-a-crash": ({"conftest": _rerun(_EXPECTED_FN), "prelude": "_N = [0]\n", "expected_body": (
         "    _N[0] += 1\n    if _N[0] == 2:\n        raise TypeError('the second run crashed')\n    assert value == 'w'\n")},
         "phase was recorded 2 times"),
-    "a-rerun-failed-then-skipped": ({"conftest": _RERUN, "prelude": "_S = [0]\n", "skip_body": (
+    "a-rerun-failed-then-skipped": ({"conftest": _rerun(_SKIP_FN), "prelude": "_S = [0]\n", "skip_body": (
         "    _S[0] += 1\n    assert _S[0] != 1, 'the first run failed'\n    pytest.skip('the recorded reason')\n")},
         "phase was recorded 2 times"),
-    "a-rerun-skipped-then-failed": ({"conftest": _RERUN, "prelude": "_S = [0]\n", "skip_body": (
+    "a-rerun-skipped-then-failed": ({"conftest": _rerun(_SKIP_FN), "prelude": "_S = [0]\n", "skip_body": (
         "    _S[0] += 1\n    assert _S[0] != 2, 'the second run failed'\n    pytest.skip('the recorded reason')\n")},
         "phase was recorded 2 times"),
 }
@@ -390,3 +398,15 @@ def test_the_judgment_refuses_each_forged_run(tmp_path, forged):
     work, entry, env = _synthetic(tmp_path, **edits)
     problems = judge(work, entry, env)
     assert any(reason in p for p in problems), (forged, problems)
+
+
+@pytest.mark.parametrize("forged", sorted(n for n in _FORGED if n.startswith("a-rerun-")))
+def test_a_rerun_control_takes_its_reason_from_the_case_it_is_about(tmp_path, monkeypatch, forged):
+    """m12-017 and m12-013: the four controls above passed whatever the gate did with the expected case. Here the gate is
+    broken for that case alone (its repeats are not reported), and the control's reason must be gone."""
+    edits, reason = _FORGED[forged]
+    target = f"test_synthetic.py::{_EXPECTED_FN if 'expected_body' in edits else _SKIP_FN}"
+    work, entry, env = _synthetic(tmp_path, **edits)
+    whole = repeated_phases
+    monkeypatch.setitem(globals(), "repeated_phases", lambda records: [p for p in whole(records) if not p.startswith(target)])
+    assert not any(reason in p for p in judge(work, entry, env))

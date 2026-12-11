@@ -281,7 +281,8 @@ def verify_run(out: pathlib.Path) -> list:
     """Every way a run directory's files differ from its verdict.json (round 11's verdict, the standing request: "phase
     XML hashes with their swap control"). The verdict records each phase's JUnit sha256 as its judgment read it; here
     each phase's p<n>.xml is re-read and must hash to it, and a phase recorded with no JUnit must have no file. A
-    swapped, edited or removed file, or a verdict with no phase records, is refused; an empty list accepts the run."""
+    swapped, edited or removed file, or a verdict with no phase records, is refused; an empty list accepts the run. A
+    file that can't be read is a problem of the run, never an exception (m12-007: an unreadable p1.xml raised here)."""
     try:
         v = json.loads((out / "verdict.json").read_text(encoding="utf-8"), object_pairs_hook=_strict_object)
     except (OSError, ValueError) as e:
@@ -301,11 +302,16 @@ def verify_run(out: pathlib.Path) -> list:
         return problems
     for p in (p for p in phases if p.get("junit") is True):     # each record is typed above: its digest is a sha256
         n, f, want = p["phase"], out / f"p{p['phase']}.xml", p["junit_sha256"]
-        if not f.is_file():
+        try:
+            got = hashlib.sha256(f.read_bytes()).hexdigest()
+        except FileNotFoundError:
             problems.append(f"phase {n}: {f.name} is missing; the verdict read a file with sha256 {want}")
-        elif hashlib.sha256(f.read_bytes()).hexdigest() != want:
-            problems.append(f"phase {n}: {f.name} is not the file the verdict read: sha256 "
-                            f"{hashlib.sha256(f.read_bytes()).hexdigest()}, the verdict's {want}")
+        except OSError as e:
+            problems.append(f"phase {n}: {f.name} can't be read ({type(e).__name__}); the verdict read a file with "
+                            f"sha256 {want}")
+        else:
+            if got != want:
+                problems.append(f"phase {n}: {f.name} is not the file the verdict read: sha256 {got}, the verdict's {want}")
     return problems
 
 
@@ -435,12 +441,14 @@ def main(argv=None) -> int:
     v = judge(failed, exp["expected"], collected, exp["other_problems"])
     v.update(control=ctl, shift=a.shift, deadline_problems=exp["deadline_problems"],
              overdue_obligations=exp["overdue_obligations"], other_problems=exp["other_problems"])
-    v["file_problems"] = []
+    # The verdict names the files it read, and a file that moved is no result. Until they are checked the file on disk says
+    # not green, so whatever stops this process leaves no green verdict behind (m12-007: it was written green first).
+    judged = v["green"]
+    v.update(green=False, file_problems=["the run's files were not checked against this verdict"])
     (out / "verdict.json").write_text(json.dumps(v, indent=1, sort_keys=True) + "\n")
-    bound = verify_run(out)                 # the verdict names the files it read; a file that moved is no result
-    if bound:                               # and the verdict says so, rather than green beside a non-zero exit
-        v.update(green=False, file_problems=bound)
-        (out / "verdict.json").write_text(json.dumps(v, indent=1, sort_keys=True) + "\n")
+    bound = verify_run(out)
+    v.update(green=judged and not bound, file_problems=bound)
+    (out / "verdict.json").write_text(json.dumps(v, indent=1, sort_keys=True) + "\n")
     for n in bound:
         print(f"NOT THE VERDICT'S FILES: {n}")
     for n in v["unexpected"]:

@@ -50,7 +50,7 @@ import xml.etree.ElementTree as ET
 RATIO_HALF_UNIT = 0.005 + 1e-9      # round(ratio, 2)
 CPU_HALF_UNIT = 0.00005              # round(cpu_min_s, 4)
 MIN_ROUNDS = 5
-REASONS = ("junit-not-bound", "commit", "job-exit", "record-count", "record-invalid", "not-named-runner",
+REASONS = ("lane-unreadable", "junit-not-bound", "commit", "job-exit", "record-count", "record-invalid", "not-named-runner",
            "test-missing", "test-not-passed", "test-duplicate", "constant", "case-missing", "case-duplicate", "case-extra", "sizes",
            "median", "cpu", "rounds", "case-limit", "ratio-unsound", "over-limit", "over-ceiling")
 
@@ -196,12 +196,23 @@ def row_problems(c: dict, d: dict, named_runner: bool, floor_s: float, ceiling_s
 
 
 def lane_problems(pin: str, d: dict, lane: pathlib.Path):
-    """(problems, the lane's record or None, the JUnit's sha256, the manifest). Every problem starts with its reason."""
-    j = lane / "junit.xml"
-    h = hashlib.sha256(j.read_bytes()).hexdigest()
-    out = []
+    """(problems, the lane's record or None, the JUnit's sha256 or None, the manifest). Every problem starts with its
+    reason, a lane whose files are missing, unreadable or not XML included: it never raises for one, so the lanes after
+    it are still reported (m12-009). The JUnit is read once: the bytes hashed are the bytes parsed (m12-010)."""
+    out, data, h, root = [], None, None, None
+    try:
+        data = (lane / "junit.xml").read_bytes()
+        h = hashlib.sha256(data).hexdigest()
+        root = ET.fromstring(data)
+    except OSError as e:
+        out.append(f"lane-unreadable: junit.xml: {type(e).__name__}")
+    except (ET.ParseError, ValueError, LookupError) as e:      # LookupError: an encoding the document names and Python lacks
+        out.append(f"lane-unreadable: junit.xml is not XML: {e}")
     try:
         m = strict_loads((lane / "manifest.json").read_text(encoding="utf-8"))
+    except OSError as e:
+        m = {}
+        out.append(f"lane-unreadable: manifest.json: {type(e).__name__}")
     except ValueError as e:
         m = {}
         out.append(f"record-invalid: the manifest is not strict JSON: {e}")
@@ -209,13 +220,14 @@ def lane_problems(pin: str, d: dict, lane: pathlib.Path):
         out.append(f"record-invalid: the manifest is a {type(m).__name__}, not an object")
         m = {}
     files = m.get("files")
-    if not (isinstance(files, dict) and files.get("junit.xml") == h):
+    if not (h is not None and isinstance(files, dict) and files.get("junit.xml") == h):
         out.append(f"junit-not-bound: the manifest's files[\"junit.xml\"] is not the JUnit's sha256 {h}")
     if m.get("github_sha") != pin or m.get("head") != pin:
         out.append(f"commit: the manifest names {m.get('github_sha')} / {m.get('head')}, not the pin {pin}")
     if not _same(m.get("exit"), 0):                      # an int 0: never false, 0.0, "0" or missing (R11-02)
         out.append(f"job-exit: the job exited {m.get('exit')!r}, not the integer 0")
-    root = ET.parse(j).getroot()
+    if root is None:
+        return out, None, h, m
     rec = []
     for p in root.iter("property"):
         if p.get("name") == "veracium_0055_i9":

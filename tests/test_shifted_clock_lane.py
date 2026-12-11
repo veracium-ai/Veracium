@@ -408,6 +408,9 @@ def _damage(out, how):
         p1.write_bytes(p1.read_bytes() + b"\n")
     elif how == "p2-removed":
         p2.unlink()
+    elif how == "p1-unreadable":        # a directory in its place: an OSError other than a missing file, as root too
+        p1.unlink()
+        p1.mkdir()
     elif how == "phases-swapped":
         a, b = p1.read_bytes(), p2.read_bytes()
         p1.write_bytes(b)
@@ -438,6 +441,7 @@ def _damage(out, how):
 SWAPS = {
     "p1-edited": "phase 1: p1.xml is not the file the verdict read",
     "p2-removed": "phase 2: p2.xml is missing",
+    "p1-unreadable": "phase 1: p1.xml can't be read (IsADirectoryError)",
     "phases-swapped": "phase 1: p1.xml is not the file the verdict read",
     "digest-of-the-other-phase": "phase 1: p1.xml is not the file the verdict read",
     "digest-not-lowercase-hex": "phase 1: its record's ['junit_sha256'] are not a process's values",
@@ -493,6 +497,23 @@ def test_main_refuses_a_run_whose_files_are_not_its_verdicts(tmp_path, monkeypat
     rc, v = _main_with(L, monkeypatch, tmp_path, other=False, digests={1: "f" * 64})
     assert rc == 1 and v["green"] is False and v["file_problems"][0].startswith("phase 1: p1.xml is not the file")
     assert "NOT THE VERDICT'S FILES: phase 1: p1.xml" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("stop", [PermissionError("p1.xml"), KeyboardInterrupt()], ids=["an error", "an interrupt"])
+def test_a_run_stopped_while_its_files_are_checked_leaves_no_green_verdict(tmp_path, monkeypatch, stop):
+    """m12-007: main wrote a green verdict.json and then checked the files, so whatever stopped the check left green:true
+    on disk beside a failed job. The verdict says not green until the check has ended."""
+    import json
+    L = _lane()
+
+    def stopped(out):
+        assert json.loads((out / "verdict.json").read_text())["green"] is False
+        raise stop
+    monkeypatch.setattr(L, "verify_run", stopped)
+    with pytest.raises(type(stop)):
+        _main_with(L, monkeypatch, tmp_path, other=False)
+    v = json.loads((tmp_path / "verdict.json").read_text())
+    assert v["green"] is False and v["file_problems"] == ["the run's files were not checked against this verdict"]
 
 
 @pytest.mark.parametrize("ident", [True, 1.0, "1", None], ids=repr)
