@@ -1,5 +1,6 @@
 # 0039 answer-shape transcript — RESEARCH's instrument (independent of dev's)
-# generated 2026-09-12 (research's instrument, re-run by dev)  against veracium @ e2c77057b2b61ba56636c74afd876b1ed298464e
+# generated 2026-09-12 (research's instrument, re-run by dev)  against veracium @ 1f3dddb52174bae5a8af3c81348ce9972303f8c5
+# RE-PINNED 2026-12-11 (1f3dddb5, after e2c77057: 0055's F2, the doctor's locators and the stored models' errors; no served path's answer shape moves — both instruments re-run at this tree, bodies byte-identical)
 # RE-PINNED 2026-12-08 (e2c77057, after 5a0fe3b7: R390, veracium remember --direct (no served path's answer shape moves) — both instruments re-run at this tree, bodies byte-identical)
 # RE-PINNED 2026-12-07 (5a0fe3b7, after 2cb4c6d4: queue item 13, graph.value_groups without the all-pairs scan (the grouping unchanged) — both instruments re-run at this tree, bodies byte-identical)
 # RE-PINNED 2026-12-07 (2cb4c6d4, after cd5d9f33: queue item 12's rest, the MCP busy and start lines (refusal_lines.py) — no served path's answer shape moves; both instruments re-run at this tree, bodies byte-identical)
