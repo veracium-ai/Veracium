@@ -27,6 +27,7 @@ import hashlib
 import importlib.util
 import json
 import pathlib
+import re
 import xml.etree.ElementTree as ET
 
 import pytest
@@ -252,20 +253,26 @@ def test_a_lane_whose_files_cannot_be_read_is_refused_by_name_and_the_next_one_i
     definition.write_text(SOURCE, encoding="utf-8")
     assert C.main([PIN, str(definition), str(bad), str(good)]) == 1
     out = capsys.readouterr().out
-    assert f"== {bad.name}:" in out and "PROBLEM lane-unreadable: " in out and f"== {good.name}:" in out
-    assert out[out.index(f"== {good.name}:"):].splitlines()[0].endswith("; OK")
+    assert re.search(rf"^== {bad.name}:.*; FAIL$", out, re.M) and "PROBLEM lane-unreadable: " in out
+    assert re.search(rf"^== {good.name}:.*; OK$", out, re.M), out
 
 
 @pytest.mark.parametrize("where", ["the manifest", "the I9 record"])
-def test_json_nested_deeper_than_the_parser_goes_is_record_invalid(tmp_path, C, D, where):
-    """Research's read of the round-12 fixes: RecursionError isn't a ValueError, so it left the lane without a reason."""
-    deep = "[" * 200_000 + "]" * 200_000
-    lane = _lane(tmp_path, D, _record(D), value=deep if where == "the I9 record" else None)
+def test_json_the_parser_gives_up_on_is_record_invalid(tmp_path, C, D, monkeypatch, where):
+    """Research's read of the round-12 fixes: RecursionError isn't a ValueError, so a text nested too deep left the lane
+    without a reason. How deep is too deep depends on the interpreter and the machine's stack, so the reader is made to
+    give up on one marked text instead."""
+    lane, real = _lane(tmp_path, D, _record(D), value='"deep"' if where == "the I9 record" else None), C.strict_loads
     if where == "the manifest":
-        (lane / "manifest.json").write_text(deep, encoding="utf-8")
-    with pytest.raises(RecursionError):
-        json.loads(deep)                                                       # the premise
-    assert "record-invalid" in _judged(C, D, lane)
+        (lane / "manifest.json").write_text('"deep"', encoding="utf-8")
+
+    def gives_up(text):
+        if text == '"deep"':
+            raise RecursionError("maximum recursion depth exceeded")
+        return real(text)
+    monkeypatch.setattr(C, "strict_loads", gives_up)
+    problems, *_ = C.lane_problems(PIN, D, lane)
+    assert any(p.startswith("record-invalid: ") and "recursion" in p for p in problems), problems
 
 
 def test_the_junit_hashed_is_the_junit_parsed(tmp_path, C, D, monkeypatch):
