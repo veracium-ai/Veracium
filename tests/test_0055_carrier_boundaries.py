@@ -80,6 +80,8 @@ TAMPERS = [
     ("cb-a-row-edited", "CB", "row", "the summary is not the rows' summary"),
     ("cb-md-edited", "CB", "md", "the .md is not the JSON's rendering"),
     ("cb-stale", "CB", "digest", "stale"),
+    ("cb-an-exit-that-never-answers", "CB", "control-raised", "does not answer on an undamaged store"),
+    ("cb-an-exit-the-control-skips", "CB", "control-missing", "exits differ from the rows'"),
     ("a5-drop-a-row", "A5", "enum-row", "rows or screens differ from the code"),
     ("a5-drop-the-callee-screen", "A5", "enum-screen", "rows or screens differ from the code"),
     ("a5-outcome-edited", "A5", "outcome", "an outcome is not its row's measurement"),
@@ -113,6 +115,10 @@ def test_the_check_refuses_each_tampered_artifact(tmp_path, monkeypatch, tid, wh
             r = _first_planted(d)
             r["served"] = dict(r["served"], **{"library recall": "LEAK"})
         _tamper_json(j, edit)
+    elif how == "control-raised":
+        _tamper_json(j, lambda d: d["control"]["served"].update({"MCP erase preview": "raised AttributeError"}))
+    elif how == "control-missing":
+        _tamper_json(j, lambda d: d["control"]["cli"].pop("doctor"))
     elif how in ("md",):
         m.write_text(m.read_text() + "\nan edit\n")
     elif how == "digest":

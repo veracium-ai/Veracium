@@ -1,6 +1,6 @@
 {
  "about": "0055's machine-readable branch-witness index (the reviewer's artifact request, rounds 5 and 6; round 10 on the",
- "collected_sha256": "f196ccdf0a6ce50e7c9ba753e3aa15638ac429cc11049ad76ec26f99c95efb70",
+ "collected_sha256": "56a4816bcaf77e7a01f0d7b44996435c4e8d6d86c929028d485de9c96367b2ef",
  "rows": [
   {
    "boundary": "veracium.cli:<module> (int)",
