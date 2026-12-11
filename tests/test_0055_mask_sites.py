@@ -43,10 +43,21 @@ KEY, HELD = V.AWS_ID, "[credential withheld"
 #
 # The product writes a mask in ONE form, `_cred.<name>(...)`, with `_cred` bound by one import. The census reads that form and
 # REFUSES every other way to reach a mask, instead of trying to see through it: an alias, a local import, getattr, a mask passed
-# as a value, another module's `_cred`. And every function of credentials.py is classed, so a new helper is red until it is.
+# as a value, another module's `_cred`. Every function of credentials.py is classed, so a new helper is red until it is. And the
+# members src/ names through `_cred` are a CLOSED list (research's read of 6b0d06a9): a mask made some other way in
+# credentials.py (an assignment, a lambda, a class's method, a function under an `if`) is a name that is on no list.
+# What it does not see: a mask written by hand with no name of credentials.py in it.
 
 ALIAS = "_cred"
 IMPORTS = {"from . import credentials as _cred", "from .. import credentials as _cred"}
+
+
+#: what src/ names through `_cred` beside the masks. A new member is red until it is read and put here.
+MEMBERS = frozenset((
+    "ArgumentRefused", "ArgumentTypeRefused", "CREDENTIAL_SHAPES_VERSION", "ClosedText", "CredentialRefused", "PEM_REOPEN",
+    "ProductExit", "WithheldStderrHandler", "audit_fields", "chain_safe_offset", "closed_failure_text", "current_surface",
+    "exact", "first_class", "merge_report", "on_surface", "outward_text", "path_segment", "pem_open_before",
+    "run_entry", "scan", "withheld_defect"))
 
 
 def _functions(credentials: str) -> dict:
@@ -84,10 +95,18 @@ def read_module(text: str, family: set) -> tuple:
         if isinstance(n, (ast.Import, ast.ImportFrom)) and "credentials" in ast.unparse(n).replace(",", " ").replace(".", " ").split():
             if ast.unparse(n) not in IMPORTS:                    # the same import inside a function binds the same name: read
                 refused.append(f"{at}: credentials imported as `{ast.unparse(n)}`")
+        elif ALIAS in (getattr(n, "name", None), getattr(n, "asname", None), getattr(n, "arg", None),
+                       getattr(n, "rest", None)) and not isinstance(parent.get(n), (ast.Import, ast.ImportFrom)):
+            refused.append(f"{at}: `{ALIAS}` bound to something else")       # a def, a class, a parameter, an except, a match
+        elif isinstance(n, (ast.Import, ast.ImportFrom)) and any(ALIAS in (a.name, a.asname) for a in n.names):
+            if ast.unparse(n) not in IMPORTS:
+                refused.append(f"{at}: `{ALIAS}` imported as `{ast.unparse(n)}`")
         elif isinstance(n, ast.Name) and n.id == ALIAS:
             p = parent.get(n)
             if not isinstance(p, ast.Attribute):
                 refused.append(f"{at}: `{ALIAS}` used as a value, not to name one of its members")
+            elif p.attr not in family and p.attr not in MEMBERS:
+                refused.append(f"{at}: `{ast.unparse(p)}` is neither a mask nor a member the census knows")
         elif isinstance(n, ast.Name) and n.id in family:
             refused.append(f"{at}: `{n.id}` without `{ALIAS}.`")
         elif isinstance(n, ast.Attribute) and n.attr == ALIAS:
@@ -160,6 +179,17 @@ def test_src_reaches_a_mask_in_the_one_form_the_census_reads():
     assert {rel: r for rel, t in _modules().items() if (r := read_module(t, family)[1])} == {}
 
 
+def test_the_closed_list_holds_only_members_in_use_and_no_mask():
+    """A name src/ no longer uses leaves the list, so it cannot come back as something else unread; a function on it is
+    classed as no mask; every name on it exists."""
+    used = {n.attr for t in _modules().values() for n in ast.walk(ast.parse(t))
+            if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == ALIAS}
+    assert used - masks(CREDENTIALS) == MEMBERS
+    assert MEMBERS & set(_functions(CREDENTIALS)) <= NOT_A_MASK
+    from veracium import credentials
+    assert [m for m in sorted(MEMBERS) if not hasattr(credentials, m)] == []
+
+
 def test_every_mask_call_in_src_is_removed_by_a_mutant_of_the_table():
     sys.path.insert(0, str(ROOT / "specs" / "evidence"))
     try:
@@ -195,6 +225,46 @@ def test_controls_a_mask_reached_in_another_form_is_refused(form):
     local = "def g(a):\n    from . import credentials as _cred\n    return _cred.mask_text(a)\n"
     assert read_module(local, family) == ({("g", "_cred.mask_text(a)"): 1}, [])        # the one form, bound locally, is counted
     assert read_module(_HEAD + _HIDDEN[form], family)[1], form
+
+
+#: research's forms (attack_census.py, 2026-12-10): {name: (what is added to credentials.py, the module that uses it)}
+_MADE_ELSEWHERE = {
+    "an assigned alias": ("tidy = mask_text\n", "_cred.tidy(a)"),
+    "a lambda": ("tidy = lambda t: mask_text(t)\n", "_cred.tidy(a)"),
+    "a partial": ("import functools\ntidy = functools.partial(mask_text)\n", "_cred.tidy(a)"),
+    "a class whose method masks": ("class Tidy:\n    def run(self, t):\n        return mask_text(t)\n", "_cred.Tidy().run(a)"),
+    "a function under an if": ("if True:\n    def tidy(t):\n        return mask_text(t)\n", "_cred.tidy(a)"),
+    "a dict of masks": ("BY = {'x': mask_text}\n", "_cred.BY['x'](a)"),
+    "the module's __dict__": ("", "_cred.__dict__['mask' + '_text'](a)"),
+    "the unlisted private helper": ("", "_cred._mask_once(a)[0]"),
+}
+_BOUND_ELSEWHERE = {
+    "another module": "def f(a):\n    from . import other as _cred\n    return _cred.exact(a)\n",
+    "a plain import": "import other as _cred\ndef f(a):\n    return _cred.exact(a)\n",
+    "a parameter": "def f(a, _cred=None):\n    return _cred.exact(a)\n",
+    "a keyword-only parameter": "def f(a, *, _cred):\n    return _cred.exact(a)\n",
+    "a lambda's parameter": "f = lambda a, _cred: _cred.exact(a)\n",
+    "a function": "def _cred():\n    pass\n",
+    "a class": "class _cred:\n    exact = str\n",
+    "an except": "def f(a):\n    try:\n        a()\n    except ValueError as _cred:\n        return _cred.exact(a)\n",
+    "an assignment": "_cred = object()\n",
+    "a for": "def f(xs):\n    for _cred in xs:\n        _cred.exact(xs)\n",
+    "a star import": "from .credentials import *\n",
+}
+
+
+@pytest.mark.parametrize("form", sorted(_MADE_ELSEWHERE))
+def test_controls_a_mask_made_another_way_is_on_no_list(form):
+    added, use = _MADE_ELSEWHERE[form]
+    family = masks(CREDENTIALS + "\n\n" + added)
+    module = _HEAD + "def f(a):\n    return {}\n"
+    assert read_module(module.format("_cred.exact(a)"), family) == ({}, [])              # a listed member passes
+    assert read_module(module.format(use), family)[1], form
+
+
+@pytest.mark.parametrize("form", sorted(_BOUND_ELSEWHERE))
+def test_controls_the_alias_bound_to_anything_else_is_refused(form):
+    assert read_module(_BOUND_ELSEWHERE[form], masks(CREDENTIALS))[1], form
 
 
 def test_controls_the_census_counts_each_copy_and_a_new_helper_is_a_mask():

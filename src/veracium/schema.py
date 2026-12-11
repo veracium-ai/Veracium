@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Literal, Optional
 
-from pydantic import (BaseModel, Field, field_validator, model_validator,
+from pydantic import (BaseModel, ConfigDict, Field, field_validator, model_validator,
                       model_serializer, StrictBool)
 
 
@@ -135,12 +135,19 @@ def validate_correlation_id(value: str) -> str:
     BEFORE any mutation (C9). Raises `ValueError` on anything else."""
     if not (isinstance(value, str) and _CORRELATION_ID_RE.fullmatch(value)):
         raise ValueError(
-            f"correlation_id must be ≤64 chars of [A-Za-z0-9._:-], not "
-            f"{value!r} — it is an opaque idempotency key, not a content field")
+            "correlation_id must be ≤64 chars of [A-Za-z0-9._:-] — it is an opaque idempotency key, not a content field")
     return value
 
 
-class Confirmation(BaseModel):
+class StoredModel(BaseModel):
+    """The base of every model in this module. specs/0055 §4g E2: a validation error never quotes its input, which can be
+    stored text (a damaged row) or a caller's value, and a validator of a stored field names the field and the rule,
+    never the value. (`Relation` is host configuration, not stored text: its check names the relation.) A subclass's own
+    `model_config` is merged with this one."""
+    model_config = ConfigDict(hide_input_in_errors=True)
+
+
+class Confirmation(StoredModel):
     """The mandatory audit record of one confirmation (§6b) — the store writes it
     in the SAME transaction as the flag transition; if it cannot commit, the
     confirmation fails and the flag stays set (C7). `request_digest` is the
@@ -169,7 +176,7 @@ class ReplyActor(str, Enum):
 REPLY_KINDS = ("challenge", "context", "withdrawn-consent", "resolve")
 
 
-class Reply(BaseModel):
+class Reply(StoredModel):
     """One row of the subject's replies (specs/0047 §2, §4a): bound to an edge, append-only, a closed `kind`. A
     `resolve` names the `challenge` it withdraws in `target` and carries no `text`; every other kind carries text and
     no target. `written_at` is the store's clock at the write, never an order (§4b: the position `act_seq` is)."""
@@ -200,7 +207,7 @@ def reply_request_digest(user_id: str, edge_id: str, kind: str, target: Optional
                                        separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
-class Provenance(BaseModel):
+class Provenance(StoredModel):
     author_of_evidence: EvidenceAuthor
     evidence_ref: str = Field(description="Stable id of the event/message/doc this derives from")
     observed_at: datetime = Field(default_factory=utcnow)
@@ -409,7 +416,7 @@ class EvidenceContext:
 # AgreementRecord — specs/0026 §3d: the structured relay-marker record.
 # --------------------------------------------------------------------------- #
 
-class AgreementRecord(BaseModel):
+class AgreementRecord(StoredModel):
     """What the marker lexicon found on ONE edge's note/object, bound to
     the lexicon generation that found it (specs/0026 §3d, ACCEPTED).
 
@@ -443,7 +450,7 @@ class AgreementRecord(BaseModel):
                 raise ValueError(f"markers[{i}] length {len(tok)} "
                                  f"outside [1, 64]")
             if tok in seen and tok != _REDACTION_MARKER:
-                raise ValueError(f"markers[{i}] duplicates {tok!r}")
+                raise ValueError(f"markers[{i}] duplicates an earlier marker")
             seen.add(tok)
         return v
 
@@ -451,7 +458,7 @@ class AgreementRecord(BaseModel):
     @classmethod
     def _direction_closed(cls, v):
         if v not in ("inbound", "ambiguous", "user_source"):
-            raise ValueError(f"direction {v!r} outside the closed set "
+            raise ValueError("direction is outside the closed set "
                              f"('inbound', 'ambiguous', 'user_source')")
         return v
 
@@ -460,8 +467,7 @@ class AgreementRecord(BaseModel):
     def _lexicon_pattern(cls, v):
         import re as _re
         if not _re.fullmatch(r"[0-9a-z][0-9a-z.\-]*", v):
-            raise ValueError(f"lexicon version {v!r} does not match the "
-                             f"closed pattern")
+            raise ValueError("lexicon version does not match the closed pattern")
         return v
 
 
@@ -504,7 +510,7 @@ DEFAULT_EXPIRY = {
 # (True ≡ single).
 # --------------------------------------------------------------------------- #
 
-class Relation(BaseModel):
+class Relation(StoredModel):
     """A registry entry. `relation_kind` (specs/0037 §4a) is the REGISTRY's
     declaration of the relation's content kind — `declarative` (every
     relation before 0037; the default) or `procedural` (a procedure the user
@@ -851,7 +857,7 @@ _SITE_EPISODE_ASSERTABLE = declare_site("schema.episode.assertable", declines=Fa
 _SITE_EPISODE_VALID_NOW = declare_site("schema.episode.valid-now", declines=False)
 
 
-class Edge(BaseModel):
+class Edge(StoredModel):
     """A typed relational fact. `subject`/`object` are entity refs (e.g. 'user',
     'person:tansy', 'org:thornbury'). Bi-temporal: superseded/invalidated edges
     are retained (invalidated_at set) so history is queryable."""
@@ -896,7 +902,7 @@ class Edge(BaseModel):
         # a procedural row carries none of the three (§4c, INV-G12)
         from .attestation import valid_attv
         if self.attv is not None and not valid_attv(self.attv):
-            raise ValueError(f"attv {self.attv!r} is outside its grammar (specs/0045 §2c)")
+            raise ValueError("attv is outside its grammar (specs/0045 §2c)")
         if self.att is None and (self.attv is not None or self.src is not None):
             raise ValueError("attv and src are written only with att (specs/0045 §2)")
         if self.provenance.procedural and (self.att is not None or self.src is not None or self.attv is not None):
@@ -1024,7 +1030,7 @@ class Outcome(str, Enum):
     CONCURRED = "concurred"      # LLM judge agreed — weak positive
 
 
-class Episode(BaseModel):
+class Episode(StoredModel):
     """A dated narrative record of what happened in one interaction/event.
     Episodes are the store's memory of events; they supply the narrative the
     graph lacks. A third-party-authored episode records that a claim was
@@ -1142,7 +1148,7 @@ class Episode(BaseModel):
     date_end: Optional[str] = None
 
 
-class OutcomeJudgmentDraft(BaseModel):
+class OutcomeJudgmentDraft(StoredModel):
     """The caller-owned payload of one outcome judgment (specs/0009 §4a, H9).
 
     STRUCTURALLY excludes every store-owned field — no `id`, `seq`,
@@ -1197,7 +1203,7 @@ RECOVERY_PENDING_STATES = (ConsolidationState.CLAIMED, ConsolidationState.GENERA
                            ConsolidationState.OUTPUTS_DURABLE)
 
 
-class ConsolidationOp(BaseModel):
+class ConsolidationOp(StoredModel):
     """The persistent operation record (specs/0010 §4a) — a fence alone orders but does
     not prove liveness, so the whole record is durable. `owner` is COOPERATIVE identity
     (§4a-ii), not an auth capability. `lease_duration` is a persisted bounded duration
@@ -1214,7 +1220,7 @@ class ConsolidationOp(BaseModel):
     claimed_ids: list[str]
 
 
-class ConsolidationOutputDraft(BaseModel):
+class ConsolidationOutputDraft(StoredModel):
     """The worker-owned payload of ONE consolidation output (specs/0010 §4b-ii, X22) —
     the exact store-assigned-identity shape `OutcomeJudgmentDraft` uses. STRUCTURALLY
     excludes every store-owned field — no `id`, `user_id`, `operation_id`, `claimed_by`,
@@ -1234,7 +1240,7 @@ class ConsolidationOutputDraft(BaseModel):
 # carries opaque edge ids, the relation and two authority levels — never subject/object/
 # note (§4b). RULE_VERSION and effective-authority live in `veracium.authority`.
 
-class ContributionDraft(BaseModel):
+class ContributionDraft(StoredModel):
     """specs/0014 §4b — what a consumption site emits: REFERENCES ONLY (R2-1).
     The store derives identity digests and the payload from authoritative rows
     inside the consuming transaction; there is no caller-supplied payload. A
@@ -1247,7 +1253,7 @@ class ContributionDraft(BaseModel):
     contributor_id: str
 
 
-class ContributionRecord(BaseModel):
+class ContributionRecord(StoredModel):
     """A ledger row as read back (specs/0014 §4a/§4d). Content-free: identity
     is digests; `payload` carries scalar field names and values only.
     `contributor_type`/`contributor_ref` are the SCHEMA-v8 typed contributor
@@ -1268,7 +1274,7 @@ class ContributionRecord(BaseModel):
     contributor_ref: Optional[str] = None
 
 
-class SupersessionRefusalDraft(BaseModel):
+class SupersessionRefusalDraft(StoredModel):
     """One refused retirement, as the write layer proposes it. The store BINDS the
     identity fields (mints `refusal_id`/`created_at`, stamps `rule_version`, validates
     `incoming_edge_id` == the plan's incoming edge and `prior_edge_id` belongs to the
@@ -1294,7 +1300,7 @@ class SupersessionRefusalDraft(BaseModel):
         return d
 
 
-class SupersessionPlan(BaseModel):
+class SupersessionPlan(StoredModel):
     """The WHOLE persistent outcome of one supersession, computed from a store read and
     applied all-or-nothing conditional on `expected_state` (§4f, I9).
 
@@ -1332,7 +1338,7 @@ class SupersessionPlan(BaseModel):
     raw_request: Optional[dict] = None
 
 
-class CorrectionAuthorisation(BaseModel):
+class CorrectionAuthorisation(StoredModel):
     """specs/0011 §4e (E5) — the INTEGRITY BINDING a correction carries into
     the atomic plan commit. Bound to five elements: (store origin, prior edge
     id, replacement value digest, kind, acting principal — 0020's element).
@@ -1363,7 +1369,7 @@ def correction_digest(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 
-class SupersessionRefusal(BaseModel):
+class SupersessionRefusal(StoredModel):
     """A durable, content-free refusal record as read back from the store (§4b). The
     inventory `specs/0011` re-evaluates: `rule_version` stamps which policy refused."""
     refusal_id: str
@@ -1377,7 +1383,7 @@ class SupersessionRefusal(BaseModel):
     created_at: datetime
 
 
-class SupersessionResult(BaseModel):
+class SupersessionResult(StoredModel):
     """What `apply_supersession_plan` returns on success (an `Applied`). `replayed` is
     True when a durable receipt for `operation_id` already existed and the store replayed
     it as a no-op rather than re-applying (§4f idempotency)."""
@@ -1387,7 +1393,7 @@ class SupersessionResult(BaseModel):
     replayed: bool = False
 
 
-class ContestedLinkage(BaseModel):
+class ContestedLinkage(StoredModel):
     """Content-free linkage for an UNSEEN FENCED cross-partition challenger in a live
     refusal contention (specs/0003 §4c-ii, round-10 correction A). It carries only the
     member's position — edge id, gate partition, effective-authority — and NO memory
@@ -1399,7 +1405,7 @@ class ContestedLinkage(BaseModel):
     authority: int            # effective-authority position within the contention
 
 
-class ContestedGroup(BaseModel):
+class ContestedGroup(StoredModel):
     """One live refusal contention as it reaches `Recall.contested` (§4c-ii). `exposed`
     carries a FULL `Edge` for every member the reach contract already exposes — the
     preserved higher-authority grounded prior, every member the deterministic same-partition

@@ -725,7 +725,7 @@ MIGRATION_MODULES = {"veracium/store/migration.py", "veracium/store/schema_versi
 # value reads, followed into every function or method it reaches (`_sql_binding`; `_binding_digest`, sha256/16) —
 # regenerated from the tree and re-reviewed when it moves
 NONLITERAL_BINDING = {
-    ('SqliteStore.credential_carriers', '1f16a4516f79be5a0a9e85d32930320e018d2204c4eb5afcd703287972892b97'): '58e8fe21b8e303bd',   # 0055 round 4: reviewed (see NONLITERAL); round 5 re-reviewed: the function gained the journal's after-redaction class and two LITERAL `kind='redacted'` reads; the f-string's table and columns are still the live schema's (`_credential_side_tables`, `_credential_key`)
+    ('SqliteStore.credential_carriers', '1f16a4516f79be5a0a9e85d32930320e018d2204c4eb5afcd703287972892b97'): '18f620576ad7ebcf',   # 2026-12-10, 0055's F2, re-reviewed: two appends that report a row's own id column; no query and nothing a query reads changed. 0055 round 4: reviewed (see NONLITERAL); round 5 re-reviewed: the function gained the journal's after-redaction class and two LITERAL `kind='redacted'` reads; the f-string's table and columns are still the live schema's (`_credential_side_tables`, `_credential_key`)
     ('SqliteStore._erase_preview_keys', '1660d1094db8b0356e11d6e5fa5376cbc5df56123efb80f1791a679d292f9af1'): 'd5cce0a3ca1cfe5d',
     ('SqliteStore.__init__', 'bc3471530373188da9c30e0ba7e78b2d090076e469d28882db5b0d4698a09d11'): '2bdfaff36a562470',   # 0031 round 4 N1: __init__ ends one empty transaction after open_versioned (re-reviewed: the SQL text is still fixed by int(busy_timeout_ms) alone); before that, 0031 v23.3: self._conn's binder took factory=
     ('SqliteStore._act_rows_where', 'cc00ad315a59e9575d3a838a0b388ca3610a764627bbbcab38e6e2cd49762c68'): 'db9f67ef1d767cb0',
@@ -774,35 +774,39 @@ NONLITERAL_BINDING = {
 # — passed, or read off a passed store — SQL runs at a call, so the check sits at the call, on any receiver.
 SRC_NONLITERAL = {
     ('veracium/doctor.py:_check_data_migration', '8e17d043b1b6ae8134b00ee61345e868571c8eb8e3d3d66bea3f97d7c92d4541'):
-        (1, "q + (' AND i.user_id=?' if user else '') + ' ORDER BY i.edge_id'", 'dec94e9cf72b4fb8'),
+        (1, "q + (' AND i.user_id=?' if user else '') + ' ORDER BY i.edge_id'", '0d9e2544a44a46ef'),
     ('veracium/doctor.py:_check_data_migration', 'cf6e6f7f0a4468d3d52baba1a1eee4e2633ae33b3d6290b9a728377c0a3a5d34'):
-        (1, "q + (' AND i.user_id=?' if user else '') + ' ORDER BY i.user_id'", 'dec94e9cf72b4fb8'),
+        (1, "q + (' AND i.user_id=?' if user else '') + ' ORDER BY i.user_id'", '0d9e2544a44a46ef'),
     ('veracium/doctor.py:_check_data_migration', 'f06c89976436a13dfe55e75ea294ce4250614f108663f7864f0d457918086d97'):
-        (1, "q + (' WHERE user_id=?' if user else '')", 'dec94e9cf72b4fb8'),
+        (1, "q + (' WHERE user_id=?' if user else '')", '0d9e2544a44a46ef'),
     ('veracium/doctor.py:_check_journal', 'bfdca166f562f1f95f4ac1877ac78f637f10b6ec44767e09996ed5fdc24f6df7'):
-        (1, "f'SELECT DISTINCT user_id, edge_id FROM edge_event {where}'", '28b48aa6525f0e22'),
+        (1, "f'SELECT DISTINCT user_id, edge_id FROM edge_event {where}'", 'cd92daf19cf40ea7'),
+    # _check_refs, and _check_data_migration and _check_journal: re-reviewed 2026-12-10 (0055's F2): each finding now says
+    # what kind of record it lists, after its query; every query and what it reads (`where`, `args`, `q`) is unchanged
     ('veracium/doctor.py:_check_refs', '31e30ee2297326561188480017bac2db4a18bd117108e1211bc20d0774312c31'):
-        (1, 'f"SELECT r.id FROM replies r LEFT JOIN replies c ON c.user_id = r.user_id AND c.id = r.tar', '2c310b21299c1260'),
+        (1, 'f"SELECT r.id FROM replies r LEFT JOIN replies c ON c.user_id = r.user_id AND c.id = r.tar', 'e477c65e136b50be'),
     ('veracium/doctor.py:_check_refs', '37140b66979feb2e79aac0550b6e37bf99c6f8d62d6fdf5d338016bd4de23b04'):
-        (1, "f'SELECT DISTINCT edge_id, user_id FROM edge_event {where}'", '2c310b21299c1260'),
+        (1, "f'SELECT DISTINCT edge_id, user_id FROM edge_event {where}'", 'e477c65e136b50be'),
     ('veracium/doctor.py:_check_refs', '4257d179728b8b0c3e099820ee15d75cc47e2998a6c7054e90ff6a5a6036f1d5'):
-        (1, "f'SELECT id, user_id, edge_id FROM confirmations {where}'", '2c310b21299c1260'),
+        (1, "f'SELECT id, user_id, edge_id FROM confirmations {where}'", 'e477c65e136b50be'),
     ('veracium/doctor.py:_check_refs', '79df04d0ef1a255ae68f48ed8b84c2dea0201fac82739ea677fb240a907ded86'):
-        (1, "f'SELECT DISTINCT episode_id, user_id FROM episode_event {where}'", '2c310b21299c1260'),
+        (1, "f'SELECT DISTINCT episode_id, user_id FROM episode_event {where}'", 'e477c65e136b50be'),
     ('veracium/doctor.py:_check_refs', '83b8971e0a2e6b27d567c87e361c6c0562ff426c1adb2710b33333bb907150f2'):
-        (1, "f'SELECT id, user_id, target_kind, target_id, reason, event_ref, source_origin, source_use", '2c310b21299c1260'),
+        (1, "f'SELECT id, user_id, target_kind, target_id, reason, event_ref, source_origin, source_use", 'e477c65e136b50be'),
     ('veracium/doctor.py:_check_refs', '92549afc2b9edb51ecb80fc79841aa6bbb7dacadf65ac9a9652e738c9696cd2e'):
-        (1, "f'SELECT id, user_id, survivor_type, survivor_id, contributor_type, contributor_ref FROM c", '2c310b21299c1260'),
+        (1, "f'SELECT id, user_id, survivor_type, survivor_id, contributor_type, contributor_ref FROM c", 'e477c65e136b50be'),
     ('veracium/doctor.py:_check_refs', 'b7527025020dc60459241af8611d6fb771e2f7c7eaad6ad1106468314fa4085b'):
-        (1, "f'SELECT id, user_id, edge_id FROM replies {where}'", '2c310b21299c1260'),
+        (1, "f'SELECT id, user_id, edge_id FROM replies {where}'", 'e477c65e136b50be'),
     ('veracium/doctor.py:_check_refs', 'ca4b102eebad13600163a82f70f966c3acb11866165e482c93917e3b72f282bd'):
-        (1, "f'SELECT DISTINCT edge_id, user_id FROM edge_embedding {where}'", '2c310b21299c1260'),
+        (1, "f'SELECT DISTINCT edge_id, user_id FROM edge_embedding {where}'", 'e477c65e136b50be'),
     ('veracium/doctor.py:_live_restoration_origins', '2457f8481d7c284a56809efa46249a5191b2c0859200fc23ae29b609e7f508e5'):
         (1, '"SELECT user_id, edge_id, origin FROM migration_outcome WHERE outcome=\'restored\' AND undon', '527788fcf853149d'),
+    # _load_rows: re-reviewed 2026-12-10 (0055's F2): a payload is parsed by `_record`, after the query; both queries and
+    # what they read (`where`, `args`) are unchanged
     ('veracium/doctor.py:_load_rows', '7fb37f163f2b7c4e05db81e28c7cebb33226627379e5998dff82000e46827890'):
-        (1, "f'SELECT id, user_id, active, quarantined, json FROM edges {where}'", '9cc67749d8953e08'),
+        (1, "f'SELECT id, user_id, active, quarantined, json FROM edges {where}'", 'b66dc0dfab4d4330'),
     ('veracium/doctor.py:_load_rows', 'dce6a89322ea2f08410b10bde9a08c6978544c2e4a5f2fc1dd815c1c25c7f036'):
-        (1, "f'SELECT id, user_id, json FROM episodes {where}'", '9cc67749d8953e08'),
+        (1, "f'SELECT id, user_id, json FROM episodes {where}'", 'b66dc0dfab4d4330'),
     ('veracium/store/edge_events.py:append_event', '3e25ffaa62d0012a435668ae6fb4c8bfa6b2122a6b3a1a824e1c1b850d45b70f'):
         (1, 'EVENT_INSERT_SQL', '00f9eeb97905ba10'),
     ('veracium/store/migration.py:_apply_forward', '7796f4f66361ff1cc7cafc731c207bb2ee15b9f7e1f47d8e4c79e9b8fb939d67'):

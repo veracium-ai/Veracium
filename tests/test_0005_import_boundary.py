@@ -646,6 +646,9 @@ _CALLSITE_DISPOSITIONS = {
     ("test_0055_r5_closure.py", "test_r5_02_an_import_refusal_and_its_audit_carry_no_input_key"): "default",
     ("test_0055_r5_closure.py", "test_r5_02_an_ordinary_unknown_key_is_labelled_key_too"): "default",
     ("test_0055_r5_closure.py", "_host_record_call"): "default",
+    # the mask census's cells: what a plain import withholds and says, and the commit refusal it masks
+    ("test_0055_mask_sites.py", "test_a_plain_import_stores_no_shaped_free_text_and_says_so"): "default",
+    ("test_0055_mask_sites.py", "test_the_import_commit_masks_the_value_its_refusal_quotes"): "default",
     ("test_0055_r4_closure.py", "test_r4_03_a_restore_with_a_shaped_id_refuses_before_the_agreement_check_quotes_it"):
         "restore",
     # specs/0055 I19's sweep (tests/support_0055_i19.py): each scenario imports a file carrying one seeded value into a

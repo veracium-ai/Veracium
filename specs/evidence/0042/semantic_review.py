@@ -93,7 +93,7 @@ OVERRIDE = {  # (module, line) -> reason class, where the module default is not 
     ("asof/adapter.py", 54): "internal-invariant", ("asof/resolve.py", 118): "internal-invariant", ("asof/resolve.py", 123): "internal-invariant",
     ("asof/resolve.py", 182): "control-flow", ("asof/resolve.py", 207): "predicate-helper",
     ("compile.py", 230): "predicate-helper", ("diagnostics.py", 238): "predicate-helper", ("diagnostics.py", 316): "predicate-helper",
-    ("doctor.py", 502): "predicate-helper", ("dryrun.py", 68): "predicate-helper",
+    ("doctor.py", 566): "predicate-helper", ("dryrun.py", 68): "predicate-helper",
     ("graph.py", 61): "predicate-helper", ("graph.py", 76): "predicate-helper", ("graph.py", 242): "internal-invariant",
     ("graph.py", 944): "argument-check", ("grounding.py", 154): "control-flow",
     ("ingest.py", 185): "control-flow", ("ingest.py", 137): "argument-check",
@@ -104,10 +104,10 @@ OVERRIDE = {  # (module, line) -> reason class, where the module default is not 
     ("scope.py", 234): "internal-invariant", ("scope.py", 387): "predicate-helper", ("scope.py", 596): "control-flow", ("scope.py", 690): "control-flow",
     ("scope_linkage.py", 115): "control-flow", ("scope_linkage.py", 126): "control-flow", ("scope_linkage.py", 510): "predicate-helper",
     ("scope_linkage.py", 511): "predicate-helper", ("scope_linkage.py", 532): "control-flow",
-    ("schema.py", 65): "control-flow", ("schema.py", 295): "predicate-helper", ("schema.py", 302): "predicate-helper",
-    ("schema.py", 384): "predicate-helper", ("schema.py", 612): "predicate-helper", ("schema.py", 757): "internal-invariant",
-    ("schema.py", 762): "internal-invariant", ("schema.py", 785): "internal-invariant", ("schema.py", 790): "internal-invariant",
-    ("schema.py", 831): "predicate-helper", ("schema.py", 940): "predicate-helper", ("schema.py", 371): "internal-invariant", ("schema.py", 826): "internal-invariant",
+    ("schema.py", 65): "control-flow", ("schema.py", 302): "predicate-helper", ("schema.py", 309): "predicate-helper",
+    ("schema.py", 391): "predicate-helper", ("schema.py", 618): "predicate-helper", ("schema.py", 763): "internal-invariant",
+    ("schema.py", 768): "internal-invariant", ("schema.py", 791): "internal-invariant", ("schema.py", 796): "internal-invariant",
+    ("schema.py", 837): "predicate-helper", ("schema.py", 946): "predicate-helper", ("schema.py", 378): "internal-invariant", ("schema.py", 832): "internal-invariant",
     ("store/sqlite.py", 550): "control-flow", ("store/sqlite.py", 627): "control-flow", ("store/sqlite.py", 730): "control-flow",
     ("store/sqlite.py", 835): "control-flow", ("store/sqlite.py", 918): "control-flow", ("store/sqlite.py", 1317): "control-flow",
     ("store/sqlite.py", 1647): "control-flow", ("store/sqlite.py", 1689): "control-flow", ("store/sqlite.py", 1758): "control-flow",
@@ -153,10 +153,10 @@ OVERRIDE = {  # (module, line) -> reason class, where the module default is not 
     ("proactive.py", 258): "control-flow",   # 0012 v18.2 (N3): proactive.py:assemble._framed_line:RETURN_NONE:1, a subject line that cannot fit its cap is dropped (budget plumbing), as _commit_line's
     ("proactive.py", 281): "control-flow",   # 0003/obligations N1–N4 (NEW 1): proactive.py:assemble._commit_line:RETURN_NONE:1, a line that cannot fit its cap is dropped (budget plumbing)
     ("proactive.py", 331): "control-flow",   # 0003/obligations N1–N4 (N1): proactive.py:assemble._contested_line:RETURN_NONE:1, a group line that cannot hold one slot is dropped (budget plumbing)
-    ("schema.py", 639): "predicate-helper",   # 0.29.0 B1+B2: schema.py:is_obligation:BOOL_RETURN:1 (consumed by the backstop and _lexical_scored)
-    ("schema.py", 693): "predicate-helper",   # carried: schema.py:wiki_drops_on:BOOL_RETURN:1
-    ("schema.py", 720): "predicate-helper",   # RII-R2-01: schema.py:assertion_view:RETURN_NONE:1
-    ("schema.py", 1486): "internal-invariant",   # RII-R2-01: schema.py:_check_assertion_view_partition:RAISE:1
+    ("schema.py", 645): "predicate-helper",   # 0.29.0 B1+B2: schema.py:is_obligation:BOOL_RETURN:1 (consumed by the backstop and _lexical_scored)
+    ("schema.py", 699): "predicate-helper",   # carried: schema.py:wiki_drops_on:BOOL_RETURN:1
+    ("schema.py", 726): "predicate-helper",   # RII-R2-01: schema.py:assertion_view:RETURN_NONE:1
+    ("schema.py", 1492): "internal-invariant",   # RII-R2-01: schema.py:_check_assertion_view_partition:RAISE:1
     ("store/migration.py", 825): "control-flow",   # carried: store/migration.py:preimage_fields:FILTER_RETURN:1
     ("store/release_migration.py", 947): "predicate-helper",   # carried: store/release_migration.py:_mintable_base:RETURN_NONE:1
     ("store/release_migration.py", 1582): "argument-check",   # carried: store/release_migration.py:_record_row:RAISE:1
@@ -381,15 +381,15 @@ e("registry.py", 82, "registry.arity-refused", "0044", "§2c INV-A3/A10", "refus
 e("registry.py", 85, "registry.arity-refused", "0044", "§2c INV-A3/A10", "refuse")
 e("registry.py", 91, "registry.empty-refused", "0025", "§4b-iv X5", "refuse")
 e("registry.py", 101, "registry.reserved-shadowed", "0025", "§4b-iv", "refuse")
-e("schema.py", 1010, "schema.edge.assertable", "0001", "§4", "withhold")
-e("schema.py", 956, "schema.edge.quarantined", "0001", "§4", "quarantine")
-e("schema.py", 968, "schema.edge.use-only", "0001", "§4", "withhold")
-e("schema.py", 992, "schema.edge.valid-now", "0028", "S2", "withhold")
-e("schema.py", 1091, "schema.episode.active", "0022", "§4b-ii", "withhold")
-e("schema.py", 1110, "schema.episode.assertable", "0001", "§4", "withhold")
-e("schema.py", 1073, "schema.episode.quarantined", "0001", "§4", "quarantine")
-e("schema.py", 1084, "schema.episode.use-only", "0001", "§4", "withhold")
-e("schema.py", 1118, "schema.episode.valid-now", "0028", "S2", "withhold")
+e("schema.py", 1016, "schema.edge.assertable", "0001", "§4", "withhold")
+e("schema.py", 962, "schema.edge.quarantined", "0001", "§4", "quarantine")
+e("schema.py", 974, "schema.edge.use-only", "0001", "§4", "withhold")
+e("schema.py", 998, "schema.edge.valid-now", "0028", "S2", "withhold")
+e("schema.py", 1097, "schema.episode.active", "0022", "§4b-ii", "withhold")
+e("schema.py", 1116, "schema.episode.assertable", "0001", "§4", "withhold")
+e("schema.py", 1079, "schema.episode.quarantined", "0001", "§4", "quarantine")
+e("schema.py", 1090, "schema.episode.use-only", "0001", "§4", "withhold")
+e("schema.py", 1124, "schema.episode.valid-now", "0028", "S2", "withhold")
 e("scope_linkage.py", 535, "scope-linkage.export.ambiguous-absorber", "0020", "§4a-iii", "refuse")
 e("scope_linkage.py", 458, "scope-linkage.import.rows", "0020", "R6-2", "refuse")
 e("scope_linkage.py", 478, "scope-linkage.import.rows", "0020", "R6-2", "refuse")

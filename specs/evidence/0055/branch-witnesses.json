@@ -10057,6 +10057,96 @@
    "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
    "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
    "discriminating": [],
+   "input_state": "a planted token in cut:edge (real row)",
+   "inventory": "carrier-table",
+   "key": "cut:edge",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in cut:edge@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "cut:edge@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in column:edges.id (real row)",
+   "inventory": "carrier-table",
+   "key": "column:edges.id",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: no token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in column:edges.id@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "column:edges.id@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: no token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in column:edge_event.edge_id (real row)",
+   "inventory": "carrier-table",
+   "key": "column:edge_event.edge_id",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: no token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in column:edge_event.edge_id@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "column:edge_event.edge_id@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: no token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
    "input_state": "a planted token in record:episode:current:claimed_by (real row)",
    "inventory": "carrier-table",
    "key": "record:episode:current:claimed_by",
@@ -11582,16 +11672,2626 @@
    "witnesses": [
     "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
    ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in cut:episode (real row)",
+   "inventory": "carrier-table",
+   "key": "cut:episode",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in cut:episode@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "cut:episode@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in column:episodes.id (real row)",
+   "inventory": "carrier-table",
+   "key": "column:episodes.id",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: no token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in column:episodes.id@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "column:episodes.id@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: no token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in column:episode_event.episode_id (real row)",
+   "inventory": "carrier-table",
+   "key": "column:episode_event.episode_id",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: no token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in column:episode_event.episode_id@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "column:episode_event.episode_id@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: no token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:agreement.direction (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:agreement.direction",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:agreement.direction@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:agreement.direction@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:agreement.lexicon (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:agreement.lexicon",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:agreement.lexicon@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:agreement.lexicon@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:agreement.markers[] (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:agreement.markers[]",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:agreement.markers[]@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:agreement.markers[]@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:att (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:att",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:att@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:att@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:attv (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:attv",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:attv@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:attv@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:id (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:id",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:id@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:id@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:invalidation_reason (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:invalidation_reason",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:invalidation_reason@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:invalidation_reason@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:last_outcome (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:last_outcome",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:last_outcome@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:last_outcome@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:note (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:note",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:note@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:note@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:object (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:object",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:object@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:object@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:original_relation (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:original_relation",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:original_relation@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:original_relation@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:outcome_counts{key} (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:outcome_counts{key}",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:outcome_counts{key}@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:outcome_counts{key}@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.author_of_evidence (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.author_of_evidence",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.author_of_evidence@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.author_of_evidence@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.basis (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.basis",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.basis@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.basis@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.call_path (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.call_path",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.call_path@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.call_path@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.derived_from (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.derived_from",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.derived_from@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.derived_from@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.disclosure (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.disclosure",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.disclosure@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.disclosure@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.evidence_ref (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.evidence_ref",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.evidence_ref@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.evidence_ref@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.origin (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.origin",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.origin@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.origin@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.producer (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.producer",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.producer@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.producer@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.record_kind (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.record_kind",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.record_kind@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.record_kind@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.source_id (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.source_id",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:provenance.source_id@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:provenance.source_id@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:relation (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:relation",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:relation@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:relation@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:src (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:src",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:src@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:src@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:subject (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:subject",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:subject@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:subject@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:supersedes (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:supersedes",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:supersedes@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:supersedes@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:user_id (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:user_id",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: no token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:user_id@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:user_id@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: no token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:volatility (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:volatility",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_holder:current:volatility@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_holder:current:volatility@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:agreement.direction (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:agreement.direction",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:agreement.direction@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:agreement.direction@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:agreement.lexicon (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:agreement.lexicon",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:agreement.lexicon@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:agreement.lexicon@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:agreement.markers[] (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:agreement.markers[]",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:agreement.markers[]@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:agreement.markers[]@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:att (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:att",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:att@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:att@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:attv (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:attv",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:attv@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:attv@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:id (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:id",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:id@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:id@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:invalidation_reason (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:invalidation_reason",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:invalidation_reason@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:invalidation_reason@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:last_outcome (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:last_outcome",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:last_outcome@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:last_outcome@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:note (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:note",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:note@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:note@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:object (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:object",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:object@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:object@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:original_relation (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:original_relation",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:original_relation@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:original_relation@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:outcome_counts{key} (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:outcome_counts{key}",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:outcome_counts{key}@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:outcome_counts{key}@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.author_of_evidence (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.author_of_evidence",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.author_of_evidence@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.author_of_evidence@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.basis (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.basis",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.basis@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.basis@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.call_path (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.call_path",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.call_path@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.call_path@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.derived_from (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.derived_from",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.derived_from@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.derived_from@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.disclosure (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.disclosure",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.disclosure@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.disclosure@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.evidence_ref (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.evidence_ref",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.evidence_ref@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.evidence_ref@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.origin (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.origin",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.origin@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.origin@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.producer (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.producer",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.producer@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.producer@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.record_kind (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.record_kind",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.record_kind@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.record_kind@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.source_id (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.source_id",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:provenance.source_id@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:provenance.source_id@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:relation (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:relation",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:relation@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:relation@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:src (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:src",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:src@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:src@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:subject (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:subject",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:subject@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:subject@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:supersedes (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:supersedes",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:supersedes@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:supersedes@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:user_id (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:user_id",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: no token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:user_id@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:user_id@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: no token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:volatility (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:volatility",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_contested_challenger:current:volatility@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_contested_challenger:current:volatility@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:agreement.direction (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:agreement.direction",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:agreement.direction@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:agreement.direction@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:agreement.lexicon (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:agreement.lexicon",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:agreement.lexicon@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:agreement.lexicon@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:agreement.markers[] (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:agreement.markers[]",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:agreement.markers[]@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:agreement.markers[]@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:att (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:att",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:att@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:att@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:attv (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:attv",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:attv@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:attv@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:id (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:id",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:id@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:id@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:invalidation_reason (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:invalidation_reason",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:invalidation_reason@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:invalidation_reason@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:last_outcome (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:last_outcome",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:last_outcome@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:last_outcome@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:note (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:note",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:note@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:note@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:object (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:object",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:object@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:object@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:original_relation (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:original_relation",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:original_relation@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:original_relation@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:outcome_counts{key} (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:outcome_counts{key}",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:outcome_counts{key}@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:outcome_counts{key}@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.author_of_evidence (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.author_of_evidence",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.author_of_evidence@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.author_of_evidence@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.basis (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.basis",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.basis@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.basis@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.call_path (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.call_path",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.call_path@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.call_path@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.derived_from (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.derived_from",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.derived_from@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.derived_from@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.disclosure (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.disclosure",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.disclosure@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.disclosure@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.evidence_ref (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.evidence_ref",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.evidence_ref@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.evidence_ref@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.origin (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.origin",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.origin@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.origin@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.producer (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.producer",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.producer@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.producer@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.record_kind (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.record_kind",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.record_kind@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.record_kind@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.source_id (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.source_id",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:provenance.source_id@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:provenance.source_id@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:relation (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:relation",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:relation@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:relation@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:src (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:src",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:src@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:src@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:subject (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:subject",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:subject@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:subject@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: finder act: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:supersedes (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:supersedes",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:supersedes@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:supersedes@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: carries the token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:user_id (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:user_id",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: no token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:user_id@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:user_id@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: no token; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:volatility (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:volatility",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
+  },
+  {
+   "boundary": "every exit: the CLI verbs, the served tools, the provider prompts, export, the finder, the remedy",
+   "command": "python -m pytest -q tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants",
+   "discriminating": [],
+   "input_state": "a planted token in record:edge_procedure:current:volatility@dated (real row)",
+   "inventory": "carrier-table",
+   "key": "record:edge_procedure:current:volatility@dated",
+   "named_mutants": [],
+   "output_state": "clean at every cli, served and provider exit; export: raised ValidationError; remedy: forget: gone",
+   "result": "no discriminating mutant",
+   "scope_limit": "measured by planting and reading every exit (carrier_boundaries.py); the table is whole-table checked, so a per-row mutant is the table's own invariants, not a row's; export carries the token by design (outside every remedy)",
+   "witnesses": [
+    "tests/test_0055_carrier_boundaries.py::test_the_carrier_table_holds_its_invariants"
+   ]
   }
  ],
- "src_digest": "c95e5ba0ca353dfbab4ba551b82efd09407300aa54fb7a52fc9baa7d6bba75a0",
+ "src_digest": "01122edf2fa82c27cb6c54b48715eb2dfced9bebe47cc0ec45c0171437f935ee",
  "summary": {
   "a5-census": {
    "rows": 83,
    "with_mutant": 32
   },
   "carrier-table": {
-   "rows": 512,
+   "rows": 692,
    "with_mutant": 0
   },
   "return-census": {
@@ -11603,5 +14303,5 @@
    "with_mutant": 38
   }
  },
- "table_body_sha256": "18452e3fd7cdff73ef7e6cae508c408046aa85fcf740c6efbfbfb3ca34545324"
+ "table_body_sha256": "6eafc2c6b36b9602b8652a63292b85dd229f83e8f4fe3028852de2ce206ae38e"
 }

@@ -787,10 +787,12 @@ def _stdio(tmp_path, lines, wait_for=(), **over):
     `wait_for` and to a final ping has arrived (the SDK drops requests still in flight when stdin closes), then close
     it and collect both streams.
 
-    Round 9 (round 8's disclosed stall, carried on the owner's ruling): under CPU contention the MCP SDK's stdio server
-    can stop answering with requests already read (modelcontextprotocol/python-sdk#3964). New input ends it, so after
-    `_NUDGE_AFTER_S` with no output while a response is still owed, the driver sends a `ping` of its own (ids from
-    `_NUDGE_BASE`), at most `_NUDGE_MAX` times.
+    Round 9: after `_NUDGE_AFTER_S` with no output while a response is still owed, the driver sends a `ping` of its own
+    (ids from `_NUDGE_BASE`), at most `_NUDGE_MAX` times. CORRECTED 2026-12-10: rounds 8 to 12 explained the stall this
+    answered as the MCP SDK's. It was this driver's. Round 8 waited in select() and then called a buffered readline(), so
+    replies that arrived together sat in our own buffer (modelcontextprotocol/python-sdk#3964, closed by its maintainer
+    and confirmed here). Reading the descriptor, below, is the fix; the nudge stays for a server that is only slow, and
+    because R9-01's closure tests exercise it.
 
     Round 9's RETURN (R9-01): the nudge must never narrow what a content assertion reads. `.stdout` and `.stderr` are
     the RAW streams: every byte the child wrote, read with os.read under the selector (never readline, which blocks on

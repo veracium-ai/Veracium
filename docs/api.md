@@ -531,7 +531,12 @@ every commitment shared that one key, so such a chain may hide earlier
 commitments; informational, and nothing migrates it; and, for every
 standing revocation (specs/0022), the reference sweep run over the store as it
 is with no proposed action — a pending effect means the revocation is not
-applied. Rebuildable
+applied. The report never prints a credential-shaped value (specs/0055 §4g): a record
+whose id has that shape is named by number, and record N is record N of
+`veracium credentials scan` on the same file and `--user`, which is where to go
+next; an ordinary id is printed as it is. A check that a damaged row stops is
+reported as `this check could not be evaluated`, with the error's type and never
+its text, and the other checks still run. Rebuildable
 index drift is not observable this way: the constructor repairs it on the copy
 at open (specs/0007). Exit 0 clean, 1 findings, 2 unreadable. It repairs
 nothing; `veracium migrate` is the version path.

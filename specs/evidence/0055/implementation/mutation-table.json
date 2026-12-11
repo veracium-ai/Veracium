@@ -1,5 +1,5 @@
 {
- "body_sha256": "18452e3fd7cdff73ef7e6cae508c408046aa85fcf740c6efbfbfb3ca34545324",
+ "body_sha256": "6eafc2c6b36b9602b8652a63292b85dd229f83e8f4fe3028852de2ce206ae38e",
  "controls": [
   {
    "anchor_counts": [
@@ -636,6 +636,8 @@
    "cells_errored": [],
    "cells_failed": [],
    "cells_passed": [
+    "tests/test_0055_doctor_locators.py::test_the_finder_reads_the_id_column_where_the_document_holds_another[edge_event]",
+    "tests/test_0055_doctor_locators.py::test_the_finder_reads_the_id_column_where_the_document_holds_another[edges]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r10:contributor_ref---an-id-in-the-absorbed-prior-s-transiti:run]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r1:prior_invalidations[].edge_id-[remember--procedure]:run]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r1:prior_upserts[].agreement.markers-[remember--procedure:run]",
@@ -677,7 +679,7 @@
     "tests/test_0055_r5_closure.py::test_r5_02_a_label_prints_a_declared_name_or_key[relation]",
     "tests/test_0055_r5_closure.py::test_r5_02_a_label_prints_a_declared_name_or_key[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]"
    ],
-   "definition_sha256": "1b11299090189e391db9fe89433f786896ad86edf57eb52f5805b1665779fd0a",
+   "definition_sha256": "3643c520ddc825acc72fa0df0d048fd07703339d38e89ff063728453945167a4",
    "expected": "SURVIVED",
    "file": "src/veracium/store/sqlite.py",
    "good": true,
@@ -685,6 +687,8 @@
    "import": "ok",
    "kill_kind": null,
    "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_the_finder_reads_the_id_column_where_the_document_holds_another[edge_event]",
+    "tests/test_0055_doctor_locators.py::test_the_finder_reads_the_id_column_where_the_document_holds_another[edges]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r10:contributor_ref---an-id-in-the-absorbed-prior-s-transiti:run]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r1:prior_invalidations[].edge_id-[remember--procedure]:run]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r1:prior_upserts[].agreement.markers-[remember--procedure:run]",
@@ -1304,6 +1308,111 @@
    "cells_errored": [],
    "cells_failed": [],
    "cells_passed": [
+    "tests/test_0055_doctor_locators.py::test_a_finding_and_the_path_are_masked",
+    "tests/test_0055_doctor_locators.py::test_a_missing_parent_is_named_through_its_row_and_never_as_it",
+    "tests/test_0055_doctor_locators.py::test_a_record_the_finder_does_not_hold_is_numbered_after_the_finders",
+    "tests/test_0055_doctor_locators.py::test_a_row_cut_inside_a_value_is_reported_by_the_errors_type_alone",
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge id that is bytes]",
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge that is a JSON list]",
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge whose provenance is text]",
+    "tests/test_0055_doctor_locators.py::test_a_shaped_id_on_an_unreadable_row_is_an_ordinal_and_an_ordinary_one_is_itself",
+    "tests/test_0055_doctor_locators.py::test_a_shaped_user_is_named_by_locator_in_the_report_and_still_checked",
+    "tests/test_0055_doctor_locators.py::test_an_edge_and_an_episode_with_one_id_are_two_names",
+    "tests/test_0055_doctor_locators.py::test_an_error_whose_path_holds_stored_text_is_still_the_type_alone",
+    "tests/test_0055_doctor_locators.py::test_every_finding_leaves_through_the_one_constructor",
+    "tests/test_0055_doctor_locators.py::test_one_check_that_fails_leaves_the_others_running",
+    "tests/test_0055_doctor_locators.py::test_one_damaged_row_hides_no_defect_elsewhere",
+    "tests/test_0055_doctor_locators.py::test_record_n_here_is_record_n_of_credentials_scan",
+    "tests/test_0055_doctor_locators.py::test_sqlites_own_message_is_not_printed_and_the_failure_is_still_named",
+    "tests/test_0055_doctor_locators.py::test_the_raw_ids_the_report_holds_are_in_no_rendering"
+   ],
+   "definition_sha256": "2a0be2892799dfa68650980eef3c0990a48e0c20767b5d932467200c9e0512de",
+   "expected": "SURVIVED",
+   "file": "src/veracium/doctor.py",
+   "good": true,
+   "id": "NOOP-doctor",
+   "import": "ok",
+   "kill_kind": null,
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_a_finding_and_the_path_are_masked",
+    "tests/test_0055_doctor_locators.py::test_a_missing_parent_is_named_through_its_row_and_never_as_it",
+    "tests/test_0055_doctor_locators.py::test_a_record_the_finder_does_not_hold_is_numbered_after_the_finders",
+    "tests/test_0055_doctor_locators.py::test_a_row_cut_inside_a_value_is_reported_by_the_errors_type_alone",
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge id that is bytes]",
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge that is a JSON list]",
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge whose provenance is text]",
+    "tests/test_0055_doctor_locators.py::test_a_shaped_id_on_an_unreadable_row_is_an_ordinal_and_an_ordinary_one_is_itself",
+    "tests/test_0055_doctor_locators.py::test_a_shaped_user_is_named_by_locator_in_the_report_and_still_checked",
+    "tests/test_0055_doctor_locators.py::test_an_edge_and_an_episode_with_one_id_are_two_names",
+    "tests/test_0055_doctor_locators.py::test_an_error_whose_path_holds_stored_text_is_still_the_type_alone",
+    "tests/test_0055_doctor_locators.py::test_every_finding_leaves_through_the_one_constructor",
+    "tests/test_0055_doctor_locators.py::test_one_check_that_fails_leaves_the_others_running",
+    "tests/test_0055_doctor_locators.py::test_one_damaged_row_hides_no_defect_elsewhere",
+    "tests/test_0055_doctor_locators.py::test_record_n_here_is_record_n_of_credentials_scan",
+    "tests/test_0055_doctor_locators.py::test_sqlites_own_message_is_not_printed_and_the_failure_is_still_named",
+    "tests/test_0055_doctor_locators.py::test_the_raw_ids_the_report_holds_are_in_no_rendering"
+   ],
+   "outcome": "SURVIVED",
+   "what": "a comment edit in src/veracium/doctor.py: its mutants' cells must all pass"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {},
+   "cells_errored": [],
+   "cells_failed": [],
+   "cells_passed": [
+    "tests/test_0055_doctor_locators.py::test_every_model_hides_its_input",
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value",
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it"
+   ],
+   "definition_sha256": "d7cc9d639713b66282a4fce9655e19a6056f2b8bc69ae3702042c824f6d67200",
+   "expected": "SURVIVED",
+   "file": "src/veracium/schema.py",
+   "good": true,
+   "id": "NOOP-schema",
+   "import": "ok",
+   "kill_kind": null,
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_every_model_hides_its_input",
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value",
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it"
+   ],
+   "outcome": "SURVIVED",
+   "what": "a comment edit in src/veracium/schema.py: its mutants' cells must all pass"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {},
+   "cells_errored": [],
+   "cells_failed": [],
+   "cells_passed": [
+    "tests/test_0055_doctor_locators.py::test_every_model_hides_its_input"
+   ],
+   "definition_sha256": "adaea480079f96299674a614b5f0e0d2b549649260c0dc60dab62df82387e10a",
+   "expected": "SURVIVED",
+   "file": "src/veracium/redaction.py",
+   "good": true,
+   "id": "NOOP-redaction",
+   "import": "ok",
+   "kill_kind": null,
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_every_model_hides_its_input"
+   ],
+   "outcome": "SURVIVED",
+   "what": "a comment edit in src/veracium/redaction.py: its mutants' cells must all pass"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {},
+   "cells_errored": [],
+   "cells_failed": [],
+   "cells_passed": [
     "tests/test_0055_r5_closure.py::test_a_host_record_return_carries_the_raw_id_and_no_log_line_does[redact]"
    ],
    "definition_sha256": "1d75e805c9a80dec1d098a2c36e11fbcfb0597ee6574d07084293663eed5e7a2",
@@ -1690,6 +1799,28 @@
     "tests/test_0055_branch_witnesses.py::test_the_check_refuses_each_planted_defect[no_node_argument]",
     "tests/test_0055_branch_witnesses.py::test_the_check_refuses_each_planted_defect[renamed_parameter]",
     "tests/test_0055_branch_witnesses.py::test_the_check_refuses_each_planted_defect[truncated_prefix]",
+    "tests/test_0055_doctor_locators.py::test_a_finding_and_the_path_are_masked",
+    "tests/test_0055_doctor_locators.py::test_a_missing_parent_is_named_through_its_row_and_never_as_it",
+    "tests/test_0055_doctor_locators.py::test_a_record_the_finder_does_not_hold_is_numbered_after_the_finders",
+    "tests/test_0055_doctor_locators.py::test_a_row_cut_inside_a_value_is_reported_by_the_errors_type_alone",
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge id that is bytes]",
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge that is a JSON list]",
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge whose provenance is text]",
+    "tests/test_0055_doctor_locators.py::test_a_shaped_id_on_an_unreadable_row_is_an_ordinal_and_an_ordinary_one_is_itself",
+    "tests/test_0055_doctor_locators.py::test_a_shaped_user_is_named_by_locator_in_the_report_and_still_checked",
+    "tests/test_0055_doctor_locators.py::test_an_edge_and_an_episode_with_one_id_are_two_names",
+    "tests/test_0055_doctor_locators.py::test_an_error_whose_path_holds_stored_text_is_still_the_type_alone",
+    "tests/test_0055_doctor_locators.py::test_every_finding_leaves_through_the_one_constructor",
+    "tests/test_0055_doctor_locators.py::test_every_model_hides_its_input",
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value",
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it",
+    "tests/test_0055_doctor_locators.py::test_one_check_that_fails_leaves_the_others_running",
+    "tests/test_0055_doctor_locators.py::test_one_damaged_row_hides_no_defect_elsewhere",
+    "tests/test_0055_doctor_locators.py::test_record_n_here_is_record_n_of_credentials_scan",
+    "tests/test_0055_doctor_locators.py::test_sqlites_own_message_is_not_printed_and_the_failure_is_still_named",
+    "tests/test_0055_doctor_locators.py::test_the_finder_reads_the_id_column_where_the_document_holds_another[edge_event]",
+    "tests/test_0055_doctor_locators.py::test_the_finder_reads_the_id_column_where_the_document_holds_another[edges]",
+    "tests/test_0055_doctor_locators.py::test_the_raw_ids_the_report_holds_are_in_no_rendering",
     "tests/test_0055_i19_digest_sweep.py::test_d3_the_reason_is_checked_before_the_identity_digest",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r10:contributor_ref---an-id-in-the-absorbed-prior-s-transiti:run]",
     "tests/test_0055_i19_digest_sweep.py::test_each_component_follows_its_rule[r11:c[-identity_digest-]--copied-from-a-closed-ledger-row--s:run]",
@@ -2193,17 +2324,17 @@
   },
   "clean": {
    "first": {
-    "of": 532,
+    "of": 554,
     "ok": true,
-    "passed": 532
+    "passed": 554
    },
    "last": {
-    "of": 532,
+    "of": 554,
     "ok": true,
-    "passed": 532
+    "passed": 554
    }
   },
-  "commit": "486294cb5841b4a5397f0f64dba4dc1e2ee941f9",
+  "commit": "6b0d06a97a4ba22793bb8b880f30aeda8ce6e51d",
   "control_definitions": {
    "CTRL-unrelated-TypeError": "4bc52fe175fdb83190ec0e33c03fc45e592cba38e3c4e5be1692e62954ccfc48",
    "NOOP-__init__": "cc06df2525a86ff57a2c18bfdf5c957f6a64d4984bca93e98eeb504ab5219f2e",
@@ -2215,6 +2346,7 @@
    "NOOP-credential_finder": "bea7ced18273b53eb3af17b790a4f479802c5081753f58b56332c80a481e6c4e",
    "NOOP-credentials": "8abe64754bd79d3150fa71429b9f48ace7a846b7e73242747a04cd50b07cc71a",
    "NOOP-diagnostics": "b4092d66f0ddbca7770afb9eb80ea78a1404c024916bcc6deea63846ebbfc5dc",
+   "NOOP-doctor": "2a0be2892799dfa68650980eef3c0990a48e0c20767b5d932467200c9e0512de",
    "NOOP-graph": "c95698803b4bbf6bde4cfa64aadedc9201634df5b429f72ae3a3b6471b59bcf3",
    "NOOP-i9_from_ci": "9a8f25a9c58eec9d759bc9e66fc8836cf04c91527c607d09f2f4c38763e05a9d",
    "NOOP-i9_label_evidence": "8e74acfafe274731381f03aefde8ffe051b8fbfc00762346019d0aec45e64257",
@@ -2225,10 +2357,12 @@
    "NOOP-portability": "547e052836a8fb8fb93ca4d1ab0010b7d13c101cc8907e288ae5cba12a53ba81",
    "NOOP-proactive": "b18c2c61d14cf6e1b08c33cbcf5822bf98982b6d8a593cc6fb2ca4006b256ff0",
    "NOOP-procedures": "b2254d66b7f342574b6fcb8d1f0798ff33576babcd135c223a4c4812756264eb",
+   "NOOP-redaction": "adaea480079f96299674a614b5f0e0d2b549649260c0dc60dab62df82387e10a",
    "NOOP-resolve": "aa6dc0abc44f859cf0bd0419e1e11d43d5487c7b82051d6b503345aa6be4ca89",
+   "NOOP-schema": "d7cc9d639713b66282a4fce9655e19a6056f2b8bc69ae3702042c824f6d67200",
    "NOOP-semantic": "37f606ac9feda6c09de11c617eaf2829764701dc237a2d21e9ddeca517a0abce",
    "NOOP-shifted_clock": "841e2825cde07a8caea3cdfbc0903d0b72a017df9ac393d3db200aed313d25c9",
-   "NOOP-sqlite": "1b11299090189e391db9fe89433f786896ad86edf57eb52f5805b1665779fd0a",
+   "NOOP-sqlite": "3643c520ddc825acc72fa0df0d048fd07703339d38e89ff063728453945167a4",
    "NOOP-test_0055_invariants": "e2f9b05ed60e224bb57806a90d67ac52de4761a570929c3ca82946adde9ae1ec",
    "NOOP-test_0055_r5_closure": "1d75e805c9a80dec1d098a2c36e11fbcfb0597ee6574d07084293663eed5e7a2",
    "NOOP-test_0055_r7_closure": "99dd49d909428c06c1ea29370d675e64b4b08270dca74c0f4a5d39f16b19d6e5",
@@ -2238,6 +2372,30 @@
   },
   "definitions": {
    "A1-pool-key-undeclared": "24e740977043f9b4e5d911e17698df330322ae0a3573f1663b620fabb9c3fa51",
+   "F2-attv-quotes": "df9b6a92639edd1a1783ddaf6099e8ea5edd8e0e7c226db48a4ee1f1cf4780d5",
+   "F2-correlation-quotes": "f5aaf03f5994fc509d398a9b7b3d01597cacb6d5c71c92110df48aaa1898fbef",
+   "F2-direction-quotes": "a40b546168cfea39ac8a69973402618d759bc1adbaa21be470c40dcf56a50aed",
+   "F2-doctor-bad-link-stops-the-check": "9bada3c3efb03a89cc5da55c672928e679c386c78f143b515ef825ad4d4f5658",
+   "F2-doctor-check-raises": "be093ad8fe9b0f9e192f28cb4c72e4b23aa3324437abe613b29591d6567fd4e6",
+   "F2-doctor-message-unmasked": "0c4c542f048cbb48da29b4f9be44e89ee562b0bc12916a882073d45672d33031",
+   "F2-doctor-non-record": "f2e67a159ce94d118921554e04ca468056e03873dec5581c7d7c815a5517ace7",
+   "F2-doctor-non-text-id": "45179ae6eeccf5b92f6663531dbaf99d36162062907ebf4f9090ccacf2487a8b",
+   "F2-doctor-numbers-on-its-own": "9eb5251cf103bf5c3afb8e75c8d6b1652eefc2d65d262ac5cf4b204ab25f69d1",
+   "F2-doctor-one-name-per-id": "3e237fa05b448f951fa9d5cc996bf3d70c5b2d8a391a901c0381683bd0241f9c",
+   "F2-doctor-ordinal-reused": "1548a54869be7f95f10d0a5de9bfd4a4e1b5735d0767b86b350863a8020f8061",
+   "F2-doctor-parent-takes-the-childs-name": "6ac1defb636b4ba056358f472efab893fa1dd47a05d587d3ddf3ad2d7d760743",
+   "F2-doctor-path-unmasked": "9dcfd16406dc6c46be7ffb6b6c060e40d5227c41b6da5d09cb5ff8923da2a8a6",
+   "F2-doctor-raw-id": "13f1773cb83f88165c100fa33b97c33e7fff95364d17dd60f95aefc7a0deb815",
+   "F2-doctor-revocation-text": "50668cd32dd222f263a0ca8724ef7c0593de40cdeade62fccf60cbea7daa3ff6",
+   "F2-doctor-sqlite-text": "bf9e8113eea214fc2d5823763627cd849daf1026a156409e5b185e045e325d48",
+   "F2-doctor-unrun-check-listed": "d65693eb4a3e228d47fab2ba45f467e06f12984145b3fb783ac9d9a736837acc",
+   "F2-doctor-users-raw": "0f25d5de65b95526db4c0a11d77445798ca9f59bee691cecbd67517aeeef14ce",
+   "F2-finder-misses-the-id-column": "08fe6419bc775e5175ae29d15d7907c618f5f6cd169212c070a4915b46e0c7cb",
+   "F2-finder-misses-the-journal-id": "e282f6c37e9b2255bf1de9b33e4ed5c6c997cb7e793f46a79e497cd9393bb552",
+   "F2-lexicon-quotes": "f02f547d660743528dca0407fcdae4dda82041e85e28751417ccd97025516ce7",
+   "F2-marker-quotes": "fcfca121a49d8a89d19bc3af5c20f11932189fc85e2926d20b4d584c305bc3d0",
+   "F2-models-show-input": "01fb2d4840678467fffc7fe4aec91d2f3937e448325b526b96a672557d740d5f",
+   "F2-receipt-shows-input": "8567cba3e3370523628471bb6dbf6ff616c0d57e9d5269be1cc8a94d30dab6e6",
    "I1-v056-word-boundary": "9f1444dfb5af7fd0f706258fe035f3e0448d29e89a64fd722bc2f079061f7449",
    "I12-diagnostic-digest-over-raw-text": "5350b44b988cdc48ebc3d2d08713a7401c672a018b77f6c40166b59b98af0a76",
    "I13-guard-on-present": "f0e58b542b446348d74b4aa7bd9857503c5e751fed248d9d74f569e519c58afb",
@@ -2484,7 +2642,7 @@
    "specs/evidence/0055/i9_from_ci.py": "e7cef5de65b375cface636fc5eeb642dff0b6c909fd2ab9e86ac5a264cb9bb19",
    "specs/evidence/0055/i9_label_evidence.json": "57868d2de378694d48c5eebc6892135b905a9da5ebfe815554310ac437413e0d",
    "specs/evidence/0055/i9_label_evidence.py": "0ae0561a6237ce93673eb6598805775c5b36f2f9c3f3b407bdd2d14d20a5e593",
-   "specs/evidence/0055/implementation_mutants.py": "59b1f6ec9f9e76adabb2cfb824e6e3ff1f90c78ae724fe96988f11bd7ae447ba",
+   "specs/evidence/0055/implementation_mutants.py": "c46a6f148cfb0660c61938d8445369e207ce50f06819cfe92fe6d73daa41acbc",
    "specs/evidence/0055/vectors.py": "a773cb2cc8f5f9a0ef01c8a8b872e3097b77cf49efe247ee749ec084b4af41d7",
    "specs/evidence/mutation_kinds.py": "46d4802f8ef82e797fa285dab7afde3581db230761c5377c826ce6cdc275c8ad",
    "specs/evidence/mutation_protocol.py": "20af47bfe846aa44b81ee0b52b2c899dc7648664c6a5c0ea8e60ecf2c184f5f4",
@@ -2497,6 +2655,7 @@
    "src/veracium/credential_finder.py": "bcb5ed255e30f65edfa4ad532c306ac98723bf8f994aba009cb27b18323f311c",
    "src/veracium/credentials.py": "fb787cb679f4a5506bf7c67bcca62d9dbb0b547319b0506125d047c629ee1161",
    "src/veracium/diagnostics.py": "be0efc33f41eb91498bb0c805b6161a4995c6aa198a214da3daf62c689aa7bbc",
+   "src/veracium/doctor.py": "c306ae12b01c8fd9d6b3fed8016dde3c768eaa8fc10faf12c744efde588d5134",
    "src/veracium/graph.py": "17104cd15df2e63523224a2a0080b530e1a5c1873f2c105060b3a9d2b196e9af",
    "src/veracium/ingest.py": "48ab98e9b6c08313f2196f0cfa45936ecfb6e36bb81b7a6edd19137612b34d2a",
    "src/veracium/introspect.py": "a7307fbd1992ebae5fc0ea74554ff3b613b822c9b43156058de83a1455ce71fd",
@@ -2505,21 +2664,24 @@
    "src/veracium/portability.py": "90f8fa23dd2366361a0b6938b677bf6beca18fa5090fdc3c0efb359028e93eec",
    "src/veracium/proactive.py": "c0acf48b4db357664b33165dd2e368b83bd3aeec660c2f1badbf0117d5fd40e2",
    "src/veracium/procedures.py": "c552553899900b120eef890841cc9321b5bbb18ac808a76c2ea32c4b8f89d538",
+   "src/veracium/redaction.py": "9de0caf0423065837d9e0ba30ff6ae7cb2ac7eae57ee16bf31bceb47cbe1802c",
+   "src/veracium/schema.py": "fbdc088ff3d13a79ec385060f8477f296c0998aff35bf831824cba08e8611cb5",
    "src/veracium/semantic.py": "8dec10f2ce279e035d5d52bd2cf290267917a6799056133cc8bca8de5cc33da4",
-   "src/veracium/store/sqlite.py": "eede38244430f528ca15fa624effd544ebc5f5001c7964ee14d64542bdc91fb3",
+   "src/veracium/store/sqlite.py": "5480987a56d02803daf735d12950a0f6095adaf05dc46483a3caa4ee43611b02",
    "src/veracium/trust_tools.py": "0d1ce3d5742fb4d7def4f6d41c0a0496074d7c830cf97f46bcdf19150321ec37",
    "src/veracium/why.py": "e457299714cbf61c78c5accbca69ad63165c7030ed3e76c9dde75962a9e04743",
    "tests/support_0055_i19.py": "8734fe687a7b70d91c05170912d341e089f00629a932dadedd0cec151ca97cae",
    "tests/test_0055_branch_witnesses.py": "94739a902c8190afab28726e4709289db2a79c812983ec58b60ae4d456c1e4f8",
+   "tests/test_0055_doctor_locators.py": "cd47c42bda2af7f7063951410e8ba2b4f32746ae4713a843e53f931640b901a1",
    "tests/test_0055_i19_digest_sweep.py": "70abba89eb18ee40985905e31e30dfa64b7aca882f4a7d3b66b180023258415a",
    "tests/test_0055_invariants.py": "7a669d81497eeead5d940e8c0201f1572a87beec25e34cd8eab473a13e00b027",
-   "tests/test_0055_mask_sites.py": "b1f9ec3a0446d1a56c1387e4e2213b3fcf27bdaa85f0e2926e871b3891c39d83",
+   "tests/test_0055_mask_sites.py": "bda9c4b0fda25d23a87352b6e8e3bfcfa9e5217b667acd073e09094eda6a2201",
    "tests/test_0055_r10_closure.py": "87ef54b193d2023c320de2a7bfbabf836e991c202eefe7ab6efb06b405e2a62c",
    "tests/test_0055_r11_closure.py": "7b0b0e36dfdf8339a55419ed654316d15fe33e958f833a7ce33e787e95ea1242",
    "tests/test_0055_r4_closure.py": "796c14467ff8fa8ebf81c54eaf56146e038e4b298948239a0a5f2d48bece90bb",
    "tests/test_0055_r5_closure.py": "9430f9f51b55af5352c609feb7687041a5a9206445502dd558ebac6bede61ea5",
    "tests/test_0055_r6_closure.py": "56c574336fa2799def94ed58c87ed4c8073de00f5772d0a7d8b0ddccdf5ee61a",
-   "tests/test_0055_r7_closure.py": "6411d20b03b34d24001dd3cd13289dbfa3c5dbf3b891e73140a16a11708400a8",
+   "tests/test_0055_r7_closure.py": "182bfba886c3c3daf539e5ac7a242ef17649e030007f6f750dd3f36691fc01e6",
    "tests/test_0055_r8_closure.py": "241586674443898f7c86a76d5b2a94c8972436afefd7b0974388ccd5f7752ba8",
    "tests/test_0055_r9_closure.py": "1ee4e3e54d10f15bf17f153527f56a87a7a5cb44bbc1dc038572569e513d59c2",
    "tests/test_0055_recogniser.py": "233feb75b7f9fb9693156a35980f938ecc6e9abd99c862ac6149aa31a2d3adf5",
@@ -2574,9 +2736,34 @@
   "spec": "0055",
   "sqlite": "3.45.1",
   "tracked_changes": [
-   "specs/evidence/0055/implementation/finding-map.json",
+   "CHANGELOG.md",
+   "docs/api.md",
+   "specs/evidence/0003/obligations/mutation-table.json",
+   "specs/evidence/0003/within_episode/mutation-table.json",
+   "specs/evidence/0003/within_episode_mutants.py",
+   "specs/evidence/0007/sa/mutation-table.json",
+   "specs/evidence/0031-trust-tools/implementation/mutation-table.json",
+   "specs/evidence/0031/connection_census.py",
+   "specs/evidence/0041/carrier_enumeration_OUTPUT.txt",
+   "specs/evidence/0041/mutation-table.json",
+   "specs/evidence/0042/decision_site_inventory_OUTPUT.json",
+   "specs/evidence/0042/reviewed_points.json",
+   "specs/evidence/0042/semantic_review.py",
+   "specs/evidence/0055/a5-type-census.json",
+   "specs/evidence/0055/branch-witnesses.json",
+   "specs/evidence/0055/carrier-boundaries.json",
+   "specs/evidence/0055/carrier-boundaries.md",
+   "specs/evidence/0055/carrier_boundaries.py",
    "specs/evidence/0055/implementation_mutants.py",
-   "tests/test_closure_mutants.py"
+   "specs/evidence/c3-01/mutation-table.json",
+   "src/veracium/doctor.py",
+   "src/veracium/redaction.py",
+   "src/veracium/schema.py",
+   "src/veracium/store/sqlite.py",
+   "tests/test_0005_import_boundary.py",
+   "tests/test_0048_decay_bounds.py",
+   "tests/test_0055_mask_sites.py",
+   "tests/test_0055_r7_closure.py"
   ]
  },
  "rows": [
@@ -2635,7 +2822,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "10 failed in 1.42s",
+   "pytest": "10 failed in 1.23s",
    "reason": null,
    "reason_seen": null,
    "what": "mask() makes one pass and returns, inert or not (I3: a single-pass mask, C5/C6) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2677,7 +2864,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 0.80s",
+   "pytest": "4 failed in 0.71s",
    "reason": null,
    "reason_seen": null,
    "what": "the bound's fallback returns the partly masked text instead of withholding the value (I3, D4) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2725,7 +2912,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 0.98s",
+   "pytest": "6 failed in 0.91s",
    "reason": null,
    "reason_seen": null,
    "what": "the labelled rule's stop list removed, so a stop word after a label is withheld (I2, K6)"
@@ -2830,7 +3017,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "25 failed in 5.89s",
+   "pytest": "25 failed in 4.97s",
    "reason": null,
    "reason_seen": null,
    "what": "an identifier argument with a shape passes the ingress screen instead of refusing the call (I4) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -2869,7 +3056,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 2.03s",
+   "pytest": "3 failed in 1.59s",
    "reason": null,
    "reason_seen": null,
    "what": "the extractor's triples are written without the model-output screen (I5) [measured: 1 more cell(s) fail by a crash, not named]"
@@ -2902,7 +3089,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.05s",
+   "pytest": "1 failed in 1.01s",
    "reason": null,
    "reason_seen": null,
    "what": "a restore whose free text carries shapes masks it without withhold_credentials=True (I6)"
@@ -2935,7 +3122,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.05s",
+   "pytest": "1 failed in 0.73s",
    "reason": null,
    "reason_seen": null,
    "what": "the no-query (proactive) read path left unmasked (I7: one read path left unmasked)"
@@ -2968,7 +3155,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.39s",
+   "pytest": "1 failed in 1.07s",
    "reason": null,
    "reason_seen": null,
    "what": "the one outward formatter returns the exception's own message, which may echo the input (I8, I17)"
@@ -3010,7 +3197,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.98s",
+   "pytest": "4 failed in 1.52s",
    "reason": null,
    "reason_seen": null,
    "what": "answer_len/answer_sha16 (and the provider-error digest) over the raw provider text (I12, I19 row P)"
@@ -3091,7 +3278,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "17 failed in 6.16s",
+   "pytest": "17 failed in 5.76s",
    "reason": null,
    "reason_seen": null,
    "what": "the store guard screens every PRESENT string, not the introduced ones (I13: dispute of a legacy row fails) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -3124,7 +3311,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.22s",
+   "pytest": "1 failed in 1.06s",
    "reason": null,
    "reason_seen": null,
    "what": "remember_impl strips provenance_raises_discarded without recording it to the AuditLog (I15)"
@@ -3157,7 +3344,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.14s",
+   "pytest": "1 failed in 1.02s",
    "reason": null,
    "reason_seen": null,
    "what": "the absorption's rewritten note (composed from the stored note) written unmasked (I16 rule 1)"
@@ -3190,7 +3377,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.60s",
+   "pytest": "1 failed in 1.23s",
    "reason": null,
    "reason_seen": null,
    "what": "an exception escaping a served MCP tool reaches the SDK with its own message (I17 E1)"
@@ -3223,7 +3410,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.59s",
+   "pytest": "1 failed in 1.16s",
    "reason": null,
    "reason_seen": null,
    "what": "the served argument models echo input_value= in validation errors (I17 E2)"
@@ -3256,7 +3443,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.09s",
+   "pytest": "1 failed in 0.92s",
    "reason": null,
    "reason_seen": null,
    "what": "`veracium credentials redact` trusts the 0041 receipt instead of re-scanning (I18)"
@@ -3349,7 +3536,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "21 failed in 5.19s",
+   "pytest": "21 failed in 4.81s",
    "reason": null,
    "reason_seen": null,
    "what": "content_digest over raw legacy text (I19, census F row 13 / map rows 28-31; W4)"
@@ -3385,7 +3572,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.88s",
+   "pytest": "2 failed in 0.98s",
    "reason": null,
    "reason_seen": null,
    "what": "embedded_text, the embedder's input, over raw legacy text (I7, the embedder egress)"
@@ -3418,7 +3605,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.88s",
+   "pytest": "1 failed in 0.74s",
    "reason": null,
    "reason_seen": null,
    "what": "dispute composes its episode from the stored record unmasked: the legacy value reappears in a new row (I16 rule 1, R1-01)"
@@ -3451,7 +3638,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.82s",
+   "pytest": "1 failed in 0.81s",
    "reason": null,
    "reason_seen": null,
    "what": "record_outcome composes its episode from the stored record unmasked: the legacy value reappears in a new row (I16 rule 1, R1-01)"
@@ -3484,7 +3671,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.81s",
+   "pytest": "1 failed in 0.78s",
    "reason": null,
    "reason_seen": null,
    "what": "correct composes its episode from the stored record unmasked: the legacy value reappears in a new row (I16 rule 1, R1-01)"
@@ -3520,7 +3707,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.97s",
+   "pytest": "2 failed in 1.04s",
    "reason": null,
    "reason_seen": null,
    "what": "consolidation stores the model's draft summary unmasked: a legacy value the model repeats reappears in the new episode (I16, R1-01)"
@@ -3556,7 +3743,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.94s",
+   "pytest": "2 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "consolidation lists the stored summaries unmasked in its prompt: a legacy value goes to the provider (I7, R1-01)"
@@ -3592,7 +3779,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.34s",
+   "pytest": "2 failed in 1.14s",
    "reason": null,
    "reason_seen": null,
    "what": "correct copies the prior's note into the plan unmasked, so plan_correction hashes it (I19, W5) [measured: 2 more cell(s) fail by a crash, not named]"
@@ -3625,7 +3812,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.72s",
+   "pytest": "1 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "revoke_source's reason check moved after the identity digest (I19, D3's order)"
@@ -3691,7 +3878,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.75s",
+   "pytest": "1 failed in 0.85s",
    "reason": null,
    "reason_seen": null,
    "what": "the served record_procedure drops the report the twin returns (I20)"
@@ -3724,7 +3911,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.84s",
+   "pytest": "1 failed in 0.92s",
    "reason": null,
    "reason_seen": null,
    "what": "the store's upsert refusal quotes a stored invalidation reason unmasked (I19-F6, fixed at v0.5.5; measured: exactly this cell fails, by assertion)"
@@ -3851,7 +4038,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "26 failed in 3.24s",
+   "pytest": "26 failed in 2.98s",
    "reason": null,
    "reason_seen": null,
    "what": "v0.5.6's structural patterns, the superseded implementation: a regular-expression word boundary, so a token glued by `_` or written against CJK text is stored (I1, \u00a74a's token boundary, G1-G18) [measured: 1 more cell(s) fail by a crash, not named]"
@@ -3884,7 +4071,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.86s",
+   "pytest": "1 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "a caller's free text is stored unmasked (I1)"
@@ -3917,7 +4104,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.99s",
+   "pytest": "1 failed in 0.65s",
    "reason": null,
    "reason_seen": null,
    "what": "a contested line's subject unmasked (I7)"
@@ -3950,7 +4137,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.70s",
+   "pytest": "1 failed in 0.77s",
    "reason": null,
    "reason_seen": null,
    "what": "a contested line's relation unmasked (I7)"
@@ -3983,7 +4170,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.76s",
+   "pytest": "1 failed in 0.70s",
    "reason": null,
    "reason_seen": null,
    "what": "a contested member's value unmasked (I7)"
@@ -4016,7 +4203,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.86s",
+   "pytest": "1 failed in 0.64s",
    "reason": null,
    "reason_seen": null,
    "what": "recall's grounded episode lines carry the stored summary unmasked (I7)"
@@ -4049,7 +4236,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.91s",
+   "pytest": "1 failed in 0.69s",
    "reason": null,
    "reason_seen": null,
    "what": "recall's fenced episode lines carry the stored summary unmasked (I7)"
@@ -4082,7 +4269,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.78s",
+   "pytest": "1 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "recall's grounded episode lines carry a legacy date unmasked (I7)"
@@ -4115,7 +4302,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.79s",
+   "pytest": "1 failed in 0.73s",
    "reason": null,
    "reason_seen": null,
    "what": "recall's fenced episode lines carry a legacy date unmasked (I7)"
@@ -4148,7 +4335,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.61s",
+   "pytest": "1 failed in 0.65s",
    "reason": null,
    "reason_seen": null,
    "what": "the as-of line renders the stored edge unmasked (I7)"
@@ -4181,7 +4368,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.67s",
+   "pytest": "1 failed in 0.61s",
    "reason": null,
    "reason_seen": null,
    "what": "a line is cut before it is masked, so a fragment of a key survives (I7, I8)"
@@ -4214,7 +4401,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.69s",
+   "pytest": "1 failed in 0.73s",
    "reason": null,
    "reason_seen": null,
    "what": "the compile prompt lists a stored summary unmasked (I7)"
@@ -4247,7 +4434,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.86s",
+   "pytest": "1 failed in 0.69s",
    "reason": null,
    "reason_seen": null,
    "what": "the model's wiki body is stored and served unmasked (I5)"
@@ -4280,7 +4467,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.74s",
+   "pytest": "1 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "an error's traceback is logged unmasked (I17)"
@@ -4313,7 +4500,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.74s",
+   "pytest": "1 failed in 0.66s",
    "reason": null,
    "reason_seen": null,
    "what": "a degradation line is logged unmasked (I17)"
@@ -4346,7 +4533,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.98s",
+   "pytest": "1 failed in 1.00s",
    "reason": null,
    "reason_seen": null,
    "what": "a long log's tail is sent unmasked (I17)"
@@ -4379,7 +4566,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.68s",
+   "pytest": "1 failed in 0.58s",
    "reason": null,
    "reason_seen": null,
    "what": "a short log's tail is sent unmasked (I17)"
@@ -4412,7 +4599,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.57s",
+   "pytest": "1 failed in 0.63s",
    "reason": null,
    "reason_seen": null,
    "what": "a receipt names the stored subject unmasked (I7)"
@@ -4445,7 +4632,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.58s",
+   "pytest": "1 failed in 0.61s",
    "reason": null,
    "reason_seen": null,
    "what": "the edge renderer prints the stored edge unmasked (I7)"
@@ -4478,7 +4665,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.64s",
+   "pytest": "1 failed in 0.69s",
    "reason": null,
    "reason_seen": null,
    "what": "the model's episode is stored and returned unmasked (I5)"
@@ -4511,7 +4698,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.96s",
+   "pytest": "1 failed in 0.84s",
    "reason": null,
    "reason_seen": null,
    "what": "a served result's key unmasked (I7)"
@@ -4544,7 +4731,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.93s",
+   "pytest": "1 failed in 0.90s",
    "reason": null,
    "reason_seen": null,
    "what": "an imported record's free text is stored unmasked (I6)"
@@ -4610,7 +4797,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.93s",
+   "pytest": "1 failed in 0.76s",
    "reason": null,
    "reason_seen": null,
    "what": "a procedure's summary is served unmasked (I7)"
@@ -4643,7 +4830,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.70s",
+   "pytest": "1 failed in 0.71s",
    "reason": null,
    "reason_seen": null,
    "what": "a procedure's attribution is served unmasked (I7)"
@@ -4676,7 +4863,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.86s",
+   "pytest": "1 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "a journal refusal quotes the reason unmasked (I19-F6)"
@@ -4709,7 +4896,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.70s",
+   "pytest": "1 failed in 0.77s",
    "reason": null,
    "reason_seen": null,
    "what": "an episode refusal quotes its retired reason unmasked (I19-F6)"
@@ -4742,7 +4929,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.76s",
+   "pytest": "1 failed in 0.89s",
    "reason": null,
    "reason_seen": null,
    "what": "an episode refusal quotes its kind unmasked (I19-F6)"
@@ -4775,7 +4962,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.89s",
+   "pytest": "1 failed in 1.15s",
    "reason": null,
    "reason_seen": null,
    "what": "the import commit's refusal quotes the edge reason unmasked (I19-F6)"
@@ -4808,7 +4995,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.78s",
+   "pytest": "1 failed in 1.07s",
    "reason": null,
    "reason_seen": null,
    "what": "the import commit's refusal quotes the episode retired unmasked (I19-F6)"
@@ -4841,7 +5028,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.89s",
+   "pytest": "1 failed in 1.06s",
    "reason": null,
    "reason_seen": null,
    "what": "the import commit's refusal quotes the episode kind unmasked (I19-F6)"
@@ -4874,7 +5061,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.62s",
+   "pytest": "1 failed in 0.79s",
    "reason": null,
    "reason_seen": null,
    "what": "why prints its edge section unmasked (I7)"
@@ -4907,7 +5094,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.61s",
+   "pytest": "1 failed in 0.76s",
    "reason": null,
    "reason_seen": null,
    "what": "why prints its events section unmasked (I7)"
@@ -4940,7 +5127,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.55s",
+   "pytest": "1 failed in 0.89s",
    "reason": null,
    "reason_seen": null,
    "what": "why prints its confirmations section unmasked (I7)"
@@ -4973,7 +5160,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.62s",
+   "pytest": "1 failed in 0.58s",
    "reason": null,
    "reason_seen": null,
    "what": "why prints its outcomes section unmasked (I7)"
@@ -5006,7 +5193,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.60s",
+   "pytest": "1 failed in 0.69s",
    "reason": null,
    "reason_seen": null,
    "what": "why prints its predecessor section unmasked (I7)"
@@ -5039,7 +5226,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.57s",
+   "pytest": "1 failed in 0.54s",
    "reason": null,
    "reason_seen": null,
    "what": "why prints its successors section unmasked (I7)"
@@ -5072,7 +5259,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.61s",
+   "pytest": "1 failed in 0.60s",
    "reason": null,
    "reason_seen": null,
    "what": "why prints its absorbed section unmasked (I7)"
@@ -5105,7 +5292,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.60s",
+   "pytest": "1 failed in 0.64s",
    "reason": null,
    "reason_seen": null,
    "what": "why prints its absorbed_into section unmasked (I7)"
@@ -5138,7 +5325,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.62s",
+   "pytest": "1 failed in 0.69s",
    "reason": null,
    "reason_seen": null,
    "what": "why prints its refusals section unmasked (I7)"
@@ -5171,7 +5358,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.64s",
+   "pytest": "1 failed in 0.58s",
    "reason": null,
    "reason_seen": null,
    "what": "why prints its receipt section unmasked (I7)"
@@ -5204,7 +5391,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.57s",
+   "pytest": "1 failed in 0.66s",
    "reason": null,
    "reason_seen": null,
    "what": "why prints its notes section unmasked (I7)"
@@ -5237,7 +5424,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.67s",
+   "pytest": "1 failed in 0.68s",
    "reason": null,
    "reason_seen": null,
    "what": "why prints its replies section unmasked (I7)"
@@ -5270,10 +5457,833 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.77s",
+   "pytest": "1 failed in 0.83s",
    "reason": null,
    "reason_seen": null,
    "what": "confirm composes its episode from the stored record unmasked (I16, R1-01)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_a_shaped_id_on_an_unreadable_row_is_an_ordinal_and_an_ordinary_one_is_itself": "assertion",
+    "tests/test_0055_doctor_locators.py::test_the_raw_ids_the_report_holds_are_in_no_rendering": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_a_shaped_id_on_an_unreadable_row_is_an_ordinal_and_an_ordinary_one_is_itself",
+    "tests/test_0055_doctor_locators.py::test_the_raw_ids_the_report_holds_are_in_no_rendering"
+   ],
+   "definition_sha256": "13f1773cb83f88165c100fa33b97c33e7fff95364d17dd60f95aefc7a0deb815",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-raw-id",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_a_shaped_id_on_an_unreadable_row_is_an_ordinal_and_an_ordinary_one_is_itself",
+    "tests/test_0055_doctor_locators.py::test_the_raw_ids_the_report_holds_are_in_no_rendering"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 1.04s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the doctor prints a shaped record id raw (I17, E1's locator rule)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_record_n_here_is_record_n_of_credentials_scan": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_record_n_here_is_record_n_of_credentials_scan"
+   ],
+   "definition_sha256": "9eb5251cf103bf5c3afb8e75c8d6b1652eefc2d65d262ac5cf4b204ab25f69d1",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-numbers-on-its-own",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_record_n_here_is_record_n_of_credentials_scan"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.18s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the doctor's ordinals are its own, so record N is not `credentials scan`'s record N"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_a_record_the_finder_does_not_hold_is_numbered_after_the_finders": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_a_record_the_finder_does_not_hold_is_numbered_after_the_finders"
+   ],
+   "definition_sha256": "1548a54869be7f95f10d0a5de9bfd4a4e1b5735d0767b86b350863a8020f8061",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-ordinal-reused",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_a_record_the_finder_does_not_hold_is_numbered_after_the_finders"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.90s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the doctor numbers a record the finder does not hold from 1 again, so one ordinal names two records"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_a_finding_and_the_path_are_masked": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_a_finding_and_the_path_are_masked"
+   ],
+   "definition_sha256": "0c4c542f048cbb48da29b4f9be44e89ee562b0bc12916a882073d45672d33031",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-message-unmasked",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_a_finding_and_the_path_are_masked"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.99s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a finding's message leaves the doctor unmasked"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_a_finding_and_the_path_are_masked": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_a_finding_and_the_path_are_masked"
+   ],
+   "definition_sha256": "9dcfd16406dc6c46be7ffb6b6c060e40d5227c41b6da5d09cb5ff8923da2a8a6",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-path-unmasked",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_a_finding_and_the_path_are_masked"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.16s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the report's path leaves the doctor unmasked"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_a_shaped_user_is_named_by_locator_in_the_report_and_still_checked": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_a_shaped_user_is_named_by_locator_in_the_report_and_still_checked"
+   ],
+   "definition_sha256": "0f25d5de65b95526db4c0a11d77445798ca9f59bee691cecbd67517aeeef14ce",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-users-raw",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_a_shaped_user_is_named_by_locator_in_the_report_and_still_checked"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.42s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the report lists a shaped user id raw"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_a_row_cut_inside_a_value_is_reported_by_the_errors_type_alone": "assertion",
+    "tests/test_0055_doctor_locators.py::test_an_error_whose_path_holds_stored_text_is_still_the_type_alone": "assertion",
+    "tests/test_0055_doctor_locators.py::test_every_finding_leaves_through_the_one_constructor": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_a_row_cut_inside_a_value_is_reported_by_the_errors_type_alone",
+    "tests/test_0055_doctor_locators.py::test_an_error_whose_path_holds_stored_text_is_still_the_type_alone",
+    "tests/test_0055_doctor_locators.py::test_every_finding_leaves_through_the_one_constructor"
+   ],
+   "definition_sha256": "50668cd32dd222f263a0ca8724ef7c0593de40cdeade62fccf60cbea7daa3ff6",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-revocation-text",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_a_row_cut_inside_a_value_is_reported_by_the_errors_type_alone",
+    "tests/test_0055_doctor_locators.py::test_an_error_whose_path_holds_stored_text_is_still_the_type_alone",
+    "tests/test_0055_doctor_locators.py::test_every_finding_leaves_through_the_one_constructor"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "3 failed in 1.69s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the doctor prints the revocation sweep's exception text, which quotes the row (E2)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_every_finding_leaves_through_the_one_constructor": "assertion",
+    "tests/test_0055_doctor_locators.py::test_sqlites_own_message_is_not_printed_and_the_failure_is_still_named": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_every_finding_leaves_through_the_one_constructor",
+    "tests/test_0055_doctor_locators.py::test_sqlites_own_message_is_not_printed_and_the_failure_is_still_named"
+   ],
+   "definition_sha256": "bf9e8113eea214fc2d5823763627cd849daf1026a156409e5b185e045e325d48",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-sqlite-text",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_sqlites_own_message_is_not_printed_and_the_failure_is_still_named",
+    "tests/test_0055_doctor_locators.py::test_every_finding_leaves_through_the_one_constructor"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 1.02s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the doctor prints SQLite's own message"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_every_model_hides_its_input": "assertion",
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_every_model_hides_its_input",
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it"
+   ],
+   "definition_sha256": "01fb2d4840678467fffc7fe4aec91d2f3937e448325b526b96a672557d740d5f",
+   "file": "src/veracium/schema.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-models-show-input",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_every_model_hides_its_input",
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 1.19s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the stored models quote their input in a validation error (E2)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_every_model_hides_its_input": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_every_model_hides_its_input"
+   ],
+   "definition_sha256": "8567cba3e3370523628471bb6dbf6ff616c0d57e9d5269be1cc8a94d30dab6e6",
+   "file": "src/veracium/redaction.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-receipt-shows-input",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_every_model_hides_its_input"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 0.95s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the redaction receipt quotes its input in a validation error (E2)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value": "assertion",
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value",
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it"
+   ],
+   "definition_sha256": "a40b546168cfea39ac8a69973402618d759bc1adbaa21be470c40dcf56a50aed",
+   "file": "src/veracium/schema.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-direction-quotes",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it",
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 1.06s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "agreement.direction's check quotes the value"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value": "assertion",
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value",
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it"
+   ],
+   "definition_sha256": "f02f547d660743528dca0407fcdae4dda82041e85e28751417ccd97025516ce7",
+   "file": "src/veracium/schema.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-lexicon-quotes",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it",
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 1.00s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "agreement.lexicon's check quotes the value"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value": "assertion",
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value",
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it"
+   ],
+   "definition_sha256": "df9b6a92639edd1a1783ddaf6099e8ea5edd8e0e7c226db48a4ee1f1cf4780d5",
+   "file": "src/veracium/schema.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-attv-quotes",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it",
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 1.10s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "attv's check quotes the value"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value": "assertion",
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value",
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it"
+   ],
+   "definition_sha256": "fcfca121a49d8a89d19bc3af5c20f11932189fc85e2926d20b4d584c305bc3d0",
+   "file": "src/veracium/schema.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-marker-quotes",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_no_stored_position_is_quoted_by_the_error_that_refuses_it",
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 1.15s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the duplicate-marker check quotes the marker"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value"
+   ],
+   "definition_sha256": "f5aaf03f5994fc509d398a9b7b3d01597cacb6d5c71c92110df48aaa1898fbef",
+   "file": "src/veracium/schema.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-correlation-quotes",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_no_check_of_a_stored_field_formats_a_value"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.06s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the correlation id's check quotes the value"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_the_finder_reads_the_id_column_where_the_document_holds_another[edges]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_the_finder_reads_the_id_column_where_the_document_holds_another[edges]"
+   ],
+   "definition_sha256": "08fe6419bc775e5175ae29d15d7907c618f5f6cd169212c070a4915b46e0c7cb",
+   "file": "src/veracium/store/sqlite.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-finder-misses-the-id-column",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_the_finder_reads_the_id_column_where_the_document_holds_another[edges]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.14s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the finder misses a shaped id held by a record's id column alone"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_the_finder_reads_the_id_column_where_the_document_holds_another[edge_event]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_the_finder_reads_the_id_column_where_the_document_holds_another[edge_event]"
+   ],
+   "definition_sha256": "e282f6c37e9b2255bf1de9b33e4ed5c6c997cb7e793f46a79e497cd9393bb552",
+   "file": "src/veracium/store/sqlite.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-finder-misses-the-journal-id",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_the_finder_reads_the_id_column_where_the_document_holds_another[edge_event]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.15s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "the finder misses a shaped id held by a journal row's id column alone"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_one_check_that_fails_leaves_the_others_running": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_one_check_that_fails_leaves_the_others_running"
+   ],
+   "definition_sha256": "be093ad8fe9b0f9e192f28cb4c72e4b23aa3324437abe613b29591d6567fd4e6",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-check-raises",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_one_check_that_fails_leaves_the_others_running"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.26s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a check that fails ends the doctor"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge that is a JSON list]": "assertion",
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge whose provenance is text]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge that is a JSON list]",
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge whose provenance is text]"
+   ],
+   "definition_sha256": "f2e67a159ce94d118921554e04ca468056e03873dec5581c7d7c815a5517ace7",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-non-record",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge that is a JSON list]",
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge whose provenance is text]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "2 failed in 2.33s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a payload that is JSON but no record ends the doctor"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge id that is bytes]": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge id that is bytes]"
+   ],
+   "definition_sha256": "45179ae6eeccf5b92f6663531dbaf99d36162062907ebf4f9090ccacf2487a8b",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-non-text-id",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_a_row_no_check_foresaw_is_a_finding_not_a_crash[an edge id that is bytes]"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.72s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "an id that is bytes is read as text"
+  },
+  {
+   "anchor_counts": [
+    1,
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_an_edge_and_an_episode_with_one_id_are_two_names": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_an_edge_and_an_episode_with_one_id_are_two_names"
+   ],
+   "definition_sha256": "3e237fa05b448f951fa9d5cc996bf3d70c5b2d8a391a901c0381683bd0241f9c",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-one-name-per-id",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_an_edge_and_an_episode_with_one_id_are_two_names"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.46s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a name is kept by the raw id alone, so an edge and an episode share one (research)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_a_missing_parent_is_named_through_its_row_and_never_as_it": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_a_missing_parent_is_named_through_its_row_and_never_as_it"
+   ],
+   "definition_sha256": "6ac1defb636b4ba056358f472efab893fa1dd47a05d587d3ddf3ad2d7d760743",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-parent-takes-the-childs-name",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_a_missing_parent_is_named_through_its_row_and_never_as_it"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.96s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a missing parent takes the locator of the row that names it (research)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_one_damaged_row_hides_no_defect_elsewhere": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_one_damaged_row_hides_no_defect_elsewhere"
+   ],
+   "definition_sha256": "9bada3c3efb03a89cc5da55c672928e679c386c78f143b515ef825ad4d4f5658",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-bad-link-stops-the-check",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_one_damaged_row_hides_no_defect_elsewhere"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.21s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "one row whose supersedes is a list hides another edge's dangling link (research)"
+  },
+  {
+   "anchor_counts": [
+    1
+   ],
+   "cell_kinds": {
+    "tests/test_0055_doctor_locators.py::test_one_check_that_fails_leaves_the_others_running": "assertion"
+   },
+   "cells_errored": [],
+   "cells_failed": [
+    "tests/test_0055_doctor_locators.py::test_one_check_that_fails_leaves_the_others_running"
+   ],
+   "definition_sha256": "d65693eb4a3e228d47fab2ba45f467e06f12984145b3fb783ac9d9a736837acc",
+   "file": "src/veracium/doctor.py",
+   "finding": "implementation",
+   "good": true,
+   "honest": "pass",
+   "honest_nodes": [
+    "tests/test_0055_invariants.py::test_i2_near_misses_are_stored_byte_for_byte"
+   ],
+   "id": "F2-doctor-unrun-check-listed",
+   "import": "ok",
+   "kill_kind": "assertion",
+   "kind": "product",
+   "named_cells": [
+    "tests/test_0055_doctor_locators.py::test_one_check_that_fails_leaves_the_others_running"
+   ],
+   "named_failed": true,
+   "outcome": "KILLED",
+   "pytest": "1 failed in 1.13s",
+   "reason": null,
+   "reason_seen": null,
+   "what": "a check that could not be evaluated is listed as run"
   },
   {
    "anchor_counts": [
@@ -5390,7 +6400,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "30 failed in 9.26s",
+   "pytest": "30 failed in 12.75s",
    "reason": null,
    "reason_seen": null,
    "what": "_cred_ingress admits a non-str identifier or free text again (round 4's R4-01: the isinstance(str) gate)"
@@ -5426,7 +6436,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.03s",
+   "pytest": "2 failed in 1.10s",
    "reason": null,
    "reason_seen": null,
    "what": "ensure_wiki returns a FRESH cached body unmasked again (round 4's R4-02) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -5459,7 +6469,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.00s",
+   "pytest": "1 failed in 0.72s",
    "reason": null,
    "reason_seen": null,
    "what": "RenderReceipt.admit carries the stored id raw again (round 4's R4-03 and S2: find_facts, recall, proactive) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -5495,7 +6505,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.23s",
+   "pytest": "2 failed in 1.13s",
    "reason": null,
    "reason_seen": null,
    "what": "import's procedural refusals carry their raw ids again (round 4's R4-03, the pass before the screen)"
@@ -5528,7 +6538,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.29s",
+   "pytest": "1 failed in 1.65s",
    "reason": null,
    "reason_seen": null,
    "what": "the served forget_fact receipt names surviving records by raw id again (dev's sweep, R4-03's class)"
@@ -5573,7 +6583,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.54s",
+   "pytest": "5 failed in 1.58s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder's removable text is the superseded fixed lists (round 4's R4-04: invalidation_reason, kind and retired_reason read as residual, so the remedy never targets them)"
@@ -5615,7 +6625,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.17s",
+   "pytest": "4 failed in 1.38s",
    "reason": null,
    "reason_seen": null,
    "what": "a record field no class names is dropped again, not reported (round 4's R4-04: fail closed)"
@@ -5651,7 +6661,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.95s",
+   "pytest": "2 failed in 0.97s",
    "reason": null,
    "reason_seen": null,
    "what": "a current record whose JSON does not parse is skipped again (research's S1)"
@@ -5684,7 +6694,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.87s",
+   "pytest": "1 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder reads only the round-3 side tables again (research's S1: supersession_refusals.relation, source_revocations.reason and every other per-user column unread)"
@@ -5720,7 +6730,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.05s",
+   "pytest": "2 failed in 1.18s",
    "reason": null,
    "reason_seen": null,
    "what": "a defect with its own formatter is re-raised as itself after the args rewrite (round 4's R4-05)"
@@ -5753,7 +6763,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.66s",
+   "pytest": "1 failed in 0.84s",
    "reason": null,
    "reason_seen": null,
    "what": "a validation location prints a caller's dict key again (research's S3)"
@@ -5795,7 +6805,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 0.80s",
+   "pytest": "4 failed in 0.89s",
    "reason": null,
    "reason_seen": null,
    "what": "the log tail is cut to the cap BEFORE it is screened again (round 4's R4-06)"
@@ -5828,7 +6838,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.72s",
+   "pytest": "1 failed in 1.04s",
    "reason": null,
    "reason_seen": null,
    "what": "the finder's report no longer names maintain()'s pool_key destination (round 4's A1)"
@@ -5870,7 +6880,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.44s",
+   "pytest": "4 failed in 1.62s",
    "reason": null,
    "reason_seen": null,
    "what": "D3's screen reads only a str again: a bytes origin or source_id passes it to `_bounded`, whose message quotes it (round 5: R4-01's class one call down, found by the A5 census's exception-text cell)"
@@ -5913,7 +6923,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.17s",
+   "pytest": "4 failed in 1.15s",
    "reason": null,
    "reason_seen": null,
    "what": "recall's episode lines print the stored date unmasked again (round 5, the carrier table's `record:episode:current:date`) [re-measured at round 5's RETURN: the served cells also pass under served_result's projection, a second layer over the same leak; the library cells name the row]"
@@ -5958,7 +6968,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.31s",
+   "pytest": "5 failed in 1.72s",
    "reason": null,
    "reason_seen": null,
    "what": "the wiki compile's episode line prints the stored date unmasked again (round 5; reached by the DATED form only: a bare token sorts as a future date and the episode is not assertable)"
@@ -5997,7 +7007,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.35s",
+   "pytest": "3 failed in 1.47s",
    "reason": null,
    "reason_seen": null,
    "what": "mask_deep leaves dict keys as they are again (round 5: `veracium why` printed a legacy `outcome_counts` key)"
@@ -6069,7 +7079,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.07s",
+   "pytest": "3 failed in 1.11s",
    "reason": null,
    "reason_seen": null,
    "what": "journal text of an already-redacted record is reported removable again (round 5: `act` redacted nothing and the token stayed)"
@@ -6105,7 +7115,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.42s",
+   "pytest": "2 failed in 1.59s",
    "reason": null,
    "reason_seen": null,
    "what": "_cred_ingress screens a str subclass by its data but hands the object on again (round 5's R5-06)"
@@ -6138,7 +7148,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.97s",
+   "pytest": "1 failed in 1.37s",
    "reason": null,
    "reason_seen": null,
    "what": "remember passes the unconverted event_type to ingest again, whose fallback summary formats it (R5-06's branch)"
@@ -6171,7 +7181,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.01s",
+   "pytest": "1 failed in 1.26s",
    "reason": null,
    "reason_seen": null,
    "what": "D3's callee screen returns origin and source_id unconverted again (R5-06, the callee's step)"
@@ -6210,7 +7220,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.59s",
+   "pytest": "3 failed in 1.30s",
    "reason": null,
    "reason_seen": null,
    "what": "the import screen reads mapping VALUES only again: a shaped key passes admission (round 5's R5-01)"
@@ -6246,7 +7256,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.00s",
+   "pytest": "2 failed in 1.28s",
    "reason": null,
    "reason_seen": null,
    "what": "the store guard reads mapping VALUES only again: a new shaped key passes it (round 5's R5-01)"
@@ -6279,7 +7289,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.10s",
+   "pytest": "1 failed in 1.21s",
    "reason": null,
    "reason_seen": null,
    "what": "the import screen's label prints a caller's key again (round 5's R5-02)"
@@ -6318,7 +7328,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.95s",
+   "pytest": "3 failed in 1.16s",
    "reason": null,
    "reason_seen": null,
    "what": "the store guard's refusal label prints a stored key again (R5-02 in the recursive guard)"
@@ -6378,7 +7388,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "10 failed in 2.22s",
+   "pytest": "10 failed in 2.03s",
    "reason": null,
    "reason_seen": null,
    "what": "a served result keeps a shaped record id raw again (round 5's R5-03)"
@@ -6429,7 +7439,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "7 failed in 1.10s",
+   "pytest": "7 failed in 1.53s",
    "reason": null,
    "reason_seen": null,
    "what": "a served result keeps shaped stored text raw again (R5-03: dispute's relation)"
@@ -6462,7 +7472,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.17s",
+   "pytest": "1 failed in 1.34s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window sends from its first full line again: a white-space-joined match is cut from its label (R5-04)"
@@ -6495,7 +7505,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.92s",
+   "pytest": "1 failed in 1.29s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window ignores a PEM block open at its start again (round 5's R5-04)"
@@ -6528,7 +7538,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.85s",
+   "pytest": "1 failed in 1.30s",
    "reason": null,
    "reason_seen": null,
    "what": "mask_from keeps the cursor inside a span that crosses the send point again (R5-04)"
@@ -6564,7 +7574,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.12s",
+   "pytest": "2 failed in 1.57s",
    "reason": null,
    "reason_seen": null,
    "what": "the replacement exception keeps the notes and cause its constructor added again (round 5's R5-05)"
@@ -6603,7 +7613,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.46s",
+   "pytest": "3 failed in 1.72s",
    "reason": null,
    "reason_seen": null,
    "what": "introspect's report carries stored relations and reasons raw again (dev's library audit: the CLI printed them)"
@@ -6636,7 +7646,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.99s",
+   "pytest": "1 failed in 1.30s",
    "reason": null,
    "reason_seen": null,
    "what": "the library dispute result carries the stored relation raw again (research's addition 2)"
@@ -6682,7 +7692,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 2.00s",
+   "pytest": "5 failed in 2.18s",
    "reason": null,
    "reason_seen": null,
    "what": "confirm_fact_impl and dispute_fact_impl return unprojected again (R5-03, the decorator)"
@@ -6727,7 +7737,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 2.22s",
+   "pytest": "5 failed in 2.40s",
    "reason": null,
    "reason_seen": null,
    "what": "forget_everything_preview's minted token is masked like a stored shape (the declared exception lost)"
@@ -6760,7 +7770,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.96s",
+   "pytest": "1 failed in 1.01s",
    "reason": null,
    "reason_seen": null,
    "what": "confirm writes an unscreened str-subclass edge_id's name into the record again (R5-06's unscreened sibling)"
@@ -6793,7 +7803,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.08s",
+   "pytest": "1 failed in 1.09s",
    "reason": null,
    "reason_seen": null,
    "what": "dispute writes an unscreened str-subclass edge_id's name into the record again (R5-06's unscreened sibling)"
@@ -6826,7 +7836,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.04s",
+   "pytest": "1 failed in 1.27s",
    "reason": null,
    "reason_seen": null,
    "what": "correct derives evidence_ref from a str-subclass edge_id's name again (R5-06's unscreened sibling)"
@@ -6859,7 +7869,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.05s",
+   "pytest": "1 failed in 1.19s",
    "reason": null,
    "reason_seen": null,
    "what": "answer puts a str-subclass query's name in the gate's prompt again (R5-06's unscreened sibling)"
@@ -6892,7 +7902,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.07s",
+   "pytest": "1 failed in 1.14s",
    "reason": null,
    "reason_seen": null,
    "what": "_formats_as judges only the rendering's first line, so an exception that still carries notes passes (R5-05: an undeletable __notes__; round 6 moved the judgement onto the rendering)"
@@ -6925,7 +7935,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.03s",
+   "pytest": "1 failed in 1.27s",
    "reason": null,
    "reason_seen": null,
    "what": "the CLI's recall verb prints the host-record Recall's raw record ids (the census's outward check, CLI half)"
@@ -6958,7 +7968,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.69s",
+   "pytest": "1 failed in 1.77s",
    "reason": null,
    "reason_seen": null,
    "what": "a host-record method gains a caller outside Memory that no projection or masked print screens (the surface half)"
@@ -6991,7 +8001,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.90s",
+   "pytest": "1 failed in 1.25s",
    "reason": null,
    "reason_seen": null,
    "what": "edges_since returns nothing: the census's positive control (the host's own read carries the record) reaches no record"
@@ -7027,7 +8037,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.01s",
+   "pytest": "2 failed in 1.08s",
    "reason": null,
    "reason_seen": null,
    "what": "the log window's PEM state is judged at its cut again, inside a line (S2-1; the line-start refusal then sends nothing)"
@@ -7060,7 +8070,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.82s",
+   "pytest": "1 failed in 1.21s",
    "reason": null,
    "reason_seen": null,
    "what": "pem_open_before answers at a position inside a line, where a marker can be cut in two (S2-1's mechanism)"
@@ -7096,7 +8106,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.02s",
+   "pytest": "2 failed in 1.34s",
    "reason": null,
    "reason_seen": null,
    "what": "the read-back carries a fixed 4096-byte overlap across a chunk edge again (round 5's form): a longer marker is cut"
@@ -7132,7 +8142,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.23s",
+   "pytest": "2 failed in 1.50s",
    "reason": null,
    "reason_seen": null,
    "what": "the chain bound counts blank lines (research's chain-blank-lines-count: a many-line run ends the context early)"
@@ -7168,7 +8178,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.66s",
+   "pytest": "2 failed in 1.99s",
    "reason": null,
    "reason_seen": null,
    "what": "the chain bound judges a line raw, so an invisible-only line counts (research's chain-invisible-lines-count)"
@@ -7204,7 +8214,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.34s",
+   "pytest": "2 failed in 1.33s",
    "reason": null,
    "reason_seen": null,
    "what": "exact converts Enum members only; a plain str subclass that formats as the token passes (research's exact-only-enum)"
@@ -7237,7 +8247,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.67s",
+   "pytest": "1 failed in 0.74s",
    "reason": null,
    "reason_seen": null,
    "what": "_formats_as accepts str() plus notes again (round 5's rule): the renderer's suggestion line prints a name from obj"
@@ -7270,7 +8280,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.61s",
+   "pytest": "1 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld validation error keeps an undeclared title (R6-01's Pydantic title)"
@@ -7303,7 +8313,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.66s",
+   "pytest": "1 failed in 0.78s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld validation error copies a custom error code (R6-01's PydanticCustomError code)"
@@ -7342,7 +8352,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.21s",
+   "pytest": "3 failed in 1.32s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text prints a custom error code again (R6-01, both served routes)"
@@ -7381,7 +8391,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.27s",
+   "pytest": "3 failed in 1.41s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text admits a reason by its spelling again, not by membership of the declared set (R6-01's generic reason)"
@@ -7417,7 +8427,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.25s",
+   "pytest": "2 failed in 1.18s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text prints an undeclared field name again"
@@ -7450,7 +8460,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.66s",
+   "pytest": "1 failed in 0.87s",
    "reason": null,
    "reason_seen": null,
    "what": "a withheld group is rebuilt through the original's derive, keeping its message (R6-01's group children)"
@@ -7522,7 +8532,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.78s",
+   "pytest": "3 failed in 0.76s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check on the withheld object passes everything (R6-01: the check, not only the builders)"
@@ -7555,7 +8565,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.70s",
+   "pytest": "1 failed in 0.74s",
    "reason": null,
    "reason_seen": null,
    "what": "the CLI catches Exception only again: a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children (round 7: anchored at the one entry boundary)"
@@ -7588,7 +8598,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.64s",
+   "pytest": "1 failed in 0.90s",
    "reason": null,
    "reason_seen": null,
    "what": "served_result labels a value under the ORIGINAL key again (the reviewer's helper-level observation)"
@@ -7624,7 +8634,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.24s",
+   "pytest": "2 failed in 1.63s",
    "reason": null,
    "reason_seen": null,
    "what": "mcp_server._served catches Exception only again (its group clause made unreachable): a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children"
@@ -7660,7 +8670,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.21s",
+   "pytest": "2 failed in 1.73s",
    "reason": null,
    "reason_seen": null,
    "what": "Binding.call catches Exception only again (its group clause made unreachable): a BaseExceptionGroup holding a KeyboardInterrupt escapes with its children"
@@ -7696,7 +8706,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.88s",
+   "pytest": "2 failed in 1.14s",
    "reason": null,
    "reason_seen": null,
    "what": "the REPLACEMENT alone is not settled (research's addition 5: R5-05's row removed settling everywhere)"
@@ -7738,7 +8748,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.74s",
+   "pytest": "4 failed in 2.57s",
    "reason": null,
    "reason_seen": null,
    "what": "the window's start keeps no chain context: only the byte-placed every-cut test reaches a cut inside a chain (R6-02A)"
@@ -7834,7 +8844,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "22 failed in 2.79s",
+   "pytest": "22 failed in 3.65s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text judges and prints the OBJECT again: a str subclass formatting as other text, or claiming membership by __eq__/__hash__, prints its own text (research's S2-B)"
@@ -7898,7 +8908,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "11 failed in 1.91s",
+   "pytest": "11 failed in 2.40s",
    "reason": null,
    "reason_seen": null,
    "what": "the conversion moved after the membership test: a subclass whose __eq__/__hash__ claim membership passes, then prints its data (research's S2-B: the order matters)"
@@ -7937,7 +8947,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.72s",
+   "pytest": "3 failed in 0.89s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check on a group does not recurse into its children (research's safe-group-children-unchecked; the cases now built settled)"
@@ -7970,7 +8980,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.61s",
+   "pytest": "1 failed in 0.87s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check accepts a group SUBCLASS whose str() is the built-in's (research's safe-group-subclass-ok, pinned alone by _DeriveGroup)"
@@ -8003,7 +9013,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.71s",
+   "pytest": "1 failed in 0.92s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check on a validation error allows an input value (research's safe-pydantic-input-ok)"
@@ -8036,7 +9046,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.68s",
+   "pytest": "1 failed in 0.96s",
    "reason": null,
    "reason_seen": null,
    "what": "a nested group is replaced whole by the content-free defect, never rebuilt: fails safe, so only the exact shape shows it (research's group-depth-1)"
@@ -8078,7 +9088,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 1.30s",
+   "pytest": "4 failed in 1.51s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text omits a closed vocabulary's allowed values (E1's acceptance half; research's outward-allowed-dropped)"
@@ -8165,7 +9175,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "19 failed in 2.96s",
+   "pytest": "19 failed in 3.57s",
    "reason": null,
    "reason_seen": null,
    "what": "outward_text prints no reason at all: a declared reason goes silent (E1's acceptance half; research's outward-reason-dropped)"
@@ -8243,7 +9253,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 1.51s",
+   "pytest": "5 failed in 1.60s",
    "reason": null,
    "reason_seen": null,
    "what": "log_tail's window doubles: the product's cut moves and the chain lies whole inside it; the witness now reads the product's cut (research's window-2mib)"
@@ -8288,7 +9298,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 3.12s",
+   "pytest": "5 failed in 4.25s",
    "reason": null,
    "reason_seen": null,
    "what": "log_tail's window starts 4096 bytes earlier than the formula the test places the file by (research's start-earlier-4k)"
@@ -8336,7 +9346,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 0.96s",
+   "pytest": "6 failed in 1.25s",
    "reason": null,
    "reason_seen": null,
    "what": "the closed parser prints argparse's own message again, which quotes the caller's token (R7-01)"
@@ -8384,7 +9394,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 0.94s",
+   "pytest": "6 failed in 1.14s",
    "reason": null,
    "reason_seen": null,
    "what": "the root parser is argparse's own again, and with it every subparser (argparse's default parser_class is type(self))"
@@ -8423,7 +9433,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.82s",
+   "pytest": "3 failed in 1.10s",
    "reason": null,
    "reason_seen": null,
    "what": "the verbs' subparsers are argparse's own: a subcommand's refusal quotes the token (research's stage-1 addition 1)"
@@ -8457,7 +9467,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.78s",
+   "pytest": "1 failed in 0.75s",
    "reason": null,
    "reason_seen": null,
    "what": "the backup refusal quotes the reference again (R7-01)"
@@ -8496,7 +9506,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.50s",
+   "pytest": "3 failed in 1.43s",
    "reason": null,
    "reason_seen": null,
    "what": "_migrate_walk prints the write error's own message again, which names the store path (R7-01)"
@@ -8529,7 +9539,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.66s",
+   "pytest": "1 failed in 1.07s",
    "reason": null,
    "reason_seen": null,
    "what": "the package escape prints the exception's own message again (dev's sweep beside R7-01)"
@@ -8565,7 +9575,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 12.24s",
+   "pytest": "2 failed in 13.42s",
    "reason": null,
    "reason_seen": null,
    "what": "the migrate verb prints 0018's diagnostic as built, naming the caller's path (dev's sweep beside R7-01)"
@@ -8598,7 +9608,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 11.77s",
+   "pytest": "1 failed in 13.89s",
    "reason": null,
    "reason_seen": null,
    "what": "why's miss names the id and user the operator passed again (research's ruling on R7-01's class)"
@@ -8631,7 +9641,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 12.02s",
+   "pytest": "1 failed in 14.22s",
    "reason": null,
    "reason_seen": null,
    "what": "why --find's miss quotes the operator's text again (research's ruling on R7-01's class)"
@@ -8664,7 +9674,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 11.39s",
+   "pytest": "1 failed in 13.91s",
    "reason": null,
    "reason_seen": null,
    "what": "why --json's miss carries the id and user the operator passed again"
@@ -8697,7 +9707,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.38s",
+   "pytest": "1 failed in 1.36s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry's argument refusal quotes the argument again (R7-01)"
@@ -8739,7 +9749,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 5.59s",
+   "pytest": "4 failed in 6.62s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry's configuration refusal prints the raw value again (R7-01)"
@@ -8775,7 +9785,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 3.06s",
+   "pytest": "2 failed in 3.98s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP start failure prints the failure's own text again, which names the store path (R7-01)"
@@ -8811,7 +9821,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 5.58s",
+   "pytest": "2 failed in 6.51s",
    "reason": null,
    "reason_seen": null,
    "what": "every store refusal's diff is printed, the shape reasons' too, which name the store's own objects"
@@ -8850,7 +9860,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 3.81s",
+   "pytest": "3 failed in 4.35s",
    "reason": null,
    "reason_seen": null,
    "what": "the closed log handler prints another package's message (the MCP SDK's echo protocol input)"
@@ -8883,7 +9893,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.61s",
+   "pytest": "1 failed in 2.83s",
    "reason": null,
    "reason_seen": null,
    "what": "a veracium log line prints its text arguments (a store path, a user id)"
@@ -8916,7 +9926,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.37s",
+   "pytest": "1 failed in 2.55s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry leaves logging to FastMCP's own handler, which prints the SDK's protocol-input lines"
@@ -8949,7 +9959,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.38s",
+   "pytest": "1 failed in 2.47s",
    "reason": null,
    "reason_seen": null,
    "what": "the SDK answers an unknown tool with its name again (dev's stdio probe)"
@@ -8982,7 +9992,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.44s",
+   "pytest": "1 failed in 2.40s",
    "reason": null,
    "reason_seen": null,
    "what": "the SDK answers an unknown prompt or resource with the request's text again (the stdio witness)"
@@ -9015,7 +10025,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.64s",
+   "pytest": "1 failed in 1.57s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default unraisable display, which prints the exception's or warning's own text"
@@ -9048,7 +10058,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.40s",
+   "pytest": "1 failed in 1.60s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default thread display, which prints the exception's or warning's own text"
@@ -9081,7 +10091,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.51s",
+   "pytest": "1 failed in 1.58s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default showwarning display, which prints the exception's or warning's own text"
@@ -9117,7 +10127,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 2.29s",
+   "pytest": "2 failed in 2.70s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry leaves the interpreter's default lastresort display, which prints the exception's or warning's own text"
@@ -9165,7 +10175,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "6 failed in 2.89s",
+   "pytest": "6 failed in 3.16s",
    "reason": null,
    "reason_seen": null,
    "what": "an entry passes a SystemExit whatever its code: the interpreter prints a text code (R7-02)"
@@ -9228,7 +10238,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "11 failed in 3.22s",
+   "pytest": "11 failed in 3.37s",
    "reason": null,
    "reason_seen": null,
    "what": "the entry boundary catches round 6's list of kinds again: SystemExit, GeneratorExit, a direct BaseException and a user subclass escape (R7-02)"
@@ -9264,7 +10274,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.49s",
+   "pytest": "2 failed in 1.55s",
    "reason": null,
    "reason_seen": null,
    "what": "withheld_defect replaces a SystemExit's args only, leaving its code (the reviewer's helper case)"
@@ -9297,7 +10307,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.80s",
+   "pytest": "1 failed in 0.86s",
    "reason": null,
    "reason_seen": null,
    "what": "the final check does not read a SystemExit's code (the table's interpreter row)"
@@ -9330,7 +10340,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.75s",
+   "pytest": "1 failed in 0.74s",
    "reason": null,
    "reason_seen": null,
    "what": "a ProductExit passes by its id alone, whatever its code now holds (research's addition 2: by the raising site)"
@@ -9363,7 +10373,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.88s",
+   "pytest": "1 failed in 0.77s",
    "reason": null,
    "reason_seen": null,
    "what": "the content-free replacement of a termination is an ordinary RuntimeError, which a caller's `except Exception` takes"
@@ -9399,7 +10409,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.84s",
+   "pytest": "2 failed in 1.12s",
    "reason": null,
    "reason_seen": null,
    "what": "research's stage-2 formats-as-prefix-any, its exact replacement: classed equivalent at round 6, KILLED here (R7-03)"
@@ -9432,7 +10442,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.90s",
+   "pytest": "1 failed in 1.03s",
    "reason": null,
    "reason_seen": null,
    "what": "the census's related-record plant loses its shape: the related episode is still planted and still named in redact's surviving_derived, but its id is ordinary, so the host-record witness for redact (R6-02C: a receipt naming a related record the caller did not pass) must go red"
@@ -9498,7 +10508,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "12 failed in 7.86s",
+   "pytest": "12 failed in 7.70s",
    "reason": null,
    "reason_seen": null,
    "what": "the boundary's setup runs before its try again (round 7's shape): a fault installing a hook, or in the entry's setup, leaves through the interpreter's own display with its message (R8-01)"
@@ -9534,7 +10544,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.74s",
+   "pytest": "2 failed in 1.50s",
    "reason": null,
    "reason_seen": null,
    "what": "the MCP entry configures its log handler before the boundary again: a failure there prints its message (research's stage-1 addition 1 to R8-01)"
@@ -9567,7 +10577,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.72s",
+   "pytest": "1 failed in 1.69s",
    "reason": null,
    "reason_seen": null,
    "what": "the warning hook writes another package's warning text as given, through its `(file or sys.stderr).write` (the sink the reviewer's answer 0 found underived; its index row's bypass)"
@@ -9600,7 +10610,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.70s",
+   "pytest": "1 failed in 0.55s",
    "reason": null,
    "reason_seen": null,
    "what": "the reviewer-file judgment accepts an expected case failing by any exception, not only its assertion (R8-02)"
@@ -9633,7 +10643,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.53s",
+   "pytest": "1 failed in 0.59s",
    "reason": null,
    "reason_seen": null,
    "what": "the judgment accepts an expected case failing by an assertion other than the recorded one (research's anchor rule for R8-02)"
@@ -9666,7 +10676,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.66s",
+   "pytest": "1 failed in 0.56s",
    "reason": null,
    "reason_seen": null,
    "what": "the judgment lets another case skip without naming it (the round-7 wrapper's final-line regex broke on one)"
@@ -9702,7 +10712,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.86s",
+   "pytest": "2 failed in 1.80s",
    "reason": null,
    "reason_seen": null,
    "what": "the driver drops nudge-range replies from the stdout a content assertion reads (R9-01's defect)"
@@ -9735,7 +10745,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.75s",
+   "pytest": "1 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "the parsed view excludes an open id range, not the ids issued (R9-01: an unsolicited high id vanishes)"
@@ -9771,7 +10781,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.78s",
+   "pytest": "2 failed in 0.67s",
    "reason": null,
    "reason_seen": null,
    "what": "the record's reader takes NaN and Infinity as floats (R9-02)"
@@ -9840,7 +10850,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.77s",
+   "pytest": "1 failed in 0.60s",
    "reason": null,
    "reason_seen": null,
    "what": "a row's stored ratio is not reconciled with its own CPU measurements (R9-02)"
@@ -9873,7 +10883,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.82s",
+   "pytest": "1 failed in 0.60s",
    "reason": null,
    "reason_seen": null,
    "what": "two rows for one label case are accepted (R9-02: refuse absent or duplicate rows)"
@@ -9906,7 +10916,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.15s",
+   "pytest": "1 failed in 0.21s",
    "reason": null,
    "reason_seen": null,
    "what": "a lane with a named case's row missing reads OK (R10-01, the reviewer's first record)"
@@ -9939,7 +10949,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.15s",
+   "pytest": "1 failed in 0.13s",
    "reason": null,
    "reason_seen": null,
    "what": "a lane with one case's row duplicated reads OK (R10-01)"
@@ -9975,7 +10985,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.17s",
+   "pytest": "2 failed in 0.21s",
    "reason": null,
    "reason_seen": null,
    "what": "a row for a case the pin does not name is accepted, so the case set is not bound to the pin (research's stage 1)"
@@ -10008,7 +11018,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.14s",
+   "pytest": "1 failed in 0.12s",
    "reason": null,
    "reason_seen": null,
    "what": "a row measured at other sizes ([1, 2, 3]) reads OK (R10-01)"
@@ -10044,7 +11054,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.18s",
+   "pytest": "2 failed in 0.15s",
    "reason": null,
    "reason_seen": null,
    "what": "a row's wall medians are not checked to be three finite positive measurements ([-1, -1, -1]: R10-01)"
@@ -10116,7 +11126,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.20s",
+   "pytest": "1 failed in 0.22s",
    "reason": null,
    "reason_seen": null,
    "what": "the named runner's 1 MiB wall ceiling is printed but not checked (research's stage 1: 'never checked')"
@@ -10149,7 +11159,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.14s",
+   "pytest": "1 failed in 0.15s",
    "reason": null,
    "reason_seen": null,
    "what": "the JUnit is bound as a substring of the manifest's files map, under any key (research's stage 1)"
@@ -10182,7 +11192,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.34s",
+   "pytest": "1 failed in 0.28s",
    "reason": null,
    "reason_seen": null,
    "what": "the two-argument form reads a pinned-source tarball of ANOTHER commit as the pin's definition"
@@ -10221,7 +11231,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 2.92s",
+   "pytest": "3 failed in 2.98s",
    "reason": null,
    "reason_seen": null,
    "what": "a selector is checked by its function name, so `...[close` reads live (R10-02's defect)"
@@ -10254,7 +11264,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 3.17s",
+   "pytest": "1 failed in 3.13s",
    "reason": null,
    "reason_seen": null,
    "what": "a witnessed row's command with no node argument is accepted (research: a bare pytest runs the whole suite)"
@@ -10287,7 +11297,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 3.43s",
+   "pytest": "1 failed in 2.95s",
    "reason": null,
    "reason_seen": null,
    "what": "a row with no witness may publish a command (the 15 sink rows' bare `python -m pytest -q`)"
@@ -10320,7 +11330,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 3.60s",
+   "pytest": "1 failed in 3.06s",
    "reason": null,
    "reason_seen": null,
    "what": "a mutant's kill on a node outside the row's witnesses is credited to the row (research's sibling-prefix class)"
@@ -10353,7 +11363,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 3.69s",
+   "pytest": "1 failed in 3.00s",
    "reason": null,
    "reason_seen": null,
    "what": "the derivation attributes kills by the `[name` prefix, so `forget` takes `forget_everything_confirm`'s (research)"
@@ -10389,7 +11399,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 1.85s",
+   "pytest": "2 failed in 1.39s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase that exits 3 after clean JUnit reads GREEN (R10-03's defect)"
@@ -10422,7 +11432,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.29s",
+   "pytest": "1 failed in 0.25s",
    "reason": null,
    "reason_seen": null,
    "what": "a result with no process record (a bare set of JUnit failures) is judged (R10-03)"
@@ -10455,7 +11465,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.76s",
+   "pytest": "1 failed in 2.13s",
    "reason": null,
    "reason_seen": null,
    "what": "an earlier run's p1.xml is read as this run's when phase 1 writes none (research's stage-1 control)"
@@ -10488,7 +11498,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.21s",
+   "pytest": "1 failed in 0.17s",
    "reason": null,
    "reason_seen": null,
    "what": "an expected node failing for a cause other than its overdue obligation reads GREEN (R10-03's cause criterion)"
@@ -10521,7 +11531,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.24s",
+   "pytest": "1 failed in 0.19s",
    "reason": null,
    "reason_seen": null,
    "what": "the obligation identity is matched inside a longer hex string (research: match it as a token)"
@@ -10554,7 +11564,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.26s",
+   "pytest": "1 failed in 0.22s",
    "reason": null,
    "reason_seen": null,
    "what": "a partial run whose JUnit does not account for the collection reads as the whole suite (R10-03)"
@@ -10590,7 +11600,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.35s",
+   "pytest": "2 failed in 0.24s",
    "reason": null,
    "reason_seen": null,
    "what": "an overdue obligation reported beside another deadline problem reads GREEN (research's nit 1)"
@@ -10623,7 +11633,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.28s",
+   "pytest": "1 failed in 0.23s",
    "reason": null,
    "reason_seen": null,
    "what": "the judge refuses other problems, but the lane's main never hands them over"
@@ -10695,7 +11705,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.31s",
+   "pytest": "2 failed in 0.32s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase record's case and failure counts are trusted whatever their type (nit 2's class, recursed)"
@@ -10764,7 +11774,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.28s",
+   "pytest": "1 failed in 0.21s",
    "reason": null,
    "reason_seen": null,
    "what": "a failure set the phase records do not account for (a count claimed, a failure in no phase) is judged"
@@ -10800,7 +11810,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.81s",
+   "pytest": "2 failed in 0.84s",
    "reason": null,
    "reason_seen": null,
    "what": "a PIN read inside a hex digest or a version string, bordered by letters (research's digit-only boundary)"
@@ -10836,7 +11846,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.80s",
+   "pytest": "2 failed in 0.69s",
    "reason": null,
    "reason_seen": null,
    "what": "a PIN read anywhere it occurs, a timestamp's fraction included (the chance collision af2659ce met)"
@@ -10881,7 +11891,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 2.15s",
+   "pytest": "5 failed in 2.00s",
    "reason": null,
    "reason_seen": null,
    "what": "the checker keeps an I9 testcase's last occurrence: a later clean duplicate erases a failure (R11-01's defect)"
@@ -10920,7 +11930,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.94s",
+   "pytest": "3 failed in 2.15s",
    "reason": null,
    "reason_seen": null,
    "what": "the manifest's exit compared with `!= 0`, so `false` and `0.0` read as a clean job (R11-02's defect)"
@@ -10953,7 +11963,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.20s",
+   "pytest": "1 failed in 0.16s",
    "reason": null,
    "reason_seen": null,
    "what": "a row's sizes as floats equal the pin's ints (research's stage-1 probe)"
@@ -10986,7 +11996,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.14s",
+   "pytest": "1 failed in 0.15s",
    "reason": null,
    "reason_seen": null,
    "what": "a row's limit written as another number type passes as the pin's (research's stage-1 probe)"
@@ -11022,7 +12032,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.25s",
+   "pytest": "2 failed in 0.18s",
    "reason": null,
    "reason_seen": null,
    "what": "the record's constants compared by value alone: `6` stands for the pin's `6.0` (R11-02's class, recursed)"
@@ -11097,7 +12107,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 0.15s",
+   "pytest": "3 failed in 0.19s",
    "reason": null,
    "reason_seen": null,
    "what": "the lane folds a repeated node into one entry, so a second cause hides behind the first (R11-01's class)"
@@ -11130,7 +12140,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.13s",
+   "pytest": "1 failed in 0.19s",
    "reason": null,
    "reason_seen": null,
    "what": "a node's second failure text replaces its first (the shape research's stage 1 named in read_junit)"
@@ -11202,7 +12212,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.17s",
+   "pytest": "2 failed in 0.16s",
    "reason": null,
    "reason_seen": null,
    "what": "the stored gate reads a failed call followed by a passed call as passed (research's stage-1 item 4)"
@@ -11241,7 +12251,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 1.59s",
+   "pytest": "3 failed in 1.73s",
    "reason": null,
    "reason_seen": null,
    "what": "the gate judges a rerun by its later record: a crash then the expected assertion reads as the assertion, and a failure beside the expected skip reads as the skip (research's stage 2, a427800a)"
@@ -11274,7 +12284,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.40s",
+   "pytest": "1 failed in 2.46s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase's JUnit file is read but its sha256 is never recorded, so the verdict cannot name the bytes it judged"
@@ -11313,7 +12323,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 2.59s",
+   "pytest": "3 failed in 2.25s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase record's junit_sha256 is trusted whatever it is (null beside a JUnit file, a number, uppercase hex), by process_problems and by verify_run, which share the rule"
@@ -11352,7 +12362,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 7.33s",
+   "pytest": "3 failed in 6.68s",
    "reason": null,
    "reason_seen": null,
    "what": "verify_run checks a phase file exists but never hashes it: an edited or swapped p1.xml reads as the verdict's"
@@ -11385,7 +12395,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.26s",
+   "pytest": "1 failed in 0.24s",
    "reason": null,
    "reason_seen": null,
    "what": "main re-reads its run directory but its verdict stays green and it exits 0 whatever the files are (research's stage-1 mark: a green verdict beside a non-zero exit; the verdict now carries the result, and the exit reads it)"
@@ -11427,7 +12437,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 4.70s",
+   "pytest": "4 failed in 4.61s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase id of true or 1.0 passes as phase 1, since both compare equal to it (research's stage 1)"
@@ -11466,7 +12476,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "3 failed in 6.72s",
+   "pytest": "3 failed in 7.06s",
    "reason": null,
    "reason_seen": null,
    "what": "verify_run binds each record to its file but never the verdict's phase set: a dropped or doubled record verifies"
@@ -11499,7 +12509,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 2.41s",
+   "pytest": "1 failed in 2.29s",
    "reason": null,
    "reason_seen": null,
    "what": "verify_run reads the records without process_problems' typing rules (two readers, research's stage 1)"
@@ -11535,7 +12545,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 4.74s",
+   "pytest": "2 failed in 4.88s",
    "reason": null,
    "reason_seen": null,
    "what": "a phase file in the run directory that no record names (a p3.xml, or one the verdict never read) is accepted"
@@ -11568,7 +12578,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.76s",
+   "pytest": "1 failed in 1.53s",
    "reason": null,
    "reason_seen": null,
    "what": "the digest and the judgment read the file twice, so the recorded identity holds only if nothing wrote between"
@@ -11601,7 +12611,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.58s",
+   "pytest": "1 failed in 0.62s",
    "reason": null,
    "reason_seen": null,
    "what": "the gate accepts round 10's expected skip for any reason, not its recorded one"
@@ -11610,13 +12620,13 @@
  "summary": {
   "by_kind": {
    "fixture": 59,
-   "product": 180
+   "product": 204
   },
-  "controls": 30,
-  "controls_good": 30,
-  "good": 239,
-  "killed": 239,
-  "rows": 239,
-  "seconds": 1538
+  "controls": 33,
+  "controls_good": 33,
+  "good": 263,
+  "killed": 263,
+  "rows": 263,
+  "seconds": 1679
  }
 }

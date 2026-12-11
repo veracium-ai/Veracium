@@ -1,5 +1,5 @@
 {
- "body_sha256": "0bc910a8cd36b2507b785a7f810c52fa13e5dde1f0c98f12c558e0887285fdeb",
+ "body_sha256": "14c5bdd45a04e557dbe5c9602f38afef146051dd7843e8f9b4e74ccb8ab2c396",
  "controls": [
   {
    "anchor_counts": [
@@ -104,7 +104,7 @@
    "cells_passed": [
     "tests/test_0003_within_episode.py::test_a_ladder_refusal_serializes_exactly_as_before_the_field"
    ],
-   "definition_sha256": "a5c7ce39ed6a72e8c34cb3c44208822928eb16415139ac5145f0c5a52562ec24",
+   "definition_sha256": "db1bb93e590b77b8f4d1e1fba6a326df29e687585e731c3a6ce9bc7308f6ee4f",
    "expected": "SURVIVED",
    "file": "src/veracium/schema.py",
    "good": true,
@@ -209,13 +209,13 @@
     "passed": 17
    }
   },
-  "commit": "51ddf3f696cce2ede8c67dd22cf6a595d0da72d4",
+  "commit": "6b0d06a97a4ba22793bb8b880f30aeda8ce6e51d",
   "control_definitions": {
    "CTRL-unrelated-TypeError": "ae79327ed7f5b62d40f25c77d6ce0112554bedcc2141e0d1ce82b6764f658254",
    "NOOP-graph": "0279fb4a924c44bf08bdd266c57af3518fbd7277b0dcac1fe481a17d533b9506",
    "NOOP-ingest": "cf757bd85227fd48e58c44a31096f8f6e7456e1f8e3295bcc95da252109ed74f",
    "NOOP-prompts": "672d78e57f08e9c8eb2115afba9018e6193d8520d3ae8fa1f0a24f26caeb10b6",
-   "NOOP-schema": "a5c7ce39ed6a72e8c34cb3c44208822928eb16415139ac5145f0c5a52562ec24",
+   "NOOP-schema": "db1bb93e590b77b8f4d1e1fba6a326df29e687585e731c3a6ce9bc7308f6ee4f",
    "NOOP-sqlite": "285c4f23b16c3612cb7d797ac670ed6b4c90d4843d5f58668d19f9b0200ffebf"
   },
   "definitions": {
@@ -234,14 +234,14 @@
    "WE9-episode-only-grouping": "48be29de6c297f6128c6df916e8bc19a9f61a4ab5b2d29f1aaeab7aeb3a1f3a3"
   },
   "digests": {
-   "specs/evidence/0003/within_episode_mutants.py": "f604107bf0b9135ab0d4e09040a3f828b1f7d5b9f542f8786b985b5c7189c321",
+   "specs/evidence/0003/within_episode_mutants.py": "c3da16cad46eab165eb12dae4bc66aadbe1dd680b88eafd7eb19ccf4d217159c",
    "specs/evidence/mutation_kinds.py": "46d4802f8ef82e797fa285dab7afde3581db230761c5377c826ce6cdc275c8ad",
    "specs/evidence/mutation_protocol.py": "20af47bfe846aa44b81ee0b52b2c899dc7648664c6a5c0ea8e60ecf2c184f5f4",
    "src/veracium/graph.py": "17104cd15df2e63523224a2a0080b530e1a5c1873f2c105060b3a9d2b196e9af",
    "src/veracium/ingest.py": "48ab98e9b6c08313f2196f0cfa45936ecfb6e36bb81b7a6edd19137612b34d2a",
    "src/veracium/prompts.py": "846caa2ea2f8c4d96fc3341a0df7bd826c71da3cf1af1b20d41069d104e0d896",
-   "src/veracium/schema.py": "55a59ddb9e00ebb6b1ae9fafb49efa06798127e45cd1ec7a962bcbde7eff5f74",
-   "src/veracium/store/sqlite.py": "eede38244430f528ca15fa624effd544ebc5f5001c7964ee14d64542bdc91fb3",
+   "src/veracium/schema.py": "fbdc088ff3d13a79ec385060f8477f296c0998aff35bf831824cba08e8611cb5",
+   "src/veracium/store/sqlite.py": "5480987a56d02803daf735d12950a0f6095adaf05dc46483a3caa4ee43611b02",
    "tests/test_0003_within_episode.py": "869e49a51f9d330c8d91e3d33831df08a1019dad96437ad234342ab8306552f0"
   },
   "finding": "within-episode",
@@ -249,19 +249,34 @@
    "tests/test_0003_within_episode.py::test_a_single_value_episode_supersedes_as_today",
    "tests/test_0003_within_episode.py::test_the_extraction_rule_reaches_the_extractor"
   ],
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
   "python": "3.14.7",
   "spec": "0003",
   "sqlite": "3.45.1",
   "tracked_changes": [
+   "CHANGELOG.md",
+   "docs/api.md",
    "specs/evidence/0003/obligations/mutation-table.json",
    "specs/evidence/0003/within_episode/mutation-table.json",
+   "specs/evidence/0003/within_episode_mutants.py",
    "specs/evidence/0031/connection_census.py",
-   "specs/evidence/0043/derived-markers.json",
+   "specs/evidence/0041/carrier_enumeration_OUTPUT.txt",
+   "specs/evidence/0042/decision_site_inventory_OUTPUT.json",
+   "specs/evidence/0042/reviewed_points.json",
+   "specs/evidence/0042/semantic_review.py",
    "specs/evidence/0055/a5-type-census.json",
-   "specs/evidence/0055/branch-witnesses.json",
    "specs/evidence/0055/carrier-boundaries.json",
-   "src/veracium/graph.py"
+   "specs/evidence/0055/carrier-boundaries.md",
+   "specs/evidence/0055/carrier_boundaries.py",
+   "specs/evidence/0055/implementation_mutants.py",
+   "src/veracium/doctor.py",
+   "src/veracium/redaction.py",
+   "src/veracium/schema.py",
+   "src/veracium/store/sqlite.py",
+   "tests/test_0005_import_boundary.py",
+   "tests/test_0048_decay_bounds.py",
+   "tests/test_0055_mask_sites.py",
+   "tests/test_0055_r7_closure.py"
   ]
  },
  "rows": [
@@ -302,7 +317,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "4 failed in 2.27s",
+   "pytest": "4 failed in 2.47s",
    "reason": null,
    "reason_seen": null,
    "what": "per-edge supersession in emission order (the code before the amendment)"
@@ -338,7 +353,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.75s",
+   "pytest": "2 failed in 0.88s",
    "reason": null,
    "reason_seen": null,
    "what": "the contest grouped by _value_key, not value_groups: a refinement reads as two values"
@@ -374,7 +389,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "2 failed in 0.75s",
+   "pytest": "2 failed in 0.90s",
    "reason": null,
    "reason_seen": null,
    "what": "the functional retire not withheld in a contested key"
@@ -408,7 +423,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.60s",
+   "pytest": "1 failed in 0.61s",
    "reason": null,
    "reason_seen": null,
    "what": "every functional key treated as contested (no supersession at all)"
@@ -453,7 +468,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "5 failed in 2.74s",
+   "pytest": "5 failed in 2.70s",
    "reason": null,
    "reason_seen": null,
    "what": "no within-episode refusal row is drafted"
@@ -486,7 +501,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.66s",
+   "pytest": "1 failed in 0.97s",
    "reason": null,
    "reason_seen": null,
    "what": "the counter absent, not 0, on the unparseable path"
@@ -519,7 +534,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.64s",
+   "pytest": "1 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "a contested key whose edges all reinforce records no row"
@@ -552,7 +567,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.61s",
+   "pytest": "1 failed in 0.81s",
    "reason": null,
    "reason_seen": null,
    "what": "a pair the ladder refused also drafted within-episode (two rows)"
@@ -586,7 +601,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.59s",
+   "pytest": "1 failed in 0.83s",
    "reason": null,
    "reason_seen": null,
    "what": "the extraction rule in a constant the extractor is never sent"
@@ -619,7 +634,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.48s",
+   "pytest": "1 failed in 0.82s",
    "reason": null,
    "reason_seen": null,
    "what": "the absent rule_version dumped as null (every ladder refusal's digest moves)"
@@ -652,7 +667,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.59s",
+   "pytest": "1 failed in 0.91s",
    "reason": null,
    "reason_seen": null,
    "what": "the store accepts a rule_version outside the closed set"
@@ -685,7 +700,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.60s",
+   "pytest": "1 failed in 0.67s",
    "reason": null,
    "reason_seen": null,
    "what": "absorption retires a differing-group edge in a contested key"
@@ -718,7 +733,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 0.62s",
+   "pytest": "1 failed in 0.80s",
    "reason": null,
    "reason_seen": null,
    "what": "the contest decided over the episode's edges alone, not with the priors"
@@ -733,6 +748,6 @@
   "good": 13,
   "killed": 13,
   "rows": 13,
-  "seconds": 57
+  "seconds": 74
  }
 }

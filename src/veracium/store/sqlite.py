@@ -4643,6 +4643,9 @@ class SqliteStore(Store):
                     doc = {}
                 else:
                     record_fields(kind, rid, uid, doc, own)
+                # the row's own id, where the document does not hold the same one (a damaged row): an identifier
+                if isinstance(rid, str) and doc.get("id") != rid:
+                    out.append((uid, f"{kind}s", f"{kind}.identifier", kind, rid, kind, rid, rid))
                 # the row's duplicate columns (edges' subject, relation, object): redaction rewrites them with the
                 # record; read only where they differ from the document, so one value is never counted twice
                 for name, v in zip(columns, row[3:]):
@@ -4664,6 +4667,9 @@ class SqliteStore(Store):
                     doc = json.loads(state)
                 except (TypeError, ValueError):
                     doc = None
+                # the row names a record its state does not
+                if isinstance(rid, str) and (not isinstance(doc, dict) or doc.get("id") != rid):
+                    out.append((uid, table, f"{table}.identifier", table, f"{rid}#{seq}", kind, rid, rid))
                 if not isinstance(doc, dict):
                     if isinstance(state, str) and state:
                         out.append((uid, table, f"{table}.after_redaction" if done else f"{table}.state", table,

@@ -1719,94 +1719,94 @@
   "line": 101,
   "statement": "raise _SITE_RESERVED_SHADOWED.fire(RegistryError("
  },
- "schema.py:Edge.assertable:1010:BOOL_RETURN": {
+ "schema.py:Edge.assertable:1016:BOOL_RETURN": {
   "decision": "enforcement",
   "reason": "enforces 0001 §4 (withhold) through site schema.edge.assertable",
   "reviewer": "dev",
   "site": "schema.edge.assertable",
   "class": "enforcement",
   "key": "schema.py:Edge.assertable:BOOL_RETURN:1",
-  "line": 1010,
+  "line": 1016,
   "statement": "return ok                                     # ONE return: the same exit statement in every arm (INV-7)"
  },
- "schema.py:Edge.quarantined:956:BOOL_RETURN": {
+ "schema.py:Edge.quarantined:962:BOOL_RETURN": {
   "decision": "enforcement",
   "reason": "enforces 0001 §4 (quarantine) through site schema.edge.quarantined",
   "reviewer": "dev",
   "site": "schema.edge.quarantined",
   "class": "enforcement",
   "key": "schema.py:Edge.quarantined:BOOL_RETURN:1",
-  "line": 956,
+  "line": 962,
   "statement": "return q                                        # ONE return: the exit statement is the same in every arm (INV-7)"
  },
- "schema.py:Edge.use_only:968:BOOL_RETURN": {
+ "schema.py:Edge.use_only:974:BOOL_RETURN": {
   "decision": "enforcement",
   "reason": "enforces 0001 §4 (withhold) through site schema.edge.use-only",
   "reviewer": "dev",
   "site": "schema.edge.use-only",
   "class": "enforcement",
   "key": "schema.py:Edge.use_only:BOOL_RETURN:1",
-  "line": 968,
+  "line": 974,
   "statement": "return u                                     # ONE return: the same exit statement in every arm (INV-7)"
  },
- "schema.py:Edge.valid_now:992:BOOL_RETURN": {
+ "schema.py:Edge.valid_now:998:BOOL_RETURN": {
   "decision": "enforcement",
   "reason": "enforces 0028 S2 (withhold) through site schema.edge.valid-now",
   "reviewer": "dev",
   "site": "schema.edge.valid-now",
   "class": "enforcement",
   "key": "schema.py:Edge.valid_now:BOOL_RETURN:1",
-  "line": 992,
+  "line": 998,
   "statement": "return v                                      # ONE return: the same exit statement in every arm (INV-7)"
  },
- "schema.py:Episode.active:1091:BOOL_RETURN": {
+ "schema.py:Episode.active:1097:BOOL_RETURN": {
   "decision": "enforcement",
   "reason": "enforces 0022 §4b-ii (withhold) through site schema.episode.active",
   "reviewer": "dev",
   "site": "schema.episode.active",
   "class": "enforcement",
   "key": "schema.py:Episode.active:BOOL_RETURN:1",
-  "line": 1091,
+  "line": 1097,
   "statement": "return _SITE_EPISODE_ACTIVE.fire(self.retired_reason is None)"
  },
- "schema.py:Episode.assertable:1110:BOOL_RETURN": {
+ "schema.py:Episode.assertable:1116:BOOL_RETURN": {
   "decision": "enforcement",
   "reason": "enforces 0001 §4 (withhold) through site schema.episode.assertable",
   "reviewer": "dev",
   "site": "schema.episode.assertable",
   "class": "enforcement",
   "key": "schema.py:Episode.assertable:BOOL_RETURN:1",
-  "line": 1110,
+  "line": 1116,
   "statement": "return _SITE_EPISODE_ASSERTABLE.fire((self.active and not self.quarantined and not self.use_only"
  },
- "schema.py:Episode.quarantined:1073:BOOL_RETURN": {
+ "schema.py:Episode.quarantined:1079:BOOL_RETURN": {
   "decision": "enforcement",
   "reason": "enforces 0001 §4 (quarantine) through site schema.episode.quarantined",
   "reviewer": "dev",
   "site": "schema.episode.quarantined",
   "class": "enforcement",
   "key": "schema.py:Episode.quarantined:BOOL_RETURN:1",
-  "line": 1073,
+  "line": 1079,
   "statement": "return _SITE_EPISODE_QUARANTINED.fire(self.provenance.disclosure == Disclosure.QUARANTINED)"
  },
- "schema.py:Episode.use_only:1084:BOOL_RETURN": {
+ "schema.py:Episode.use_only:1090:BOOL_RETURN": {
   "decision": "enforcement",
   "reason": "enforces 0001 §4 (withhold) through site schema.episode.use-only",
   "reviewer": "dev",
   "site": "schema.episode.use-only",
   "class": "enforcement",
   "key": "schema.py:Episode.use_only:BOOL_RETURN:1",
-  "line": 1084,
+  "line": 1090,
   "statement": "return _SITE_EPISODE_USE_ONLY.fire((self.provenance.disclosure == Disclosure.USE_ONLY"
  },
- "schema.py:Episode.valid_now:1118:BOOL_RETURN": {
+ "schema.py:Episode.valid_now:1124:BOOL_RETURN": {
   "decision": "enforcement",
   "reason": "enforces 0028 S2 (withhold) through site schema.episode.valid-now",
   "reviewer": "dev",
   "site": "schema.episode.valid-now",
   "class": "enforcement",
   "key": "schema.py:Episode.valid_now:BOOL_RETURN:1",
-  "line": 1118,
+  "line": 1124,
   "statement": "return _SITE_EPISODE_VALID_NOW.fire(self.date[:10] <= utcnow().date().isoformat())"
  },
  "scope_linkage.py:derive_absorbed_by:535:RAISE": {
@@ -5034,148 +5034,148 @@
   "line": 71,
   "statement": "raise RegistryError(f\"key {k!r} != Relation.name {v.name!r} — \""
  },
- "schema.py:AgreementRecord._direction_closed:454:RAISE": {
+ "schema.py:AgreementRecord._direction_closed:461:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:AgreementRecord._direction_closed:RAISE:1",
-  "line": 454,
-  "statement": "raise ValueError(f\"direction {v!r} outside the closed set \""
+  "line": 461,
+  "statement": "raise ValueError(\"direction is outside the closed set \""
  },
- "schema.py:AgreementRecord._lexicon_pattern:463:RAISE": {
+ "schema.py:AgreementRecord._lexicon_pattern:470:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:AgreementRecord._lexicon_pattern:RAISE:1",
-  "line": 463,
-  "statement": "raise ValueError(f\"lexicon version {v!r} does not match the \""
+  "line": 470,
+  "statement": "raise ValueError(\"lexicon version does not match the closed pattern\")"
  },
- "schema.py:AgreementRecord._markers_closed:443:RAISE": {
+ "schema.py:AgreementRecord._markers_closed:450:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:AgreementRecord._markers_closed:RAISE:1",
-  "line": 443,
+  "line": 450,
   "statement": "raise ValueError(f\"markers[{i}] length {len(tok)} \""
  },
- "schema.py:AgreementRecord._markers_closed:446:RAISE": {
+ "schema.py:AgreementRecord._markers_closed:453:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:AgreementRecord._markers_closed:RAISE:2",
-  "line": 446,
-  "statement": "raise ValueError(f\"markers[{i}] duplicates {tok!r}\")"
+  "line": 453,
+  "statement": "raise ValueError(f\"markers[{i}] duplicates an earlier marker\")"
  },
- "schema.py:Edge._grounding_axis_is_well_formed:899:RAISE": {
+ "schema.py:Edge._grounding_axis_is_well_formed:905:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:Edge._grounding_axis_is_well_formed:RAISE:1",
-  "line": 899,
-  "statement": "raise ValueError(f\"attv {self.attv!r} is outside its grammar (specs/0045 §2c)\")"
+  "line": 905,
+  "statement": "raise ValueError(\"attv is outside its grammar (specs/0045 §2c)\")"
  },
- "schema.py:Edge._grounding_axis_is_well_formed:901:RAISE": {
+ "schema.py:Edge._grounding_axis_is_well_formed:907:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:Edge._grounding_axis_is_well_formed:RAISE:2",
-  "line": 901,
+  "line": 907,
   "statement": "raise ValueError(\"attv and src are written only with att (specs/0045 §2)\")"
  },
- "schema.py:Edge._grounding_axis_is_well_formed:903:RAISE": {
+ "schema.py:Edge._grounding_axis_is_well_formed:909:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:Edge._grounding_axis_is_well_formed:RAISE:3",
-  "line": 903,
+  "line": 909,
   "statement": "raise ValueError(\"a procedural edge carries no att, src or attv (specs/0045 §4c, INV-G12)\")"
  },
- "schema.py:EvidenceContext.__init__:335:RAISE": {
+ "schema.py:EvidenceContext.__init__:342:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:EvidenceContext.__init__:RAISE:1",
-  "line": 335,
+  "line": 342,
   "statement": "raise ValueError("
  },
- "schema.py:EvidenceContext.__init__:343:RAISE": {
+ "schema.py:EvidenceContext.__init__:350:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:EvidenceContext.__init__:RAISE:2",
-  "line": 343,
+  "line": 350,
   "statement": "raise TypeError("
  },
- "schema.py:EvidenceContext.__init__:347:RAISE": {
+ "schema.py:EvidenceContext.__init__:354:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:EvidenceContext.__init__:RAISE:3",
-  "line": 347,
+  "line": 354,
   "statement": "raise ValueError("
  },
- "schema.py:EvidenceContext.__init__:352:RAISE": {
+ "schema.py:EvidenceContext.__init__:359:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:EvidenceContext.__init__:RAISE:4",
-  "line": 352,
+  "line": 359,
   "statement": "raise ValueError("
  },
- "schema.py:EvidenceContext.__init__:357:RAISE": {
+ "schema.py:EvidenceContext.__init__:364:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:EvidenceContext.__init__:RAISE:5",
-  "line": 357,
+  "line": 364,
   "statement": "raise ValueError("
  },
- "schema.py:EvidenceContext.__init__:362:RAISE": {
+ "schema.py:EvidenceContext.__init__:369:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:EvidenceContext.__init__:RAISE:6",
-  "line": 362,
+  "line": 369,
   "statement": "raise TypeError("
  },
- "schema.py:Provenance._producer_only_on_procedural:265:RAISE": {
+ "schema.py:Provenance._producer_only_on_procedural:272:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:Provenance._producer_only_on_procedural:RAISE:1",
-  "line": 265,
+  "line": 272,
   "statement": "raise ValueError(\"producer is set only on a procedural record \""
  },
- "schema.py:Relation._arity_and_functional_agree:543:RAISE": {
+ "schema.py:Relation._arity_and_functional_agree:549:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:Relation._arity_and_functional_agree:RAISE:1",
-  "line": 543,
+  "line": 549,
   "statement": "raise ValueError(f\"relation {data.get('name')!r} declares functional={data['functional']!r} and \""
  },
- "schema.py:SuccessorLookup.__init__:821:RAISE": {
+ "schema.py:SuccessorLookup.__init__:827:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: the caller's input is malformed (type, shape, range or closed parameter vocabulary); the request is refused as ill-formed, not declined on trust or policy",
   "reviewer": "dev",
   "class": "argument-check",
   "key": "schema.py:SuccessorLookup.__init__:RAISE:1",
-  "line": 821,
+  "line": 827,
   "statement": "raise TypeError(f\"disposition must be a SuccessorDisposition, got {disposition!r}\")"
  },
  "schema.py:as_utc_required:53:RAISE": {
@@ -6078,67 +6078,85 @@
   "line": 76,
   "statement": "return None"
  },
- "doctor.py:_attested_records:735:FILTER_RETURN": {
+ "doctor.py:Report.run:206:RETURN_NONE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
+  "reviewer": "dev",
+  "class": "control-flow",
+  "key": "doctor.py:Report.run:RETURN_NONE:1",
+  "line": 206,
+  "statement": "return None"
+ },
+ "doctor.py:_attested_records:799:FILTER_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "doctor.py:_attested_records:FILTER_RETURN:1",
-  "line": 735,
+  "line": 799,
   "statement": "return [(s, r) for *_, s, r in sorted(out, key=lambda x: (x[0], x[2]))]   # the shipped order: version, then text"
  },
- "doctor.py:_open_snapshot:177:RETURN_NONE": {
+ "doctor.py:_open_snapshot:227:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "doctor.py:_open_snapshot:RETURN_NONE:1",
-  "line": 177,
+  "line": 227,
   "statement": "return None"
  },
- "doctor.py:_open_snapshot:189:RETURN_NONE": {
+ "doctor.py:_open_snapshot:239:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "doctor.py:_open_snapshot:RETURN_NONE:2",
-  "line": 189,
+  "line": 239,
   "statement": "return None"
  },
- "doctor.py:_open_snapshot:203:RETURN_NONE": {
+ "doctor.py:_open_snapshot:253:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "doctor.py:_open_snapshot:RETURN_NONE:3",
-  "line": 203,
+  "line": 253,
   "statement": "return None"
  },
- "doctor.py:_open_snapshot:206:RETURN_NONE": {
+ "doctor.py:_open_snapshot:259:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "doctor.py:_open_snapshot:RETURN_NONE:4",
-  "line": 206,
+  "line": 259,
   "statement": "return None"
  },
- "doctor.py:_open_snapshot:213:RETURN_NONE": {
+ "doctor.py:_open_snapshot:266:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "doctor.py:_open_snapshot:RETURN_NONE:5",
-  "line": 213,
+  "line": 266,
   "statement": "return None"
  },
- "doctor.py:_tables:219:FILTER_RETURN": {
+ "doctor.py:_record:325:RETURN_NONE": {
+  "decision": "not",
+  "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
+  "reviewer": "dev",
+  "class": "control-flow",
+  "key": "doctor.py:_record:RETURN_NONE:1",
+  "line": 325,
+  "statement": "return None"
+ },
+ "doctor.py:_tables:272:FILTER_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a lookup returning None for an absent row, an early return, a re-raise after logging, a filter by a non-policy criterion or budget/shape plumbing",
   "reviewer": "dev",
   "class": "control-flow",
   "key": "doctor.py:_tables:FILTER_RETURN:1",
-  "line": 219,
+  "line": 272,
   "statement": "return {r[0] for r in conn.execute(\"SELECT name FROM sqlite_master WHERE type='table'\")}"
  },
  "dryrun.py:_snapshot:89:FILTER_RETURN": {
@@ -7572,67 +7590,67 @@
   "line": 548,
   "statement": "raise TrustInternalError(f\"{type(exc).__name__} after a commit in this call\") from exc"
  },
- "schema.py:<module>:757:RAISE": {
+ "schema.py:<module>:763:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "schema.py:<module>:RAISE:1",
-  "line": 757,
+  "line": 763,
   "statement": "raise ImportError("
  },
- "schema.py:<module>:762:RAISE": {
+ "schema.py:<module>:768:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "schema.py:<module>:RAISE:2",
-  "line": 762,
+  "line": 768,
   "statement": "raise ImportError(\"AS_OF_DISPOSITION carries a value outside the three closed dispositions\")"
  },
- "schema.py:<module>:785:RAISE": {
+ "schema.py:<module>:791:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "schema.py:<module>:RAISE:3",
-  "line": 785,
+  "line": 791,
   "statement": "raise ImportError("
  },
- "schema.py:<module>:790:RAISE": {
+ "schema.py:<module>:796:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "schema.py:<module>:RAISE:4",
-  "line": 790,
+  "line": 796,
   "statement": "raise ImportError(\"NAMES_A_SUCCESSOR carries a value that is not a boolean\")"
  },
- "schema.py:EvidenceContext.__setattr__:371:RAISE": {
+ "schema.py:EvidenceContext.__setattr__:378:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "schema.py:EvidenceContext.__setattr__:RAISE:1",
-  "line": 371,
+  "line": 378,
   "statement": "raise AttributeError(\"EvidenceContext is immutable\")"
  },
- "schema.py:SuccessorLookup.__setattr__:826:RAISE": {
+ "schema.py:SuccessorLookup.__setattr__:832:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "schema.py:SuccessorLookup.__setattr__:RAISE:1",
-  "line": 826,
+  "line": 832,
   "statement": "raise AttributeError(\"SuccessorLookup is immutable\")"
  },
- "schema.py:_check_assertion_view_partition:1486:RAISE": {
+ "schema.py:_check_assertion_view_partition:1492:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "schema.py:_check_assertion_view_partition:RAISE:1",
-  "line": 1486,
+  "line": 1492,
   "statement": "raise ImportError("
  },
  "scope.py:_canonical_groups_ok:229:RETURN_FALSE": {
@@ -10083,13 +10101,13 @@
   "line": 1167,
   "statement": "return None"
  },
- "store/sqlite.py:SqliteStore._credential_key:4737:RAISE": {
+ "store/sqlite.py:SqliteStore._credential_key:4743:RAISE": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/sqlite.py:SqliteStore._credential_key:RAISE:1",
-  "line": 4737,
+  "line": 4743,
   "statement": "raise RuntimeError(f\"specs/0055 §4f: table {table} has no key; name it in _CARRIER_SIDE_TABLES\")"
  },
  "store/sqlite.py:SqliteStore._derive_output_metadata:3633:RAISE": {
@@ -10281,13 +10299,13 @@
   "line": 1463,
   "statement": "raise"
  },
- "store/sqlite.py:SqliteStore.discard_wiki:4747:BOOL_RETURN": {
+ "store/sqlite.py:SqliteStore.discard_wiki:4753:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a validator of the product's own contract (a carrier, ledger, registry, audit record or package consistency), never a decision about a caller's request",
   "reviewer": "dev",
   "class": "internal-invariant",
   "key": "store/sqlite.py:SqliteStore.discard_wiki:BOOL_RETURN:1",
-  "line": 4747,
+  "line": 4753,
   "statement": "return n == 1"
  },
  "store/sqlite.py:SqliteStore.expiry_transition:1791:RETURN_NONE": {
@@ -10796,7 +10814,7 @@
  },
  "credential_finder.py:scan:105:FILTER_RETURN": {
   "decision": "not",
-  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by agreement.py:derive_record, agreement.py:relay_markers, cli.py:_credentials, credentials.py:_run, credentials.py:first_class, credentials.py:mask_from, doctor.py:_check_credentials",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by agreement.py:derive_record, agreement.py:relay_markers, cli.py:_credentials, credentials.py:_run, credentials.py:first_class, credentials.py:mask_from, doctor.py:_scan_credentials",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "credential_finder.py:scan:FILTER_RETURN:1",
@@ -11064,13 +11082,13 @@
   "line": 316,
   "statement": "return self._pending > 0"
  },
- "doctor.py:_check_sources.unsourced:502:BOOL_RETURN": {
+ "doctor.py:_check_sources.unsourced:566:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by doctor.py:_check_sources",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "doctor.py:_check_sources.unsourced:BOOL_RETURN:1",
-  "line": 502,
+  "line": 566,
   "statement": "return prov.get(\"author_of_evidence\") == \"third_party\" and not prov.get(\"source_id\")"
  },
  "dryrun.py:DryRun.usable:68:BOOL_RETURN": {
@@ -11291,92 +11309,92 @@
  },
  "refusal_lines.py:sqlite_refusal_line:67:RETURN_NONE": {
   "decision": "not",
-  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by mcp_server.py:_served, mcp_server.py:_served.wrapped, refusal_lines.py:closed_refusal_line",
+  "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by doctor.py:_open_snapshot, mcp_server.py:_served, mcp_server.py:_served.wrapped, refusal_lines.py:closed_refusal_line",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "refusal_lines.py:sqlite_refusal_line:RETURN_NONE:1",
   "line": 67,
   "statement": "return None"
  },
- "schema.py:Edge.active:940:BOOL_RETURN": {
+ "schema.py:Edge.active:946:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; consumed (by name) by __init__.py:Memory._recall [site memory.recall.policy-with-as-of]; __init__.py:Memory.correct [site memory.correct.inactive-edge, memory.correct.procedural, memory.correct.refused]; __init__.py:Memory.dispute [site memory.dispute.inactive-edge]; gate.py:partition_parts [site gate.partition-parts]; graph.py:collapse_for_render [site graph.collapse-for-render]; graph.py:semantic_duplicate_of [site graph.semantic-duplicate.keep]; portability.py:_arity_preflight [site portability.import.arity-preflight]; schema.py:Edge.assertable [site schema.edge.assertable]; schema.py:Episode.assertable [site schema.episode.assertable]; store/sqlite.py:SqliteStore._redact_in_txn [site store.redact.disposition-changed, store.redact.input-claimed, store.redact.nothing-to-redact]; store/sqlite.py:SqliteStore._upsert_edge_row [site store.upsert.attested-redaction, store.upsert.credential-introduced, store.upsert.immutable, store.upsert.invalidation-reason-not-registered, store.upsert.marker-introduced, store.upsert.relation-only-quarantine]; store/sqlite.py:SqliteStore.commit_outcome_import_plan [site store.import-plan, store.import.attested-redaction, store.import.episode-kind-not-recognised, store.import.notice-body-conflict, store.import.notice-record-unredacted, store.import.reason-not-registered, store.import.reserved-id]; and by __init__.py:Memory._build_contested, __init__.py:Memory._fit_to_budget, authority.py:scope_fingerprint, compile.py:_live_refusal_contention_edge_ids, graph.py:_lexical_scored, graph.py:_permute_contention_groups, graph.py:history_label, graph.py:render_edges, introspect.py:report, procedures.py:describe_outcome, selfcheck.py:_check_revocation, selfcheck.py:_check_supersession, store/migration.py:_arity_inventory_problems, store/revocation.py:_edge_record, trust_tools.py:edge_annotations, why.py:find (no site)",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "schema.py:Edge.active:BOOL_RETURN:1",
-  "line": 940,
+  "line": 946,
   "statement": "return self.invalidated_at is None"
  },
- "schema.py:EvidenceContext.__eq__:384:BOOL_RETURN": {
+ "schema.py:EvidenceContext.__eq__:391:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no product consumer — the language's == operator (record equality); no product decision consumes it",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "schema.py:EvidenceContext.__eq__:BOOL_RETURN:1",
-  "line": 384,
+  "line": 391,
   "statement": "return (isinstance(other, EvidenceContext)"
  },
- "schema.py:Provenance.procedural:295:BOOL_RETURN": {
+ "schema.py:Provenance.procedural:302:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; consumed (by name) by ingest.py:ingest_event [site ingest.basis-via-remember, ingest.instructions-not-a-list, ingest.source-id-required]; store/sqlite.py:SqliteStore.add_reply [site store.reply.actor, store.reply.kind, store.reply.marker, store.reply.procedural-edge, store.reply.redacted-edge, store.reply.resolve-repeat, store.reply.resolve-target, store.reply.shape, store.reply.unknown-edge]; and by attestation.py:declarative_grounding, challenge.py:ChallengeSnapshot._withholders, schema.py:Edge._grounding_axis_is_well_formed, schema.py:is_procedural (no site)",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "schema.py:Provenance.procedural:BOOL_RETURN:1",
-  "line": 295,
+  "line": 302,
   "statement": "return self.record_kind == \"procedural\" or self.basis is not None"
  },
- "schema.py:Provenance.third_party_influenced:302:BOOL_RETURN": {
+ "schema.py:Provenance.third_party_influenced:309:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; consumed (by name) by schema.py:Episode.use_only [site schema.episode.use-only]",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "schema.py:Provenance.third_party_influenced:BOOL_RETURN:1",
-  "line": 302,
+  "line": 309,
   "statement": "return (self.author_of_evidence == EvidenceAuthor.THIRD_PARTY"
  },
- "schema.py:SuccessorLookup.__eq__:831:BOOL_RETURN": {
+ "schema.py:SuccessorLookup.__eq__:837:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no product consumer — the language's == operator (record equality); no product decision consumes it",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "schema.py:SuccessorLookup.__eq__:BOOL_RETURN:1",
-  "line": 831,
+  "line": 837,
   "statement": "return (self.disposition, self.successors) == (other.disposition, other.successors)"
  },
- "schema.py:assertion_view:720:RETURN_NONE": {
+ "schema.py:assertion_view:726:RETURN_NONE": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by compile.py:_unbound_by, store/sqlite.py:SqliteStore._evict_wiki_on_view_change",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "schema.py:assertion_view:RETURN_NONE:1",
-  "line": 720,
+  "line": 726,
   "statement": "return None"
  },
- "schema.py:is_obligation:639:BOOL_RETURN": {
+ "schema.py:is_obligation:645:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by graph.py:_lexical_scored, speaker_backstop.py:speaker_restricts",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "schema.py:is_obligation:BOOL_RETURN:1",
-  "line": 639,
+  "line": 645,
   "statement": "return relation == OBLIGATION_RELATION and s != \"user\" and not _KIND_PREFIX.match(s)"
  },
- "schema.py:is_procedural_relation:612:BOOL_RETURN": {
+ "schema.py:is_procedural_relation:618:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; consumed (by name) by ingest.py:ingest_event [site ingest.basis-via-remember, ingest.instructions-not-a-list, ingest.source-id-required]; portability.py:import_memory [site portability.import.agreement-invalid, portability.import.file, portability.import.origin-missing, portability.import.race-exhausted, portability.import.record, portability.import.restore-not-bool, portability.import.restore-with-user]; procedures.py:build_procedure_edge [site procedures.source-id-required]; and by portability.py:import_memory._signals (no site)",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "schema.py:is_procedural_relation:BOOL_RETURN:1",
-  "line": 612,
+  "line": 618,
   "statement": "return r is not None and getattr(r, \"relation_kind\", \"declarative\") == \"procedural\""
  },
- "schema.py:wiki_drops_on:693:BOOL_RETURN": {
+ "schema.py:wiki_drops_on:699:BOOL_RETURN": {
   "decision": "not",
   "reason": "not an enforcement point: a Boolean/None helper whose consumer takes the decision; no consuming site — consumed (by name) by schema.py:assertion_view, store/sqlite.py:SqliteStore._invalidate_edge_row",
   "reviewer": "dev",
   "class": "predicate-helper",
   "key": "schema.py:wiki_drops_on:BOOL_RETURN:1",
-  "line": 693,
+  "line": 699,
   "statement": "return reason not in WIKI_RETAINING_REASONS"
  },
  "scope.py:is_legacy_derivative:387:BOOL_RETURN": {

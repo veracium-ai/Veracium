@@ -119,6 +119,8 @@ import tempfile
 from dataclasses import asdict, dataclass, field
 from typing import Optional
 
+from . import credentials as _cred
+from .refusal_lines import sqlite_refusal_line
 from .store import schema_version as sv
 from .store.data_migration import PROOF_ORIGINS
 
@@ -152,8 +154,56 @@ class Report:
     # field: to_json drops it, so --json adds `nearest_attested` alone (v24.1)
     nearest_line: Optional[str] = field(default=None, repr=False)
 
-    def add(self, check: str, level: str, message: str, ids=()) -> None:
-        self.findings.append(Finding(check, level, message, sorted(set(ids))))
+    def __post_init__(self) -> None:
+        # specs/0055 §4g: what each raw id was named, privately (no dataclass field, so no rendering or JSON carries an id),
+        # keyed by the KIND of record too: an edge and an episode can hold one id, and they are two records
+        self._named: dict = {}
+        self._parents: dict = {}
+        self._ordinals = 0
+
+    def name(self, rid, kind: str):
+        """§4g's locator rule: a record or user by its id when the id carries no credential shape, and otherwise by its
+        ordinal in this report. One record keeps one locator, wherever the report names it, and no two share one."""
+        if not isinstance(rid, str):
+            return f"an id that is not text ({type(rid).__name__})"      # a damaged row: SQLite holds bytes or NULL there
+        if _cred.first_class(rid) is None:
+            return rid
+        key = (kind, rid)
+        if key not in self._named and key in self._parents:
+            self._named[key] = f"the {kind} that record {self._parents[key]} of this report belongs to"
+        if key not in self._named:
+            self._ordinals += 1
+            self._named[key] = f"record {self._ordinals} of this report ({kind})"
+        return self._named[key]
+
+    def name_as_the_finder_does(self, hits) -> None:
+        """Give each record the finder holds the finder's own locator, and number any other after the finder's: record N
+        here is record N of `veracium credentials scan` on the same file and scope, which is where the operator goes next. A
+        record the finder knows only through a row that belongs to it (a reply's missing edge) is named through that row."""
+        from .credential_finder import locators
+        for n, (h, loc) in enumerate(zip(hits, locators(hits)), 1):
+            self._named.setdefault((h.record_kind, h.record_id), loc)
+            if (h.parent_kind, h.parent_id) != (h.record_kind, h.record_id):
+                self._parents.setdefault((h.parent_kind, h.parent_id), n)
+        self._ordinals = len(hits)
+
+    def add(self, check: str, level: str, message: str, ids=(), of: Optional[str] = None) -> None:
+        """The report's ONE constructor of a finding, so §4g holds for every check: each id by the locator of its kind of
+        record (`of`, in the finder's words), and the message masked (it can carry SQLite's own text, which names the
+        store's objects)."""
+        self.findings.append(Finding(check, level, _cred.mask_text(message),
+                                     [self.name(i, of or check) for i in sorted(set(ids), key=str)]))
+
+    def run(self, check: str, fn, *args):
+        """One check, or the finding that it could not be evaluated: a store is damaged in ways no check foresees, and the
+        doctor is the tool for it. The error is named by its type alone, with no field path: its message can quote the row,
+        and a path can hold a stored mapping key (§4g E1)."""
+        try:
+            return fn(self, *args)
+        except Exception as ex:                                   # noqa: BLE001
+            self.checks_run = [c for c in self.checks_run if c != check]     # it did not run to its end
+            self.add(check, "error", f"this check could not be evaluated: {type(ex).__name__}")
+            return None
 
     @property
     def exit_code(self) -> int:
@@ -202,7 +252,10 @@ def _open_snapshot(rep: Report, path: str, tmpdir: str):
                     f"store): {ex}")
         return None
     except sqlite3.DatabaseError as ex:
-        rep.add("file", "error", f"not a readable SQLite database: {ex}")
+        # the type and SQLite's name for the code, never the message, which can quote the file (§4g E1); the closed line's
+        # remedy is left out, because it says to run this command
+        line = sqlite_refusal_line(ex)
+        rep.add("file", "error", "not a readable SQLite database: " + (line.split(": ", 1)[0] if line else type(ex).__name__))
         return None
     conn = store._conn                                 # the package's own convention (revocation.project_store)
     conn.row_factory = sqlite3.Row
@@ -262,6 +315,18 @@ def _check_objects(rep: Report, conn, v: int) -> None:
     # so `sv.drift` here would only ever measure the repair, not the store.
 
 
+def _record(text) -> Optional[dict]:
+    """A payload as a record, or None: JSON that parses as something else (a list, null), or whose provenance is not an
+    object or whose `supersedes` is not text, is as unreadable to every check below as JSON that does not parse. Such a
+    row is reported here, so that it cannot stop a check of the rest of the store."""
+    try:
+        d = json.loads(text)
+    except (TypeError, ValueError):
+        return None
+    return d if (isinstance(d, dict) and isinstance(d.get("provenance") or {}, dict)
+                 and isinstance(d.get("supersedes"), (str, type(None)))) else None
+
+
 def _load_rows(rep: Report, conn, user: Optional[str]) -> tuple:
     """Parse every edge and episode once; report the parse-level findings."""
     rep.checks_run.append("rows")
@@ -269,13 +334,12 @@ def _load_rows(rep: Report, conn, user: Optional[str]) -> tuple:
     where, args = ("WHERE user_id=?", (user,)) if user else ("", ())
     edges, bad = {}, []
     for r in conn.execute(f"SELECT id, user_id, active, quarantined, json FROM edges {where}", args):
-        try:
-            d = json.loads(r["json"])
-        except ValueError:
+        d = _record(r["json"])
+        if d is None:
             bad.append(r["id"]); continue
         edges[(r["user_id"], r["id"])] = (dict(r), d)
     if bad:
-        rep.add("rows", "error", f"{len(bad)} edge row(s) whose JSON does not parse", bad)
+        rep.add("rows", "error", f"{len(bad)} edge row(s) whose JSON does not parse as a record", bad, of="edge")
     mism, active_m, quar_m, reason_m = [], [], [], []
     for (uid, eid), (row, d) in edges.items():
         if d.get("id") != eid or d.get("user_id") != uid:
@@ -289,28 +353,27 @@ def _load_rows(rep: Report, conn, user: Optional[str]) -> tuple:
         if retired and d.get("invalidation_reason") not in DISPOSITIONED_REASONS:
             reason_m.append(eid)
     if mism:
-        rep.add("rows", "error", f"{len(mism)} edge payload(s) whose id/user_id differ from the row columns", mism)
+        rep.add("rows", "error", f"{len(mism)} edge payload(s) whose id/user_id differ from the row columns", mism, of="edge")
     if active_m:
         rep.add("rows", "error", f"{len(active_m)} edge row(s) whose `active` column disagrees with the "
-                "payload's `invalidated_at`", active_m)
+                "payload's `invalidated_at`", active_m, of="edge")
     if quar_m:
         rep.add("rows", "error", f"{len(quar_m)} edge row(s) whose `quarantined` column disagrees with the "
-                "payload's disclosure", quar_m)
+                "payload's disclosure", quar_m, of="edge")
     if reason_m:
         rep.add("rows", "error", f"{len(reason_m)} retired edge(s) whose invalidation_reason is outside "
-                "the dispositioned vocabulary", reason_m)
+                "the dispositioned vocabulary", reason_m, of="edge")
     episodes, bad = {}, []
     for r in conn.execute(f"SELECT id, user_id, json FROM episodes {where}", args):
-        try:
-            d = json.loads(r["json"])
-        except ValueError:
+        d = _record(r["json"])
+        if d is None:
             bad.append(r["id"]); continue
         if d.get("id") != r["id"] or d.get("user_id") != r["user_id"]:
             bad.append(r["id"]); continue
         episodes[(r["user_id"], r["id"])] = d
     if bad:
-        rep.add("rows", "error", f"{len(bad)} episode row(s) whose JSON does not parse or whose "
-                "id/user_id differ from the row columns", bad)
+        rep.add("rows", "error", f"{len(bad)} episode row(s) whose JSON does not parse as a record or whose "
+                "id/user_id differ from the row columns", bad, of="episode")
     return edges, episodes
 
 
@@ -348,17 +411,17 @@ def _check_refs(rep: Report, conn, user: Optional[str], edges: dict, episodes: d
              testimony if "imported" in o else unretired).append(eid)
     if dangling:
         rep.add("refs", "error", f"{len(dangling)} edge(s) whose `supersedes` names an edge that does "
-                "not exist for that user (dangling supersession link)", dangling)
+                "not exist for that user (dangling supersession link)", dangling, of="edge")
     if unretired:
         rep.add("refs", "warn", f"{len(unretired)} active edge(s) whose predecessor is still active "
-                "(a supersession that did not retire what it superseded)", unretired)
+                "(a supersession that did not retire what it superseded)", unretired, of="edge")
     if testimony:
         rep.add("refs", "warn", f"{len(testimony)} active edge(s) whose predecessor is still active and was "
                 "restored only by IMPORTED testimony — another store's data-migration outcome, which this store "
-                "cannot verify (specs/0044 §4k)", testimony)
+                "cannot verify (specs/0044 §4k)", testimony, of="edge")
     if restored:
         rep.add("refs", "info", f"{len(restored)} active edge(s) whose predecessor is active because this store's "
-                "data migration restored it (specs/0044 §4k: its own outcome row is the proof)", restored)
+                "data migration restored it (specs/0044 §4k: its own outcome row is the proof)", restored, of="edge")
     cycles = []
     for (uid, eid), (row, d) in edges.items():
         seen, cur = {eid}, d.get("supersedes")
@@ -367,18 +430,18 @@ def _check_refs(rep: Report, conn, user: Optional[str], edges: dict, episodes: d
                 cycles.append(eid); break
             seen.add(cur); cur = edges[(uid, cur)][1].get("supersedes")
     if cycles:
-        rep.add("refs", "error", f"{len(cycles)} edge(s) on a supersession CYCLE", cycles)
+        rep.add("refs", "error", f"{len(cycles)} edge(s) on a supersession CYCLE", cycles, of="edge")
     # outcome episodes name an edge
     orphan_out = [eid_ for (uid, eid_), d in episodes.items()
                   if d.get("kind") == "outcome" and (uid, d.get("edge_id")) not in edges]
     if orphan_out:
         rep.add("refs", "error", f"{len(orphan_out)} outcome episode(s) naming an edge that does not "
-                "exist (specs/0009 history without its subject)", orphan_out)
+                "exist (specs/0009 history without its subject)", orphan_out, of="episode")
     # confirmations
     ids = [r["id"] for r in conn.execute(f"SELECT id, user_id, edge_id FROM confirmations {where}", args)
            if (r["user_id"], r["edge_id"]) not in edges]
     if ids:
-        rep.add("refs", "error", f"{len(ids)} confirmation(s) naming an edge that does not exist", ids)
+        rep.add("refs", "error", f"{len(ids)} confirmation(s) naming an edge that does not exist", ids, of="confirmation")
     # replies (specs/0047 INV-R5): joined on the user AND the edge, as confirmations are, so a reply naming another
     # user's edge id is an orphan too. A resolve must name a challenge of its own edge (§4b): the writer and the
     # partial unique index hold that, but no CHECK can cross rows, so a row that breaks it is reported (research's
@@ -388,7 +451,7 @@ def _check_refs(rep: Report, conn, user: Optional[str], edges: dict, episodes: d
                if (r["user_id"], r["edge_id"]) not in edges]
         if ids:
             rep.add("refs", "error", f"{len(ids)} reply(ies) naming an edge that does not exist "
-                    "(specs/0047 INV-R5)", ids)
+                    "(specs/0047 INV-R5)", ids, of="reply")
         rwhere = where.replace("user_id", "r.user_id")
         ids = [r["id"] for r in conn.execute(
             f"SELECT r.id FROM replies r LEFT JOIN replies c ON c.user_id = r.user_id AND c.id = r.target "
@@ -396,7 +459,7 @@ def _check_refs(rep: Report, conn, user: Optional[str], edges: dict, episodes: d
             f"r.kind = 'resolve' AND c.id IS NULL", args)]
         if ids:
             rep.add("refs", "error", f"{len(ids)} resolve reply(ies) naming no challenge of their own edge "
-                    "(specs/0047 §4b)", ids)
+                    "(specs/0047 §4b)", ids, of="reply")
     # contribution ledger: survivors and typed contributors
     bad_surv, bad_contrib = [], []
     for r in conn.execute(f"SELECT id, user_id, survivor_type, survivor_id, contributor_type, "
@@ -409,10 +472,10 @@ def _check_refs(rep: Report, conn, user: Optional[str], edges: dict, episodes: d
             if (r["user_id"], r["contributor_ref"]) not in cpool:
                 bad_contrib.append(r["id"])
     if bad_surv:
-        rep.add("refs", "error", f"{len(bad_surv)} ledger row(s) whose survivor does not exist", bad_surv)
+        rep.add("refs", "error", f"{len(bad_surv)} ledger row(s) whose survivor does not exist", bad_surv, of="contribution")
     if bad_contrib:
         rep.add("refs", "error", f"{len(bad_contrib)} ledger row(s) whose typed contributor does not "
-                "exist", bad_contrib)
+                "exist", bad_contrib, of="contribution")
     # specs/0041 v15: redaction records name a target; episode events name an episode
     if conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='redactions'").fetchone():
         # specs/0041 §11.6.6 (T4): a redaction row's NOTICE STATE is stored — `applied` (an attestation), `pending`
@@ -428,10 +491,11 @@ def _check_refs(rep: Report, conn, user: Optional[str], edges: dict, episodes: d
         if bad:
             rep.add("refs", "error", f"{len(bad)} redaction record(s) whose notice state or pending reason is outside "
                     f"{_red.NOTICE_STATES} / {_red.PENDING_REASONS}, or a pending reason on a row that is not pending "
-                    f"(specs/0041 §11.6.6)", bad)
+                    f"(specs/0041 §11.6.6)", bad, of="redactions")
         held = lambda r: (r["user_id"], r["target_id"]) in (edges if r["target_kind"] == "edge" else episodes)   # noqa: E731
-        pending = [f"{r['id']} ({r['target_kind']} {r['target_id']}; {r['pending_reason']}; claimed source "
-                   f"{r['source_origin']}/{r['source_user']})" for r in rows if r["state"] == "pending" and held(r)]
+        pending = [f"{rep.name(r['id'], 'redactions')} ({r['target_kind']} {rep.name(r['target_id'], r['target_kind'])}; "
+                   f"{r['pending_reason']}; claimed source {rep.name(r['source_origin'], 'origin')}/"
+                   f"{rep.name(r['source_user'], 'user')})" for r in rows if r["state"] == "pending" and held(r)]
         if pending:
             rep.add("refs", "info", f"{len(pending)} PENDING redaction notice(s) awaiting the user's confirmation "
                     f"(`confirm_notice`): another store's unauthenticated testimony that it redacted a record held here; "
@@ -439,13 +503,13 @@ def _check_refs(rep: Report, conn, user: Optional[str], edges: dict, episodes: d
         inert = [r["id"] for r in rows if r["state"] == "pending" and not held(r)]
         if inert:
             rep.add("refs", "info", f"{len(inert)} pending redaction notice(s) whose record no longer exists — inert: "
-                    f"confirming one is refused (specs/0041 §11.6.6)", inert)
+                    f"confirming one is refused (specs/0041 §11.6.6)", inert, of="redactions")
         standing = [r["id"] for r in rows if r["state"] == "standing"]
         if standing:
             rep.add("refs", "info", f"{len(standing)} standing redaction notice(s) naming no record this store held when "
                     f"they arrived — they refuse no write and redact nothing; a later import that creates the record "
                     f"refuses it unredacted, and otherwise leaves the notice pending or (a trusted restore) applies it "
-                    f"(specs/0041 §11.6.6)", standing)
+                    f"(specs/0041 §11.6.6)", standing, of="redactions")
         absent = [r for r in rows if r["state"] == "applied" and not held(r)]
         # round 11 (R10-02): an APPLIED attestation whose EPISODE is gone is a state the store makes legitimately —
         # the supported `delete_episode`, after which a re-arriving record is written in its treated shape (§4g).
@@ -458,9 +522,9 @@ def _check_refs(rep: Report, conn, user: Optional[str], edges: dict, episodes: d
             rep.add("refs", "info", f"{len(deleted)} redaction record(s) for an episode since deleted — the record stays "
                     f"attested (its journal events stay too), and a re-arriving copy with its notice is written treated "
                     f"(specs/0041 §4g); not damage",
-                    deleted)
+                    deleted, of="redactions")
         if ids:
-            rep.add("refs", "error", f"{len(ids)} redaction record(s) naming a target that does not exist", ids)
+            rep.add("refs", "error", f"{len(ids)} redaction record(s) naming a target that does not exist", ids, of="redactions")
         # round 11 (R10-02): the episode journal is append-only, so a deleted ATTESTED episode keeps its events — the
         # same legitimate state as its redaction record above, reported there; events of any OTHER absent episode stay
         # an error
@@ -468,18 +532,18 @@ def _check_refs(rep: Report, conn, user: Optional[str], edges: dict, episodes: d
         ids = [r["episode_id"] for r in conn.execute(f"SELECT DISTINCT episode_id, user_id FROM episode_event {where}", args)
                if (r["user_id"], r["episode_id"]) not in episodes and (r["user_id"], r["episode_id"]) not in gone_attested]
         if ids:
-            rep.add("refs", "error", f"{len(ids)} episode event(s) naming an episode that does not exist", ids)
+            rep.add("refs", "error", f"{len(ids)} episode event(s) naming an episode that does not exist", ids, of="episode")
     # embeddings
     ids = [r["edge_id"] for r in conn.execute(f"SELECT DISTINCT edge_id, user_id FROM edge_embedding {where}", args)
            if (r["user_id"], r["edge_id"]) not in edges]
     if ids:
-        rep.add("refs", "warn", f"{len(ids)} embedding(s) for an edge that does not exist", ids)
+        rep.add("refs", "warn", f"{len(ids)} embedding(s) for an edge that does not exist", ids, of="edge")
     # journal events name an edge
     ids = [r["edge_id"] for r in conn.execute(f"SELECT DISTINCT edge_id, user_id FROM edge_event {where}", args)
            if (r["user_id"], r["edge_id"]) not in edges]
     if ids:
         rep.add("refs", "error", f"{len(ids)} journaled edge id(s) with no row (specs/0029: the journal "
-                "outlived its subject, or a row was deleted outside `forget`)", ids)
+                "outlived its subject, or a row was deleted outside `forget`)", ids, of="edge")
 
 
 def _check_journal(rep: Report, conn, user: Optional[str], edges: dict) -> None:
@@ -490,7 +554,7 @@ def _check_journal(rep: Report, conn, user: Optional[str], edges: dict) -> None:
     silent = [eid for key, (row, d) in edges.items() if key not in journaled for eid in [key[1]]]
     if silent:
         rep.add("journal", "warn", f"{len(silent)} edge(s) with no journal event (specs/0029: written "
-                "outside the journal, or a pre-epoch row the migration did not baseline)", silent)
+                "outside the journal, or a pre-epoch row the migration did not baseline)", silent, of="edge")
 
 
 def _check_sources(rep: Report, edges: dict, episodes: dict) -> None:
@@ -509,7 +573,7 @@ def _check_sources(rep: Report, edges: dict, episodes: dict) -> None:
                 f"carry no source_id: no source identity, no digest, not revocable by source (specs/0006 "
                 f"I13, specs/0022 R12) — only per-user erasure reaches them"
                 + (f"; {len(gone)} retired fact(s) likewise" if gone else ""),
-                live + eps)
+                [rep.name(i, "edge") for i in live] + [rep.name(i, "episode") for i in eps])
 
 
 # research's census marker SCREEN (section8-labelling, 2026-09-12), VERBATIM as
@@ -584,7 +648,7 @@ def _check_procedural(rep: Report, edges: dict) -> None:
             f"marker screen — a SCREEN RESULT, never a count of procedures; the baseline is 13 screen hits "
             f"in 312 notes with 0 genuine on reading, so only a CHANGE in the hit rate means anything; the "
             f"numbers are never merged)",
-            shaped)
+            shaped, of="edge")
 
 
 OBLIGATION_RELATIONS = ("deadline", "scope")
@@ -610,9 +674,9 @@ def _check_obligation_chains(rep: Report, edges: dict) -> None:
     if ids:
         rep.add("obligations", "info",
                 f"{len(ids)} deadline/scope fact(s) with subject `user` retired by a later one of the same relation "
-                f"({', '.join(f'{u}: {n}' for u, n in sorted(per_user.items()))}): before 0003/obligations every "
+                f"({', '.join(f"{rep.name(u, 'user')}: {n}" for u, n in sorted(per_user.items()))}): before 0003/obligations every "
                 f"commitment shared that one key, so such a chain may hide earlier commitments; nothing was changed",
-                sorted(ids))
+                sorted(ids), of="edge")
     else:
         rep.add("obligations", "info", "no deadline/scope chain with subject `user`")
 
@@ -635,9 +699,9 @@ def _check_revocation(rep: Report, store, users: list) -> None:
                 effects = st.get("effects") or []
                 if effects:
                     rep.add("revocation", "error",
-                            f"user {uid!r}: revocation {digest[:16]}… is NOT APPLIED — the sweep still "
+                            f"user {rep.name(uid, 'user')!r}: revocation {digest[:16]}… is NOT APPLIED — the sweep still "
                             f"has {len(effects)} pending effect(s) against the store as it is "
-                            f"(specs/0022 §4e)", [str(e.get("id")) for e in effects][:200])
+                            f"(specs/0022 §4e)", [rep.name(str(e.get("id")), e["type"]) for e in effects][:200])
                 # the statement's `complete` flag is NOT read here: it is the sweep's
                 # blind-spot signal about the contributor graph (0022 §4c class (c)),
                 # which over-reports BY DESIGN — every plain fact that never combined
@@ -677,7 +741,7 @@ def _check_data_migration(rep: Report, conn, user: Optional[str], edges: dict) -
     if damaged:
         rep.add("data-migration", "warn",
                 f"{len(damaged)} arity_inventory row(s) name no edge of their own user — the store is damaged, and "
-                f"run_data_migration fails that user until it is repaired", damaged)
+                f"run_data_migration fails that user until it is repaired", damaged, of="edge")
     header = conn.execute("SELECT plan_id FROM plan_header WHERE id=1").fetchone()
     if header is not None:
         plan_id = header[0]
@@ -691,7 +755,7 @@ def _check_data_migration(rep: Report, conn, user: Optional[str], edges: dict) -
         if missing:
             rep.add("data-migration", "warn",
                     f"{len(missing)} user(s) have not completed the per-user phase of plan {plan_id}: re-run "
-                    f"run_data_migration(path, host_attestation=…, registry=…) — see 0044", missing)
+                    f"run_data_migration(path, host_attestation=…, registry=…) — see 0044", missing, of="user")
         return
     q = "SELECT user_id, edge_id, pre_invalidated_at, pre_reason FROM arity_inventory"
     rows = conn.execute(q + (" WHERE user_id=?" if user else ""), (user,) if user else ()).fetchall()
@@ -704,7 +768,7 @@ def _check_data_migration(rep: Report, conn, user: Optional[str], edges: dict) -
         if d.get("relation") in RECLASSIFIED_RELATIONS and same_retirement(retirement(d), (at, reason)):
             ids.append(eid)
     if ids:
-        rep.add("data-migration", "warn", f"{len(ids)} retired value(s) {PRE_PLAN_WARNING}", ids)
+        rep.add("data-migration", "warn", f"{len(ids)} retired value(s) {PRE_PLAN_WARNING}", ids, of="edge")
 
 
 #: 0007 v24.1 (INV-SA13): the key fields the nearest-record line compares — EVERY key field but the version, in key
@@ -796,13 +860,18 @@ def _check_runtime(rep: Report) -> None:
 
 
 # ------------------------------------------------------------------- driver --
-def _check_credentials(rep: Report, store, user: Optional[str]) -> None:
+def _scan_credentials(rep: Report, store, user: Optional[str]) -> list:
+    """The finder's hits (specs/0055 §4f), read before any check so that each can name a record as the finder does."""
+    from .credential_finder import scan
+    return scan(store, user)
+
+
+def _check_credentials(rep: Report, hits: list) -> None:
     """specs/0055 §4f, `credentials_at_rest`: the finder over this snapshot. A WARN with the counts by carrier class
     and class name, and each record by its locator (an id with a shape is never printed; a per-report ordinal names
     it). Never a value. `veracium credentials redact` is the remedy; identifiers are a residual."""
     from . import credential_finder as cf
     rep.checks_run.append("credentials_at_rest")
-    hits = cf.scan(store, user)
     if not hits:
         return
     r = cf.report(hits)
@@ -810,7 +879,8 @@ def _check_credentials(rep: Report, store, user: Optional[str]) -> None:
                     for carrier, slot in r["carriers"].items())
     rep.add("credentials_at_rest", "warn",
             f"credential-shaped text at rest, by carrier: {per} — `veracium credentials redact` removes what 0041 "
-            f"can" + ("; identifiers are a residual (forget_user removes the user's rows)" if r["residual"] else ""),
+            f"can" + ("; identifiers are a residual (forget_user removes the user's rows)" if r["residual"] else "")
+            + f". Records 1 to {len(hits)} of this report are the ones `veracium credentials scan` lists, by the same number",
             [x["locator"] for x in r["records"]])
 
 
@@ -839,7 +909,7 @@ def _check_credential_audit(rep: Report, audit_log: Optional[str]) -> None:
 
 
 def diagnose(path: str, *, user: Optional[str] = None, audit_log: Optional[str] = None) -> Report:
-    rep = Report(db=path, readable=False)
+    rep = Report(db=_cred.mask_text(str(path)), readable=False)
     _check_runtime(rep)                                       # before any store is opened (INV-SA9)
     tmpdir = tempfile.mkdtemp(prefix="veracium-doctor-")
     try:
@@ -855,24 +925,24 @@ def diagnose(path: str, *, user: Optional[str] = None, audit_log: Optional[str] 
             _check_objects(rep, conn, v)
             users = [r[0] for r in conn.execute("SELECT DISTINCT user_id FROM edges UNION "
                                                 "SELECT DISTINCT user_id FROM episodes")]
-            rep.users = [user] if user else sorted(users)
+            hits = rep.run("credentials_at_rest", _scan_credentials, store, user)
+            rep.name_as_the_finder_does(hits or [])              # first: every id below is named as the finder names it
+            scope = [user] if user else sorted(users)            # the raw ids, for the store's own calls
+            rep.users = [rep.name(u, "user") for u in scope]
             edges, episodes = _load_rows(rep, conn, user)
             rep.counts = {"edges": len(edges), "episodes": len(episodes),
                           "active_edges": sum(1 for (_r, d) in edges.values()
                                               if d.get("invalidated_at") is None)}
-            _check_refs(rep, conn, user, edges, episodes)
-            _check_journal(rep, conn, user, edges)
-            _check_sources(rep, edges, episodes)
-            _check_procedural(rep, edges)
-            _check_obligation_chains(rep, edges)
-            _check_data_migration(rep, conn, user, edges)
-            _check_credentials(rep, store, user)              # specs/0055 §4f
-            _check_credential_audit(rep, audit_log or os.environ.get("VERACIUM_AUDIT_LOG"))
-            try:
-                _check_revocation(rep, store, rep.users)
-            except Exception as ex:                           # noqa: BLE001
-                rep.add("revocation", "error", f"the revocation sweep could not be evaluated: "
-                        f"{type(ex).__name__}: {ex}")
+            rep.run("refs", _check_refs, conn, user, edges, episodes)
+            rep.run("journal", _check_journal, conn, user, edges)
+            rep.run("sources", _check_sources, edges, episodes)
+            rep.run("procedural", _check_procedural, edges)
+            rep.run("obligations", _check_obligation_chains, edges)
+            rep.run("data-migration", _check_data_migration, conn, user, edges)
+            if hits is not None:
+                rep.run("credentials_at_rest", _check_credentials, hits)                 # specs/0055 §4f
+            rep.run("credential_audit", _check_credential_audit, audit_log or os.environ.get("VERACIUM_AUDIT_LOG"))
+            rep.run("revocation", _check_revocation, store, scope)
         finally:
             store.close()
     finally:

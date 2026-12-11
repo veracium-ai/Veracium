@@ -1,5 +1,5 @@
 {
- "body_sha256": "1a1eb411f6e633423090ad0182a6f0389bad700c0bb855d60b857862418c36d4",
+ "body_sha256": "47e5acc71f172ba743e565e169a00acf00930aacb0a2a54c74780b5fc5646122",
  "controls": [
   {
    "anchor_counts": [
@@ -43,7 +43,7 @@
     "passed": 2
    }
   },
-  "commit": "93ebe4c2ddaffb45d60cf2b4016f2fcfa2866c05",
+  "commit": "6b0d06a97a4ba22793bb8b880f30aeda8ce6e51d",
   "control_definitions": {
    "NOOP-0048-R3-01-sqlite": "c70bf2efe0f5f22c5d0166c85abd55bb4340fd2acb1081db3069a3e8b0790311"
   },
@@ -56,46 +56,53 @@
    "specs/evidence/0048/implementation_mutants.py": "ed5f38dca887865895756a15c23816ba395fbe1c492e1cdb0c903ca6256bcc4f",
    "specs/evidence/mutation_kinds.py": "46d4802f8ef82e797fa285dab7afde3581db230761c5377c826ce6cdc275c8ad",
    "specs/evidence/mutation_protocol.py": "20af47bfe846aa44b81ee0b52b2c899dc7648664c6a5c0ea8e60ecf2c184f5f4",
-   "src/veracium/store/sqlite.py": "eede38244430f528ca15fa624effd544ebc5f5001c7964ee14d64542bdc91fb3",
-   "tests/test_0048_decay_bounds.py": "c3e509f649d8f100678df73969f603f0b22ba19c32c5aff8f225eb486c5d54bd"
+   "src/veracium/store/sqlite.py": "5480987a56d02803daf735d12950a0f6095adaf05dc46483a3caa4ee43611b02",
+   "tests/test_0048_decay_bounds.py": "225320ae921d1d8355cf1c1553342d47c83c43e4a2f86abd7792afc5e2939266"
   },
   "finding": "0048-R3-01",
   "honest_nodes": [
    "tests/test_0048_decay_bounds.py::test_the_store_refuses_an_out_of_bound_edge"
   ],
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
   "python": "3.14.7",
   "spec": "0048",
   "sqlite": "3.45.1",
   "tracked_changes": [
-   "specs/STATUS.md",
+   "CHANGELOG.md",
+   "docs/api.md",
+   "specs/evidence/0003/obligations/mutation-table.json",
    "specs/evidence/0003/within_episode/mutation-table.json",
-   "specs/evidence/0031-trust-tools/census/census-tools.txt",
+   "specs/evidence/0003/within_episode_mutants.py",
+   "specs/evidence/0007/sa/mutation-table.json",
    "specs/evidence/0031-trust-tools/implementation/mutation-table.json",
-   "specs/evidence/0039/answer_shapes_research_transcript.txt",
-   "specs/evidence/0039/answer_shapes_transcript.txt",
+   "specs/evidence/0031/connection_census.py",
+   "specs/evidence/0041/carrier_enumeration_OUTPUT.txt",
    "specs/evidence/0041/mutation-table.json",
-   "specs/evidence/0044/campaign/result.json",
-   "specs/evidence/0044/obligation_map.json",
-   "specs/evidence/0044/obligation_map.md",
+   "specs/evidence/0042/decision_site_inventory_OUTPUT.json",
+   "specs/evidence/0042/reviewed_points.json",
+   "specs/evidence/0042/semantic_review.py",
    "specs/evidence/0048/closure/0048-R1-01/mutation-table.json",
    "specs/evidence/0048/closure/0048-R1-02/mutation-table.json",
    "specs/evidence/0048/closure/0048-R1-03/mutation-table.json",
    "specs/evidence/0048/closure/0048-R2-01/mutation-table.json",
    "specs/evidence/0048/closure/0048-R2-02/mutation-table.json",
-   "specs/evidence/0048/closure/0048-R3-01/mutation-table.json",
-   "specs/evidence/0048/closure/0048-R3-02/mutation-table.json",
-   "specs/evidence/0048/closure/0048-R3-03/mutation-table.json",
-   "specs/evidence/0048/closure/0048-R4-01/mutation-table.json",
-   "specs/evidence/0048/closure/0048-R4-02/mutation-table.json",
-   "specs/evidence/0048/closure/0048-R5-01/mutation-table.json",
-   "specs/evidence/0048/closure/0048-R5-02/mutation-table.json",
    "specs/evidence/0048/implementation/mutation-table.json",
    "specs/evidence/0055/a5-type-census.json",
    "specs/evidence/0055/branch-witnesses.json",
    "specs/evidence/0055/carrier-boundaries.json",
+   "specs/evidence/0055/carrier-boundaries.md",
+   "specs/evidence/0055/carrier_boundaries.py",
    "specs/evidence/0055/implementation/mutation-table.json",
-   "specs/evidence/c3-01/mutation-table.json"
+   "specs/evidence/0055/implementation_mutants.py",
+   "specs/evidence/c3-01/mutation-table.json",
+   "src/veracium/doctor.py",
+   "src/veracium/redaction.py",
+   "src/veracium/schema.py",
+   "src/veracium/store/sqlite.py",
+   "tests/test_0005_import_boundary.py",
+   "tests/test_0048_decay_bounds.py",
+   "tests/test_0055_mask_sites.py",
+   "tests/test_0055_r7_closure.py"
   ]
  },
  "rows": [
@@ -127,7 +134,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.12s",
+   "pytest": "1 failed in 1.39s",
    "reason": null,
    "reason_seen": null,
    "what": "THE SUPERSEDED IMPLEMENTATION (round 3's body): one observation validated, another serialised (R3-01)"
@@ -160,7 +167,7 @@
    ],
    "named_failed": true,
    "outcome": "KILLED",
-   "pytest": "1 failed in 1.08s",
+   "pytest": "1 failed in 1.26s",
    "reason": null,
    "reason_seen": null,
    "what": "the capture validated, a second dump returned: the bytes bound are not the bytes checked"
@@ -175,6 +182,6 @@
   "good": 2,
   "killed": 2,
   "rows": 2,
-  "seconds": 14
+  "seconds": 15
  }
 }

@@ -1791,49 +1791,61 @@
   },
   {
    "kind": "RETURN_NONE",
-   "line": 177,
-   "module": "doctor.py",
-   "qualname": "_open_snapshot"
-  },
-  {
-   "kind": "RETURN_NONE",
-   "line": 189,
-   "module": "doctor.py",
-   "qualname": "_open_snapshot"
-  },
-  {
-   "kind": "RETURN_NONE",
-   "line": 203,
-   "module": "doctor.py",
-   "qualname": "_open_snapshot"
-  },
-  {
-   "kind": "RETURN_NONE",
    "line": 206,
    "module": "doctor.py",
+   "qualname": "Report.run"
+  },
+  {
+   "kind": "RETURN_NONE",
+   "line": 227,
+   "module": "doctor.py",
    "qualname": "_open_snapshot"
   },
   {
    "kind": "RETURN_NONE",
-   "line": 213,
+   "line": 239,
+   "module": "doctor.py",
+   "qualname": "_open_snapshot"
+  },
+  {
+   "kind": "RETURN_NONE",
+   "line": 253,
+   "module": "doctor.py",
+   "qualname": "_open_snapshot"
+  },
+  {
+   "kind": "RETURN_NONE",
+   "line": 259,
+   "module": "doctor.py",
+   "qualname": "_open_snapshot"
+  },
+  {
+   "kind": "RETURN_NONE",
+   "line": 266,
    "module": "doctor.py",
    "qualname": "_open_snapshot"
   },
   {
    "kind": "FILTER_RETURN",
-   "line": 219,
+   "line": 272,
    "module": "doctor.py",
    "qualname": "_tables"
   },
   {
+   "kind": "RETURN_NONE",
+   "line": 325,
+   "module": "doctor.py",
+   "qualname": "_record"
+  },
+  {
    "kind": "BOOL_RETURN",
-   "line": 502,
+   "line": 566,
    "module": "doctor.py",
    "qualname": "_check_sources.unsourced"
   },
   {
    "kind": "FILTER_RETURN",
-   "line": 735,
+   "line": 799,
    "module": "doctor.py",
    "qualname": "_attested_records"
   },
@@ -3490,269 +3502,269 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 265,
+   "line": 272,
    "module": "schema.py",
    "qualname": "Provenance._producer_only_on_procedural"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 295,
+   "line": 302,
    "module": "schema.py",
    "qualname": "Provenance.procedural"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 302,
+   "line": 309,
    "module": "schema.py",
    "qualname": "Provenance.third_party_influenced"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 335,
+   "line": 342,
    "module": "schema.py",
    "qualname": "EvidenceContext.__init__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 343,
+   "line": 350,
    "module": "schema.py",
    "qualname": "EvidenceContext.__init__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 347,
+   "line": 354,
    "module": "schema.py",
    "qualname": "EvidenceContext.__init__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 352,
+   "line": 359,
    "module": "schema.py",
    "qualname": "EvidenceContext.__init__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 357,
+   "line": 364,
    "module": "schema.py",
    "qualname": "EvidenceContext.__init__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 362,
+   "line": 369,
    "module": "schema.py",
    "qualname": "EvidenceContext.__init__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 371,
+   "line": 378,
    "module": "schema.py",
    "qualname": "EvidenceContext.__setattr__"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 384,
+   "line": 391,
    "module": "schema.py",
    "qualname": "EvidenceContext.__eq__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 443,
+   "line": 450,
    "module": "schema.py",
    "qualname": "AgreementRecord._markers_closed"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 446,
+   "line": 453,
    "module": "schema.py",
    "qualname": "AgreementRecord._markers_closed"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 454,
+   "line": 461,
    "module": "schema.py",
    "qualname": "AgreementRecord._direction_closed"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 463,
+   "line": 470,
    "module": "schema.py",
    "qualname": "AgreementRecord._lexicon_pattern"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 543,
+   "line": 549,
    "module": "schema.py",
    "qualname": "Relation._arity_and_functional_agree"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 612,
+   "line": 618,
    "module": "schema.py",
    "qualname": "is_procedural_relation"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 639,
+   "line": 645,
    "module": "schema.py",
    "qualname": "is_obligation"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 693,
+   "line": 699,
    "module": "schema.py",
    "qualname": "wiki_drops_on"
   },
   {
    "kind": "RETURN_NONE",
-   "line": 720,
+   "line": 726,
    "module": "schema.py",
    "qualname": "assertion_view"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 757,
+   "line": 763,
    "module": "schema.py",
    "qualname": "<module>"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 762,
+   "line": 768,
    "module": "schema.py",
    "qualname": "<module>"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 785,
+   "line": 791,
    "module": "schema.py",
    "qualname": "<module>"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 790,
+   "line": 796,
    "module": "schema.py",
    "qualname": "<module>"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 821,
+   "line": 827,
    "module": "schema.py",
    "qualname": "SuccessorLookup.__init__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 826,
+   "line": 832,
    "module": "schema.py",
    "qualname": "SuccessorLookup.__setattr__"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 831,
+   "line": 837,
    "module": "schema.py",
    "qualname": "SuccessorLookup.__eq__"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 899,
+   "line": 905,
    "module": "schema.py",
    "qualname": "Edge._grounding_axis_is_well_formed"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 901,
+   "line": 907,
    "module": "schema.py",
    "qualname": "Edge._grounding_axis_is_well_formed"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 903,
+   "line": 909,
    "module": "schema.py",
    "qualname": "Edge._grounding_axis_is_well_formed"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 940,
+   "line": 946,
    "module": "schema.py",
    "qualname": "Edge.active"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 956,
+   "line": 962,
    "module": "schema.py",
    "qualname": "Edge.quarantined"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 968,
+   "line": 974,
    "module": "schema.py",
    "qualname": "Edge.use_only"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 992,
+   "line": 998,
    "module": "schema.py",
    "qualname": "Edge.valid_now"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 1010,
+   "line": 1016,
    "module": "schema.py",
    "qualname": "Edge.assertable"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 1073,
+   "line": 1079,
    "module": "schema.py",
    "qualname": "Episode.quarantined"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 1084,
+   "line": 1090,
    "module": "schema.py",
    "qualname": "Episode.use_only"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 1091,
+   "line": 1097,
    "module": "schema.py",
    "qualname": "Episode.active"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 1110,
+   "line": 1116,
    "module": "schema.py",
    "qualname": "Episode.assertable"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 1118,
+   "line": 1124,
    "module": "schema.py",
    "qualname": "Episode.valid_now"
   },
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 1486,
+   "line": 1492,
    "module": "schema.py",
    "qualname": "_check_assertion_view_partition"
   },
@@ -7938,13 +7950,13 @@
   {
    "bare": false,
    "kind": "RAISE",
-   "line": 4737,
+   "line": 4743,
    "module": "store/sqlite.py",
    "qualname": "SqliteStore._credential_key"
   },
   {
    "kind": "BOOL_RETURN",
-   "line": 4747,
+   "line": 4753,
    "module": "store/sqlite.py",
    "qualname": "SqliteStore.discard_wiki"
   },
@@ -8195,7 +8207,7 @@
    "FILTER_RETURN": 71,
    "RAISE": 778,
    "RETURN_FALSE": 135,
-   "RETURN_NONE": 127
+   "RETURN_NONE": 129
   },
   "kinds": [
    "RAISE",
@@ -8387,7 +8399,7 @@
     "FILTER_RETURN": 2,
     "RAISE": 0,
     "RETURN_FALSE": 0,
-    "RETURN_NONE": 5
+    "RETURN_NONE": 7
    },
    "dryrun.py": {
     "BOOL_RETURN": 1,
@@ -8649,7 +8661,7 @@
     "RETURN_NONE": 0
    }
   },
-  "total": 1235,
+  "total": 1237,
   "unit": "one AST node of a listed decision kind; identity (module, qualname, line)"
  }
 }

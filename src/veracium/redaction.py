@@ -273,7 +273,7 @@ class RedactionReceipt(BaseModel):
     its digest is an oracle for the removed content) — asserted by a test over the serialized receipt.
     `receipts_complete` is False in the ordinary case and the domains are named (§4f, v4); the surviving derived
     records (F6) are named so the caller can act on them."""
-    model_config = {"frozen": True, "extra": "forbid"}
+    model_config = {"frozen": True, "extra": "forbid", "hide_input_in_errors": True}      # 0055 §4g E2
 
     redacted_kind: str                       # "edge" | "episode"
     target_id: str

@@ -34,7 +34,7 @@ A. EVERY TEXT/BLOB COLUMN IN SCHEMA_V16 — 28 tables
      name or explicitly record as a non-carrier.
 
 B. Model fields that can carry TEXT — the DDL is blind to these
-   19 models DISCOVERED in veracium.schema, never named: AgreementRecord, Confirmation, ConsolidationOp, ConsolidationOutputDraft, ContestedGroup, ContestedLinkage, ContributionDraft, ContributionRecord, CorrectionAuthorisation, Edge, Episode, OutcomeJudgmentDraft, Provenance, Relation, Reply, SupersessionPlan, SupersessionRefusal, SupersessionRefusalDraft, SupersessionResult
+   20 models DISCOVERED in veracium.schema, never named: AgreementRecord, Confirmation, ConsolidationOp, ConsolidationOutputDraft, ContestedGroup, ContestedLinkage, ContributionDraft, ContributionRecord, CorrectionAuthorisation, Edge, Episode, OutcomeJudgmentDraft, Provenance, Relation, Reply, StoredModel, SupersessionPlan, SupersessionRefusal, SupersessionRefusalDraft, SupersessionResult
 
      AgreementRecord.markers                     list[str]
      AgreementRecord.direction                   <class 'str'>

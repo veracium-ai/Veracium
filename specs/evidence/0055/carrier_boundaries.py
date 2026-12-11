@@ -9,7 +9,11 @@ THE ROWS are the planting domain, enumerated from the code at run time:
     and dicts (a dict contributes its KEY, and its value when that is a string; an enum or Literal leaf is stored as a
     string and is planted too), in the CURRENT row and in the latest JOURNAL snapshot, and for an edge also in the
     journal of an edge ALREADY redacted (an episode's journal is written only by a redaction, so it is that case);
-  - an unparseable current row of each kind;
+  - every `Edge` leaf again in the CURRENT row of each side of a CONTESTED pair and of a PROCEDURE, which other readers
+    compose (the contested line, `describe_procedures`);
+  - an unparseable current row of each kind, and a row CUT inside its value (a truncated write), which a JSON error or a
+    validation error quotes differently;
+  - the ID COLUMN of a record or journal row alone, where the document beside it keeps its own id;
   - and, unplanted, the finder's DECLARED_OPAQUE and OUTSIDE_REMEDY entries, marked declared.
 `--check` holds the committed row set EQUAL to that enumeration, so a new column or field is a new row.
 
@@ -19,7 +23,7 @@ EACH POSITION IS PLANTED IN TWO VALUE FORMS (`FORMS`): the token alone, and behi
 ONE PLANT per row: the value written straight into a copy of ONE base store (a legacy value, past every admission
 screen). The base is one user's ordinary history written by the product's own operations (`build_base`: edges, a
 transient fact, cold episodes, a redacted edge and episode, a confirmation, a reply, a dispute, a correction, a source
-revocation, embeddings, a compiled wiki), so a side-table plant REWRITES A COLUMN OF A REAL ROW (`plant: real row`);
+revocation, a contested pair, a procedure, embeddings, a compiled wiki), so a side-table plant REWRITES A COLUMN OF A REAL ROW (`plant: real row`);
 only a table no base operation reaches gets one synthetic row (`plant: synthetic row`, its other columns fillers, so
 a reader may refuse that row, and the table records the refusal). THE COLUMNS, each MEASURED on the planted copy:
   finder     the carrier classes `credential_finder.scan` reports, and whether each is removable
@@ -28,8 +32,12 @@ a reader may refuse that row, and the table records the refusal). THE COLUMNS, e
              episodes, `consolidate_min_batch` = 2), and the embedder's input (every edge re-embedded)
   served     library `recall(render_receipt=True)` and the briefing (context and receipt), MCP `recall`,
              and `find_facts` (direct), as results
+             with the contested pair's recall and `answer`, an `as_of` recall, MCP `describe_procedures`, `introspect`
+             and the erase preview
   cli        the store-only verbs that print stored text: `veracium credentials scan`, and `veracium why` on the edge
-             and `--find`, each as text and as `--json`
+             and `--find`, `veracium doctor` and `veracium introspect --categories`, each as text and as `--json`
+  why        `why.render` on the planted record, in the served column (a procedure and a contested fact have their own
+             sections)
   export     `export_memory`'s file: RECORDED, not judged ("exports and backups" are outside every remedy)
   remedy     a removable hit: `credential_finder.act` then a re-scan and a dump; a residual: `forget` then the same
 A CHECK-closed column records the refusal its plant actually got (the IntegrityError's text), not an assumption.
@@ -55,6 +63,7 @@ import sqlite3
 import sys
 import tempfile
 import typing
+from datetime import datetime, timezone
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -144,6 +153,10 @@ def side_columns(store) -> list:
 FORMS = {"": lambda t: t, "@dated": lambda t: "2020-01-01 " + t}
 
 
+#: Edges other readers compose: each side of a contested pair, and a procedure.
+EDGE_VARIANTS = ("edge_contested_holder", "edge_contested_challenger", "edge_procedure")
+
+
 def enumerate_rows(store=None) -> list:
     """The planting domain, as row ids (a position, then its value form), in a stable order."""
     return [pos + form for pos in _positions(store) for form in FORMS]
@@ -166,7 +179,9 @@ def _positions(store=None) -> list:
         # an episode's journal is written only by a redaction, so its `journal` IS after one; an edge has both
         for where in ("current", "journal") + (("redacted-journal",) if kind == "edge" else ()):
             rows += [f"record:{kind}:{where}:{p}" for p, _k in leaf_paths(model)]
-        rows.append(f"unparsed:{kind}")
+        rows += [f"unparsed:{kind}", f"cut:{kind}", f"column:{kind}s.id", f"column:{kind}_event.{kind}_id"]
+    for kind in EDGE_VARIANTS:
+        rows += [f"record:{kind}:current:{p}" for p, _k in leaf_paths(Edge)]
     return rows
 
 
@@ -274,11 +289,28 @@ def _plant_value(con, row: str, token: str, ids: dict) -> dict:
         con.execute(f"UPDATE {table} SET json=? WHERE id=?", ("{not json " + token, ids[kind]))
         con.commit()
         return {"plant": "real row"}
+    if row.startswith("column:"):
+        table, col = row[7:].split(".")
+        kind = "edge" if table.startswith("edge") else "episode"
+        rowid, = con.execute(f"SELECT MAX(rowid) FROM {table} WHERE {col}=?",
+                             (ids[kind if table.endswith("s") else f"{kind}_journal"],)).fetchone()
+        con.execute(f"UPDATE {table} SET {col}=? WHERE rowid=?", (token, rowid))
+        con.commit()
+        return {"plant": "real row"}
+    if row.startswith("cut:"):
+        kind = row.split(":")[1]
+        table, field = ("edges", "object") if kind == "edge" else ("episodes", "summary")
+        doc = json.loads(con.execute(f"SELECT json FROM {table} WHERE id=?", (ids[kind],)).fetchone()[0],
+                         object_pairs_hook=_strict_pairs)
+        text = json.dumps({**doc, field: "kept " + token})
+        con.execute(f"UPDATE {table} SET json=? WHERE id=?", (text[:text.index(token) + len(token)], ids[kind]))
+        con.commit()
+        return {"plant": "real row"}
     _r, kind, where, path = row.split(":", 3)
     from veracium.schema import Edge, Episode
-    vkind = dict(leaf_paths(Edge if kind == "edge" else Episode))[path]
+    vkind = dict(leaf_paths(Episode if kind == "episode" else Edge))[path]
     if where == "current":
-        table = "edges" if kind == "edge" else "episodes"
+        table = "episodes" if kind == "episode" else "edges"
         rowid, text = con.execute(f"SELECT rowid, json FROM {table} WHERE id=?", (ids[kind],)).fetchone()
         doc = json.loads(text, object_pairs_hook=_strict_pairs)
         if path.startswith("agreement.") and not isinstance(doc.get("agreement"), dict):
@@ -308,7 +340,8 @@ def _plant_value(con, row: str, token: str, ids: dict) -> dict:
 def build_base(path: pathlib.Path, T) -> dict:
     """The store every plant starts from: one user's ordinary history, written by the product's own operations so
     the side tables hold real rows. Returns the ids the plants address."""
-    from veracium import Memory, MemoryConfig
+    from veracium import EvidenceContext, Memory, MemoryConfig
+    from veracium.graph import apply_supersession
     from veracium.redaction import SOURCE_REVOCATION_REASONS
     from veracium.schema import Edge, Episode, EvidenceAuthor, Provenance, Volatility
     emb = _Emb()
@@ -335,9 +368,19 @@ def build_base(path: pathlib.Path, T) -> dict:
         mem.correct("u", corrected.id, corrected_value="Lyon", actor="user")
         mem.redact("u", edge_id=redacted.id, reason="operator_policy")
         mem.revoke_source("u", None, "other-src", SOURCE_REVOCATION_REASONS[0])
+        def dana(eid, obj, author):
+            return Edge(id=eid, user_id="u", subject="person:Dana", relation="located_at", object=obj,
+                        provenance=Provenance(author_of_evidence=author, evidence_ref="ev-" + eid, source_id="chat"))
+        mem.store.add_edge(dana("e-cb-holder", "Boston", EvidenceAuthor.USER))
+        apply_supersession(mem.store, dana("e-cb-challenger", "Denver", EvidenceAuthor.SYSTEM), mem.config.relations)
+        assert "CONTESTED" in mem.recall("u", "where is Dana").context.upper(), "the base's pair is not contested"
+        mem.record_procedure("u", "deploys on Fridays", author=EvidenceAuthor.USER,
+                             context=EvidenceContext.direct(basis="stated"))
+        procedure, = [e.id for e in mem.store.edges("u", include_quarantined=True) if e.provenance.procedural]
         mem.embed_backfill("u")
         mem.recall("u", "where does the user live")              # compiles the wiki
-        return {"edge": target.id, "edge_journal": target.id, "edge_redacted_journal": redacted.id,
+        return {"edge_contested_holder": "e-cb-holder", "edge_contested_challenger": "e-cb-challenger",
+                "edge_procedure": procedure, "edge": target.id, "edge_journal": target.id, "edge_redacted_journal": redacted.id,
                 "episode": "ep-cb", "episode_journal": "ep-cb-j"}
     finally:
         mem.close()
@@ -348,24 +391,38 @@ def _config(db: str):
     return MemoryConfig(db_path=db, wiki_recompile_after_writes=1, consolidate_min_batch=2)
 
 
+#: A LIBRARY exception whose text holds the stored value. Recorded and counted, not judged a leak: it reaches the host's
+#: own code, and every boundary toward a model, a tool result, a stream or a log prints `outward_text` instead (§4g E1).
+#: A pydantic validation error is held to none (E2): `tests/test_0055_doctor_locators.py`.
+QUOTES = ", quoting the value"
+#: A quote can be PARTIAL: pydantic prints the two ends of a long input, so a row cut inside a 40-character token showed its
+#: last half and a search for the whole token read clean (dev, 2026-12-10). Any run of this many characters counts.
+FRAGMENT = 12
+
+
+def _holds(text: str, token: str) -> bool:
+    return any(token[i:i + FRAGMENT] in text for i in range(len(token) - FRAGMENT + 1))
+
+
 def _exit(fn, token: str, stub, emb, sink: dict, name: str, provider: dict):
     """Run one exit; record its RESULT's outcome in `sink` and the provider payloads it caused in `provider`."""
     p0, e0 = len(stub.prompts), len(emb.seen)
     try:
         out = fn()
         text = out if isinstance(out, str) else json.dumps(out, default=str)
-        sink[name] = "LEAK" if token in text else "clean"
+        sink[name] = "LEAK" if _holds(text, token) else "clean"
     except Exception as exc:                                   # noqa: BLE001 - the outcome is recorded
-        sink[name] = f"raised {type(exc).__name__}"
+        sink[name] = f"raised {type(exc).__name__}" + (QUOTES if _holds(str(exc), token) else "")
     payload = [p for _role, p in stub.prompts[p0:]] + emb.seen[e0:]
-    provider[name] = ("LEAK" if any(token in p for p in payload) else "clean") if payload else "no payload"
+    provider[name] = ("LEAK" if any(_holds(p, token) for p in payload) else "clean") if payload else "no payload"
 
 
 def measure_row(row: str, work: pathlib.Path, T, token: str, base: pathlib.Path, ids: dict) -> dict:
     import shutil
     from veracium import Memory, MemoryConfig, cli, credential_finder as CF
-    from veracium.mcp_server import find_facts_impl, recall_impl
-    from veracium import compile as _compile
+    from veracium.mcp_server import (describe_procedures_impl, find_facts_impl, forget_everything_preview_impl,
+                                     recall_impl)
+    from veracium import compile as _compile, why as _why
     work.mkdir(parents=True)
     db = str(work / "m.db")
     shutil.copyfile(base, db)
@@ -387,7 +444,8 @@ def measure_row(row: str, work: pathlib.Path, T, token: str, base: pathlib.Path,
     rec["plant"] = got["plant"]
     assert token in T._dump(db), row
     mem = Memory(llm=stub, embed=emb, config=_config(db))
-    e_id = ids["edge"]
+    kind = row.split(":")[1] if row.startswith("record:") else "edge"
+    e_id = ids[kind if kind in EDGE_VARIANTS else "edge"]
     try:
         hits = CF.scan(mem.store, None)
         rec["finder"] = sorted({f"{h.carrier} ({'removable' if h.removable else 'residual'})" for h in hits})
@@ -414,6 +472,21 @@ def measure_row(row: str, work: pathlib.Path, T, token: str, base: pathlib.Path,
         _exit(lambda: find_facts_impl(mem, "u", "where", capability="direct"), token, stub, emb, served,
               "MCP find_facts", provider)
         _exit(wiki, token, stub, emb, served, "wiki compile + fresh-cache read", provider)
+
+        def contested():
+            r = mem.recall("u", "where is Dana", render_receipt=True)
+            return {"context": r.context, "receipt": r.render_receipt}
+        _exit(contested, token, stub, emb, served, "recall, the contested pair", provider)
+        _exit(lambda: str(mem.answer("u", "where is Dana")), token, stub, emb, served, "answer, the contested pair",
+              provider)
+        _exit(lambda: mem.recall("u", "where is Dana", as_of=datetime.now(timezone.utc)).context, token, stub, emb,
+              served, "recall as_of", provider)
+        _exit(lambda: describe_procedures_impl(mem, "u"), token, stub, emb, served, "MCP describe_procedures", provider)
+        _exit(lambda: mem.introspect("u", mode="categories"), token, stub, emb, served, "introspect", provider)
+        _exit(lambda: forget_everything_preview_impl(mem, "u", capability="direct"), token, stub, emb, served,
+              "MCP erase preview", provider)
+        _exit(lambda: _why.render(_why.gather(mem.store, "u", e_id)), token, stub, emb, served, "why, the record",
+              provider)
         def embedder():
             if not row.startswith("side:edge_embedding."):
                 mem.store._conn.execute("DELETE FROM edge_embedding WHERE user_id='u'")
@@ -436,7 +509,10 @@ def measure_row(row: str, work: pathlib.Path, T, token: str, base: pathlib.Path,
                            ("why", ["why", "--db", db, "--user", "u", e_id]),
                            ("why --json", ["why", "--db", db, "--user", "u", "--json", e_id]),
                            ("why --find", ["why", "--db", db, "--user", "u", "--find", "Denver"]),
-                           ("why --find --json", ["why", "--db", db, "--user", "u", "--json", "--find", "Denver"])):
+                           ("why --find --json", ["why", "--db", db, "--user", "u", "--json", "--find", "Denver"]),
+                           ("doctor", ["doctor", "--db", db]), ("doctor --json", ["doctor", "--db", db, "--json"]),
+                           ("introspect", ["introspect", "--user", "u", "--categories", "--db", db]),
+                           ("introspect --json", ["introspect", "--user", "u", "--categories", "--json", "--db", db])):
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
                 try:
@@ -446,7 +522,7 @@ def measure_row(row: str, work: pathlib.Path, T, token: str, base: pathlib.Path,
                 except Exception as exc:                       # noqa: BLE001 - recorded; the text is checked too
                     buf.write(str(exc))
                     rc = f"raised {type(exc).__name__}"
-            rec["cli"][name] = ("LEAK" if token in buf.getvalue()
+            rec["cli"][name] = ("LEAK" if _holds(buf.getvalue(), token)
                                 else "clean" if rc in (0, 1) else rc if isinstance(rc, str) else f"exit {rc}")
         mem = Memory(llm=T.Stub(), config=MemoryConfig(db_path=db, wiki_recompile_after_writes=0))
         hits = CF.scan(mem.store, None)
@@ -466,17 +542,25 @@ def measure_row(row: str, work: pathlib.Path, T, token: str, base: pathlib.Path,
             mem.close()
 
 
-def measure() -> dict:
+def _measure_one(job) -> dict:
+    row, work, base, ids = job
+    return measure_row(row, pathlib.Path(work), _load("_0055_inv_cb", HELPERS[0]), _load("_0055_vec_cb", HELPERS[1]).GH,
+                       pathlib.Path(base), ids)
+
+
+def measure(workers: int = 4) -> dict:
+    """Each row has its own copy of the base store, so rows are measured in `workers` processes; the results keep the
+    enumeration's order."""
+    from concurrent.futures import ProcessPoolExecutor
+    import multiprocessing
     T = _load("_0055_inv_cb", HELPERS[0])
-    V = _load("_0055_vec_cb", HELPERS[1])
-    token = V.GH
     rows = enumerate_rows()
-    out = []
     with tempfile.TemporaryDirectory(prefix="dev-cb-") as d:
         base = pathlib.Path(d) / "base.db"
         ids = build_base(base, T)
-        for i, row in enumerate(rows):
-            out.append(measure_row(row, pathlib.Path(d) / f"r{i:04d}", T, token, base, ids))
+        jobs = [(row, str(pathlib.Path(d) / f"r{i:04d}"), str(base), ids) for i, row in enumerate(rows)]
+        with ProcessPoolExecutor(workers, mp_context=multiprocessing.get_context("spawn")) as ex:
+            out = list(ex.map(_measure_one, jobs, chunksize=4))
     return {"about": "0055 round 5: the carrier-to-boundary coverage table, generated by planting "
                      "(specs/evidence/0055/carrier_boundaries.py; the module docstring defines every column)",
             "src_digest": _src_digest(), "rows": out, "declared": declared_rows(), "summary": summarize(out)}
@@ -496,6 +580,8 @@ def summarize(rows: list) -> dict:
             "not_found": sorted(r["row"] for r in planted if not r.get("finder")),
             "remedy_not_gone": sorted(r["row"] for r in planted if not str(r.get("remedy", "")).endswith("gone")),
             "leaks": leaks,
+            "library_errors_quoting": sorted({f"{r['row']}: {v}" for r in planted for v in r.get("served", {}).values()
+                                              if v.endswith(QUOTES)}),
             "export_carries_the_token": sum(1 for r in planted if r.get("export") == "carries the token")}
 
 
@@ -512,6 +598,7 @@ def render(doc: dict) -> str:
              f"row {s['side_synthetic_row_plants']}, refused {s['side_refused']}). "
              f"Not found by the finder: {len(s['not_found'])}. Remedy not complete: {len(s['remedy_not_gone'])}. "
              f"Leaks at a provider, served or CLI exit: {len(s['leaks'])}. "
+             f"Library errors that quote the value (recorded, not judged): {len(s['library_errors_quoting'])}. "
              f"Export carries the token (recorded, not judged): {s['export_carries_the_token']}.", "",
              "| row | finder | provider | served | cli | export | remedy |", "|---|---|---|---|---|---|---|"]
 

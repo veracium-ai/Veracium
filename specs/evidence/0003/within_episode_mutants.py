@@ -125,7 +125,7 @@ CONTROLS = [
     _noop(G, "def _within_episode_drafts(", _cells_of(G)),
     _noop(I, "def ingest_event(", _cells_of(I)),
     _noop(P, "def date_context(", _cells_of(P)),
-    _noop(S, "class SupersessionPlan(BaseModel):", _cells_of(S)),
+    _noop(S, "class SupersessionPlan(StoredModel):", _cells_of(S)),
     _noop(Q, "    def forget_user(self, user_id, *, expected_digest=None) -> dict:", _cells_of(Q)),   # 0031 §4f: + expected_digest
     ("CTRL-unrelated-TypeError", G,
      [("    keys: dict = {}\n", '    raise TypeError("an unrelated execution failure (classifier negative control)")\n'
