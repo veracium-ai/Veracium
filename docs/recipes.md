@@ -3,7 +3,7 @@
 Short, copy-pasteable examples — one per capability. Each assumes:
 
 ```python
-from veracium import Memory, EvidenceAuthor
+from veracium import Memory, EvidenceAuthor, EvidenceContext
 mem = Memory(llm=your_complete_callable)   # see api.md → Providing an LLM
 ```
 
@@ -44,8 +44,9 @@ loses its relation.
 ## Quarantine content your agent merely read
 
 ```python
-# The user's own words: trusted facts.
-mem.remember("alice", "USER: I'm vegetarian.")
+# The user's own words: trusted facts. The host declares they came straight from the user;
+# an event that declares nothing is kept as derived from a third party, and never asserted.
+mem.remember("alice", "USER: I'm vegetarian.", context=EvidenceContext.direct())
 
 # A received email: its claims are stored AS claims, never as facts.
 mem.remember("alice", "From billing@x: you owe $900.",
