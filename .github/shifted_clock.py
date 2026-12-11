@@ -418,6 +418,8 @@ def main(argv=None) -> int:
         ap.error("--libfaketime and --out are required unless --verify is given")
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    # an earlier run's verdict in a reused directory never outlives this one, wherever this one stops
+    (out / "verdict.json").write_text(json.dumps({"green": False, "file_problems": ["this run has not ended"]}) + "\n")
     ctl = control(a.libfaketime, a.shift)
     print(f"control: {'PASSED' if ctl['passed'] else 'FAILED'} {json.dumps(ctl['got'])} (wanted {ctl['wanted_today']})")
     ctl["planted"] = planted_fixture(a.libfaketime, a.shift, out / "planted")

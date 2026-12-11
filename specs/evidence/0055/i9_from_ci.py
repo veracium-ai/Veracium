@@ -213,7 +213,7 @@ def lane_problems(pin: str, d: dict, lane: pathlib.Path):
     except OSError as e:
         m = {}
         out.append(f"lane-unreadable: manifest.json: {type(e).__name__}")
-    except ValueError as e:
+    except (ValueError, RecursionError) as e:                  # RecursionError: nested deeper than the parser goes
         m = {}
         out.append(f"record-invalid: the manifest is not strict JSON: {e}")
     if not isinstance(m, dict):
@@ -233,7 +233,7 @@ def lane_problems(pin: str, d: dict, lane: pathlib.Path):
         if p.get("name") == "veracium_0055_i9":
             try:
                 v = strict_loads(p.get("value") or "")
-            except ValueError as e:
+            except (ValueError, RecursionError) as e:
                 out.append(f"record-invalid: {e}")
                 continue
             if not isinstance(v, dict):

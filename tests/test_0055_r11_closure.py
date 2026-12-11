@@ -256,6 +256,18 @@ def test_a_lane_whose_files_cannot_be_read_is_refused_by_name_and_the_next_one_i
     assert out[out.index(f"== {good.name}:"):].splitlines()[0].endswith("; OK")
 
 
+@pytest.mark.parametrize("where", ["the manifest", "the I9 record"])
+def test_json_nested_deeper_than_the_parser_goes_is_record_invalid(tmp_path, C, D, where):
+    """Research's read of the round-12 fixes: RecursionError isn't a ValueError, so it left the lane without a reason."""
+    deep = "[" * 200_000 + "]" * 200_000
+    lane = _lane(tmp_path, D, _record(D), value=deep if where == "the I9 record" else None)
+    if where == "the manifest":
+        (lane / "manifest.json").write_text(deep, encoding="utf-8")
+    with pytest.raises(RecursionError):
+        json.loads(deep)                                                       # the premise
+    assert "record-invalid" in _judged(C, D, lane)
+
+
 def test_the_junit_hashed_is_the_junit_parsed(tmp_path, C, D, monkeypatch):
     """m12-010 and m12-011: the file was read twice, once to hash it and once to parse it. It is read once."""
     lane, reads, real = _lane(tmp_path, D, _record(D)), [], pathlib.Path.read_bytes

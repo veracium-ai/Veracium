@@ -499,6 +499,24 @@ def test_main_refuses_a_run_whose_files_are_not_its_verdicts(tmp_path, monkeypat
     assert "NOT THE VERDICT'S FILES: phase 1: p1.xml" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("stage", ["control", "planted_fixture", "expected_failures", "collect", "run_suite", "judge", "verify_run"])
+def test_an_earlier_runs_green_verdict_never_outlives_this_run(tmp_path, monkeypatch, stage):
+    """Research's read of the round-12 fixes: in a reused directory a run stopped at any stage left the last run's green."""
+    import json
+    L = _lane()
+    (tmp_path / "verdict.json").write_text(json.dumps({"green": True}) + "\n")
+
+    def stopped(*_a, **_k):
+        raise RuntimeError(stage)
+    real, main = monkeypatch.setattr, L.main
+    with monkeypatch.context() as mp:
+        # _main_with stubs every child; the stage under test is stopped over its stub
+        mp.setattr(L, "main", lambda argv: (real(L, stage, stopped), main(argv))[1])
+        with pytest.raises(RuntimeError, match=stage):
+            _main_with(L, monkeypatch, tmp_path, other=False)
+    assert json.loads((tmp_path / "verdict.json").read_text())["green"] is False
+
+
 @pytest.mark.parametrize("stop", [PermissionError("p1.xml"), KeyboardInterrupt()], ids=["an error", "an interrupt"])
 def test_a_run_stopped_while_its_files_are_checked_leaves_no_green_verdict(tmp_path, monkeypatch, stop):
     """m12-007: main wrote a green verdict.json and then checked the files, so whatever stopped the check left green:true
