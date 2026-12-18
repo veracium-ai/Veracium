@@ -1480,7 +1480,7 @@ def _gate(source: str, others: dict | None = None) -> list:
         others = {str(p.relative_to(SRC)): p.read_text() for p in sorted(SRC.rglob("*.py"))
                   if p.resolve() != SQLITE.resolve()}
     for rel, text in [("veracium/store/sqlite.py", source)] + sorted(others.items()):
-        t2 = tree if text is source else ast.parse(text)
+        t2 = tree if text is source else _parsed(text)[0]      # the cache below: read-only, keyed by the text
         for n in ast.walk(t2):
             targets = (n.targets if isinstance(n, (ast.Assign, ast.Delete)) else
                        [n.target] if isinstance(n, (ast.AnnAssign, ast.AugAssign)) else [])
@@ -1627,7 +1627,7 @@ def _gate(source: str, others: dict | None = None) -> list:
     # 5b'. no trigger or view is created by any literal in src/ — SQLite reads a trigger's body writes only when a
     # statement fires it, so a trigger rewriting edges.json after a correct write is invisible to 5b (research)
     for rel, text in [("veracium/store/sqlite.py", source)] + sorted(others.items()):
-        t3 = tree if text is source else ast.parse(text)
+        t3 = tree if text is source else _parsed(text)[0]
         for n in ast.walk(t3):
             low = n.value.lower() if isinstance(n, ast.Constant) and isinstance(n.value, str) else ""
             if (any(w in low for w in ("trigger", "view", "alter", "drop"))
