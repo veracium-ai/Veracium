@@ -1369,6 +1369,41 @@ def _real_sources():
     return {str(p.relative_to(root)): p.read_text() for p in sorted(root.rglob("*.py"))}
 
 
+_CLEAN_TREE = {}
+
+
+def _clean_tree_problems(check, sources):
+    """`check(sources)` once per process for the same check and the same bytes: the unmodified tree's control, which N2's
+    170 forms each assert first (SDLC test analysis, change 7: about 170 identical whole-tree scans per run). The key is
+    the check function's identity and a digest of every (name, text) pair, so a changed file, an added one or a patched
+    check is a new key; a probe tree is never read from here."""
+    import hashlib
+    h = hashlib.sha256()
+    for name in sorted(sources):
+        h.update(name.encode() + b"\0" + sources[name].encode() + b"\0")
+    key = (id(check), check, h.hexdigest())
+    if key not in _CLEAN_TREE:
+        _CLEAN_TREE[key] = list(check(sources))
+    return list(_CLEAN_TREE[key])
+
+
+def test_the_clean_tree_control_is_cached_by_the_bytes_and_the_check():
+    """The cache above answers only the same check on the same bytes: a changed file, an added one or another check is
+    computed afresh, a refusal is cached as a refusal, and a caller cannot alter the cached answer."""
+    calls = []
+
+    def check(sources):
+        calls.append(1)
+        return ["x.py:1: a problem"] if "bad" in "".join(sources.values()) else []
+    tree = {"x.py": "ok = 1\n"}
+    assert _clean_tree_problems(check, tree) == [] and _clean_tree_problems(check, dict(tree)) == [] and len(calls) == 1
+    assert _clean_tree_problems(check, {"x.py": "bad = 1\n"}) == ["x.py:1: a problem"] and len(calls) == 2
+    assert _clean_tree_problems(check, {**tree, "y.py": "bad = 2\n"}) == ["x.py:1: a problem"] and len(calls) == 3
+    assert _clean_tree_problems(lambda sources: ["another check"], tree) == ["another check"]
+    _clean_tree_problems(check, {"x.py": "bad = 1\n"}).append("altered by a caller")
+    assert _clean_tree_problems(check, {"x.py": "bad = 1\n"}) == ["x.py:1: a problem"] and len(calls) == 3
+
+
 #: the class's name and position: each refuses whatever the body (v23.3's rules outside the body, unchanged)
 _OUTSIDE_THE_BODY = {
     "instantiated directly": _FACTORY_OK + "\nextra = _Phase(':memory:')\n",
@@ -2123,7 +2158,7 @@ def test_the_with_surface_admits_calls_and_locks_and_refuses_a_possible_connecti
     the real tree uses, which refuses at the real tree's own `with` sites."""
     from connection_census import with_item_problems
     real = _real_sources()
-    assert with_item_problems(real) == []
+    assert _clean_tree_problems(with_item_problems, real) == []
     form, refused = _WITH_FORMS[case]
     problems = with_item_problems({**real, "zz_with_probe.py": form})
     assert bool(problems) is refused, (case, problems)
