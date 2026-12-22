@@ -4,15 +4,15 @@
   "n": 6,
   "plan_digest": "04e5f78dd66ebabbbc9ff7ddf253736b3535fb7fb682d58e7b666f3fbd841fce",
   "shard_seconds": [
-   293.6,
-   41.5,
-   10.0,
+   412.7,
+   55.6,
+   12.6,
    0,
    0,
    0
   ],
   "unweighted": [],
-  "weights_digest": "ff5b0bee5dc5fedf90d92ef868907cd1ab4a1c708d9b3ac3507c254c12512452"
+  "weights_digest": "cfd6c72daad0241d9f1f229efe25b45cacfe6cf61b3f6fa2d50cf2a4ac687ae8"
  },
  "groups": [
   {
@@ -1936,7 +1936,7 @@
    },
    "group": "T12 (the obligation map generator, M1/P1)",
    "part": "wide",
-   "seconds": 293.6
+   "seconds": 412.7
   },
   {
    "cells": [
@@ -1952,7 +1952,7 @@
    },
    "group": "T12 (the carried fixes: T5 S2 N2/N3, T6 S2 F5; the side finding; the act noun)",
    "part": "wide",
-   "seconds": 41.5
+   "seconds": 55.6
   },
   {
    "cells": [
@@ -1968,12 +1968,12 @@
    },
    "group": "R-II r2 V1 (c, d: the held basetemp and the sqlite error names)",
    "part": "wide",
-   "seconds": 10.0
+   "seconds": 12.6
   }
  ],
  "pin_digest": {
   "core": "6dd0e83bdbf8c96b0daa5ed88340ba340f59a0252ea5ebfdc1fa862f70033ef5",
-  "wide": "e29b781bd1962fe01f0de2b51b7cab6d5b6297c96356d3f7aba8706af810a57e"
+  "wide": "e85494c671d4aaa889145f93668066b0dcad7378c31adca42d5a4896c2cfe927"
  },
  "rows": [
   {
@@ -13475,8 +13475,8 @@
    "started": "2026-12-11T01:04:12Z"
   },
   "wide": {
-   "commit": "5aad842999c84b99db6cd3d5c719aea05dae4dba",
-   "started": "2026-12-11T21:47:16Z"
+   "commit": "80bb97f108c07b5faf10d381d9ca5edcee1b0641",
+   "started": "2026-12-22T16:17:32Z"
   }
  },
  "summary": {
