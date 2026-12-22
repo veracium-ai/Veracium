@@ -171,19 +171,72 @@ process exists for, and it is the class where our internal review has
 already been shown to be insufficient.
 
 **4. Decision** — accepted, accepted-with-amendments, deferred, or
-rejected, recorded in the spec itself with the date. **Amendments are
+rejected, recorded in the spec itself with the date. *(Under the SDLC plan,
+2026-12-05, A1.)* The external reviewer is asked for **findings**, not for an
+accept-or-return verdict: the brief asks what is wrong, how serious (the
+reviewer's own label), whether a fix would change product source, how sure the
+reviewer is, and what would settle it. The decision is ours, made by the rule in
+§4a. A findings-form review never produces `accepted-with-amendments`; that
+state is kept for the owner's word only. **Amendments are
 applied by search, not by memory:** when a claim is retracted, grep for it
 and fix it at source. Citing a retraction list is not applying it — we did
 exactly that this week and a retracted claim shipped into two downstream
 documents.
 
-**4a. Who accepts a spec** *(Quentin, 2026-08-02)*.
+**4a. Who accepts a spec, and how a finding is closed** *(Quentin, 2026-08-02;
+amended by the SDLC plan, 2026-12-05, A2)*.
 
-> **External review is required to reach `accepted`. Dev sets the status once
-> the review's comments have been satisfied — or, for a spec the owner rules
-> needs no external round, on the owner's explicit acceptance word, recorded
-> as such in the spec's Review-closure section.** *(the second path: Quentin,
-> 2026-09-04, accepting specs/0032 — the first spec to take it)*
+> **One external review per stage: a full spec goes to the external reviewer
+> once for its design and once for its build. Dev sets `accepted` when every
+> finding of that review is closed — or, for a spec the owner rules needs no
+> external round, on the owner's explicit acceptance word, recorded as such in
+> the spec's Review-closure section.** *(the second path: Quentin, 2026-09-04,
+> accepting specs/0032 — the first spec to take it)*
+
+**A finding is closed when all four hold:**
+
+1. it was reproduced at the pin, and fixed;
+2. research's closing read was made at the **candidate** pin, and the reviewer's
+   own programs from that review pass there (reads made mid-round are advisory);
+3. the class inspection is committed for everything the fix added; and, for
+   Memory, the test harness's offline run (R359) passes at the candidate commit,
+   its receipt committed beside the census;
+4. its row in the ledger's BLOCKING table carries the found-at pin, the fix
+   commit, the closing command and research's read commit, and only
+   `coord_edit.py` writes `CLOSED`.
+
+If research and the seat that wrote the fix disagree on a closure, it goes to
+Quentin as a question. **The seat that wrote the fix never decides it.** A
+product fix (one touching `src/`) still owes its closure mutant, which
+`tests/test_closure_mutants.py` enforces *(Quentin 2026-10-10, narrowed to
+product fixes 2026-12-05)*: the class inspection covers what the fix added, the
+mutant shows the fix's own evidence fails on the defect.
+
+**When a package goes back to the reviewer.** Evidence findings always close as
+above. A product finding (its fix changes product source) closes as above too,
+except in two cases, which send a package back:
+
+- **the fix changes the accepted design**: an invariant, a frozen surface, a
+  trust or disclosure class, or a host-facing contract another seat builds
+  against. That is a design change and gets a design review;
+- **the review returned a product finding of Medium or higher** (the reviewer's
+  own label). Those fixes get one confirmation review, limited to the fix and
+  its tests. Other work does not wait for it; the release does. A line stops
+  going back when a review returns no such finding.
+
+**When this starts on a product line.** Closing without a package starts on a
+line only after that line's catalog backtest has PASSED: at least half of its
+held-out findings caught, as research posts it. A posted rate under half does
+not open the gate. Until then the line's rounds run as before, packages
+included. *(Memory's backtest passed on 2026-12-05, 4 of 7 held-out findings
+caught; the Harness's did not, 12 of 53, so this has not started there. The
+Harness tooling split, Quentin 2026-12-05, is the Harness's own form of this and
+is not restated here.)*
+
+**What a release may say.** A release made under this rule says "externally
+reviewed at design and build; findings closed by verified fixes", never
+"accepted at external review". Its CHANGELOG states which fixes were
+confirmation-reviewed and which were closed internally.
 
 Research advises and rules on trust semantics; **external review is not
 optional and not advisory for this step** — a spec cannot reach `accepted`
